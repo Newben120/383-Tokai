@@ -117,7 +117,7 @@ export function noseFinishes(ctx){
   // One large glazed cover over a black backing: it mirrors sky and wires sharply (A9, A5).
   fascia:calmSky(Object.assign(repaint(b.black,'fascia-black',0x1d1b19,.86),{roughness:.075,metalness:.02}),.45),
   // Painted metal frames of the gangway front: slate, half as bright as the band (A101, A7, A6, A205).
-  frame:calmSky(Object.assign(repaint(b.black,'front-window-frame',0x5b564f,.40),{roughness:.46,metalness:.03}),.45),
+  frame:calmSky(Object.assign(repaint(b.black,'front-window-frame',0x2c2d30,.40),{roughness:.46,metalness:.03}),.45),
   // Tint is neutral for covers, not nearly-black windshield opacity.
   lampGlass:laminated(b.lens,'clear-lamp-cover',.943,.031,.002,.12),
   rollGlass:laminated(b.rollGlass,'print-protective-glass',.972,.026,.0015,.08),

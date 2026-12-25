@@ -8,7 +8,7 @@ import {layout} from './layout.js';
 import {pressings} from './pressing.js';
 import {DEST_X,RULE_X,PORT_SIDE} from './register.js';
 import {hull as hull6} from './nose-gangway.js';
-import {HEAD_JOIN,CAB6_TAPER,cabNarrow,SHAPE,S,bandAt,STRIP,capInset,CAP0,headEnd,endwall,sheet,roof,bottom,CAB_START,CAB_WHITE,EAVES,SOLE} from './profile.js';
+import {HEAD_JOIN,CAB6_TAPER,cabNarrow,tuck6,SHAPE,S,bandAt,STRIP,capInset,CAP0,headEnd,endwall,sheet,roof,bottom,CAB_START,CAB_WHITE,EAVES,SOLE} from './profile.js';
 import {sheetX,JOIN_RIGHT,liningAt} from './kuro-section.js';
 
 // A rounded return consists of four rolled corners and straight gasket runs.
@@ -133,13 +133,16 @@ function vent(f,m,s,side,x,cab=false){
 }
 function wall(ctx,side,x0,x1){
  const {m,form,car,detail,marks}=ctx,n=car.no;
- const p=layout(n,side),base=S(side),s=n===1?(x,y,w=0)=>base(x,y,y>2.001&&x>CAP0?w-capInset(x,y):w):n===6?(x,y,w=0)=>base(x,y,x<-CAB6_TAPER[0]?w-cabNarrow(x,y):w):base;
+ const p=layout(n,side),base=S(side),s=n===1?(x,y,w=0)=>base(x,y,y>2.001&&x>CAP0?w-capInset(x,y):w):n===6?(x,y,w=0)=>base(x,y,x<-CAB6_TAPER[0]?w-cabNarrow(x,y)-tuck6(-x,y):w):base;
  const holes=[{x:DEST_X[n],y:PORT_SIDE.y,w:PORT_SIDE.w+.014,h:PORT_SIDE.h+.010},...p.doors.map(d=>({...d,y:d.y+d.h/2})),...p.windows.flatMap(g=>g.kind==='crew'?crewHoles(g.x):[g])];
  const c=CAB_START[n],cabin=p.windows.filter(g=>g.kind==='saloon'),strip=[cabin.at(-1).x-cabin.at(-1).w/2-STRIP.beyond,cabin[0].x+cabin[0].w/2+STRIP.beyond];
  if(n===1){const long=side>0,end=long?JOIN_RIGHT:x1;sheet(form,m,x0,c,SOLE,EAVES,holes,s,side,{strip});sheet(form,m,c,end,SOLE,EAVES,holes,long?s:(x,y,w)=>s(sheetX(x,y),y,w),side,{cab:CAB_WHITE[1],fine:lin(CAP0,end,40),fineFrom:1.99,rows:[2.06,2.14,2.29,2.36,2.42,2.50,2.59,2.68,2.74,2.80,2.85,2.91,2.96,3.0]})}
- else if(n===6){sheet(form,m,x0,-c,SOLE,EAVES,holes,s,side,{cab:CAB_WHITE[6],fine:lin(x0,-c,16),fineFrom:0});sheet(form,m,-c,x1,SOLE,EAVES,holes,s,side,{fine:lin(-c,-CAB6_TAPER[0],6),fineFrom:0,strip});
+ else if(n===6){sheet(form,m,x0,-c,SOLE,EAVES,holes,s,side,{cab:CAB_WHITE[6],fine:lin(x0,-c,32),fineFrom:0,rows:lin(SOLE,.884,10)});
+  // Between the cab and the first saloon door only the foot step crosses the panel (A205, A6x broadsides).
+  const door=p.doors.reduce((a,b)=>b.x<a.x?b:a),aft=door.x+door.w/2;
+  sheet(form,m,-c,aft,SOLE,EAVES,holes,s,side,{fine:lin(-c,-CAB6_TAPER[0],6),fineFrom:0,strip,pressed:'foot'});sheet(form,m,aft,x1,SOLE,EAVES,holes,s,side,{strip});
   // The hull line starts to fall ahead of the crew door.
-  form.grid(m.white,lin(-HEAD_JOIN[6],-9.10,12),[0,1],(x,v)=>s(x,mix(SOLE,hull6(-x),v)),-side);
+  form.grid(m.white,lin(-HEAD_JOIN[6],-9.10,24),lin(0,1,3),(x,v)=>s(x,mix(SOLE,hull6(-x),v)),-side);
  }
  else sheet(form,m,x0,x1,SOLE,EAVES,holes,s,side,{strip});
  {

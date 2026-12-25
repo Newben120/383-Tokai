@@ -45,20 +45,21 @@ export function kuroApron(u,v){
  * head-on (lower edge, crease, port), A205 (rear edge, plan) and A6/A7. */
 // Corner of the plan solved on the far-side outlines of A7, A6 and A101.
 const WRAP6=9.68,TAIL6=9.24;
-const wide6=spline([[.10,1.043],[.22,1.086],[.34,1.110],[.50,1.141],[.67,1.182],[SOLE,1.236]]);
-const T6=level(10.482,1.226,2.96,2.02,WRAP6),K6=level(10.415,1.105,2.55,2.05,WRAP6),F6=level(10.475,1.088,2.55,2.09,WRAP6);
+const wide6=spline([[.10,1.043],[.22,1.086],[.34,1.110],[.50,1.141],[.67,1.172],[.785,1.198],[SOLE,1.216]]);
+// The front stands almost upright and some 5 cm behind the lower edge of the shell (A205, A6, A7).
+const T6=level(10.424,1.226,2.96,2.02,WRAP6),K6=level(10.415,1.105,2.55,2.05,WRAP6),F6=level(10.475,1.088,2.55,2.09,WRAP6);
 const kneeY6=spline([[0,.271],[.51,.290],[.79,.302],[1.02,.313],[1.12,.325]]),footY6=spline([[0,.103,0],[.26,.110],[.52,.140],[.73,.164],[.915,.186],[1.0,.203],[1.10,.224]]);
 const rear6=spline([[TAIL6,.834],[9.40,.615],[9.56,.410],[9.65,.310],[9.73,.250],[9.80,.224]]);
 export function gateApron(u,v){
  const a=Math.abs(u),sign=Math.sign(u);let x,y,k;
  if(a<=1){
-  const [xt,st]=row(T6,a,WRAP6),[xk,sk]=row(K6,a,WRAP6),[xf,sf]=row(F6,a,WRAP6),yt=hull6(xt)-.006,yk=kneeY6(sk*K6.b),yf=Math.max(footY6(sf*F6.b),xf<9.80?rear6(xf):0);
+  const [xt,st]=row(T6,a,WRAP6),[xk,sk]=row(K6,a,WRAP6),[xf,sf]=row(F6,a,WRAP6),yt=hull6(xt)+.014,yk=kneeY6(sk*K6.b),yf=Math.max(footY6(sf*F6.b),xf<9.80?rear6(xf):0);
   if(v<=KNEE){const t=v/KNEE;x=mix(xt,xk,t)-.008*Math.sin(Math.PI*t)*(1-smooth(.7,1,a));y=mix(yt,yk,t);k=mix(st,sk,t);}
   else{const t=(v-KNEE)/(1-KNEE);x=mix(xk,xf,t);y=mix(yk,yf,t);k=mix(sk,sf,t);}
   return [-x,y,sign*k*wide6(y)];
  }
  x=mix(WRAP6,TAIL6,a-1);
- const yt=hull6(x)-.006,yf=Math.min(yt-.0005,rear6(x)),low=kneeY6(K6.b),knee=mix(yt,yf,mix(clamp((yt-low)/(yt-yf),.05,.95),KNEE,smooth(1,1.4,a)));
+ const yt=hull6(x)+.014*(1-smooth(9.5,TAIL6,x)),yf=Math.min(yt-.0005,rear6(x)),low=kneeY6(K6.b),knee=mix(yt,yf,mix(clamp((yt-low)/(yt-yf),.05,.95),KNEE,smooth(1,1.4,a)));
  y=v<=KNEE?mix(yt,knee,v/KNEE):mix(knee,yf,(v-KNEE)/(1-KNEE));
  return [-x,y,sign*wide6(y)];
 }
@@ -128,6 +129,11 @@ export function apron(ctx,f,pan){
   fairing(ctx,kuroApron,{slots:[[uAt(-.175),uAt(.175),0,.098,.010],[uAt(.496),uAt(.612),.012,.165,.012],[uAt(.744),.642,.012,.200,.024]],backing:[[uAt(-.22),uAt(.22),.16],[uAt(.496)-.05,.80,.32]]});
  }
  else{
+  // Painted return under the chamfered edge: the fairing hangs back from it.
+  for(const s of [-1,1])for(const w of [1,-1]){
+   const h=2e-3,under=(a,t)=>{const p=f(s*a,SOLE),q=f(s*Math.max(.5,a-h),SOLE),r=f(s*Math.min(1.68,a+h),SOLE),dx=r[0]-q[0],dz=r[2]-q[2],l=Math.hypot(dx,dz),d=t*mix(.085,.035,smooth(1.05,1.5,a));return [p[0]+d*Math.abs(dz)/l,p[1]+.005*Math.sin(Math.PI*t),p[2]-s*d*Math.abs(dx)/l];};
+   ctx.form.grid(ctx.m.white,lin(.566,1.68,60),lin(0,1,3),under,w,null,()=>[0,-w,0]);
+  }
   // Two slots and a drilled hole, on the observer's right only (A101, A6, A205).
   const {skin}=fairing(ctx,gateApron,{slots:[[uAt(.708),uAt(.773),0,.212,.020],[uAt(.823),.672,0,.228,.026]],port:uAt(.557),joints:[-uAt(.52),uAt(.52)],backing:[[uAt(.66),.80,.34]],soft:.075,upper:ctx.m.apronGate,lower:ctx.m.apronGate});
   ctx.detail.pipe(ctx.m.gasket,[skin(uAt(.655),.238,-.010),skin(uAt(.655),.238,.0012)],.0235,20,true);

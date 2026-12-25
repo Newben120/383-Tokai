@@ -2,7 +2,7 @@
  * The front apron is a loft with a separate underside, not a vehicle-scaled box.
  */
 import {lin,mix} from './form.js';
-import {frontLoft,PORTAL,STEP} from './head-loft.js';
+import {frontLoft,PORTAL,STEP,FOOT6} from './head-loft.js';
 import {SOLE} from './profile.js';
 import {apron} from './apron.js';
 import {noseOptics} from './nose-optics.js';
@@ -34,14 +34,14 @@ function joint(ctx,f,pan){
   detail.pipe(m.dark,[at(0,1.783,.005),at(0,1.790,.017),at(0,1.797,.024)],.0098,12,true);
   detail.pipe(m.iron,[at(0,1.797,.0235),at(0,1.812,.030)],.0055,10,true);
  }else{
-  const at=(x,y,d=0)=>f(...f.place(x,y),d),{w,top,r,bottom}=PORTAL,foot=f(STEP[2],SOLE)[1],T=-.040;
+  const at=(x,y,d=0)=>f(...f.place(x,y),d),{w,top,r,bottom}=PORTAL,T=-.040;
   // Returned edges of the coupler opening: doors, step, and the outer cheeks.
   form.grid(m.white,lin(-w,w,18),[T,0],(x,d)=>at(x,bottom,d),1);
   for(const s of [-1,1]){
    const y0=.858,o=STEP[2];
    form.grid(m.white,lin(y0,bottom,5),[T,0],(y,d)=>at(s*w,y,d),-s);
    form.grid(m.white,lin(w,o,3),[T,0],(x,d)=>at(s*x,y0,d),s);
-   form.grid(m.white,lin(foot,y0,5),[T,0],(y,d)=>at(s*o,Math.max(foot,y),d),-s);
+   form.grid(m.white,[...FOOT6.filter(q=>q<STEP[0]-1e-4),STEP[0]],[T,0],(q,d)=>f(s*o,q,d),-s);
    // Shut line of the two leaves; it runs on up through the white brow.
    const reveal=lin(bottom,top-r,44).map(y=>at(s*w,y,.0002));
    for(let i=1;i<=8;i++){const t=i*Math.PI/16;reveal.push(at(s*(w-r+r*Math.cos(t)),top-r+r*Math.sin(t),.0002));}

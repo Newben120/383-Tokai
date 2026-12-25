@@ -16,8 +16,9 @@ import {mix,clamp,smooth,spline} from './form.js';
 export const EAVES=3.045,SOLE=.842,TOP=3.444,CAP0=7.30;
 export const SHAPE=spline([[SOLE,1.269,.303],[.9,1.286],[1.028,1.326],[1.12,1.355],[1.24,1.389],[1.392,1.414],[1.551,1.424],[1.73,1.426],[2.04,1.426],[2.428,1.423],[2.68,1.413],[2.941,1.392],[EAVES,1.376,-.203]]);
 export const highRoof=spline([[0,TOP,0],[.52,3.434],[.92,3.409],[1.073,3.385],[1.18,3.355],[1.246,3.32],[1.305,3.25],[1.343,3.157],[1.376,EAVES,-4.926]]);
-/** Ordinary body roof, 3.37 m on the centre line. */
-export const lowRoof=spline([[0,3.37,0],[.51,3.357],[.85,3.335],[1.04,3.311],[1.12,3.288],[1.221,3.242],[1.282,3.196],[1.325,3.149],[1.358,3.105],[1.376,EAVES,-4.926]]);
+/** Ordinary body roof, 3.37 m on the centre line: almost flat, with square shoulders. Read off
+ * the end of the white cap on four registered photographs (A5, A7 twice, A8), about 1 cm. */
+export const lowRoof=spline([[0,3.37,0],[.51,3.367],[.85,3.361],[1.04,3.355],[1.12,3.349],[1.18,3.338],[1.225,3.320],[1.26,3.296],[1.30,3.248],[1.33,3.187],[1.358,3.112],[1.376,EAVES,-4.6]]);
 const RISE=TOP-EAVES;
 /** Height made regular at the crown, where every section shrinks like a square root. */
 export const eta=y=>y<=EAVES?y:EAVES+(1-Math.sqrt(clamp((TOP-y)/RISE)))*2*RISE;

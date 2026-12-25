@@ -168,8 +168,8 @@ function electric(g){
 /** What shows through the opening round the coupler. */
 function surroundings(g){
  // Grey cross member behind the skirt opening, interrupted by the coupler.
- prism(g,'beamGrey',[[-.60,.574],[-.262,.574],[-.262,.646],[-.60,.646]],-10.390,-10.250);
- prism(g,'beamGrey',[[.306,.574],[.60,.574],[.60,.646],[.274,.646],[.274,.612]],-10.390,-10.250);
+ prism(g,'beamGrey',[[-.60,.574],[-.262,.574],[-.262,.646],[-.60,.646]],-10.262,-10.130);
+ prism(g,'beamGrey',[[.306,.574],[.60,.574],[.60,.646],[.274,.646],[.274,.612]],-10.262,-10.130);
  // Unlit depth behind the opening: nothing of the far side shows past the coupler.
  g.box('soot',-9.94,.72,0,.05,.82,2.02);for(const s of pm)g.box('soot',-10.07,.70,s*.80,.24,.72,.03);
  if(!g.mid)return;

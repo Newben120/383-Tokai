@@ -10,11 +10,11 @@
  *   into the straight side with its curvature dying to nothing (no ridge in reflections)
  */
 import {mix,clamp,smooth,spline} from './form.js';
-import {SOLE,EAVES,HEAD_JOIN,CAB_HALF,crown,capEdge} from './profile.js';
+import {SOLE,EAVES,HEAD_JOIN,CAB_HALF,crown,capEdge,fold6,tuck6} from './profile.js';
 export const L=1.68,J=HEAD_JOIN[6],TOP=3.44;
-// Centre line. Nearly upright from the lamps to the chin; there a clear fold, 0.1 m above the
-// lower edge (A6, A101, A7, A205 and four more), which fades out along the side.
-const X=spline([[.60,10.449],[.673,10.487],[.735,10.518],[.787,10.5458,.52],[.802,10.5506,.10],[.86,10.5548],[.93,10.560],[1.05,10.565],[1.2,10.560],[1.55,10.545],[1.9,10.529],[2.4,10.487],[2.7,10.452],[2.88,10.427],[EAVES,10.401,-.165]]);
+// Centre line, nearly upright from the lamps to the chin. The fold above the lower edge is
+// taken off along the plan normal in point(), all the way round (profile.js, tuck6).
+const X=spline([[.60,10.521],[.673,10.5345],[.735,10.5437],[.802,10.5506],[.86,10.5548],[.93,10.560],[1.05,10.565],[1.2,10.560],[1.55,10.545],[1.9,10.529],[2.4,10.487],[2.7,10.452],[2.88,10.427],[EAVES,10.401,-.165]]);
 const M=spline([[.60,3.096],[.93,3.285],[1.2,3.348],[1.7,3.046],[2.4,2.732],[2.7,2.576],[EAVES,2.378]]);
 const W=spline([[.60,9.657],[.93,9.706],[1.2,9.745],[1.7,9.745],[2.4,9.716],[2.7,9.700],[EAVES,9.681]]),N=2.35;
 const B=CAB_HALF;
@@ -80,11 +80,11 @@ export const LINES={hull:yHull,low:yLow,top:yTop,foot:yFoot};
 /** The narrow stripe stays level and runs out in a point. */
 export const THIN_END=10.02,U_THIN=sideU(THIN_END,1.527);
 export const PANE={frame:1.773,top:2.845,cap:2.90};
-const Q={sole:SOLE,low:1.571,top:1.701,foot:1.724};
+const Q={sole:SOLE,fold:.90,low:1.571,top:1.701,foot:1.724};
 function ladder(a){
  const x=station(a,1.53)[1],k=1-smooth(THIN_END-.02,THIN_END+.10,x),run=smooth(9.72,THIN_END,x);
- const h=yHull(a),l=yLow(a),t=yTop(a),b=yFoot(a),base=q=>mix(h,l,(q-Q.sole)/(Q.low-Q.sole));
- return [[Q.sole,h],[1.505,mix(base(1.505),1.505,k)],[1.522,mix(base(1.522),1.522,k)],[1.55,mix(base(1.55),1.55-.026*run,k)],[Q.low,l],[Q.top,t],[Q.foot,b],
+ const h=yHull(a),l=yLow(a),t=yTop(a),b=yFoot(a),y0=Math.max(h+.010,fold6(station(a,.80)[1])),base=q=>mix(y0,l,(q-Q.fold)/(Q.low-Q.fold));
+ return [[Q.sole,h],[Q.fold,y0],[1.505,mix(base(1.505),1.505,k)],[1.522,mix(base(1.522),1.522,k)],[1.55,mix(base(1.55),1.55-.026*run,k)],[Q.low,l],[Q.top,t],[Q.foot,b],
   [PANE.frame,PANE.frame],[PANE.top,PANE.top],[PANE.cap,mix(2.886,PANE.cap,smooth(.95,1.6,a))],[EAVES,EAVES]];
 }
 const memo=new Map();
@@ -109,7 +109,11 @@ const RIM=8.967; // the dome rows all finish on one frame of the body
 /** Point of the skin: u = camera-right coordinate, q = paint station. */
 export function point(u,q){
  const a=Math.min(L,Math.abs(u)),sign=Math.sign(u);
- if(q<=EAVES){const y=height(a,q),[s,x]=station(a,y);return [-(x+flush(s,y)),y,sign*s];}
+ if(q<=EAVES){
+  const y=height(a,q);let [s,x]=station(a,y);const d=tuck6(x,y);
+  if(d){const h=1e-3,p=station(Math.max(0,a-h),y),r=station(Math.min(L,a+h),y),ds=r[0]-p[0],dx=p[1]-r[1],k=d/Math.hypot(ds,dx);s=Math.max(0,s-dx*k);x-=ds*k;}
+  return [-(x+flush(s,y)),y,sign*s];
+ }
  const [s0,x0]=station(a,EAVES),t=back(Math.min(TOP,q)),x=x0-t*(x0-RIM)/1.45*(1.45/(X(EAVES)-RIM)),s=s0*capEdge(x,6)/capEdge(J,6),y=domeHeight(x,s);
  return [-(x+flush(s,y)),y,sign*s];
 }
