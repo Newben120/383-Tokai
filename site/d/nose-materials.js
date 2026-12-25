@@ -180,7 +180,6 @@ export function noseFinishes(ctx){
   mirror:P('silver-reflector',0xf5efe2,.205,.91,{clearcoat:.27,envMapIntensity:1.20}),
   upperMirror:ctx.car.no===1?P('upper-reflector',0xbfb8ab,.42,.34,{envMapIntensity:1.12}):P('upper-reflector',0xe3ddd0,.235,.86,{envMapIntensity:1.22}),
   filament:S('lamp-filament',0x7f6650,.44,.56,{emissive:0xffce82,emissiveIntensity:0}),
-  gateWell:S('gate-lamp-well',0x15171a,.62,.18,{emissive:0xff8a24,emissiveIntensity:0}),
   upperWell:S('upper-lamp-box',0xaaa296,.46,.12,{emissive:0xffab35,emissiveIntensity:0}),
   upperFilament:S('upper-filament',0xa29c85,.35,.5,{emissive:0xffdfaa,emissiveIntensity:0}),
   redMirror:S('tail-lamp-backing',0x2c0d13,.32,.65,{emissive:0xff102d,emissiveIntensity:0}),
@@ -210,7 +209,7 @@ export function noseFinishes(ctx){
 export function updateNoseLights(ctx,s){
  const m=noseFinishes(ctx),motion=s.motion??{},lead=s.reverse?ctx.car.no===6:ctx.car.no===1;
  const h=lead?(motion.head??Number(!!s.head)):0,t=!lead?(motion.tail??Number(!!s.tail)):0;
- m.mirror.emissiveIntensity=(ctx.car.no===6?1.15:3.25)*h;m.upperMirror.emissiveIntensity=2.35*h;m.upperWell.emissiveIntensity=1.05*h;m.gateWell.emissiveIntensity=.065*h;
+ m.mirror.emissiveIntensity=(ctx.car.no===6?1.15:3.25)*h;m.upperMirror.emissiveIntensity=2.35*h;m.upperWell.emissiveIntensity=1.05*h;
  m.filament.emissiveIntensity=7.3*h;m.upperFilament.emissiveIntensity=6.7*h;
  m.redMirror.emissiveIntensity=4.2*t;m.clearTail.emissiveIntensity=1.25*t;m.redCup.emissiveIntensity=9*t;m.drumLens.emissiveIntensity=8*h;m.redLens.emissiveIntensity=1.3*t;
  for(const [k,v,o] of [['headSpill',h,.80],['tailSpill',t,.80]]){m[k].opacity=o*v;m[k].visible=v>.001;}

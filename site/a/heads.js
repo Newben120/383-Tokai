@@ -15,12 +15,14 @@ function joint(ctx,f,pan){
  if(pan){
   const at=(x,y,d=0)=>f(...f.place(x,y),d);
   // Coupler hatch: near-vertical sides that run out through the lower lip.
+  // Its upper corners are rounded; the two locks are dark rings with a bright pin (A5).
+  const turn=s=>lin(0,1,5).map(t=>{const a=(s<0?t:1-t)*Math.PI/2;return at(s*(HW-.016+.016*Math.cos(a)),HT-.016+.016*Math.sin(a),.0009);});
   const foot=f(f.place(.572,.72)[0],.842)[1]+.002,HW=.560,HT=1.119;
-  const line=[...lin(foot,HT,22).map(y=>at(-mix(.573,HW,(y-foot)/(HT-foot)),y,.0009)),...lin(-HW,HW,26).slice(1,-1).map(x=>at(x,HT,.0009)),...lin(HT,foot,22).map(y=>at(mix(.573,HW,(y-foot)/(HT-foot)),y,.0009))];
+  const line=[...lin(foot,HT-.016,22).map(y=>at(-mix(.573,HW,(y-foot)/(HT-foot)),y,.0009)),...turn(-1),...lin(.016-HW,HW-.016,26).slice(1,-1).map(x=>at(x,HT,.0009)),...turn(1),...lin(HT-.016,foot,22).map(y=>at(mix(.573,HW,(y-foot)/(HT-foot)),y,.0009))];
   detail.pipe(m.hatchJoint,line,.0034,6);
   for(const s of [-1,1]){
-   detail.pipe(m.dark,[at(s*.498,1.060,.0004),at(s*.498,1.060,.0020)],.0125,14);
-   detail.pipe(m.gasket,[at(s*.498,1.060,.0018),at(s*.498,1.060,.0030)],.0070,6);
+   detail.pipe(m.dark,[at(s*.498,1.046,.0004),at(s*.498,1.046,.0020)],.0125,14);
+   detail.pipe(m.white,[at(s*.498,1.046,.0018),at(s*.498,1.046,.0030)],.0048,10);
   }
   // Lamps and roll sign sit behind one glazed fascia panel between the pillars.
   const U=1.0,edge=[],n=30,low=u=>1.325+.039*Math.abs(u)**3,Q=[0,1.737],rim=(u,y)=>f(u,qAt(f,u,y),.0009);
@@ -30,9 +32,9 @@ function joint(ctx,f,pan){
   for(let i=1;i<=10;i++)edge.push(rim(-U,mix(Q[1],low(U),i/10)));
   detail.pipe(m.fasciaJoint,edge,.0040,6,false);
   // Washer nozzle in the middle of the cowl, seated on a small flange (A5, A9).
-  detail.pipe(m.gasket,[at(0,1.763,-.001),at(0,1.763,.0055)],.0165,16,true);
-  detail.pipe(m.dark,[at(0,1.763,.005),at(0,1.770,.017),at(0,1.777,.024)],.0098,12,true);
-  detail.pipe(m.iron,[at(0,1.777,.0235),at(0,1.792,.030)],.0055,10,true);
+  detail.pipe(m.gasket,[at(0,1.792,-.001),at(0,1.792,.0055)],.0165,16,true);
+  detail.pipe(m.dark,[at(0,1.792,.005),at(0,1.799,.017),at(0,1.806,.024)],.0098,12,true);
+  detail.pipe(m.iron,[at(0,1.806,.0235),at(0,1.821,.030)],.0055,10,true);
  }else{
   const at=(x,y,d=0)=>f(...f.place(x,y),d),{w,top,r,bottom}=PORTAL,T=-.040;
   // Returned edges of the coupler opening: doors, step, and the outer cheeks.

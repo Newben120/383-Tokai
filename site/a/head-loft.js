@@ -32,7 +32,7 @@ function where(t,q,no,m){
    if((q<STEP[1]&&u<GAN.PORTAL.w)||(q<STEP[0]&&u<STEP[2]))return null;
  }
  for(const [lo,hi,b,t0,r] of paneSelect(no)){
-   if(t>=lo&&t<=hi&&q>=b&&q<=t0)return m.windshield;
+   if(t>=lo&&t<=hi&&q>=b&&q<=t0)return no===6&&Math.max(-lo,hi)<.4?m.doorPane:m.windshield;
    if(no===1&&t>=lo-r*1.36&&t<=hi+r*1.36&&q>=b-r*1.45&&q<=t0+r*1.45)return m.black;
  }
  if(q>=(no===6?GAN.PANE.cap:BANDS.cabWhite))return m.white;
@@ -96,7 +96,7 @@ function surround(ctx,f,paint,inner,outer){
 }
 export function frontLoft(ctx){
  const {car,form}=ctx,no=car.no,dir=no===1?1:-1,glazing=noseFinishes(ctx);
- const m=Object.assign(Object.create(ctx.m),{windshield:no===1?glazing.windshield:glazing.doorWindshield,black:no===1?glazing.fascia:glazing.frame}),nose={...ctx,m};
+ const m=Object.assign(Object.create(ctx.m),{windshield:glazing.windshield,doorPane:glazing.doorWindshield,black:no===1?glazing.fascia:glazing.frame}),nose={...ctx,m};
  const f=chart(no),curtain=paneSelect(no);
  const hole=cutFront(f,no);
  const uCuts=curtain.flatMap(([a,b,c,d,r])=>no===6?[a,b]:[a-r*1.36,a,b,b+r*1.36]);
@@ -147,7 +147,7 @@ export function frontLoft(ctx){
   const q=(qs[j]+qs[j+1])*.5,t=(ts[i]+ts[i+1])*.5,mat=where(t,q,no,m);
   if(hole&&t>hole[0]&&t<hole[1]&&q>hole[2]&&q<hole[3])continue;
   if(ports.some(({box:b})=>t>b[0]&&t<b[1]&&q>b[2]&&q<b[3]))continue;
-  if(mat){glazed.set(j*ts.length+i,mat===m.windshield);cell(mat,i,j);if(mat!==m.windshield)cell(q>1.87?m.gasket:m.dark,i,j,true)}
+  if(mat){const pane=mat===m.windshield||mat===m.doorPane;glazed.set(j*ts.length+i,pane);cell(mat,i,j);if(!pane)cell(q>1.87?m.gasket:m.dark,i,j,true)}
  }
  // Edge of the glass opening: joins the skin to the liner behind it.
  const jamb=(i,j,i1,j1,g)=>{

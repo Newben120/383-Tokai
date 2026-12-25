@@ -138,7 +138,14 @@ function sealedBeam(ctx,f,at,p){
  const {form,detail}=ctx,m=noseFinishes(ctx),{w,h,x}=p.beam,dir=f.dir;
  const lip=ringAt(at,p,-.001),edge=ringAt(at,p,.0012,.0022),seat=ringAt(at,p,-.0035,-.0045),far=dir*(x-.030);
  form.link(m.gasket,lip,edge);form.link(m.gasket,edge,seat);
- form.link(m.gateWell,seat,seat.map(q=>[Math.min(Math.abs(q[0]),Math.abs(far))*dir,q[1],q[2]]),1,true);
+ form.link(m.inner,seat,seat.map(q=>[Math.min(Math.abs(q[0]),Math.abs(far))*dir,q[1],q[2]]),1,true);
+ // The lit lens throws one small streak on each side wall, at mid height (A8, A102).
+ for(const s of [-1,1]){
+  // The side walls lean with the opening: their line is taken between its upper and lower corner.
+  const end=k=>seat.filter(q=>(q[1]-p.q)*k>0).reduce((a,q)=>s*Math.abs(q[2])>s*Math.abs(a[2])?q:a),A=end(-1),B=end(1);
+  const at=y=>Math.abs(mix(A[2],B[2],(y-A[1])/(B[1]-A[1])))-s*.0018;
+  form.grid(m.headSpill,[0,.5,1],[0,.5,1],(a,b)=>{const y=p.q+(b-.5)*.056;return [dir*mix(x-.002,x+.062,a),y,-dir*Math.sign(p.u)*at(y)];},1,(a,b)=>[a,b]);
+ }
  beamUnit(ctx,p,dir);
  const top={...p,w:p.w-.010,h:p.h-.010,corner:Math.max(.005,(p.corner??.018)-.005)};
  roundSheet(form,m.lampGlass,at,top,.0014,true,22);
@@ -148,7 +155,7 @@ function sealedBeam(ctx,f,at,p){
  * silver-brown surface (A7, A8, A9 unlit), and lit it glows amber beside the hot spot. */
 function boxedBeam(ctx,f,at,p){
  const {form}=ctx,m=noseFinishes(ctx),{x}=p.beam,dir=f.dir;
- const lip=ringAt(at,p,-.001,.0022),edge=ringAt(at,p,.0012,.0044),seat=ringAt(at,p,-.0030,-.0035);
+ const lip=ringAt(at,p,-.001,.0040),edge=ringAt(at,p,.0012,.0062),seat=ringAt(at,p,-.0030,-.0035);
  const line=ringAt(at,p,-.0014,.0004);
  form.link(m.gasket,lip,edge);form.link(m.gasket,edge,line);form.link(m.upperWell,line,seat);
  const far=k=>seat.map(q=>[mix(q[0],dir*x,k),q[1],q[2]]);

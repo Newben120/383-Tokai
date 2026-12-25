@@ -5,7 +5,7 @@
  * a tear-drop finger recess, key escutcheon and a narrow kick step.
  * Pocket and seal depths are estimates; outlines are within about 1 cm.
  */
-import {clamp,lin,mix,ringXY} from './form.js';
+import {clamp,lin,mix,ringXY,spline} from './form.js';
 import {bandAt,CAB_WHITE,BANDS,SECTION,partition} from './profile.js';
 export const CREW={seal:.256,leaf:.220,y0:1.126,y1:2.873,r:.105,ri:.082,gap:.013,bar:.2685,pocket:[.281,.331],p0:1.337,p1:2.541};
 const Y=(CREW.y0+CREW.y1)/2,H=CREW.y1-CREW.y0;
@@ -15,7 +15,8 @@ export const crewHoles=x=>[{x,y:Y,w:2*CREW.seal,h:H},...[-1,1].map(s=>({x:x+s*(C
 const DEEP=1.735;
 // Its outline, as the amount it takes out of the leaf at each height.
 const DISH=[[1.591,0],[1.594,.022],[1.603,.044],[1.625,.066],[1.665,.088],[1.715,.112],[1.765,.130],[1.802,.136],[1.835,.128],[1.856,.108],[1.869,.080],[1.8729,.050],[1.873,0]];
-const dish=y=>{if(y<=DISH[0][0]||y>=DISH.at(-1)[0])return 0;let i=0;while(y>DISH[i+1][0])i++;return mix(DISH[i][1],DISH[i+1][1],(y-DISH[i][0])/(DISH[i+1][0]-DISH[i][0]));};
+const arc=spline(DISH),dish=y=>y<=DISH[0][0]||y>=DISH.at(-1)[0]?0:Math.max(0,arc(y));
+const DISH_ROWS=[...lin(1.591,1.80,16),...lin(0,1,18).map(t=>1.873-.073*(1-t)**2)]; // close together where the outline turns over
 const round=(y,lo,hi,half,r)=>{const d=Math.max(lo+r-y,y-hi+r,0);return half-r+Math.sqrt(Math.max(0,r*r-d*d));};
 const dim=(mat,m)=>mat===m.white?m.pocketWhite:mat===m.orange?m.pocketOrange:m.pocketWarm;
 /** Skin between a square sheet opening and the round-cornered fitting in it. */
@@ -35,7 +36,7 @@ export function crewDoor(ctx,s,side,pane,direction,glass){
  // Leaf: rows between paint edges; the rounded ends and the finger recess are
  // part of its outline, so nothing overlaps the seal.
  const lo=C.y0+C.gap,hi=C.y1-C.gap,w0=pane.x-pane.w/2,w1=pane.x+pane.w/2,wy0=pane.y-pane.h/2,wy1=pane.y+pane.h/2;
- const ys=partition(lo,hi,[...bands,wy0,wy1,...DISH.map(d=>d[0]),...lin(lo,lo+C.ri,9),...lin(hi-C.ri,hi,9)]);
+ const ys=partition(lo,hi,[...bands,wy0,wy1,...DISH_ROWS,...lin(lo,lo+C.ri,9),...lin(hi-C.ri,hi,9)]);
  const edge=(sgn,y)=>x+sgn*(round(y,lo,hi,C.leaf,C.ri)-(sgn===back?dish(y):0));
  for(let j=1;j<ys.length;j++){
   const y0=ys[j-1],y1=ys[j],y=(y0+y1)/2,rows=[y0,y1],hole=y>wy0&&y<wy1;
@@ -62,7 +63,7 @@ export function crewDoor(ctx,s,side,pane,direction,glass){
  let prev=null;for(const [q,,d,mat] of steps){const k=q/(C.seal-C.leaf),next=ring(C.seal-q,C.y0+g*k,C.y1-g*k,mix(C.r,C.ri,Math.min(1,k)),d);if(prev)seal(mat,prev,next,q);prev=next;}
  // Finger recess: floor and rim.
  {
-  const rows=partition(DISH[0][0],DISH.at(-1)[0],[...bands,...DISH.map(d=>d[0]),DEEP,...lin(DISH[0][0],DISH.at(-1)[0],24)]),rim=x+back*C.leaf,depth=v=>-mix(.004,.019,clamp((v-1.70)/.06));
+  const rows=partition(DISH[0][0],DISH.at(-1)[0],[...bands,...DISH_ROWS,DEEP]),rim=x+back*C.leaf,depth=v=>-mix(.004,.019,clamp((v-1.70)/.06));
   for(let j=1;j<rows.length;j++){
    const y=(rows[j-1]+rows[j])/2,mat=y>DEEP?dim(paint(y),m):paint(y),r=[rows[j-1],rows[j]];
    form.grid(mat,[0,1],r,(t,v)=>leaf(mix(rim-back*dish(v),rim,t),v,depth(v)*Math.min(1,t*4)),side*back,null,(t,v)=>N(x,v).map(q=>q*back));

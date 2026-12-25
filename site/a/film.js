@@ -59,7 +59,7 @@ function shinano(c,aged){
  const space=i=>{c.save();if(aged)return;const x=[262,735,1320][i];c.translate(x,0);c.scale(.962,1);c.translate(-x,0);};
  c.strokeStyle=ivory;chars.forEach((t,i)=>{space(i);c.lineWidth=30;c.stroke(new Path2D(t));c.restore();});
  c.fillStyle=ink;
- chars.forEach((t,i)=>{const p=new Path2D(t);space(i);c.fill(p,'evenodd');if(!aged){c.lineWidth=9;c.stroke(p);}c.restore();});
+ chars.forEach((t,i)=>{const p=new Path2D(t);space(i);c.fill(p,'evenodd');if(!aged){c.clip(p,'evenodd');c.lineWidth=9;c.stroke(p);}c.restore();});
  c.restore();
 }
 function chikuma(c){

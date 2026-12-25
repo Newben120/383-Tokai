@@ -186,7 +186,7 @@ export function vehicleMaterials(tex,lights) {
         '#include <lights_fragment_maps>',
         '#if defined( RE_IndirectSpecular ) && defined( USE_ENVMAP )',
         ' {float dBelow=1.-smoothstep(-.18,.10,(reflect(-geometryViewDir,normal)*mat3(viewMatrix)).y);',
-        ' radiance=mix(radiance,dot(radiance,vec3(.2126,.7152,.0722))*'+(axis?'vec3(2.32,2.14,1.94)':'vec3(1.10,1.,.87)')+',.88*dBelow);',
+        ' radiance=mix(radiance,dot(radiance,vec3(.2126,.7152,.0722))*'+(axis?'vec3(1.98,1.82,1.65)':'vec3(1.10,1.,.87)')+',.88*dBelow);',
         ' #ifdef USE_CLEARCOAT',
         '  clearcoatRadiance=mix(clearcoatRadiance,dot(clearcoatRadiance,vec3(.2126,.7152,.0722))*vec3(1.10,1.,.87),.88*dBelow);',
         ' #endif',
