@@ -82,7 +82,7 @@ function entry(ctx,s,sign,d,i){
  const back=(x,y,w=0)=>[x,y,sign*(1.337-w)];
  const window={x:x+.004*slide,y:2.421,w:.508,h:.946};
  boxholes(form,m,s,sign,d);
- sheet(g,m,x-w*.5+.006,x+w*.5-.006,y+.008,y+h-.004,[window],f,sign,{cab:false});
+ sheet(g,m,x-w*.5+.006,x+w*.5-.006,y+.008,y+h-.004,[window],f,sign,{pressed:false}); // ribs cross the leaf above the band only (A5, A7)
  sheet(g,m,x-w*.5+.006,x+w*.5-.006,y+.008,y+h-.004,[window],back,sign,{flat:m.entryInner,inside:true});
  glass(g,m,f,sign,window,{r:.048,half:.014,back:1.336,metal:false,thick:true,entryInner:true});
  const doorY=y+.5*h,sx=x-w*.5+.008,ex=x+w*.5-.008;
@@ -97,7 +97,6 @@ function entry(ctx,s,sign,d,i){
  g.slab(m.brushed,back,lockX,1.825,.076,.153,.016,.0001,.004,.003,3,-sign);
  g.slab(m.gasket,back,lockX,1.829,.052,.115,.018,.004,.006,.001,3,-sign);
  g.slab(m.brushed,back,lockX+slide*.018,1.829,.014,.089,.003,.007,.013,.002,3,-sign);
- g.slab(m.brushed,f,x,1.173,w-.031,.066,.003,0,.002,.001,2,sign);
  g.slab(m.doorReveal,back,x,1.180,w-.023,.084,.004,.0004,.0028,.001,3,-sign);
  g.patch(m.brushed,back,x-w*.5+.02,x+w*.5-.02,1.216,1.220,.0032,-sign);
  marks.door(g,back,sign,x,y+h,slide,w);

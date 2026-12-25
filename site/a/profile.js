@@ -41,8 +41,8 @@ export function bandAt(y,m,cab=false){
  const b=BANDS;
  return y<b.lowerWhite?(cab?m.white:m.steel):y<b.thinLow?m.white:y<b.thinHigh?m.orange:y<b.wideLow?m.white:y<b.wideHigh?m.orange:y<b.brown?m.white:y<b.pinTop?m.warm:!cab&&y<b.pinTop2?m.white:y<(cab?(cab===true?b.cabWhite:cab):b.steelBand)?m.warm:cab?m.white:m.steel;
 }
-export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=null,inside=false,fine=null,fineFrom=2.76,rows=[],strip=null}={}){
- const plain=cab||flat,within=y=>y>bottom+.02&&y<top-.02,seams=plain?[]:SEAMS.filter(within),ribs=plain?[]:RIBS.filter(within);
+export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=null,inside=false,fine=null,fineFrom=2.76,rows=[],strip=null,pressed=true}={}){
+ const plain=cab||flat,within=y=>y>bottom+.02&&y<top-.02,seams=plain||!pressed?[]:SEAMS.filter(within),ribs=plain?[]:RIBS.filter(within);
  const CUTS=holes.flatMap(h=>[h.y-h.h*.5,h.y+h.h*.5]);
  const ys=partition(bottom,top,flat?CUTS:[...SECTION,...rows,...(typeof cab==='number'?[cab]:[]),...CUTS,...seams.flatMap(y=>[y-.0048,y,y+.0070]),...ribs.flatMap(y=>[y-RIB-.002,y-RIB,y+RIB,y+RIB+.002]),...(strip?[STRIP.low,STRIP.high]:[])]);
  const raised=y=>seams.some(v=>Math.abs(v-y)<1e-6)||ribs.some(v=>Math.abs(y-v)<RIB+1e-6)?.0022:0;
