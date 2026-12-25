@@ -20,12 +20,16 @@ const r=await page.evaluate(async part=>{
   Object.assign(s,{direction:0,solo:false,exportAll:true,forceDetail:true});a.setQuality('standard');a.update(1/60);a.update(0);
   const ray=new T.Raycaster(),cast=(car,from,dir,far)=>{const o=new T.Vector3(...from).applyMatrix4(car.body.matrixWorld),d=new T.Vector3(...dir).transformDirection(car.body.matrixWorld);ray.set(o,d);ray.near=0;ray.far=far;
    for(const h of ray.intersectObject(car.body,true)){let q=h.object,vis=true;while(q){if(!q.visible)vis=false;q=q.parent}if(vis&&h.object.isMesh&&[h.object.material].flat()[0].name!=='ao')return car.body.worldToLocal(h.point.clone());}return null;};
-  const arms=[],gaps=[];
+  const arms=[],gaps=[],bumps=[];
   for(const car of a.cars){car.root.updateMatrixWorld(true);const no=car.car.no,F=car.car.floor,q=P.positions(car.car);
    for(let k=0;k<q.rows;k++)for(const d of [-1,1]){if(no===2&&d===1&&k===0)continue;const x=station(no,q.row1-k*q.pitch+.035),h=cast(car,[x,F+.655,d*1.242],[0,-1,0],.3);if(!h||h.y-F<.585||h.y-F>.62)arms.push([no,k+1,d,h&&+(h.y-F).toFixed(3)]);}
-   if(no===6)for(let x=-7.95;x>-9.75;x-=.1)for(const d of [-1,1]){const X=station(no,x),w=cast(car,[X,F+.05,d*.9],[0,0,d],.6);if(!w)continue;const h=cast(car,[X,F+.05,w.z-d*.002],[0,-1,0],.4);if(!h||h.y<F-.012)gaps.push([+x.toFixed(2),d,h&&+(h.y-F).toFixed(3)]);}
+   if(no===6)for(let x=-7.95;x>-9.75;x-=.1)for(const d of [-1,1]){const X=station(no,x),w=cast(car,[X,F+.05,d*.9],[0,0,d],.6);if(!w)continue;
+    // Several points between 2 and 50 mm off the wall; a wall face met on the way down is not a floor.
+    for(const t of [.002,.005,.010,.018,.028,.040,.050]){const h=cast(car,[X,F+.05,w.z-d*t],[0,-1,0],.4);if(!h||h.y<F-.012)gaps.push([+x.toFixed(2),d,t,h&&+(h.y-F).toFixed(3)]);}}
+   // Nothing from under the car (coupler, backing, frames) may rise through the floor of either leading car.
+   if(no===6||no===1)for(let x=no===6?-10.15:8.2;x<(no===6?-7.9:9.1);x+=.04)for(let z=-.85;z<=.851;z+=.17){const X=station(no,x),h=cast(car,[X,F+.045,z],[0,-1,0],.09);if(h&&h.y>F+.004){const q=ray.intersectObject(car.body,true)[0],n=[q?.object.material].flat()[0]?.name??'';if(!/^C\./.test(n))bumps.push([no,+x.toFixed(2),+z.toFixed(2),+(h.y-F).toFixed(3),n,q?.object.name]);}}
   }
-  ok('窓側の肘掛けが窓台に埋まらない',!arms.length,arms.slice(0,8));ok('6号車 運転室側の床と壁に隙間がない',!gaps.length,gaps.slice(0,8));
+  ok('窓側の肘掛けが窓台に埋まらない',!arms.length,arms.slice(0,8));ok('6号車 運転室側の床と壁に隙間がない',!gaps.length,gaps.slice(0,8));ok('床下・連結器の部品が床より上に出ない',!bumps.length,bumps.slice(0,8));
  }
  if(part==='rolls'){
   // Small captures of each print; a stopped frame must sit on its centre and look different from its neighbours.
@@ -33,14 +37,15 @@ const r=await page.evaluate(async part=>{
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d',{willReadFrequently:true});
   const shot=async(no,id)=>{const c=a.cars[no-1],v=c.a.views[id];const p=v.getWorldPosition?v.getWorldPosition(new T.Vector3()):null;return p};
   out.kind=typeof a.cars[0].a.views.frontRoll;
+  // The picture itself, not only the counter, must come back after winding away and back.
+  const print=no=>{Object.assign(s,{time:'day',selected:no});a.ui.rig.switchTo('frontRoll',no);a.update(1/60);a.update(0);a.renderer.setDrawingBufferSize(W,H,1);a.camera.aspect=W/H;a.camera.updateProjectionMatrix();a.renderer.render(a.scene,a.camera);x.drawImage(a.renderer.domElement,0,0,W,H);return x.getImageData(0,0,W,H).data.slice()};
+  const fresh=[1,6].map(print);
   for(const [kind,n] of [['front',19],['side',30]])for(let k=1;k<=n;k++){
    const okk=lab.setBlind(kind,k);let t=0;const b=()=>kind==='front'?s.motion.blinds.front:s.motion.blinds.side[0];step(.1);while(b().moving&&t<60){step(.5);t+=.5}
    const q=b();a.update(0);seen[kind].push([k,okk,+q.position.toFixed(5),q.current,q.moving]);}
-  // The picture itself, not only the counter, must come back after winding away and back.
-  const print=no=>{Object.assign(s,{time:'day',selected:no});a.ui.rig.switchTo('frontRoll',no);a.update(1/60);a.update(0);a.renderer.setDrawingBufferSize(W,H,1);a.camera.aspect=W/H;a.camera.updateProjectionMatrix();a.renderer.render(a.scene,a.camera);x.drawImage(a.renderer.domElement,0,0,W,H);return x.getImageData(0,0,W,H).data.slice()};
   const go=k=>{lab.setBlind('front',k);step(.1);let t=0;while(s.motion.blinds.front.moving&&t++<90)step(.5)};
   const diff=(p,q)=>{let n=0;for(let i=0;i<p.length;i++)n+=Math.abs(p[i]-q[i]);return +(n/p.length).toFixed(2)};
-  const pics=[1,6].map(no=>{go(5);const p=print(no);go(9);const q=print(no);go(5);return [no,diff(p,print(no)),diff(p,q)]});ok('正面幕は巻いて戻すと同じ絵になる',pics.every(([,same,other])=>same<.6&&other>2),pics);
+  const pics=[1,6].map((no,i)=>{const p=fresh[i];go(9);const q=print(no);go(5);return [no,diff(p,print(no)),diff(p,q)]});ok('正面幕は巻いて戻すと起動直後と同じ絵になる',pics.every(([,same,other])=>same<.6&&other>2),pics);
   ok('正面19コマ停止',seen.front.every(([k,o,p,c,m])=>o&&Math.abs(p-k)<1e-4&&c===k&&!m));ok('側面30コマ停止',seen.side.every(([k,o,p,c,m])=>o&&Math.abs(p-k)<1e-4&&c===k&&!m));
   ok('範囲外を拒否',lab.setBlind('front',0)===false&&lab.setBlind('front',20)===false&&lab.setBlind('side',31)===false);
   lab.setBlind('front',1);step(30);lab.setBlind('front',19);step(4);lab.stopBlind('front');step(2);const mid=s.motion.blinds.front.position;ok('正面 途中停止',!s.motion.blinds.front.moving&&mid>1.2&&mid<18.8,mid);lab.setBlind('front',19);step(30);ok('途中停止から再開',s.motion.blinds.front.position===19||Math.abs(s.motion.blinds.front.position-19)<1e-4);
