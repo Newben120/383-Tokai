@@ -3,7 +3,7 @@
 ## 起動
 1. リポジトリのブランチ `claude/upbeat-edison-721by5` を取得する。
 2. `python3 start-local.py` を実行し、表示されたアドレスをブラウザで開く。CPU互換描画は `?render=cpu` を付ける。
-3. `main` へは push しない。`site/` が公開サイトへ反映される。
+3. 続きの作業は `main` 以外のブランチで行う。`main` に入れた `site/` の変更は、そのまま公開サイト（https://newben120.github.io/383-Tokai/ ）へ反映される。
 
 改善前のモデルは `git checkout ec8d467 -- site` で見られる（戻す時は `git checkout HEAD -- site`）。Phase 1の原本（復旧ZIP）には手を加えていない。
 

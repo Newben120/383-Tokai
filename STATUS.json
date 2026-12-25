@@ -2,7 +2,7 @@
   "version": "Phase 2.1",
   "sessionStartJST": "2026-12-24T17:29:01+09:00",
   "fixedDeadline": null,
-  "timestamp": "2026-12-26T06:32:58.401111+09:00",
+  "timestamp": "2026-12-26T06:35:59.311921+09:00",
   "author": "Claude Code",
   "phase1": {
     "zip": "383-Phase1-Recovery.zip",
@@ -13,7 +13,8 @@
   "notes": [
     "Phase1 v12・比較・既存スキル復元。全6台稼働。先頭2種の新モデリング準備、独立Eの比較元18枚撮影完了。",
     "両先頭車のスカート再作成、灯具・ワイパー接続、GitHub Pages設定。docs/phase21/PROGRESS.md参照。",
-    "両先頭車の再制作を完了。独立審査の最終点は長野方95、名古屋方97.5（目標90、重要な造形不一致なし）。docs/phase21/QA_REPORT.md参照。"
+    "両先頭車の再制作を完了。独立審査の最終点は長野方95、名古屋方97.5（目標90、重要な造形不一致なし）。docs/phase21/QA_REPORT.md参照。",
+    "依頼者の指示でmainへ反映し、https://newben120.github.io/383-Tokai/ をPhase 2.1完成版に更新（2026-12-26 JST）。"
   ],
   "completion": "Phase 2.1 完了。残る差と未確認事項は docs/phase21/KNOWN_ISSUES.md",
   "resume": "ブランチ claude/upbeat-edison-721by5 を取得し、docs/phase22/HANDOFF.md を読む。照合は python3 tools/status21.py --check、起動は python3 start-local.py。作り直す手順は docs/phase21/RECOVERY.md。",
@@ -49,9 +50,9 @@
     "docs/phase21/CHANGELOG.md": "f87469d95f9140e9fa549bb52ba19df1824b1240b4ebdb549010bc41b9016e07",
     "docs/phase21/CONTRACT.md": "63eeff8f19dbf035743aa0501c0d2318f36df6409872b9b1e8c4858d3a403cec",
     "docs/phase21/KNOWN_ISSUES.md": "9a56c46f55c5cb44c5a549f77ee627d6d556313c6522ea9308b0d2c219272676",
-    "docs/phase21/PROGRESS.md": "24827980c18ceb10b3eeaad78b1590e3815a500f69702c97886a2faa39f4b40f",
+    "docs/phase21/PROGRESS.md": "831c33232d741f2574e9ce2575ae2f3b7c02559af82351daf11784916ded809a",
     "docs/phase21/QA_REPORT.md": "a5d62e00eda728deb47bf9ce55b3cad350e1c007822c35f60ece1080ef21956d",
-    "docs/phase21/RECOVERY.md": "418699d25b3e24ac7ef95aaa86cdb6fb5999d70407bfc8c9b9ebe261d0e0f428",
+    "docs/phase21/RECOVERY.md": "115e720096e58900d816a28a72de735b5f3a042c5cf8caa15c088efc6683667c",
     "docs/phase21/REFERENCES.md": "eb71769fd3157c104d0556494ef0e6d7cccb18f51a2cbf49aafbb26182f4db2a",
     "docs/phase21/compare/credits.json": "a46dfda1d05b3253d0e0d760f1db53d28fb32da1987bf479a9db3056e42ca34a",
     "docs/phase21/compare/nagano-front.webp": "3e919efebbc9b3010d6cdd141acb119919e1fd43edee01a16aaa2fdbb3235376",
@@ -103,7 +104,7 @@
     "docs/phase21/views/6-side.webp": "a876f83cab064f46cf19e249862d6161cb1b343c8bb527bf2c7919429b78b4a9",
     "docs/phase21/views/6-skirt.webp": "83412c6891052c536c5105460b060e7b697ecc575eeff3382775335f1afbac2b",
     "docs/phase21/views/6-window.webp": "d7733671f6116c75b30eecbb796b6eb20329ebd920beb330fe48bd1f498aa2da",
-    "docs/phase22/HANDOFF.md": "c57a963d1d4327484ded0d9367941216ccb84eb3ccfe253902c0a63a24c72ac1",
+    "docs/phase22/HANDOFF.md": "4866b717406db6e6a964439243eeb09984024642519f1700645a91b7a8e2ac38",
     "docs/quality-ratings.json": "c0cc89f2c130e6d6befc559b31620765638b1ae90265d3f014e04f0e4acb3ffd",
     "docs/skills-phase1-restart.json": "e6f311c4eebcde72a4de160cc6367e0bfcbddfed5acb9689da4f397b324ac2cd",
     "exports/phase21/383-4_kumoha_nagoya_face-grid.json": "fd9383dda120ab841461aa1c54370967242c776fa0c2d0d85ccf5d84fcda7f2d",
