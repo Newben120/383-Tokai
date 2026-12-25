@@ -54,12 +54,13 @@ function shinano(c,aged){
  // The Kuro's lettering fills more of the box: 0.340 m wide on A7 and A9.
  c.save();if(!aged){c.translate(787,305);c.scale(1.12,1.18);c.translate(-787,-313);}
  c.lineJoin='round';
- // On the Kuro the three letters stand clear of one another with slimmer strokes (A5, A9): each is
- // drawn in towards the outer edge or centre it keeps, and its ink trimmed by the halo colour.
- const space=i=>{c.save();if(aged)return;const x=[262,735,1320][i];c.translate(x,0);c.scale(.962,1);c.translate(-x,0);};
+ // The three letters stand clear of one another; each ('na' is two paths) is set to the place and width
+ // read off the film: Kuro on A7 (.12-.33, .35-.59, .61-.86), Kumoha on A7 (.17-.34, .37-.60, .63-.86).
+ const seats=aged?[[252,250,.777],[543,555,.974],[543,555,.974],[878,940,.852]]:[[252,247,.753],[543,544,.859],[543,544,.859],[878,904,.835]];
+ const space=i=>{c.save();const [x,to,k]=seats[i];c.translate(to,0);c.scale(k,1);c.translate(-x,0);};
  c.strokeStyle=ivory;chars.forEach((t,i)=>{space(i);c.lineWidth=30;c.stroke(new Path2D(t));c.restore();});
  c.fillStyle=ink;
- chars.forEach((t,i)=>{const p=new Path2D(t);space(i);c.fill(p,'evenodd');if(!aged){c.clip(p,'evenodd');c.lineWidth=9;c.stroke(p);}c.restore();});
+ chars.forEach((t,i)=>{const p=new Path2D(t);space(i);c.fill(p,'evenodd');if(!aged){c.clip(p,'evenodd');c.lineWidth=6;c.stroke(p);}c.restore();});
  c.restore();
 }
 function chikuma(c){

@@ -26,7 +26,7 @@ export function laminated(base,name,tau,f0,veil,opacity){
      .replace('vec3 dMicro=texture2D(dGrain,dUV).rgb-.5;','vec3 dMicro=(texture2D(dGrain,dUV).rgb-.5)*.10;');
     // The upright side panes of the gangway end draw single treetops out into spikes. A slightly wider
     // lobe leaves soft masses of light and dark, and the pane reads blue-green (A102, A205, A8).
-    if(name==='windscreen-side')sh.fragmentShader=sh.fragmentShader.replace('vec3(.97,1.,1.02),radiance,.34);','vec3(.88,1.,1.),radiance,.22);').replace('.053,.28);','.053,.28);roughnessFactor=max(roughnessFactor,.20);');
+    if(name!=='windscreen-panorama'&&name.startsWith('windscreen'))sh.fragmentShader=sh.fragmentShader.replace('vec3(.97,1.,1.02),radiance,.34);','vec3(.80,1.,1.06),radiance,.18);').replace('.053,.28);','.053,.28);roughnessFactor=max(roughnessFactor,.20);');
   };
   t.customProgramCacheKey=()=>prevKey+'|p21-nose-'+name;
   // Software renderer's existing angular HDR reflection field is retained.
@@ -161,8 +161,8 @@ export function noseFinishes(ctx){
   // B/C own the aperture outlines and matching surface normals. The dark
   // protective fascia is an opaque black backing with a smooth clear cover;
   // lamp and roll apertures receive separate optically transparent faces.
-  windshield:dir<0?twoPass(laminated(b.windshield,'windscreen-side',.245,.045,.005,.74),0x2f5558):twoPass(laminated(b.windshield,'windscreen-panorama',.405,.045,.008,.62)),
-  doorWindshield:twoPass(laminated(b.windshield,'windscreen-gangway',.300,.050,.011,.70)),
+  windshield:dir<0?twoPass(laminated(b.windshield,'windscreen-side',.165,.045,.004,.80),0x2a5257):twoPass(laminated(b.windshield,'windscreen-panorama',.405,.045,.008,.62)),
+  doorWindshield:twoPass(laminated(b.windshield,'windscreen-gangway',.210,.045,.006,.76),0x3a5054),
   // One large glazed cover over a black backing: it mirrors sky and wires sharply (A9, A5).
   fascia:calmSky(Object.assign(repaint(b.black,'fascia-black',0x1d1b19,.86),{roughness:.075,metalness:.02}),.45),
   // Painted metal frames of the gangway front: slate, half as bright as the band (A101, A7, A6, A205).

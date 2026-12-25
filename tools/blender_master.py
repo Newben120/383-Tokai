@@ -37,7 +37,8 @@ def glass(m,tint,mixing):
 for m in bpy.data.materials:
     if m.node_tree is None:continue
     n=m.name
-    if 'windscreen' in n:glass(m,(.40,.44,.44),.01)
+    if 'windscreen-side' in n or 'windscreen-gangway' in n:glass(m,(.20,.27,.27),.01)
+    elif 'windscreen' in n:glass(m,(.40,.44,.44),.01)
     elif n.startswith('D/glass'):glass(m,(.36,.38,.37),.02)
     elif 'clear-lamp-cover' in n or n.startswith('D/lens') or 'rollGlass' in n:glass(m,(.93,.94,.94),0)
     elif re.search('C.glass|cabglass|shelfwindow',n):glass(m,(.90,.93,.92),0)
