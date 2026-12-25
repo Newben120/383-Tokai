@@ -113,10 +113,10 @@ function head(g){
  // Rim where the body is bolted to the face, and the cheek on the left.
  slab(g,'castGrey',[[-.172,.700],[.150,.700],[.150,.958],[-.172,.958]],X(.070),X(.096),.005);
  slab(g,'rustGrey',[[-.206,.728],[-.170,.700],[-.170,.918],[-.206,.918]],X(.088),X(.200),.006);
- // Shank with its winged flange, then the draft gear.
- g.rod('castGrey',[X(.340),.822,0],[X(.470),.820,0],.0905,g.near?30:16,.081);
- g.turn('castGrey',[X(.462),.820,0],[1,0,0],[[0,.081],[0,.100],[.004,.104],[.032,.104],[.036,.100],[.036,.074],[.32,.074]],g.near?30:16);
- for(const s of pm)g.box('castGrey',X(.482),.820,s*.106,.034,.156,.026,.005);
+ // Slim neck running into a flat bolted plate, then the draft gear (A205).
+ g.rod('shankGrey',[X(.330),.822,0],[X(.434),.820,0],.0885,g.near?30:16,.066);
+ slab(g,'shankGrey',[[-.084,.722],[.084,.722],[.084,.892],[-.084,.892]],X(.430),X(.454),.004);
+ g.rod('castGrey',[X(.450),.820,0],[X(.80),.820,0],.070,g.near?24:14);
  g.box('oiled',X(1.00),.800,0,.42,.20,.36,.02);
  if(!g.mid)return;
  // Uncoupling lever: hooked arm, its roller and the thin hose loop (left); guard rod (right).
@@ -167,15 +167,15 @@ function electric(g){
 }
 /** What shows through the opening round the coupler. */
 function surroundings(g){
- // Grey cross member behind the skirt opening, interrupted by the coupler.
- prism(g,'beamGrey',[[-.60,.574],[-.262,.574],[-.262,.646],[-.60,.646]],-10.262,-10.130);
- prism(g,'beamGrey',[[.306,.574],[.60,.574],[.60,.646],[.274,.646],[.274,.612]],-10.262,-10.130);
+ // Grey cross member just behind the skirt sheet, seen through its opening (A205), interrupted by the coupler.
+ prism(g,'beamGrey',[[-.60,.574],[-.262,.574],[-.262,.652],[-.60,.652]],-10.350,-10.225);
+ prism(g,'beamGrey',[[.306,.574],[.60,.574],[.60,.652],[.274,.652],[.274,.612]],-10.350,-10.225);
  // Unlit depth behind the opening: nothing of the far side shows past the coupler.
- g.box('soot',-9.94,.72,0,.05,.82,2.02);for(const s of pm)g.box('soot',-10.07,.70,s*.80,.24,.72,.03);
+ g.box('soot',-9.94,.70,0,.05,.80,2.02);for(const s of pm)g.box('soot',-10.07,.70,s*.80,.24,.72,.03);
  if(!g.mid)return;
  // Upright carriers of the draft gear, left and right (depth estimated).
  g.box('khaki',-10.215,.786,-.282,.060,.232,.080,.006);g.box('khaki',-10.190,.694,-.300,.090,.040,.150,.005);
- g.box('khaki',-10.180,.782,.402,.080,.240,.074,.006);g.box('khaki',-10.200,.884,.330,.040,.026,.220,.004);
+ g.box('castDark',-10.180,.782,.402,.080,.240,.074,.006);g.box('castDark',-10.200,.884,.330,.040,.026,.220,.004);
  g.face('khaki',[[-10.225,.872,.205],[-10.225,.872,.330],[-10.225,.800,.292],[-10.225,.820,.225]],[-1,0,0]);
  g.box('khaki',-10.170,.780,.505,.070,.190,.092,.006);g.box('soot',-10.212,.785,.462,.020,.150,.022);
  g.box('khaki',-10.200,.905,.545,.040,.060,.050,.004);

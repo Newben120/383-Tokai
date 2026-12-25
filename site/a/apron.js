@@ -47,7 +47,14 @@ export function kuroApron(u,v){
 const WRAP6=9.68,TAIL6=9.24;
 const wide6=spline([[.10,1.043],[.22,1.086],[.34,1.110],[.50,1.141],[.67,1.172],[.785,1.198],[SOLE,1.216]]);
 // The front stands almost upright and some 5 cm behind the lower edge of the shell (A205, A6, A7).
-const T6=level(10.424,1.226,2.96,2.02,WRAP6),K6=level(10.415,1.105,2.55,2.05,WRAP6),F6=level(10.475,1.088,2.55,2.09,WRAP6);
+// The front corners stand up to 5.7 cm further out than a plain superellipse: hole and slot edges
+// triangulated on A6, A7, A101 and A205 (1 to 5 mm apart) with the far-side outlines kept.
+const full6=(l,list)=>{
+ const d=spline(list),x=s=>l.x(s)+d(s),N=600,t=lin(0,l.b,N).map(x);
+ return {b:l.b,x,s:q=>{if(q>=t[0])return 0;let i=0,j=N;while(j-i>1){const k=(i+j)>>1;t[k]>q?i=k:j=k;}let a=l.b*i/N,b=l.b*j/N;for(let k=0;k<14;k++){const m=(a+b)/2;x(m)>q?a=m:b=m;}return (a+b)/2;}};
+};
+const T6=full6(level(10.424,1.226,2.96,2.02,WRAP6),[[0,0,0],[.40,0,0],[.55,.014],[.66,.032],[.76,.049],[.84,.057,0],[.93,.052],[1.02,.033],[1.10,.014],[1.17,.002],[1.226,0,0]]),
+ K6=full6(level(10.415,1.105,2.55,2.05,WRAP6),[[0,0,0],[.40,0,0],[.55,.014],[.66,.032],[.76,.049],[.84,.056,0],[.91,.049],[.98,.028],[1.04,.009],[1.105,0,0]]),F6=level(10.475,1.088,2.55,2.09,WRAP6);
 const kneeY6=spline([[0,.271],[.51,.290],[.79,.302],[1.02,.313],[1.12,.325]]),footY6=spline([[0,.103,0],[.26,.110],[.52,.140],[.73,.164],[.915,.186],[1.0,.203],[1.10,.224]]);
 const rear6=spline([[TAIL6,.834],[9.40,.615],[9.56,.410],[9.65,.310],[9.73,.250],[9.80,.224]]);
 export function gateApron(u,v){
@@ -134,9 +141,10 @@ export function apron(ctx,f,pan){
    const h=2e-3,under=(a,t)=>{const p=f(s*a,SOLE),q=f(s*Math.max(.5,a-h),SOLE),r=f(s*Math.min(1.68,a+h),SOLE),dx=r[0]-q[0],dz=r[2]-q[2],l=Math.hypot(dx,dz),d=t*mix(.085,.035,smooth(1.05,1.5,a));return [p[0]+d*Math.abs(dz)/l,p[1]+.005*Math.sin(Math.PI*t),p[2]-s*d*Math.abs(dx)/l];};
    ctx.form.grid(ctx.m.white,lin(.566,1.68,60),lin(0,1,3),under,w,null,()=>[0,-w,0]);
   }
-  // Two slots and a drilled hole, on the observer's right only (A101, A6, A205).
-  const {skin}=fairing(ctx,gateApron,{slots:[[uAt(.708),uAt(.773),0,.212,.020],[uAt(.823),.672,0,.228,.026]],port:uAt(.557),joints:[-uAt(.52),uAt(.52)],backing:[[uAt(.66),.80,.34]],soft:.075,upper:ctx.m.apronGate,lower:ctx.m.apronGate});
-  ctx.detail.pipe(ctx.m.gasket,[skin(uAt(.655),.238,-.010),skin(uAt(.655),.238,.0012)],.0235,20,true);
+  // A closed slot, one running up behind the shell edge and a drilled hole, on the observer's
+  // right only. Edges read off A6, A7, A101 and A205 on the solved skirt surface.
+  const {skin}=fairing(ctx,gateApron,{slots:[[.549,.597,.075,.246,.021],[.614,.694,0,.252,.022]],port:uAt(.557),joints:[-uAt(.52),uAt(.52)],backing:[[.525,.80,.34]],soft:.075,upper:ctx.m.apronGate,lower:ctx.m.apronGate});
+  ctx.detail.pipe(ctx.m.gasket,[skin(.501,.264,-.010),skin(.501,.264,.0012)],.0235,20,true);
  }
  chassisBox(ctx.form,ctx.m,pan);
 }
