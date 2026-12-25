@@ -43,15 +43,16 @@ export function kuroApron(u,v){
 }
 /** Kumoha 383: the same construction, cut open for the coupler. Levels from A101
  * head-on (lower edge, crease, port), A205 (rear edge, plan) and A6/A7. */
-const WRAP6=9.80,TAIL6=9.24;
-const wide6=spline([[.10,1.045],[.22,1.088],[.34,1.110],[.50,1.142],[.67,1.188],[SOLE,1.236]]);
-const T6=level(10.482,1.226,3.0,2.15,WRAP6),K6=level(10.415,1.105,2.6,2.2,WRAP6),F6=level(10.475,1.088,2.6,2.2,WRAP6);
+// Corner of the plan solved on the far-side outlines of A7, A6 and A101.
+const WRAP6=9.68,TAIL6=9.24;
+const wide6=spline([[.10,1.043],[.22,1.086],[.34,1.110],[.50,1.141],[.67,1.182],[SOLE,1.236]]);
+const T6=level(10.482,1.226,2.96,2.02,WRAP6),K6=level(10.415,1.105,2.55,2.05,WRAP6),F6=level(10.475,1.088,2.55,2.09,WRAP6);
 const kneeY6=spline([[0,.271],[.51,.290],[.79,.302],[1.02,.313],[1.12,.325]]),footY6=spline([[0,.103,0],[.26,.110],[.52,.140],[.73,.164],[.915,.186],[1.0,.203],[1.10,.224]]);
 const rear6=spline([[TAIL6,.834],[9.40,.615],[9.56,.410],[9.65,.310],[9.73,.250],[9.80,.224]]);
 export function gateApron(u,v){
  const a=Math.abs(u),sign=Math.sign(u);let x,y,k;
  if(a<=1){
-  const [xt,st]=row(T6,a,WRAP6),[xk,sk]=row(K6,a,WRAP6),[xf,sf]=row(F6,a,WRAP6),yt=hull6(xt)-.006,yk=kneeY6(sk*K6.b),yf=footY6(sf*F6.b);
+  const [xt,st]=row(T6,a,WRAP6),[xk,sk]=row(K6,a,WRAP6),[xf,sf]=row(F6,a,WRAP6),yt=hull6(xt)-.006,yk=kneeY6(sk*K6.b),yf=Math.max(footY6(sf*F6.b),xf<9.80?rear6(xf):0);
   if(v<=KNEE){const t=v/KNEE;x=mix(xt,xk,t)-.008*Math.sin(Math.PI*t)*(1-smooth(.7,1,a));y=mix(yt,yk,t);k=mix(st,sk,t);}
   else{const t=(v-KNEE)/(1-KNEE);x=mix(xk,xf,t);y=mix(yk,yf,t);k=mix(sk,sf,t);}
   return [-x,y,sign*k*wide6(y)];
@@ -62,11 +63,16 @@ export function gateApron(u,v){
  return [-x,y,sign*wide6(y)];
 }
 const uAt=s=>.6*s/.80;
-function fairing(ctx,chart,{slots,port=0,joints=[0],backing}){
+function fairing(ctx,chart,{slots,port=0,joints=[0],backing,soft=0,upper=ctx.m.apron,lower=ctx.m.apronEdge}){
  const {form,m,detail}=ctx,dir=Math.sign(chart(0,0)[0]);
- const at=(u,v)=>chart(u,clamp(v)),normal=(u,v)=>{
+ const at=(u,v)=>chart(u,clamp(v)),facet=(u,v)=>{
   const h=2e-4,uu=Math.abs(u)<h?h:u,vv=clamp(v,h*2,1-h*2),keep=vv>KNEE-h&&vv<KNEE+h?KNEE+(v<KNEE?-2:2)*h:vv;
   return scale(surfNormal((a,b)=>at(a,b),uu,keep),-1);
+ };
+ // `soft`: half height (in v) of the rolled crease between the upper sheet and the toe.
+ const normal=(u,v)=>{
+  if(!soft||Math.abs(v-KNEE)>=soft)return facet(u,v);
+  const a=facet(u,KNEE-soft),b=facet(u,KNEE+soft),t=smooth(KNEE-soft,KNEE+soft,v),n=a.map((x,i)=>mix(x,b[i],t)),l=Math.hypot(...n);return n.map(x=>x/l);
  };
  const skin=(u,v,d=0,n)=>{const q=at(u,v);return d?add(q,scale(n||normal(u,v),d)):q};
  const liner=(u,v)=>{const q=at(u,v),n=normal(u,Math.min(v,.999)),t=.030;return [q[0]-n[0]*t,q[1],q[2]-n[2]*t]};
@@ -74,17 +80,17 @@ function fairing(ctx,chart,{slots,port=0,joints=[0],backing}){
  // v=0 run out under the hull and have no upper corners.
  const cuts=port?[...slots,[-port,port,0,KNEE,.026]]:slots;
  const fine=cuts.flatMap(([a,b])=>[a,b,...lin(a,b,b-a>.5?24:10)]),half=[...lin(0,.6,22),...lin(.6,1,18),...lin(1,1.2,8),...lin(1.2,2,16)];
- const us=partition(-2,2,[...half,...half.map(x=>-x),...fine]),vs=partition(0,1,[...lin(0,KNEE,18),...lin(KNEE,1,8),...cuts.flatMap(s=>s.slice(2,4))]);
+ const us=partition(-2,2,[...half,...half.map(x=>-x),...fine]),vs=partition(0,1,[...lin(0,KNEE,18),...lin(KNEE,1,8),...(soft?lin(KNEE-soft,KNEE+soft,8):[]),...cuts.flatMap(s=>s.slice(2,4))]);
  const cut=(u,v)=>cuts.some(([a,b,c,d])=>u>a&&u<b&&v>c&&v<d);
- for(const [lo,hi,mat] of [[0,KNEE,m.apron],[KNEE,1,m.apronEdge]]){
-  const rows=vs.filter(v=>v>=lo-1e-9&&v<=hi+1e-9),side=(u,v)=>normal(u,v<=lo?lo+6e-4:v>=hi?hi-6e-4:v);
+ for(const [lo,hi,mat] of [[0,KNEE,upper],[KNEE,1,lower]]){
+  const rows=vs.filter(v=>v>=lo-1e-9&&v<=hi+1e-9),side=(u,v)=>soft?normal(u,clamp(v,6e-4,1-6e-4)):normal(u,v<=lo?lo+6e-4:v>=hi?hi-6e-4:v);
   for(let j=1;j<rows.length;j++)for(let i=1;i<us.length;i++){
    if(cut((us[i]+us[i-1])/2,(rows[j]+rows[j-1])/2))continue;
    form.grid(mat,[us[i-1],us[i]],[rows[j-1],rows[j]],at,-1,null,(u,v)=>scale(side(u,v),-1));
    form.grid(m.dark,[us[i-1],us[i]],[rows[j-1],rows[j]],liner,1);
   }
  }
- form.grid(m.apron,us,[0,1],(u,k)=>k?at(u,1):liner(u,1));
+ form.grid(upper,us,[0,1],(u,k)=>k?at(u,1):liner(u,1));
  // Closed dark box behind the service openings (receptacles are not legible).
  for(const [a,b,low] of backing??[]){
   const span=lin(a,b,Math.max(8,Math.ceil((b-a)*24))),deep=(u,v)=>{const p=liner(u,v),n=normal(u,v),t=.085;return [p[0]-n[0]*t,p[1],p[2]-n[2]*t];},wall=(u,v,k)=>{const p=liner(u,v),q=deep(u,v);return p.map((x,i)=>mix(x,q[i],k));};
@@ -99,7 +105,7 @@ function fairing(ctx,chart,{slots,port=0,joints=[0],backing}){
   for(const [U,V,su,sv,q] of [[b,d,-1,-1,0],[a,d,1,-1,1],[a,c,1,1,2],[b,c,-1,1,3]]){
    if(c===0&&sv>0){edge.push([U,V]);continue;}
    const arc=lin(0,1,6).map(t=>{const w=(q+t)*Math.PI/2;return [U+su*ru+ru*Math.cos(w),V+sv*rv+rv*Math.sin(w)]});
-   for(const w of [1,-1])form.grid(m.apron,[0,1],arc.map((_,i)=>i),(k,i)=>at(mix(U,arc[i][0],k),mix(V,arc[i][1],k)),w,null,()=>scale(normal((U+arc[3][0])/2,(V+arc[3][1])/2),w));
+   for(const w of [1,-1])form.grid(upper,[0,1],arc.map((_,i)=>i),(k,i)=>at(mix(U,arc[i][0],k),mix(V,arc[i][1],k)),w,null,()=>scale(normal((U+arc[3][0])/2,(V+arc[3][1])/2),w));
    edge.push(...arc);
   }
   // Follow the curved skin along long straight sides.
@@ -123,7 +129,7 @@ export function apron(ctx,f,pan){
  }
  else{
   // Two slots and a drilled hole, on the observer's right only (A101, A6, A205).
-  const {skin}=fairing(ctx,gateApron,{slots:[[uAt(.708),uAt(.773),0,.212,.020],[uAt(.823),.700,0,.205,.026]],port:uAt(.557),joints:[-uAt(.52),uAt(.52)],backing:[[uAt(.66),.82,.32]]});
+  const {skin}=fairing(ctx,gateApron,{slots:[[uAt(.708),uAt(.773),0,.212,.020],[uAt(.823),.672,0,.228,.026]],port:uAt(.557),joints:[-uAt(.52),uAt(.52)],backing:[[uAt(.66),.80,.34]],soft:.075,upper:ctx.m.apronGate,lower:ctx.m.apronGate});
   ctx.detail.pipe(ctx.m.gasket,[skin(uAt(.655),.238,-.010),skin(uAt(.655),.238,.0012)],.0235,20,true);
  }
  chassisBox(ctx.form,ctx.m,pan);

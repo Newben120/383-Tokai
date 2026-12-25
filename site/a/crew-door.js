@@ -49,8 +49,14 @@ export function crewDoor(ctx,s,side,pane,direction,glass){
   // straight sides need intermediate stations: the section is curved
   const full=[];for(let i=0;i<out.length;i++){const p=out[i],q=out[(i+1)%out.length],n=Math.abs(q[1]-p[1])>.3?18:1;for(let j=0;j<n;j++)full.push([mix(p[0],q[0],j/n),mix(p[1],q[1],j/n)]);}
   return full.map(([a,y])=>s(x+a,y+(yl+yh)/2,d));};
+ // On the gangway car the seal is grey, with one dark line, where the livery is light (A205, A3).
+ const seal=(mat,a,b,q)=>{
+  if(car.no!==6)return form.link(mat,a,b,side);
+  const n=a.length,low=i=>a[i%n][1]<1.545&&q<.030&&q!==.008,cut=a.findIndex((_,i)=>low(i)!==low((i+n-1)%n));if(cut<0)return form.link(mat,a,b,side);
+  let i=cut;while(i<cut+n){let j=i;while(j<cut+n&&low(j)===low(i))j++;const ks=lin(i,j,j-i);form.grid(low(i)?m.sealPale:mat,ks,[0,1],(k,t)=>(t?b:a)[k%n],side);i=j;}
+ };
  const g=C.gap,steps=[[0,0,0],[.002,.0,-.004,m.black],[.008,.0,.0025,m.rubber],[.019,.0,.0015,m.rubber],[.025,.0,-.016,m.black],[C.seal-C.leaf+.002,.0,-.018,m.black],[C.seal-C.leaf,.0,-.007,m.black]];
- let prev=null;for(const [q,,d,mat] of steps){const k=q/(C.seal-C.leaf),next=ring(C.seal-q,C.y0+g*k,C.y1-g*k,mix(C.r,C.ri,Math.min(1,k)),d);if(prev)form.link(mat,prev,next,side);prev=next;}
+ let prev=null;for(const [q,,d,mat] of steps){const k=q/(C.seal-C.leaf),next=ring(C.seal-q,C.y0+g*k,C.y1-g*k,mix(C.r,C.ri,Math.min(1,k)),d);if(prev)seal(mat,prev,next,q);prev=next;}
  // Finger recess: floor and rim.
  {
   const rows=partition(DISH[0][0],DISH.at(-1)[0],[...bands,...DISH.map(d=>d[0]),...lin(DISH[0][0],DISH.at(-1)[0],24)]),rim=x+back*C.leaf,FL=-.019;
@@ -81,7 +87,7 @@ export function crewDoor(ctx,s,side,pane,direction,glass){
  // Kick step under the leaf.
  form.slab(m.white,s,x,1.108,.312,.030,.004,.0,.022,.003,2,side);
  form.patch(m.gasket,s,x-.152,x+.152,1.0895,1.0925,.0035,side);
- glass(form,m,(a,y,q=0)=>leaf(a,y,q),side,pane,{r:.052,half:.015,back:1.328,thick:true,round:.060});
+ glass(form,{...m,glass:m.crewGlass},(a,y,q=0)=>leaf(a,y,q),side,pane,{r:.052,half:.015,back:1.328,thick:true,round:.060});
  const plane=Math.abs(leaf(pane.x,pane.y+pane.h/2)[2])-.005-.012+.0016;
  marks.crew(form,s,side,x+direction*.470,{x:pane.x,at:(a,y)=>[a,y,plane*side]});
 }

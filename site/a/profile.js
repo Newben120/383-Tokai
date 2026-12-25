@@ -10,8 +10,9 @@ export const CAB_HALF=spline([[.60,1.200],[.673,1.222],[.75,1.238],[SOLE,1.250],
 export const CAB6_TAPER=[8.0,9.30];
 export const cabNarrow=(x,y)=>(SHAPE(y)-CAB_HALF(y))*smooth(...CAB6_TAPER,Math.abs(x));
 export const capEdge=(x,no=1)=>no===6?1.376-cabNarrow(x,EAVES):x<=CAP0?1.376:edgeAt(x);
-// White dome of the Kumoha from the four registered outlines.
-const gateRoof=spline([[0,3.440,0],[.36,3.430],[.72,3.410],[1.0,3.390],[1.11,3.376],[1.182,3.350],[1.235,3.294],[1.285,3.198],[1.325,3.112],[1.355,EAVES,-3.2]]);
+// White dome of the Kumoha: least-squares fit to 140 outline points of the four registered
+// photographs (A6, A101, A7, A205), about 1 cm rms (qa/phase21/R/photogrammetry/dome6.py).
+const gateRoof=spline([[0,3.4285,0],[.36,3.4190],[.72,3.4055],[1.0,3.3885],[1.11,3.376],[1.194,3.348],[1.260,3.294],[1.3014,3.198],[1.3314,3.112],[1.355,EAVES,-3.2]]);
 export function crown(x,z,no){
  const a=Math.abs(z);
  if(no===1&&x>CAP0)return roofAt(x,a); // one family with the face: kuro-section.js
@@ -79,8 +80,8 @@ export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=nu
 export function roof(form,m,x0,x1,no){
  if(no===1)x1=ROOF_TRIM[1];if(no===6)x0=-ROOF_TRIM[6];
  const edge=no===1?7.274:no===6?-CAB_START[6]:null;
- // Kumoha: the end of the white cap leans forward as it climbs (A205, A6).
- const lean=(x,z)=>no===6?-.150*smooth(EAVES,3.36,crown(x,z,6))*Math.max(0,1-Math.abs(x-edge)/.32):0;
+ // Kumoha: the end of the white cap stands almost upright and rounds over with the shoulder (A205, A6).
+ const lean=(x,z)=>no===6?-.030*smooth(EAVES,3.36,crown(x,z,6))*Math.max(0,1-Math.abs(x-edge)/.32):0;
  const U=partition(x0,x1,edge!==null?[edge,...lin(edge-.34,edge+.84,20),...(no===6?lin(-8.9,-4.2,32):[])]:[]);
  for(let i=1;i<U.length;i++){
    let x=U[i],prev=U[i-1],isCab=edge!==null&&(no===1?prev>=edge:x<=edge);

@@ -8,7 +8,7 @@ import * as T from 'three';
 const cache=new WeakMap();
 const P=(name,color,roughness,metalness,extra={})=>new T.MeshPhysicalMaterial({name:'P21/D/'+name,color,roughness,metalness,...extra});
 const S=(name,color,roughness,metalness,extra={})=>new T.MeshStandardMaterial({name:'P21/D/'+name,color,roughness,metalness,...extra});
-function laminated(base,name,tau,f0,veil,opacity){
+export function laminated(base,name,tau,f0,veil,opacity){
   const t=base.clone();t.name='P21/D/'+name;t.opacity=opacity;
   t.userData={...base.userData,physicalApproximation:'Tinted laminate single geometrical surface; two-interface optical fit'};
   const previous=base.onBeforeCompile,prevKey=base.customProgramCacheKey();
@@ -18,6 +18,8 @@ function laminated(base,name,tau,f0,veil,opacity){
       const w=sh.uniforms.dOptic.value.w;
       sh.uniforms.dOptic={value:new T.Vector4(tau,f0,veil,w)};
     }
+    // Through a grey interlayer the mirrored hillside loses most of its colour (A5, A101, A205).
+    if(name.startsWith('windscreen'))sh.fragmentShader=sh.fragmentShader.replace('vec3 dEnv=radiance;','vec3 dEnv=mix(vec3(dot(radiance,vec3(.21,.72,.07)))*vec3(.97,1.,1.02),radiance,.34);');
   };
   t.customProgramCacheKey=()=>prevKey+'|p21-nose-'+name;
   // Software renderer's existing angular HDR reflection field is retained.
@@ -40,13 +42,20 @@ function laminated(base,name,tau,f0,veil,opacity){
 // faces second; a single pass blended them in index order, as a row of saw teeth.
 // Seen from ahead the real tint is a neutral grey-brown, not blue (A2, 2024).
 function twoPass(t){t.forceSinglePass=false;t.color.setHex(0x4b5152);return t;}
+/** Keeps the strength of the mirrored sky but only part `k` of its colour. */
+function calmSky(t,k){
+  const prev=t.onBeforeCompile,key=t.customProgramCacheKey.bind(t);
+  t.onBeforeCompile=function(sh,r){prev.call(this,sh,r);sh.fragmentShader=sh.fragmentShader.replace('#include <lights_fragment_end>','#ifdef RE_IndirectSpecular\nradiance=mix(vec3(dot(radiance,vec3(.21,.72,.07))),radiance,'+k.toFixed(2)+');\n#endif\n#include <lights_fragment_end>');};
+  t.customProgramCacheKey=()=>key()+'|calm'+k;return t;
+}
 function repaint(base,name,color,env){
   const t=base.clone();t.name='P21/D/'+name;t.color.setHex(color);t.envMapIntensity=env;
   t.onBeforeCompile=base.onBeforeCompile;t.customProgramCacheKey=base.customProgramCacheKey;t.userData={...base.userData};return t;
 }
 /** Front apron paint: bright lip, the leaning upper part greyed by brake dust and
  * browned toward the leading bogie (A5, A7, A9, A2). Extent varies by washing. */
-export function apronFinish(base,name,color,upper){
+export function apronFinish(base,name,color,upper,sheet=false){
+  // sheet: one evenly painted pressing with a slightly browner toe (A205, A6, A7: gangway end).
   const t=repaint(base,name,color,.8),prev=t.onBeforeCompile,key=t.customProgramCacheKey.bind(t);
   t.roughness=.58;t.metalness=.04;
   t.onBeforeCompile=function(sh,r){prev.call(this,sh,r);
@@ -55,12 +64,12 @@ export function apronFinish(base,name,color,upper){
       // Rain and brake dust run downwards: tall narrow streaks over a fine even speckle.
       'float dRunny=texture2D(dGrain,vec2(dRun*1.35,vDLocal.y*.055)+.31).b-.5,dFine=texture2D(dGrain,vec2(dRun*1.9,vDLocal.y*2.3)).b-.5;',
       'float dHang=smoothstep(.45,.72,vDLocal.y);',
-      'float dSoil=clamp('+(upper?'.40+.20*dHang':'mix(.42,.12,smoothstep(9.45,10.05,abs(vDLocal.x)))')+'+.26*dRunny+.26*dFine,0.,1.);', // the clean toe dies out along the side
+      'float dSoil=clamp('+(sheet?'.15+.16*(1.-smoothstep(.20,.36,vDLocal.y))+.10*dHang':upper?'.40+.20*dHang':'mix(.42,.12,smoothstep(9.45,10.05,abs(vDLocal.x)))')+'+'+(sheet?'.17*dRunny+.20*dFine':'.26*dRunny+.26*dFine')+',0.,1.);', // the clean toe dies out along the side
       'float dRear=1.-smoothstep(8.7,9.6,abs(vDLocal.x));',
-      'diffuseColor.rgb*=(1.-.42*dSoil)'+(upper?'':'*mix(.836,1.,smoothstep(9.45,10.05,abs(vDLocal.x)))')+';',
+      'diffuseColor.rgb*=(1.-.42*dSoil)'+(upper||sheet?'':'*mix(.836,1.,smoothstep(9.45,10.05,abs(vDLocal.x)))')+';',
       'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.190,.140,.100),clamp((dSoil+.10)*dRear*.55,0.,.40));',
       '#include <normal_fragment_maps>'].join('\n'));};
-  t.customProgramCacheKey=()=>key()+'|apronF'+(upper?1:0);return t;
+  t.customProgramCacheKey=()=>key()+'|apronF'+(sheet?2:upper?1:0);return t;
 }
 function fieldMap(kind) {
  const upper=kind==='upper',tail=kind==='tail',size=256,data=new Uint8Array(size*size*4);
@@ -103,7 +112,9 @@ export function noseFinishes(ctx){
   windshield:twoPass(laminated(b.windshield,'windscreen-panorama',.405,.045,.008,.62)),
   doorWindshield:twoPass(laminated(b.windshield,'windscreen-gangway',.300,.050,.011,.70)),
   // One large glazed cover over a black backing: it mirrors sky and wires sharply (A9, A5).
-  fascia:Object.assign(repaint(b.black,'fascia-black',0x1b1a19,.86),{roughness:.075,metalness:.02}),
+  fascia:calmSky(Object.assign(repaint(b.black,'fascia-black',0x1d1b19,.86),{roughness:.075,metalness:.02}),.45),
+  // Painted metal frames of the gangway front: slate, half as bright as the band (A101, A7, A6, A205).
+  frame:calmSky(Object.assign(repaint(b.black,'front-window-frame',0x5b564f,.40),{roughness:.46,metalness:.03}),.45),
   // Tint is neutral for covers, not nearly-black windshield opacity.
   lampGlass:laminated(b.lens,'clear-lamp-cover',.943,.031,.002,.12),
   rollGlass:laminated(b.rollGlass,'print-protective-glass',.972,.026,.0015,.08),

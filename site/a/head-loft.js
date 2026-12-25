@@ -94,7 +94,7 @@ function surround(ctx,f,paint,inner,outer){
 }
 export function frontLoft(ctx){
  const {car,form}=ctx,no=car.no,dir=no===1?1:-1,glazing=noseFinishes(ctx);
- const m=Object.assign(Object.create(ctx.m),{windshield:no===1?glazing.windshield:glazing.doorWindshield,...(no===1?{black:glazing.fascia}:{})}),nose={...ctx,m};
+ const m=Object.assign(Object.create(ctx.m),{windshield:no===1?glazing.windshield:glazing.doorWindshield,black:no===1?glazing.fascia:glazing.frame}),nose={...ctx,m};
  const f=chart(no),curtain=paneSelect(no);
  const hole=cutFront(f,no);
  const uCuts=curtain.flatMap(([a,b,c,d,r])=>no===6?[a,b]:[a-r*1.36,a,b,b+r*1.36]);
@@ -110,7 +110,7 @@ export function frontLoft(ctx){
  // skewed triangles streaked the white enamel in grazing light.
  const ts=partition(-L,L,[...t0,...t0.map(x=>-x),...uCuts]);
  const TOP=f.top,door=no===6?[-.008,-.005,-.002,0,.002].flatMap(d=>[GAN.PORTAL.top+d,STEP[1]-d]).concat(STEP[0],FRAME_L,GAN.PANE.frame,GAN.PANE.top,GAN.PANE.cap,3.436,3.438,3.4395):[3.255,3.270,3.284,3.290,3.293,3.296];
- const qs=partition(SOLE,TOP,[...lin(SOLE,TOP,64),...lin(EAVES,3.13,16),...door,...vCuts,EAVES,...Object.values(BANDS),.875,.974,1.039,1.121,1.23,1.284,1.325,1.371,1.414,1.455,1.483,1.751,1.793,1.828,1.867,1.891,1.955,2.223,2.41,2.594,2.736,2.866,2.945,3.094,3.15,3.215,3.247,3.318,3.347,3.379,3.408,3.425,3.433,...(no===1?[3.44,3.443]:[])]);
+ const qs=partition(SOLE,TOP,[...(no===6?lin(SOLE,1.06,34):[]),...lin(SOLE,TOP,64),...lin(EAVES,3.13,16),...door,...vCuts,EAVES,...Object.values(BANDS),.875,.974,1.039,1.121,1.23,1.284,1.325,1.371,1.414,1.455,1.483,1.751,1.793,1.828,1.867,1.891,1.955,2.223,2.41,2.594,2.736,2.866,2.945,3.094,3.15,3.215,3.247,3.318,3.347,3.379,3.408,3.425,3.433,...(no===1?[3.44,3.443]:[])]);
  // The interior liner is a contracted shell, not an offset from every local
  // gasket or paint-normal. A literal 26 mm normal offset at the 4 mm door
  // pressing self-intersected behind the gangway and the upper shoulders.

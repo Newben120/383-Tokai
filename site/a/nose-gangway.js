@@ -6,26 +6,33 @@
  * A101 head-on, A6 and A7 three-quarter, A205 at a platform. The curves below
  * follow their outlines and paint edges within 1-2 cm; this is photogrammetry,
  * not a maker's drawing.
- *   plan section  x = W + (X(y)-W)*(1-(z/b)^m)^(1/n)
+ *   plan section  x = W(y) + (X(y)-W)*(1-(z/b)^m)^(1/n), n > 2 so that the corner runs
+ *   into the straight side with its curvature dying to nothing (no ridge in reflections)
  */
 import {mix,clamp,smooth,spline} from './form.js';
 import {SOLE,EAVES,HEAD_JOIN,CAB_HALF,crown,capEdge} from './profile.js';
-export const L=1.68,J=HEAD_JOIN[6],WRAP=9.793,TOP=3.44;
-// Centre line. Nearly upright from the lamps to the chin, then a soft fold.
-const X=spline([[.60,10.452],[.673,10.487],[.735,10.514],[.78,10.534],[.84,10.550],[.93,10.561],[1.05,10.565],[1.2,10.560],[1.55,10.545],[1.9,10.529],[2.4,10.487],[2.7,10.452],[2.88,10.427],[EAVES,10.401,-.165]]);
-const M=spline([[.60,3.35],[1.2,3.42],[1.7,3.12],[2.4,2.86],[EAVES,2.60]]);
-const N=spline([[.60,1.70],[.90,1.95],[1.2,2.13],[1.7,2.12],[2.4,1.96],[EAVES,1.72]]);
+export const L=1.68,J=HEAD_JOIN[6],TOP=3.44;
+// Centre line. Nearly upright from the lamps to the chin; there a clear fold, 0.1 m above the
+// lower edge (A6, A101, A7, A205 and four more), which fades out along the side.
+const X=spline([[.60,10.449],[.673,10.487],[.735,10.519],[.781,10.5430,.50],[.807,10.5512,.08],[.86,10.5548],[.93,10.560],[1.05,10.565],[1.2,10.560],[1.55,10.545],[1.9,10.529],[2.4,10.487],[2.7,10.452],[2.88,10.427],[EAVES,10.401,-.165]]);
+const M=spline([[.60,3.096],[.93,3.285],[1.2,3.348],[1.7,3.046],[2.4,2.732],[2.7,2.576],[EAVES,2.378]]);
+const W=spline([[.60,9.657],[.93,9.706],[1.2,9.745],[1.7,9.745],[2.4,9.716],[2.7,9.700],[EAVES,9.681]]),N=2.35;
 const B=CAB_HALF;
 // The door joint stays straight right up to its head (z = 0 ray plane, A6 and A7
 // agree within 1 cm); the roof only turns over above it.
 // Brow: distance back from the eaves line against height, on the centre line.
-const back=spline([[EAVES,0,.165],[3.125,.0135],[3.188,.0245],[3.216,.031],[3.250,.048],[3.297,.103],[3.345,.206],[3.385,.309],[3.412,.44],[3.428,.70],[3.4365,1.06],[TOP,1.45,60]]);
+const back=spline([[EAVES,0,.17],[3.125,.0159],[3.188,.0325],[3.216,.0445],[3.250,.066],[3.297,.1153],[3.345,.187],[3.385,.291],[3.412,.425],[3.428,.68],[3.4365,1.04],[TOP,1.42,60]]);
 // White dome. Every level is the eaves outline, narrowed to the width of the roof
 // crown at that height and moved back by the brow. (A blend of two height fields,
 // tried first, left a mitre at the front corners that no photograph shows.)
 const half=(()=>{const rows=[];for(let i=0;i<=120;i++){const s=B(EAVES)*Math.sin(i/120*Math.PI/2);rows.push([crown(-9.5,s,6),s]);}return spline(rows.reverse());})();
+// Towards the corners the outline squares up and falls back less than on the centre line.
+function rim(t,y){
+ const k=smooth(EAVES,3.30,y),r=clamp(t/B(EAVES)),w=W(EAVES);
+ return w+(X(EAVES)-w)*Math.pow(clamp(1-Math.pow(r,M(EAVES)+.62*k)),1/N)-back(y)*(1-.47*k*r*r*r*r);
+}
 function domeHeight(x,s){
- const top=crown(-x,s,6),e=B(EAVES),gap=y=>planX(Math.min(e,s*e/half(y)),EAVES)-back(y)-x;
+ const top=crown(-x,s,6),e=B(EAVES),gap=y=>rim(Math.min(e,s*e/half(y)),y)-x;
  if(top<=EAVES+1e-6||gap(EAVES)<=0)return EAVES;
  if(s>1e-6?gap(top)>=0:x<=X(EAVES)-1.45)return top;
  let lo=EAVES,hi=top;for(let i=0;i<30;i++){const y=(lo+hi)/2;if(gap(y)>0)lo=y;else hi=y;}
@@ -34,11 +41,11 @@ function domeHeight(x,s){
 /** plan: camera-right |s| -> |x|, and back */
 export function planX(s,y){
  const k=clamp(1-Math.pow(clamp(s/B(y)),M(y)));
- return WRAP+(X(y)-WRAP)*Math.pow(k,1/N(y));
+ const w=W(y);return w+(X(y)-w)*Math.pow(k,1/N);
 }
 export function planS(x,y){
- const c=clamp((x-WRAP)/(X(y)-WRAP));
- return B(y)*Math.pow(clamp(1-Math.pow(c,N(y))),1/M(y));
+ const w=W(y),c=clamp((x-w)/(X(y)-w));
+ return B(y)*Math.pow(clamp(1-Math.pow(c,N)),1/M(y));
 }
 // Face coordinate: metres out to FLAT, then stations along the body.
 export const FLAT=1.10,U_REAR=1.505,U_POST=1.575,REAR=9.805,POST=9.713;

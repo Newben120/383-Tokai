@@ -73,7 +73,7 @@ export function appliance(kind,no){
   ];
   // Every ring of the box carries the same stations, so that they can be linked.
   const stations=([W,H,R])=>ringXY(0,0,W,H,R,8).flatMap((p,i,l)=>{const q=l[(i+1)%l.length],n=(i+1)%9?1:18;return lin(0,1,n).slice(0,-1).map(t=>[mix(p[0],q[0],t),mix(p[1],q[1],t)]);});
-  const seat=(a,i)=>open?stations(a).map(([x,y])=>(i>2?back:plate)(x,y,a[3])):loop(...a);
+  const seat=(a,i)=>open?stations(a).map(([x,y])=>(i>2?back:plate)(x,y,a[3])):slim?stations(a).map(([x,y])=>f(x,y,a[3])):loop(...a);
   // The fascia is cut square; close its corners round the rolled opening, on its own curve.
   if(open){
    const fascia=noseFinishes(ctx).fascia,hw=ow/2,hh=oh/2,R=.026,h=1e-3;
@@ -104,7 +104,7 @@ export function appliance(kind,no){
    const pos=clamp(p?.position??current,1,max),level=p?.light??(st.rollLight===false?0:1);
    if(last!==pos){
     const base=Math.floor(pos);
-    if(previous!==base){tex.image=pair(kind,base,W);tex.needsUpdate=true;previous=base;}
+    if(previous!==base){tex.image=pair(kind,base,W,no===6);tex.needsUpdate=true;previous=base;}
     // Texture.flipY=true: frame N is in the upper half. Increasing N sends its
     // printed letters through the TOP of the window and brings in the next from below.
     tex.offset.y=1-H/total-(pos-base)*pitch/total;last=pos;

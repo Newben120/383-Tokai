@@ -1,14 +1,15 @@
 /** Nagoya-end coupler of the gangway leading car, Phase 2.1.
  * Read from four registered photographs: A101 head-on (155 px/m at the face),
  * A6 and A7 three-quarter, A205 at a platform (qa/phase21/R/face6_*).
- * Close-coupling head: rust-brown face with two pinned ears, a hollow pyramid on
- * the observer's left, an open socket on the right, a grey box body and a round
- * drawbar with a flange. Below hangs the electrical coupler: khaki case with a
+ * Close-coupling head: two rust-brown lugs with bushed holes, a dark hollow guide
+ * casting on the observer's left, an open socket on the right, a grey body that
+ * rounds down into a thick shank with a winged flange. Below hangs the electrical coupler: khaki case with a
  * round-cornered face, a grey roller cover bulging through its window and side
  * plates with rounded tails. A grey cross member closes the gap behind.
  * Depths behind the face are triangulated to about 2 cm; hidden parts are plain
  * supports, not claimed as surveyed. x < 0 is ahead of the car; z is the
  * observer's right. */
+import * as T from 'three';
 import {pm,clamp} from './shop.js';
 const FACE=-10.765,X=d=>FACE+d;
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -37,56 +38,94 @@ function between(g,c,A,xa,B,xb,want){
   const p=[[xa,A[i][1],A[i][0]],[xa,A[j][1],A[j][0]],[xb,B[j][1],B[j][0]],[xb,B[i][1],B[i][0]]];
   const mz=(A[i][0]+A[j][0])/2,my=(A[i][1]+A[j][1])/2;g.face(c,p,want(mz,my,A[j][0]-A[i][0],A[j][1]-A[i][1]));}
 }
+/** Smooth skin through rings of points; normals follow the finished surface. */
+function skin(g,c,P,out,{ring=true,t}={}){
+ const n=P[0].length,m=P.length,D=(a,b)=>a.map((v,i)=>v-b[i]),f=g.xyz.length/3;let flip=null;
+ for(let i=0;i<m;i++)for(let j=0;j<n;j++){
+  const u=D(P[Math.min(m-1,i+1)][j],P[Math.max(0,i-1)][j]),v=ring?D(P[i][(j+1)%n],P[i][(j+n-1)%n]):D(P[i][Math.min(n-1,j+1)],P[i][Math.max(0,j-1)]);
+  let k=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const l=Math.hypot(...k),o=out(P[i][j]);
+  if(l<1e-12)k=o;else{k=k.map(x=>x/l);if(k[0]*o[0]+k[1]*o[1]+k[2]*o[2]<0)k=k.map(x=>-x);}
+  g.pt(P[i][j],k,typeof c==='function'?c(i,j):c,t?t(i,j):1);
+ }
+ for(let i=1;i<m;i++)for(let j=0;j<(ring?n:n-1);j++){
+  const q=(j+1)%n,a=f+(i-1)*n+j,b=f+(i-1)*n+q,d=f+i*n+q,e=f+i*n+j,A=P[i-1][j],B=P[i-1][q],C=P[i][q],E=P[i][j];
+  const u=D(C,A),v=D(E,B),k=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],o=out(A.map((x,z)=>(x+B[z]+C[z]+E[z])/4));
+  if(k[0]*o[0]+k[1]*o[1]+k[2]*o[2]>=0)g.ix.push(a,b,d,a,d,e);else g.ix.push(a,d,b,a,e,d);
+ }
+}
+/** Point of a superellipse: exponent p = 2 round ... 8 nearly square. */
+const squircle=(w,p)=>{const c=Math.cos(w),s=Math.sin(w),r=1/Math.pow(Math.pow(Math.abs(c),p)+Math.pow(Math.abs(s),p),1/p);return [r*c,r*s];};
+/** Convex plate with a broken front edge, as cast. */
+function slab(g,c,zy,x0,x1,b=.006){
+ const k=zy.length;let a2=0;for(let i=0;i<k;i++){const j=(i+1)%k;a2+=zy[i][0]*zy[j][1]-zy[j][0]*zy[i][1];}
+ const s=Math.sign(a2),off=zy.map(([z,y],i)=>{const p=zy[(i+k-1)%k],q=zy[(i+1)%k],n=[[z-p[0],y-p[1]],[q[0]-z,q[1]-y]].map(([u,v])=>{const l=Math.hypot(u,v);return [v*s/l,-u*s/l];}),d=1+n[0][0]*n[1][0]+n[0][1]*n[1][1];return [z-b*(n[0][0]+n[1][0])/d,y-b*(n[0][1]+n[1][1])/d];});
+ const P=(l,x)=>l.map(([z,y])=>[x,y,z]),A=P(off,x0),B=P(zy,x0+b*.8),C=P(zy,x1);
+ const tri=T.ShapeUtils.triangulateShape(off.map(v=>new T.Vector2(...v)),[]);for(const t of tri)g.face(c,t.map(i=>A[i]),[-1,0,0]);
+ for(let i=0;i<k;i++){const j=(i+1)%k,e=[0,-(zy[j][0]-zy[i][0])*s,(zy[j][1]-zy[i][1])*s];g.face(c,[A[i],A[j],B[j],B[i]],[-.7*Math.hypot(...e),e[1],e[2]],1.12);g.face(c,[B[i],B[j],C[j],C[i]],e);}
+}
 const HY=.830; // height of the head's centre line
+/** The projecting guide: a hollow casting. Its square root swells into a rounded
+ * snout; four curved ribs remain between large oval openings (A7, A101, A205). */
+function guide(g){
+ const cy=.826,cz=-.063,H=.0685,x0=X(.012),x1=X(-.070),x2=X(-.212),n=g.near?10:g.mid?5:3;
+ const at=(w,u)=>{const x=u<0?mix(x1,x0,-u):mix(x1,x2,u),h=u<=0?H:H*Math.pow(Math.max(0,1-Math.pow(u,1.55)),.80),p=mix(9,2.7,clamp(u*1.25+.10,0,1)),[c,s]=squircle(w,p);return [x,cy+h*s,cz+h*c];};
+ const out=([x,y,z])=>[x<x1?-.35*(x1-x)/.14*.1:0,y-cy,z-cz];
+ const turn=(a,b,k)=>Array.from({length:k+1},(_,i)=>mix(a,b,i/k));
+ skin(g,'castDark',turn(-1,0,2).map(u=>turn(0,1,4*n).slice(0,-1).map(t=>at(t*2*Math.PI,u))),out);
+ for(let k=0;k<4;k++){
+  const w0=k*Math.PI/2,patch=(s,u)=>at(w0+s*Math.PI/4,u);
+  if(!g.mid){skin(g,'castDark',turn(0,1,4).map(u=>turn(-1,1,n).map(s=>patch(s,u))),out,{ring:false});continue;}
+  // Polar net from the oval opening to the edges of the quarter.
+  const m=g.near?40:20,uc=.40,ru=.245,rs=.60,dir=Array.from({length:m},(_,i)=>{const a=(i+.5)/m*2*Math.PI;return [Math.cos(a),Math.sin(a)];});
+  const rim=([c,s])=>[c*rs,uc+s*ru],edge=([c,s])=>{const a=c*rs,b=s*ru,t=Math.min(a>0?1/a:a<0?-1/a:1e9,b>0?(1-uc)/b:b<0?-uc/b:1e9);return [clamp(a*t,-1,1),clamp(uc+b*t,0,1)];};
+  const lip=1.10,net=turn(0,1,g.near?6:3).map(t=>dir.map(d=>{const a=rim(d),b=edge(d);return patch(mix(a[0]*lip,b[0],t*t*.4+t*.6),mix(uc+(a[1]-uc)*lip,b[1],t*t*.4+t*.6));}));
+  skin(g,'castDark',net,out);
+  // Rolled lip and the wall of the opening, then the dark inside.
+  const c0=patch(0,uc),axis=[x1-.03,cy,cz],inw=(q,d)=>{const v=axis.map((a,i)=>a-c0[i]),l=Math.hypot(...v);return q.map((a,i)=>a+v[i]/l*d);};
+  const r0=net[0],r1=dir.map(d=>{const a=rim(d);return inw(patch(a[0],a[1]),.0035);}),r2=dir.map(d=>{const a=rim(d);return inw(patch(a[0]*.93,uc+(a[1]-uc)*.93),.030);}),hub=p=>{const c=inw(c0,.02);return c.map((v,i)=>v-p[i]);};
+  skin(g,'castDark',[r0,r1,r2],p=>{const h=hub(p),o=out(p);return h.map((v,i)=>v+o[i]*.4);},{t:i=>i===2?.45:i===1?.9:1.1});
+  const mid=r2.reduce((s,p)=>s.map((v,i)=>v+p[i]/m),[0,0,0]);for(let i=0;i<m;i++)g.face('vent',[r2[i],r2[(i+1)%m],mid],out(mid).map((v,i)=>v-(i?0:.02)));
+ }
+}
 function head(g){
- // Face frame: posts either side of the mouth, and the two ears.
- const top=[[-.176,.918],[.153,.918],[.153,.972],[.110,.974],[.074,1.004],[-.116,1.004],[-.146,.974],[-.176,.972]];
- const low=[[-.176,.738],[.153,.738],[.153,.690],[.116,.686],[.086,.646],[-.108,.646],[-.142,.686],[-.176,.690]];
- prism(g,'rust',top,X(0),X(.075));prism(g,'rust',low,X(0),X(.075));
- prism(g,'rust',[[.128,.738],[.153,.738],[.153,.918],[.128,.918]],X(.002),X(.075));
- prism(g,'castGrey',[[-.176,.738],[-.154,.738],[-.154,.918],[-.176,.918]],X(.004),X(.075));
- for(const [y,s] of [[.956,1],[.701,1]]){
-  g.turn('khaki',[X(.002),y,-.011],[-1,0,0],[[0,.027],[.010,.026],[.012,.023],[.012,.0165],[-.006,.0155]],g.near?20:10);
-  g.turn('vent',[X(.010),y,-.011],[-1,0,0],[[0,.0158],[0,0]],g.near?20:10);
+ // Two rust-brown lugs above and below the mouth; dull grey-brown posts beside it.
+ const top=[[-.176,.916],[.153,.916],[.153,.970],[.112,.974],[.076,1.003],[-.114,1.003],[-.146,.974],[-.176,.970]];
+ const low=[[-.176,.740],[-.176,.690],[-.142,.686],[-.108,.647],[.086,.647],[.116,.686],[.153,.690],[.153,.740]];
+ slab(g,'rust',top,X(0),X(.075));slab(g,'rust',low,X(0),X(.075));
+ slab(g,'rustGrey',[[.124,.740],[.153,.740],[.153,.916],[.124,.916]],X(.002),X(.075),.004);
+ slab(g,'rustGrey',[[-.176,.740],[-.138,.740],[-.138,.916],[-.176,.916]],X(.003),X(.075),.004);
+ for(const y of [.956,.701]){
+  g.turn('case',[X(.002),y,-.011],[-1,0,0],[[0,.0300],[.007,.0295],[.011,.027],[.012,.0225],[.006,.0215],[.006,.0175],[.010,.0165],[.009,.0135],[-.006,.0125]],g.near?22:12);
+  g.turn('vent',[X(-.0015),y,-.011],[-1,0,0],[[0,.0130],[0,0]],g.near?22:12);
  }
  // Socket on the right: four walls running back to a slanted pocket.
  const S=[[.000,.742],[.128,.742],[.128,.914],[.000,.914]],R=[[.018,.764],[.106,.764],[.106,.892],[.018,.892]];
- for(let i=0;i<4;i++){const j=(i+1)%4;g.face('soot',[[X(.004),S[i][1],S[i][0]],[X(.004),S[j][1],S[j][0]],[X(.205),R[j][1],R[j][0]],[X(.205),R[i][1],R[i][0]]],[0,HY-(S[i][1]+S[j][1])/2,.064-(S[i][0]+S[j][0])/2]);}
+ for(let i=0;i<4;i++){const j=(i+1)%4;g.face(i===1?'rustGrey':'soot',[[X(.004),S[i][1],S[i][0]],[X(.004),S[j][1],S[j][0]],[X(.205),R[j][1],R[j][0]],[X(.205),R[i][1],R[i][0]]],[0,HY-(S[i][1]+S[j][1])/2,.064-(S[i][0]+S[j][0])/2],i===1?.6:1);}
  g.face('vent',R.map(([z,y])=>[X(.205),y,z]),[-1,0,0]);
- if(g.mid)prism(g,'castGrey',[[.052,.786],[.102,.772],[.102,.884],[.052,.868]],X(.060),X(.200));
- // Hollow pyramid on the left. Four ribs run to the nose; pockets between them.
- const back=[[-.153,.744],[-.003,.744],[-.003,.912],[-.153,.912]],mid=[[-.150,.752],[-.012,.752],[-.012,.904],[-.150,.904]],nose=[[-.100,.808],[-.060,.808],[-.060,.848],[-.100,.848]];
- const at=(ring,x)=>ring.map(([z,y])=>[x,y,z]);
- const A=at(back,X(.012)),M=at(mid,X(-.092)),N=at(nose,X(-.212)),c=[X(-.05),HY,-.08];
- const wall=(p,q,mat,cut)=>{for(let i=0;i<4;i++){const j=(i+1)%4,quad=[p[i],p[j],q[j],q[i]],m=quad.reduce((s,v)=>s.map((k,d)=>k+v[d]/4),[0,0,0]);
-  const out=[i%2?0:0,m[1]-c[1],m[2]-c[2]],dir=[-.25*Math.hypot(out[1],out[2]),out[1],out[2]];
-  if(!cut||!g.mid){g.face(mat,quad,dir);continue;}
-  // Pocket: rim, sloping sides and a dark floor.
-  const lerp=(u,v)=>{const a=quad[0].map((k,d)=>mix(k,quad[1][d],u)),b=quad[3].map((k,d)=>mix(k,quad[2][d],u));return a.map((k,d)=>mix(k,b[d],v));};
-  const rim=[lerp(.17,.12),lerp(.83,.12),lerp(.80,.62),lerp(.20,.62)],L=Math.hypot(...dir),deep=rim.map(v=>{const w=v.map((k,d)=>k-dir[d]/L*.032);return w.map((k,d)=>mix(k,m[d]-dir[d]/L*.032,.18));});
-  for(let e=0;e<4;e++){const f=(e+1)%4;g.face(mat,[quad[e],quad[f],rim[f],rim[e]],dir);const mm=rim[e].map((k,d)=>(k+rim[f][d])/2),ct=rim.reduce((s,v)=>s.map((k,d)=>k+v[d]/4),[0,0,0]);g.face('soot',[rim[e],rim[f],deep[f],deep[e]],ct.map((k,d)=>k-mm[d]));}
-  g.face('vent',deep,dir);
- }};
- wall(A,M,'castGrey',false);wall(M,N,'castGrey',true);
- g.face('castGrey',N,[-1,0,0]);
- // Body: cheek on the left, box, stepped shoulder and bolt heads.
- g.box('castGrey',X(.185),.828,-.012,.222,.288,.326,.012);
- g.box('castGrey',X(.150),.822,-.188,.118,.190,.034,.008);
- g.box('castGrey',X(.205),.980,-.012,.166,.030,.250,.008);
- g.box('castGrey',X(.215),.672,.000,.150,.034,.272,.008);
- // Round shank with its flange and the draft gear behind.
- g.rod('castGrey',[X(.290),.812,0],[X(.448),.806,0],.084,g.near?26:14);
- g.turn('castGrey',[X(.440),.803,0],[1,0,0],[[0,.084],[0,.099],[.034,.099],[.034,.066],[.33,.066]],g.near?26:14);
- g.box('oiled',X(.95),.800,0,.42,.20,.36,.02);
+ // Upright pawl standing in the socket, its top cut on the slant.
+ if(g.mid)slab(g,'rustGrey',[[.056,.776],[.100,.762],[.100,.896],[.056,.872]],X(.045),X(.190),.004);
+ guide(g);
+ // Body: a casting that keeps its square front, then rounds down into the shank.
+ const n=g.near?36:g.mid?20:12,sec=[[.074,-.012,.828,.1500,.1310,10],[.090,-.012,.828,.1510,.1320,10],[.160,-.012,.829,.1500,.1320,9],[.215,-.011,.829,.1450,.1290,7],[.250,-.009,.828,.1350,.1220,5],[.275,-.006,.826,.1190,.1120,3.6],[.297,-.003,.824,.1040,.1020,2.6],[.318,0,.822,.0950,.0950,2.1],[.345,0,.822,.0900,.0900,2]];
+ const at=([d,z,y,w,h,p])=>Array.from({length:n},(_,i)=>{const [c,s]=squircle((i+.5)/n*2*Math.PI,p);return [X(d),y+h*s,z+w*c];});
+ skin(g,'castGrey',sec.map(at),([,y,z])=>[0,y-.825,z+.006]);
+ g.face('castGrey',at(sec[0]),[-1,0,0]);
+ // Rim where the body is bolted to the face, and the cheek on the left.
+ slab(g,'castGrey',[[-.172,.700],[.150,.700],[.150,.958],[-.172,.958]],X(.070),X(.096),.005);
+ slab(g,'rustGrey',[[-.206,.728],[-.170,.700],[-.170,.918],[-.206,.918]],X(.088),X(.200),.006);
+ // Shank with its winged flange, then the draft gear.
+ g.rod('castGrey',[X(.340),.822,0],[X(.470),.820,0],.0905,g.near?30:16,.081);
+ g.turn('castGrey',[X(.462),.820,0],[1,0,0],[[0,.081],[0,.100],[.004,.104],[.032,.104],[.036,.100],[.036,.074],[.32,.074]],g.near?30:16);
+ for(const s of pm)g.box('castGrey',X(.482),.820,s*.106,.034,.156,.026,.005);
+ g.box('oiled',X(1.00),.800,0,.42,.20,.36,.02);
  if(!g.mid)return;
- // Uncoupling lever and its little crank (left), guard rod (right).
- g.rod('khaki',[X(.120),.872,-.205],[X(.120),.872,-.272],.0095,8);
- g.wire('khaki',[[X(.120),.872,-.268],[X(.116),.905,-.272],[X(.118),.945,-.258],[X(.124),.975,-.240]],.0085,7);
- g.box('khaki',X(.112),.862,-.262,.030,.024,.046,.004);
+ // Uncoupling lever: hooked arm, its roller and the thin hose loop (left); guard rod (right).
+ g.wire('khaki',[[X(.150),.866,-.190],[X(.142),.862,-.236],[X(.140),.872,-.268],[X(.140),.892,-.284]],.0105,8);
+ g.rod('khaki',[X(.140),.838,-.238],[X(.140),.838,-.274],.0125,10);g.rod('castGrey',[X(.142),.842,-.200],[X(.142),.842,-.240],.0065,6);
+ g.wire('hoseBrown',[[X(.170),.856,-.215],[X(.165),.905,-.232],[X(.172),.950,-.218],[X(.190),.985,-.190]],.0080,7);
  g.rod('khaki',[X(.060),.866,.170],[X(.066),.700,.176],.0085,8);
  g.rod('khaki',[X(.060),.872,.150],[X(.060),.872,.182],.0100,8);
- for(const z of [-.13,.11])g.rod('castGrey',[X(.13),1.000,z],[X(.13),.990,z],.013,6);
- if(g.near)for(const y of [.772,.884])for(const x of [.11,.20,.27]){g.pin('khaki',1,X(x),y,.151,.0085,.010);g.pin('khaki',-1,X(x),y,-.205+(x>.12?.030:0),.0085,.008);}
+ if(g.near)for(const [y,z] of [[.930,.137],[.728,.137],[.930,-.160]])g.rod('castGrey',[X(.070),y,z],[X(.063),y,z],.009,6);
 }
 /** Electrical coupler under the head. */
 function electric(g){
@@ -107,7 +146,7 @@ function electric(g){
  }
  // Side plates with rounded tails (A205), and the case between them.
  const tail=[[.016,.632],[.226,.632],[.262,.616],[.278,.580],[.276,.500],[.262,.430],[.232,.382],[.190,.366],[.040,.366],[.016,.392]].map(([d,y])=>[X(d),y]);
- g.plate('castGrey',tail,.226,.016);g.plate('castGrey',tail,-.244,.016);
+ g.plate('caseSide',tail,.226,.016);g.plate('caseSide',tail,-.244,.016);
  g.box('soot',X(.150),.500,-.009,.230,.250,.450);
  g.box('khaki',X(.135),.641,-.009,.240,.014,.470,.003);
  if(!g.mid)return;
@@ -115,7 +154,7 @@ function electric(g){
  for(const [z,d] of [[-.225,.10],[.198,.10]]){
   g.box('khaki',X(d),.655,z,.120,.014,.092,.003);
   for(const e of [-.034,.034]){g.rod('khaki',[X(d+e),.660,z],[X(d+e),.712,z],.0085,8);g.rod('khaki',[X(d+e),.664,z],[X(d+e),.678,z],.0155,6);g.rod('khaki',[X(d+e),.690,z],[X(d+e),.704,z],.0150,6);}
-  g.box('castGrey',X(d+.03),.735,z*.86,.070,.110,.040,.006);
+  g.box('caseSide',X(d+.03),.735,z*.86,.070,.110,.040,.006);
  }
  if(!g.near)return;
  // Latch and pins on the face, screws round its edge.
@@ -140,7 +179,7 @@ function surroundings(g){
  g.face('khaki',[[-10.225,.872,.205],[-10.225,.872,.330],[-10.225,.800,.292],[-10.225,.820,.225]],[-1,0,0]);
  g.box('khaki',-10.170,.780,.505,.070,.190,.092,.006);g.box('soot',-10.212,.785,.462,.020,.150,.022);
  g.box('khaki',-10.200,.905,.545,.040,.060,.050,.004);
- for(const s of pm){g.box('castGrey',-10.08,.985,s*.40,.30,.070,.090,.006);g.rod('khaki',[-10.24,.640,s*.44],[-10.24,.700,s*.44],.014,8);}
+ for(const s of pm){g.box('soot',-10.08,.985,s*.40,.30,.070,.090,.006);g.rod('khaki',[-10.24,.640,s*.44],[-10.24,.700,s*.44],.014,8);}
  g.box('rustbox',-10.180,.410,.446,.200,.218,.176,.008);
  // Two brown hoses hang on the left and turn back beneath the coupler.
  g.cable('hoseBrown',[[-10.12,.66,-.420],[-10.20,.560,-.440],[-10.24,.505,-.430],[-10.27,.390,-.365],[-10.26,.340,-.310],[-10.16,.345,-.250]],.0165,g.near?9:6,g.near?20:10);

@@ -239,21 +239,22 @@ function bulb(ctx,at,r,ry,kind,z,depth,clear=false,plain=false){
  */
 function wiper(ctx,f,s){
  const m=noseFinishes(ctx),{form,detail}=ctx;
- const {pivot,blade,hand=1}=s,[u0,q0]=pivot,[[u1,q1],[u2,q2]]=blade;
+ const {pivot,blade,hand=1,taper=false}=s,[u0,q0]=pivot,[[u1,q1],[u2,q2]]=blade;
  const centre=[(u1+u2)*.5,(q1+q2)*.5],du=centre[0]-u0,dq=centre[1]-q0;
  const len=Math.hypot(du,dq)||1,px=-dq/len,py=du/len;
  const at=f.place?(s,y,d=0)=>f(...f.place(s,y),d):(u,q,d=0)=>f(u,q,d);
  const pivotF=metricFace(f,u0,q0);
  const p0=pivotF(0,0,-.003),p1=pivotF(0,0,.009),p2=pivotF(0,0,.020);
- form.pipe(m.gasket,[p0,p1,p2],[.031,.032,.026],18,true);
+ // Gangway car: both bars run right down to a small clevis; no round boss shows (A7, A101, A205).
+ form.pipe(m.gasket,[p0,p1,p2],taper?[.019,.019,.015]:[.031,.032,.026],18,true);
  form.pipe(m.wiperPaint,[p2,pivotF(0,0,.036)],.018,12,true);
  detail.pipe(m.screw,[pivotF(0,0,.036),pivotF(0,0,.041)],.0075,10,true);
  // Distinct U-channel main arm and narrower link offset transverse to it.
  for(let k=0;k<2;k++){
-  const offset=hand*(k?.034:0),w=k?.012:.024;
-  const a=(t,j,h)=>at(u0+du*t+px*(offset+j*w/2),
-     q0+dq*t+py*(offset+j*w/2),.028+(k?.003:0)+.011*Math.sin(Math.PI*t)+h);
-  const seg=lin(.16,.987,22),A=seg.map(t=>a(t,-1,.006)),B=seg.map(t=>a(t,1,.006)),
+  const offset=hand*(k?.034:0),w0=k?.012:.024,wide=t=>taper&&!k?mix(.040,.022,smooth(0,.55,t)):w0;
+  const a=(t,j,h)=>at(u0+du*t+px*(offset+j*wide(t)/2),
+     q0+dq*t+py*(offset+j*wide(t)/2),.028+(k?.003:0)+.011*Math.sin(Math.PI*t)+h);
+  const seg=lin(taper?(k?.035:.02):.16,.987,taper?26:22),A=seg.map(t=>a(t,-1,.006)),B=seg.map(t=>a(t,1,.006)),
     C=seg.map(t=>a(t,1,-.004)),D=seg.map(t=>a(t,-1,-.004));
   // Indexed strip bodies, including thickness; contour follows small glass curvature.
   form.grid(m.wiperPaint,seg,[-1,1],(t,j)=>a(t,j,.006),1);
@@ -262,7 +263,14 @@ function wiper(ctx,f,s){
   form.grid(m.wiperPaint,seg,[-.004,.006],(t,h)=>a(t,-1,h),-1);
  }
  // Arm head: a chunky cast box round the spindle, from which both bars start (A9 close-up).
- {
+ if(taper){
+  // Folded sheet-metal root over the spindle, with its cap nut.
+  const f2=(t,j,h)=>at(u0+du*t+px*(j*(t<.03?.016:.0215)),q0+dq*t+py*(j*(t<.03?.016:.0215)),h);
+  const ts=[-.035,-.012,.02,.09,.17],hs=[.030,.040,.043,.042,.0395];
+  for(const w of [1,-1]){form.grid(m.wiperPaint,ts,[-1,1],(t,j)=>f2(t,j,hs[ts.indexOf(t)]),w);for(const j of [-1,1])form.grid(m.wiperPaint,ts,[0,1],(t,k)=>f2(t,j,k*hs[ts.indexOf(t)]+(1-k)*.012),w);for(const t of [ts[0],ts.at(-1)])form.grid(m.wiperPaint,[-1,1],[0,1],(j,k)=>f2(t,j,k*hs[ts.indexOf(t)]+(1-k)*.012),w);}
+  detail.pipe(m.screw,[f2(0,0,.040),f2(0,0,.049)],.0085,10,true);
+ }
+ else{
   const h=1e-3,o=pivotF(0,0,0),X=scale(sub(pivotF(h,0),pivotF(-h,0)),500),Y=scale(sub(pivotF(0,h),pivotF(0,-h)),500),aim=sub(at(u0+du*.12,q0+dq*.12),o),ax=dot(aim,X),ay=dot(aim,Y),k=Math.hypot(ax,ay),c=ax/k,e=ay/k;
   const side=(ax*py-ay*px)*hand>0?1:-1,head=(x,y,z)=>pivotF(c*y-e*x*side,e*y+c*x*side,z);
   const body=lin(-.026,.105,8),half=y=>mix(.030,.022,smooth(-.026,.105,y)),mid=y=>.017*smooth(0,.05,y),top=y=>mix(.041,.036,smooth(0,.105,y));
