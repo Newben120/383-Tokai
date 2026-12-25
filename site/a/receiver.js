@@ -83,7 +83,7 @@ export function appliance(kind,no){
    }
   }
   let prev=seat(rings[0],0);
-  for(let i=1;i<rings.length;i++){const a=rings[i],next=seat(a,i);form.link(a[4],prev,next);prev=next}
+  for(let i=1;i<rings.length;i++){const a=rings[i],next=seat(a,i);form.link(a[4],prev,next,1,!!open&&a[4]===m.signReveal);prev=next}
   const xy=ringXY(0,0,w,h,r,5),uv=xy.map(([x,y])=>[clamp(.5+x/w),clamp(.5+y/h)]);
   if(slim)roundSheet(form,mat,f,{w,h,corner:r},-.013,true,24);
   else form.fill(mat,xy.map(([x,y])=>back(x,y,-DEPTH)),1,uv);
@@ -96,7 +96,8 @@ export function appliance(kind,no){
     detail.pipe(m.dark,[f(p,q,.008),f(p,q,.01)],.0026,6);
    }
   }
-  const c=f(0,0,0),normal=unit(sub(f(0,0,.01),c));
+  // Square to the sign; into the Kuro's deep box, along the line from the print through the opening.
+  const c=open?back(0,0,-DEPTH):f(0,0,0),normal=unit(sub(open?plate(0,0,0):f(0,0,.01),c));
   return{anchor:'body',target:c,position:add(c,scale(normal,1.18)),fov:25};
  }
  function update(st){
