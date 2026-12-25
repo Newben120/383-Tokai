@@ -1,51 +1,31 @@
-# 再開手順（2026-12-25 中断時点）
+# 再開手順（2026-12-25 15:23Z 中断時点）
 
-中断理由：利用時間の制限が近いため、依頼者の指示で停止。Phase 2.1 は**未完成**。独立審査は途中で止めたので、点数は付いていない。
+中断理由：利用時間の制限が近いため、依頼者の指示で停止。Phase 2.1 は**未完成**。
 
 ## 状態
-- ブランチ `claude/upbeat-edison-721by5`。`main` へは push しない（公開サイトが更新されるため）。
-- 最後の「作業途中」コミットは**動作未確認**。その1つ前のコミットまでは、下の検査を通っている。
+- ブランチ `claude/upbeat-edison-721by5`。`main` へは push しない（公開サイトが更新されるため）。作業途中で壊れたままの変更はない。
+- 独立審査の1回目（修正前の版）：長野方 82/100、名古屋方 79/100、既存機能 3.5/5。報告は `qa/phase21/R/review1/`。
+- 1回目の指摘は、下の「残している指摘」を除いて制作側で修正した。**2回目の審査は報告が出る前に止めた**ので、修正後の点数はない。
 
-## いま直している所：両先頭車の前後位置
-文献の車体長（長野方 21,915mm、名古屋方 21,000mm、ja.wikipedia「JR東海383系電車」の諸元表）と、側面写真の車輪・客室窓の位置から分かった。
+## 再開したら、この順に進める
+1. 独立審査の2回目を最初から行う（長野方・名古屋方・機能の3担当。説明文は `qa/phase21/R/review1/BRIEF.md`、素材は最新の `site`・固定18視点・`docs/phase21/compare`）。両端90点以上、かつ重要な造形不一致なしになるまで、修正と再審査をくり返す。
+2. 残りの検査：`regression.py`、`prints.mjs`、`hosting.mjs`。`regress.mjs` の inside・rolls・geometry は、尾灯の材質と屋根の継ぎ目を変えた後にはまだかけていない（controls は合格）。
+3. GLB → Web用GLB → Blenderマスターを書き出し、`exports/phase21/` へ置く。手順は試して動いた（Web用は約8.5MBと8.9MB、マスターは約22MBずつ）。試した出力は作業フォルダーにあり、リポジトリには入れていない。
+4. Cyclesの本番レンダ（1600×1000、96サンプル）。試し描きが暗かったので、露出を +0.45 にした（変更後は未確認）。
+5. `gallery.mjs` と `tools/gallery_pages.py` で、アルバム・比較ページ・方向幕記録の「しなの」画像・スプラッシュを撮り直す（今は旧モデルのまま）。
+6. `QA_REPORT.md` を作り、PROGRESS・KNOWN_ISSUES・STATUS.json を更新して完了報告。PROGRESS.md と STATUS.json は引き継ぎ時の古い内容のまま。
 
-| 車両 | 補正 | 根拠 |
-|---|---|---|
-| 1号車（長野方） | 乗務員扉から前を +0.1145m（前へ） | A2真横の車輪 約0.115m、A7側面の車輪 約0.115m・窓 約0.11m、車体長 0.1145m |
-| 6号車（名古屋方） | 前頭を −0.044m（後ろへ） | クモハ383-5側面で約0.03m、車体長 0.044m |
-
-`site/a/stations.js` を新設し、`Form.flush`（外装）と `Batch.geometries`（内装）で車体座標を一括補正するようにした。視点、アンテナ、乗務員ステップ、速度計の針、音源位置も書き換えたが、**まだ一度も起動していない**。
-
-### 再開したら最初にすること
-1. 起動確認。`site/c/cab.js` の速度計の針は、使っている `no` と `station` が未定義の可能性が高い（import も未追加）。
-2. `site/b/gangway.js` の名古屋方連結器を約 +0.04m 動かす（連結面は x=−10.725 が公称）。乗務員ステップも二重に補正していないか確認。
-3. 名古屋方の側窓そばの通風口は写真で x=−8.283〜−7.971。補正区間 −8.29〜−8.41 と重ならないか確認。
-4. 長野方スカート（`site/a/apron.js`）：裾の先端は今の絶対位置が正しいので、補正で前へ出る約0.115mを戻す。後端の上側は扉と一緒に動かしてよい。
-5. 写真との重ね合わせ、2〜5号車の回帰、突き抜け検査をやり直す。
-
-## その次：側板（写真 33番・47番・74番で確認）
-- 客室窓の帯は、上の白線から橙帯の上の白線まで一続きの黒。今のモデルは窓ごとに茶色の塗装が見えている。
-- 凸条の高さ：窓の高さの範囲は 1.884／2.053／2.224／2.394／2.566m の5本で、明るい銀色、見た目の太さ約15mm。下側は約 1.29／1.11／0.91m。今の `SEAMS` は半段ずれている。
-- ステンレス地は今より暗い灰褐色。中間車とも共通の材質なので、編成全体で変える。
-
-## 残り
-1. 独立審査を最初から実施（説明文は `qa/phase21/R/work/BRIEF.md`）。長野方・名古屋方・機能の3担当。
-2. 指摘の修正と再審査。目標は両端とも90点以上、かつ重要な造形不一致なし。
-3. GLB・Web用GLB・Blenderマスターを書き出し直し、`exports/phase21/` へ置く。Web用GLBの読込と見た目は未確認。
-4. Cyclesの高品質レンダ、必須比較画像、`site/album`・`site/compare`・スプラッシュの更新。
-5. REFERENCES／CHANGELOG／QA_REPORT／KNOWN_ISSUES／STATUS.json の作成・更新（PROGRESS.md は引き継ぎ時の古い内容のまま）。参考動画（x.com）は確認できていない。
-
-## 中断前に通っていた検査（位置補正の前）
-- 2〜5号車の形状は引き継ぎ時と完全一致。
-- 方向幕：正面19・側面30コマの停止、途中停止、再開、号車別、巻き戻し。
-- 扉・灯具・客室灯・パンタグラフ・振子・昼夕夜の描画。CPU描画でも同じ結果。
-- サブパス配置、スマホ相当画面、`?render=cpu` での起動。実機と実GPUは未確認。
+## 残している指摘
+- 名古屋方スカート側面の後方にある四角いふた：A4にあるか確認できず、作っていない。
+- 別ページの模型画像が旧モデルのまま（上の5で対応）。
+- そのほかの未確認事項は `KNOWN_ISSUES.md`。
 
 ## 道具
-- 検査：`PART=geometry|rolls|controls OUT=x.json node qa/phase21/F/shoot.mjs --js qa/phase21/F/regress.mjs --out DIR [--cpu]`
+- 撮影：`node qa/phase21/F/shoot.mjs --only 1-front,6-front --out DIR --size 1280x900`（18視点は `qa/phase21/E/cameras.json`、CPU描画は `--cpu`）
+- 検査：`PART=inside|rolls|controls|geometry OUT=x.json node qa/phase21/F/shoot.mjs --js qa/phase21/F/regress.mjs --out DIR [--cpu]`
 - 起動：`node qa/phase21/F/hosting.mjs DIR`
-- 書き出し：`NO=1 node qa/phase21/F/shoot.mjs --js qa/phase21/F/export.mjs --out DIR`（6号車は `NO=6`）→ `tools/web_glb.mjs` → `tools/blender_master.py`
-- 重ね合わせ：`qa/phase21/R/overlay.mjs` と `qa/phase21/R/photogrammetry/cams1f.json`・`cams6.json`
+- 書き出し：`NO=1 node qa/phase21/F/shoot.mjs --js qa/phase21/F/export.mjs --out DIR`（6号車は `NO=6`）→ `tools/web_glb.mjs` → `tools/blender_master.py`。GLBの見た目は `qa/phase21/F/glbview.mjs`
+- 重ね合わせ：`qa/phase21/R/overlay.mjs` と `qa/phase21/R/photogrammetry/cams1f.json`・`cams6.json`。灯具は `LIT='a5:tail,a9:tail,h9:head,s2:off,s7:off,a6:head,a101:head,a205:tail,a7:head'`
 - 三者比較：`tools/three_way.py`（結果は `docs/phase21/compare/`）
 - `qa/phase21/R/work/`：写真の一覧（`catalog.json`、番号は並び順）と計算の途中ファイル。中のスクリプトは作業フォルダーの絶対パスを含むので、使う前に書き換える。
 - 実車写真77枚は容量と利用条件のため同梱していない。作業環境が消えていたら `catalog.json` のURLから取り直す（Commonsの待ち時間指定を守る）。
