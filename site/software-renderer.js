@@ -157,7 +157,7 @@ export class SoftwareRenderer{
     const d0=A[ak+2]+A[ak+3],d1=A[bk+2]+A[bk+3],d2=A[ck+2]+A[ck+3];if(d0<0&&d1<0&&d2<0)continue;
     if(this.earlyFace&&d0>=0&&d1>=0&&d2>=0){
      const area=(A[bk+4]-A[ak+4])*(A[ck+5]-A[ak+5])-(A[bk+5]-A[ak+5])*(A[ck+4]-A[ak+4]);
-     if(!Number.isFinite(area)||Math.abs(area)<.14||(cfg.side!==DoubleSide&&((area<0)===(cfg.side===BackSide))))continue;
+     if(!Number.isFinite(area)||Math.abs(area)<1e-7||(cfg.side!==DoubleSide&&((area<0)===(cfg.side===BackSide))))continue;
     }
     const R=this.light,shade=cfg.basic?1:R[0]+R[1]*(L[a]+L[b]+L[c])/3,vc=cfg.vert?g.ca:null;
     const f=cfg.factor,f0=cfg.mcolor,em=cfg.em,ev=cfg.ev,metal=cfg.metal;
@@ -194,8 +194,10 @@ export class SoftwareRenderer{
  }
  tri(A,a,b,c,m){
   const ax=A[a+4],ay=A[a+5],bx=A[b+4],by=A[b+5],cx=A[c+4],cy=A[c+5],abx=bx-ax,aby=by-ay,acx=cx-ax,acy=cy-ay,area=abx*acy-aby*acx;
-  if(!Number.isFinite(area)||Math.abs(area)<.14||(m.side!==DoubleSide&&((area<0)===(m.side===BackSide))))return;
-  const x0=Math.max(0,Math.floor(Math.min(ax,bx,cx))),x1=Math.min(this.w-1,Math.ceil(Math.max(ax,bx,cx))),y0=Math.max(0,Math.floor(Math.min(ay,by,cy))),y1=Math.min(this.h-1,Math.ceil(Math.max(ay,by,cy)));if(x0>x1||y0>y1)return;
+  if(!Number.isFinite(area)||Math.abs(area)<1e-7||(m.side!==DoubleSide&&((area<0)===(m.side===BackSide))))return;
+  // Reject by pixel centres, never by area: a sliver of a finely divided skin can
+  // still own a centre, and dropping it left dark pinholes in the white cab.
+  const x0=Math.max(0,Math.ceil(Math.min(ax,bx,cx)-.501)),x1=Math.min(this.w-1,Math.floor(Math.max(ax,bx,cx)-.499)),y0=Math.max(0,Math.ceil(Math.min(ay,by,cy)-.501)),y1=Math.min(this.h-1,Math.floor(Math.max(ay,by,cy)-.499));if(x0>x1||y0>y1)return;
   const xB=acy/area,xC=-aby/area,yB=-acx/area,yC=abx/area,zz=A[a+6]+m.poly,zb=A[b+6]-A[a+6],zc=A[c+6]-A[a+6],iw=A[a+7],ib=A[b+7]-iw,ic=A[c+7]-iw,
    uu=A[a+8],ub=A[b+8]-uu,uc=A[c+8]-uu,vv=A[a+9],vb=A[b+9]-vv,vc=A[c+9]-vv;
   const {out,depth,w}=this,tm=m.tm;let im=m.img;
