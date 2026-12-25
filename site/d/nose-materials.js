@@ -44,6 +44,22 @@ function repaint(base,name,color,env){
   const t=base.clone();t.name='P21/D/'+name;t.color.setHex(color);t.envMapIntensity=env;
   t.onBeforeCompile=base.onBeforeCompile;t.customProgramCacheKey=base.customProgramCacheKey;t.userData={...base.userData};return t;
 }
+/** Front apron paint: bright lip, the leaning upper part greyed by brake dust and
+ * browned toward the leading bogie (A5, A7, A9, A2). Extent varies by washing. */
+export function apronFinish(base,name,color,upper){
+  const t=repaint(base,name,color,.8),prev=t.onBeforeCompile,key=t.customProgramCacheKey.bind(t);
+  t.roughness=.58;t.metalness=.04;
+  t.onBeforeCompile=function(sh,r){prev.call(this,sh,r);
+    sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_maps>',[
+      'float dRun=vDLocal.z-sign(vDLocal.z)*abs(vDLocal.x);',
+      'float dPatch=texture2D(dGrain,vec2(dRun*.11,vDLocal.y*.23)+.31).b-.5+.5*(texture2D(dGrain,vec2(dRun*.41,vDLocal.y*.55)).b-.5);',
+      'float dSoil=clamp('+(upper?'.52':'.12')+'+1.5*dPatch,0.,1.);',
+      'float dRear=1.-smoothstep(8.9,9.9,abs(vDLocal.x));',
+      'diffuseColor.rgb*=1.-.42*dSoil;',
+      'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.190,.128,.082),clamp((dSoil+.25)*dRear*.8,0.,.62));',
+      '#include <normal_fragment_maps>'].join('\n'));};
+  t.customProgramCacheKey=()=>key()+'|apronB'+(upper?1:0);return t;
+}
 function fieldMap(kind) {
  const upper=kind==='upper',tail=kind==='tail',size=256,data=new Uint8Array(size*size*4);
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
@@ -84,8 +100,8 @@ export function noseFinishes(ctx){
   // lamp and roll apertures receive separate optically transparent faces.
   windshield:twoPass(laminated(b.windshield,'windscreen-panorama',.405,.045,.008,.62)),
   doorWindshield:twoPass(laminated(b.windshield,'windscreen-gangway',.300,.050,.011,.70)),
-  // Glazed black surround: the sky used to turn it navy.
-  fascia:repaint(b.black,'fascia-black',0x232120,.42),
+  // One large glazed cover over a black backing: it mirrors sky and wires sharply (A9, A5).
+  fascia:Object.assign(repaint(b.black,'fascia-black',0x1b1a19,.86),{roughness:.075,metalness:.02}),
   // Tint is neutral for covers, not nearly-black windshield opacity.
   lampGlass:laminated(b.lens,'clear-lamp-cover',.943,.031,.002,.12),
   rollGlass:laminated(b.rollGlass,'print-protective-glass',.972,.026,.0015,.08),
@@ -101,7 +117,9 @@ export function noseFinishes(ctx){
   filament:S('lamp-filament',0x7f6650,.44,.56,{emissive:0xffce82,emissiveIntensity:0}),
   upperFilament:S('upper-filament',0xa29c85,.35,.5,{emissive:0xffdfaa,emissiveIntensity:0}),
   redMirror:S('tail-lamp-backing',0x421821,.32,.65,{emissive:0xff102d,emissiveIntensity:0}),
-  clearTail:S('tail-lamp-clear-reflector',0x8d8f8d,.33,.62,{emissive:0xff0a18,emissiveIntensity:0}),
+  clearTail:S('tail-lamp-clear-reflector',0x8d8f8d,.33,.62,{emissive:0xff2406,emissiveIntensity:0}),
+  redCup:P('tail-recessed-red-lens',0x780b0c,.24,.04,{clearcoat:.5,clearcoatRoughness:.10,envMapIntensity:.6,emissive:0xff6414,emissiveIntensity:0}),
+  drumLens:P('head-recessed-drum-lens',0xc9ccc8,.16,.55,{clearcoat:.9,clearcoatRoughness:.05,envMapIntensity:1.1,emissive:0xffe0ac,emissiveIntensity:0}),
   carrier:S('lamp-housing-carrier',0x3a3b3a,.52,.16),
   redLens:P('tail-moulded-dark-red-lens',0x580d19,.125,.045,{clearcoat:.9,clearcoatRoughness:.06,envMapIntensity:1.05,transparent:true,depthWrite:false,opacity:.46,emissive:0xe70812,emissiveIntensity:0}),
   blade:S('wiper-rubber',0x202222,.88,.02),
@@ -126,8 +144,8 @@ export function updateNoseLights(ctx,s){
  const h=lead?(motion.head??Number(!!s.head)):0,t=!lead?(motion.tail??Number(!!s.tail)):0;
  m.mirror.emissiveIntensity=3.25*h;m.upperMirror.emissiveIntensity=2.35*h;
  m.filament.emissiveIntensity=7.3*h;m.upperFilament.emissiveIntensity=6.7*h;
- m.redMirror.emissiveIntensity=4.2*t;m.clearTail.emissiveIntensity=1.9*t;m.redLens.emissiveIntensity=1.3*t;
+ m.redMirror.emissiveIntensity=4.2*t;m.clearTail.emissiveIntensity=1.25*t;m.redCup.emissiveIntensity=9*t;m.drumLens.emissiveIntensity=8*h;m.redLens.emissiveIntensity=1.3*t;
  for(const [k,v] of [['headExit',h],['upperExit',h],['tailExit',t]]){
-  m[k].opacity=(k==='tailExit'?.86:.98)*v;m[k].visible=v>.001;
+  m[k].opacity=(k==='tailExit'?(ctx.car.no===1?.22:.86):k==='headExit'&&ctx.car.no===1?.80:.98)*v;m[k].visible=v>.001;
  }
 }

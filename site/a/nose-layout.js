@@ -8,7 +8,7 @@ export function fittings(no){
  if(no===1)return {
   // metres: camera-right, height above rail. Each corner was lifted off five registered
   // photographs onto the skin and the sides averaged (spread 1-2 cm).
-  lowers:both([{u:.607,q:1.481,r:.104,ry:.121,kind:'head'},{u:.860,q:1.488,r:.085,ry:.099,kind:'tail',clear:true}]),
+  lowers:both([{u:.607,q:1.481,r:.104,ry:.121,kind:'head',clear:true},{u:.860,q:1.488,r:.085,ry:.099,kind:'tail',clear:true}]),
   uppers:both([{u:.815,q:3.024,w:.227,h:.258,corner:.026,upright:'level'}]),
   wipers:[1,-1].map(s=>({pivot:[s*.575,1.807],blade:s>0?[[.958,1.972],[.938,2.425]]:[[-.880,1.990],[-.862,2.435]],hand:s}))
  };

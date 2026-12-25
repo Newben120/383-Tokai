@@ -166,8 +166,18 @@ function bulb(ctx,at,r,ry,kind,z,depth,clear=false,plain=false){
    form.link(g,prev,p,1,true);prev=p;
  }
  form.fill(g,prev);
+ if(clear){
+  // Panoramic nose: a small drum lens stands deep inside each clear reflector. Seen
+  // obliquely it drifts to the near upper side of the lamp (A5 by night, A9).
+  const cup=tail?m.redCup:m.drumLens,R=r*.47,Y=ry*.47,z0=z-depth*.92,z1=z-depth*.70;
+  let ring=ellipseAt(at,R,Y,1,z0);
+  for(const [k,d,mt] of [[1,z1,tail?cup:m.graphite],[.955,z1+.0022,m.graphite],[.90,z1+.0030,cup],[.7,z1+.0056,cup],[.4,z1+.0074,cup]]){const next=ellipseAt(at,R,Y,k,d);form.link(mt,ring,next,1,true);ring=next;}
+  form.fill(cup,ring);
+  if(tail)for(let i=-5;i<=5;i++){const y=i*Y*.165,w=R*Math.sqrt(Math.max(0,.80-(i*.165)**2)),lift=x=>z1+.0084*(1-.6*((x/R)**2+(y/Y)**2));
+   detail.pipe(cup,lin(-1,1,8).map(t=>at(t*w,y,lift(t*w))),.0011,4,false);}
+ }
  const pin=tail?g:upper?m.upperFilament:m.filament;
- if(!tail){
+ if(!tail&&!clear){
   // Short centred bulb neck. Disc diameter is much smaller than the lamp.
   let c=at(0,0,z-depth*.81),end=at(0,0,z-depth*.52);
   detail.pipe(m.screw,[c,end],r*.077,12);
@@ -263,8 +273,11 @@ export function noseOptics(ctx,f,opts={}){
    if(p.cover!==false)roundSheet(form,m.lampGlass,at,plate,.0012,true,24);
  }
  for(const p of opts.lowers||[]){
-    const at=p.x?frame([f.dir*p.x,p.q,p.u],[0,0,-f.dir],[0,1,0],[f.dir,0,0]):metricFace(f,p.u,p.q);
-    bulb(ctx,at,p.r,p.ry??p.r,p.kind,p.base??(p.x?.003:pan?0:-.006),p.depth??(p.x?.055:.042),p.clear,!!p.x);
+    let at=p.x?frame([f.dir*p.x,p.q,p.u],[0,0,-f.dir],[0,1,0],[f.dir,0,0]):metricFace(f,p.u,p.q);
+    // Behind the raked cover the reflectors look straight down the track, so their
+    // depth runs back level instead of along the surface normal (A5, A9).
+    if(pan&&!p.x){const face=at;at=(x,y,z=0)=>z<0?add(face(x,y,0),[f.dir*z,0,0]):face(x,y,z);}
+    bulb(ctx,at,p.r,p.ry??p.r,p.kind,p.base??(p.x?.003:pan?0:-.006),p.depth??(p.x?.055:pan?.092:.042),p.clear,!!p.x);
  }
  for(const p of opts.uppers||[]){
     const at=metricFace(f,p.u,p.q,p.upright);
