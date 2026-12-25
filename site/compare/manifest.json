@@ -20,8 +20,8 @@
     },
     "model": {
       "author": "Phase 2.1",
-      "captured": "2026-12-26T05:27:37.137+09:00",
-      "saved": "2026-12-26T05:27:38.937+09:00",
+      "captured": "2026-12-26T05:57:54.322+09:00",
+      "saved": "2026-12-26T05:57:56.097+09:00",
       "original": "gallery.mjs/compare-end.png",
       "environment": "Three.js r183 / Chromium WebGL2 / SwiftShader",
       "camera": {
@@ -61,8 +61,8 @@
     },
     "model": {
       "author": "Phase 2.1",
-      "captured": "2026-12-26T05:27:38.937+09:00",
-      "saved": "2026-12-26T05:27:41.685+09:00",
+      "captured": "2026-12-26T05:57:56.098+09:00",
+      "saved": "2026-12-26T05:57:58.825+09:00",
       "original": "gallery.mjs/compare-tail.png",
       "environment": "Three.js r183 / Chromium WebGL2 / SwiftShader",
       "camera": {
@@ -102,8 +102,8 @@
     },
     "model": {
       "author": "Phase 2.1",
-      "captured": "2026-12-26T05:27:41.686+09:00",
-      "saved": "2026-12-26T05:27:42.808+09:00",
+      "captured": "2026-12-26T05:57:58.825+09:00",
+      "saved": "2026-12-26T05:57:59.955+09:00",
       "original": "gallery.mjs/compare-nose.png",
       "environment": "Three.js r183 / Chromium WebGL2 / SwiftShader",
       "camera": {
@@ -143,8 +143,8 @@
     },
     "model": {
       "author": "Phase 2.1",
-      "captured": "2026-12-26T05:27:42.808+09:00",
-      "saved": "2026-12-26T05:27:44.581+09:00",
+      "captured": "2026-12-26T05:57:59.955+09:00",
+      "saved": "2026-12-26T05:58:01.483+09:00",
       "original": "gallery.mjs/compare-green.png",
       "environment": "Three.js r183 / Chromium WebGL2 / SwiftShader",
       "camera": {
@@ -184,8 +184,8 @@
     },
     "model": {
       "author": "Phase 2.1",
-      "captured": "2026-12-26T05:27:44.581+09:00",
-      "saved": "2026-12-26T05:27:46.424+09:00",
+      "captured": "2026-12-26T05:58:01.483+09:00",
+      "saved": "2026-12-26T05:58:02.781+09:00",
       "original": "gallery.mjs/compare-regular.png",
       "environment": "Three.js r183 / Chromium WebGL2 / SwiftShader",
       "camera": {
@@ -266,8 +266,8 @@
     },
     "model": {
       "author": "Phase 2.1",
-      "captured": "2026-12-26T05:27:46.424+09:00",
-      "saved": "2026-12-26T05:27:47.595+09:00",
+      "captured": "2026-12-26T05:58:02.782+09:00",
+      "saved": "2026-12-26T05:58:04.057+09:00",
       "original": "gallery.mjs/compare-cab.png",
       "environment": "Three.js r183 / Chromium WebGL2 / SwiftShader",
       "camera": {

@@ -3,128 +3,128 @@
     "file": "1-hero.webp",
     "title": "長野方｜クロ383-4",
     "original": "gallery.mjs/album-1-hero.png",
-    "captured_at": "2026-12-26T05:26:58.648+09:00",
-    "saved_at": "2026-12-26T05:27:00.045+09:00",
+    "captured_at": "2026-12-26T05:57:17.453+09:00",
+    "saved_at": "2026-12-26T05:57:18.588+09:00",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
   {
     "file": "6-rear.webp",
     "title": "名古屋方｜クモハ383-4",
     "original": "gallery.mjs/album-6-rear.png",
-    "captured_at": "2026-12-26T05:27:00.045+09:00",
-    "saved_at": "2026-12-26T05:27:03.505+09:00",
+    "captured_at": "2026-12-26T05:57:18.588+09:00",
+    "saved_at": "2026-12-26T05:57:20.917+09:00",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
   {
     "file": "1-all.webp",
     "title": "編成全景",
     "original": "gallery.mjs/album-1-all.png",
-    "captured_at": "2026-12-26T05:27:03.505+09:00",
-    "saved_at": "2026-12-26T05:27:04.102+09:00",
+    "captured_at": "2026-12-26T05:57:20.917+09:00",
+    "saved_at": "2026-12-26T05:57:21.629+09:00",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
   {
     "file": "2-side.webp",
     "title": "側面",
     "original": "gallery.mjs/album-2-side.png",
-    "captured_at": "2026-12-26T05:27:04.102+09:00",
-    "saved_at": "2026-12-26T05:27:04.591+09:00",
+    "captured_at": "2026-12-26T05:57:21.629+09:00",
+    "saved_at": "2026-12-26T05:57:22.245+09:00",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
   {
     "file": "2-roof.webp",
     "title": "屋根上",
     "original": "gallery.mjs/album-2-roof.png",
-    "captured_at": "2026-12-26T05:27:04.592+09:00",
-    "saved_at": "2026-12-26T05:27:05.253+09:00",
+    "captured_at": "2026-12-26T05:57:22.245+09:00",
+    "saved_at": "2026-12-26T05:57:23.101+09:00",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
   {
     "file": "4-under.webp",
     "title": "床下機器",
     "original": "gallery.mjs/album-4-under.png",
-    "captured_at": "2026-12-26T05:27:05.254+09:00",
-    "saved_at": "2026-12-26T05:27:05.916+09:00",
+    "captured_at": "2026-12-26T05:57:23.101+09:00",
+    "saved_at": "2026-12-26T05:57:24.078+09:00",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
   {
     "file": "2-bogie.webp",
     "title": "台車",
     "original": "gallery.mjs/album-2-bogie.png",
-    "captured_at": "2026-12-26T05:27:05.916+09:00",
-    "saved_at": "2026-12-26T05:27:06.446+09:00",
+    "captured_at": "2026-12-26T05:57:24.078+09:00",
+    "saved_at": "2026-12-26T05:57:24.689+09:00",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
   {
     "file": "2-panto.webp",
     "title": "パンタグラフ",
     "original": "gallery.mjs/album-2-panto.png",
-    "captured_at": "2026-12-26T05:27:06.446+09:00",
-    "saved_at": "2026-12-26T05:27:06.934+09:00",
+    "captured_at": "2026-12-26T05:57:24.689+09:00",
+    "saved_at": "2026-12-26T05:57:25.225+09:00",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
   {
     "file": "1-salon.webp",
     "title": "グリーン車",
     "original": "gallery.mjs/album-1-salon.png",
-    "captured_at": "2026-12-26T05:27:06.934+09:00",
-    "saved_at": "2026-12-26T05:27:07.890+09:00",
+    "captured_at": "2026-12-26T05:57:25.225+09:00",
+    "saved_at": "2026-12-26T05:57:26.126+09:00",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
   {
     "file": "2-salon.webp",
     "title": "普通車",
     "original": "gallery.mjs/album-2-salon.png",
-    "captured_at": "2026-12-26T05:27:07.890+09:00",
-    "saved_at": "2026-12-26T05:27:08.846+09:00",
+    "captured_at": "2026-12-26T05:57:26.126+09:00",
+    "saved_at": "2026-12-26T05:57:27.005+09:00",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
   {
     "file": "2-seat.webp",
     "title": "座席とモケット",
     "original": "gallery.mjs/album-2-seat.png",
-    "captured_at": "2026-12-26T05:27:08.847+09:00",
-    "saved_at": "2026-12-26T05:27:09.582+09:00",
+    "captured_at": "2026-12-26T05:57:27.005+09:00",
+    "saved_at": "2026-12-26T05:57:27.745+09:00",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
   {
     "file": "3-deck.webp",
     "title": "デッキ",
     "original": "gallery.mjs/album-3-deck.png",
-    "captured_at": "2026-12-26T05:27:09.582+09:00",
-    "saved_at": "2026-12-26T05:27:10.125+09:00",
+    "captured_at": "2026-12-26T05:57:27.745+09:00",
+    "saved_at": "2026-12-26T05:57:28.436+09:00",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
   {
     "file": "6-cab.webp",
     "title": "運転室",
     "original": "gallery.mjs/album-6-cab.png",
-    "captured_at": "2026-12-26T05:27:10.125+09:00",
-    "saved_at": "2026-12-26T05:27:10.717+09:00",
+    "captured_at": "2026-12-26T05:57:28.436+09:00",
+    "saved_at": "2026-12-26T05:57:29.095+09:00",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
   {
     "file": "1-toilet.webp",
     "title": "トイレ",
     "original": "gallery.mjs/album-1-toilet.png",
-    "captured_at": "2026-12-26T05:27:10.717+09:00",
-    "saved_at": "2026-12-26T05:27:11.411+09:00",
+    "captured_at": "2026-12-26T05:57:29.095+09:00",
+    "saved_at": "2026-12-26T05:57:29.805+09:00",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
   {
     "file": "2-sideRoll.webp",
     "title": "側面行先幕",
     "original": "gallery.mjs/album-2-sideRoll.png",
-    "captured_at": "2026-12-26T05:27:11.411+09:00",
-    "saved_at": "2026-12-26T05:27:11.871+09:00",
+    "captured_at": "2026-12-26T05:57:29.806+09:00",
+    "saved_at": "2026-12-26T05:57:30.485+09:00",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
   {
     "file": "1-frontRoll.webp",
     "title": "正面種別幕",
     "original": "gallery.mjs/album-1-frontRoll.png",
-    "captured_at": "2026-12-26T05:27:11.871+09:00",
-    "saved_at": "2026-12-26T05:27:12.555+09:00",
+    "captured_at": "2026-12-26T05:57:30.485+09:00",
+    "saved_at": "2026-12-26T05:57:31.313+09:00",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   }
 ]

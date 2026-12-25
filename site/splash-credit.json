@@ -1,8 +1,8 @@
 {
   "source": "actual display capture",
   "phase": "383/A4 Phase 2.1",
-  "jst": "2026-12-26T05:26:58.648+09:00",
-  "saved_jst": "2026-12-26T05:27:00.045+09:00",
+  "jst": "2026-12-26T05:57:17.453+09:00",
+  "saved_jst": "2026-12-26T05:57:18.588+09:00",
   "capture_environment": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "original": "gallery.mjs/album-1-hero.png"
 }
