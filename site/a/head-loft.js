@@ -1,6 +1,7 @@
 // Separate measured silhouette controls for the panoramic and gangway ends.
 // u is the camera-right face coordinate; q is a station on the side profile,
 // i.e. *not* the height of a point after sweeping the brow and livery.
+import {noseFinishes} from '../d/nose-materials.js';
 import {mix,clamp,lin,add,scale,spline,smooth,surfNormal,ringXY,unit,sub,cross} from './form.js';
 import {cutFront} from './register.js';
 import {apertures} from './nose-layout.js';
@@ -110,7 +111,8 @@ function surround(ctx,f,mat,inner,outer){
  }
 }
 export function frontLoft(ctx){
- const {car,m,form}=ctx,no=car.no,dir=no===1?1:-1;
+ const {car,form}=ctx,no=car.no,dir=no===1?1:-1,glazing=noseFinishes(ctx);
+ const m=Object.assign(Object.create(ctx.m),{windshield:no===1?glazing.windshield:glazing.doorWindshield,...(no===1?{black:glazing.fascia}:{})}),nose={...ctx,m};
  const f=chart(no),curtain=paneSelect(no);
  const hole=cutFront(f,no);
  const uCuts=curtain.flatMap(([a,b,c,d,r])=>[a-r*1.36,a,b,b+r*1.36]);
@@ -168,7 +170,7 @@ export function frontLoft(ctx){
  const cap=(u,v)=>{const end=f(u,3.444),x=mix(end[0],dir*seam,v),z=no===1?end[2]*capEdge(x)/capEdge(end[0]):end[2];return[x,crown(x,z,no),z]};
  form.grid(m.white,ts,[0,.12,.5,1],cap);
  form.grid(m.gasket,ts,[0,1],(t,v)=>add(cap(t,v),[0,-.026,0]),-1);
- if(no===1)curtain.forEach((pane,i)=>paneFrame(ctx,f,pane,i?.022:.030,i>0));
+ if(no===1)curtain.forEach((pane,i)=>paneFrame(nose,f,pane,i?.022:.030,i>0));
  else for(const pane of curtain)paneRim(ctx,f,pane);
  if(no===1){
    // Lap behind the eaves joint, where long side sheets meet the finer roof mesh.

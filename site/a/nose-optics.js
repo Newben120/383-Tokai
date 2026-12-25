@@ -185,6 +185,12 @@ function wiper(ctx,f,s){
   detail.pipe(m.wiperPaint,[q(t-.105,.013),q(t,.023),q(t+.105,.013)],.0043,7,true);
  }
  form.pipe(m.rim,[q(.5,.015),q(.5,.037),at(centre[0]+hand*.018*px,centre[1]+hand*.018*py,.036)],.011,9);
+ // Head bracket: the two arms end on pins in one carrier, so the blade stays upright.
+ {
+  const o=k=>at(centre[0]-du/len*.013+hand*k*px,centre[1]-dq/len*.013+hand*k*py,.031);
+  form.pipe(m.wiperPaint,[o(-.010),o(.017),o(.044)],.0078,9,true);
+  for(const k of [0,.034]){const c=[centre[0]-du/len*.013+hand*k*px,centre[1]-dq/len*.013+hand*k*py];detail.pipe(m.screw,[at(...c,.030),at(...c,.0435)],.0062,9,true);}
+ }
  detail.pipe(m.screw,[q(.5,.033),q(.5,.041)],.0038,10);
 }
 export function noseOptics(ctx,f,opts={}){

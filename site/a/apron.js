@@ -93,7 +93,7 @@ function kuro(ctx){
   const ru=r*(b-a)/Math.sqrt(ku),rv=r*(d-c)/kv,edge=[];
   for(const [U,V,su,sv,q] of [[b,d,-1,-1,0],[a,d,1,-1,1],[a,c,1,1,2],[b,c,-1,1,3]]){
    const arc=lin(0,1,6).map(t=>{const w=(q+t)*Math.PI/2;return [U+su*ru+ru*Math.cos(w),V+sv*rv+rv*Math.sin(w)]});
-   const fan=[[U,V],...arc];form.fill(m.apron,fan.map(p=>at(...p)),-1);
+   for(const w of [1,-1])form.grid(m.apron,[0,1],arc.map((_,i)=>i),(k,i)=>at(mix(U,arc[i][0],k),mix(V,arc[i][1],k)),w,null,()=>scale(normal((U+arc[3][0])/2,(V+arc[3][1])/2),w));
    edge.push(...arc);
   }
   form.link(m.apron,edge.map(p=>at(...p)),edge.map(p=>liner(...p)),1);

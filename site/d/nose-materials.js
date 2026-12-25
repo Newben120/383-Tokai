@@ -36,6 +36,14 @@ function laminated(base,name,tau,f0,veil,opacity){
   }
   return t;
 }
+// The wrap-round panes are seen one through another. Far (back) faces first, near
+// faces second; a single pass blended them in index order, as a row of saw teeth.
+// Seen from ahead the real tint is a neutral grey-brown, not blue (A2, 2024).
+function twoPass(t){t.forceSinglePass=false;t.color.setHex(0x4b5152);return t;}
+function repaint(base,name,color,env){
+  const t=base.clone();t.name='P21/D/'+name;t.color.setHex(color);t.envMapIntensity=env;
+  t.onBeforeCompile=base.onBeforeCompile;t.customProgramCacheKey=base.customProgramCacheKey;t.userData={...base.userData};return t;
+}
 function fieldMap(kind) {
  const upper=kind==='upper',tail=kind==='tail',size=256,data=new Uint8Array(size*size*4);
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
@@ -75,8 +83,10 @@ export function noseFinishes(ctx){
   // B/C own the aperture outlines and matching surface normals. The dark
   // protective fascia is an opaque black backing with a smooth clear cover;
   // lamp and roll apertures receive separate optically transparent faces.
-  windshield:laminated(b.windshield,'windscreen-panorama',.405,.045,.008,.62),
-  doorWindshield:laminated(b.windshield,'windscreen-gangway',.463,.047,.009,.57),
+  windshield:twoPass(laminated(b.windshield,'windscreen-panorama',.405,.045,.008,.62)),
+  doorWindshield:twoPass(laminated(b.windshield,'windscreen-gangway',.463,.047,.009,.57)),
+  // Glazed black surround: the sky used to turn it navy.
+  fascia:repaint(b.black,'fascia-black',0x1b1a19,.62),
   // Tint is neutral for covers, not nearly-black windshield opacity.
   lampGlass:laminated(b.lens,'clear-lamp-cover',.943,.031,.002,.12),
   rollGlass:laminated(b.rollGlass,'print-protective-glass',.972,.026,.0015,.08),
