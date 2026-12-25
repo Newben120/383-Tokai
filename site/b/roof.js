@@ -3,7 +3,9 @@
  * service lids and corner inlets follow the A4 overhead view 2023-07-22;
  * fasteners, recess depths and the inner coil are illustrative, not measured. */
 import {pm,stock,put,label} from './shop.js';
-import {crown} from '../a/profile.js';
+import {crown as shape} from '../a/profile.js';
+import {unstation} from '../a/stations.js';
+const crown=(x,z,no)=>shape(unstation(no,x),z,no);
 import {insulator} from './collector.js';
 
 function AC(g){
@@ -209,7 +211,7 @@ function roofPanAux(g){
 // and the mast stands upright on a levelled cast pad (fasteners approximate).
 export const AERIAL_SEAL_OVERLAP_M=.004; // includes analytic vs tessellated A-shell discrepancy
 export function aerialMount(no,secondary=false){
-  const dir=no===1?1:-1,x0=no===1?7.555:-8.212;
+  const dir=no===1?1:-1,x0=no===1?7.610:-8.212;
   const x=secondary?x0+dir*(no===1?.254:.105):x0,z=secondary?(no===1?-.427:.48):.004,r=secondary?.066:.119;
   const corners=Array.from({length:32},(_,i)=>[x+r*Math.cos(i*Math.PI/16),z+r*Math.sin(i*Math.PI/16)]);
   const upper=Math.max(...corners.map(([xx,zz])=>crown(xx,zz,no)))+.006;

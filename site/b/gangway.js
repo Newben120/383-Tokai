@@ -5,6 +5,7 @@
 import * as T from 'three';
 import {label,stock,put,pm,clamp} from './shop.js';
 import {gateCoupler} from './gate-coupler.js';
+import {headShift,station} from '../a/stations.js';
 const GAP=.5;
 
 function endCoupler(g,no){
@@ -115,7 +116,7 @@ function joint(g,wide,half){
 // Separate crew steps: the panoramic cab has a short step adjacent to the
 // bogie, not the hanging open-frame stirrup visible on the other Mc.
 function steps(g,no){
-  const x=no===6?-9.172:8.196;
+  const x=station(no,no===6?-9.172:8.196)-(no===6?headShift(6):0);
   for(const s of pm){
     if(no===1){
       g.box('iron',x,.624,s*1.052,.189,.06,.329,.006);

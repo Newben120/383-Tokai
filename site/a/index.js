@@ -12,6 +12,7 @@ import {S} from './profile.js';
 import {appliance} from './receiver.js';
 import {DEST_X,PORT_SIDE,PORT_FRONT} from './register.js';
 import {metricFace} from './nose-optics.js';
+import {station} from './stations.js';
 import {apronFinish} from '../d/nose-materials.js';
 const cache=new WeakMap();
 function finishes(materials,car){
@@ -34,7 +35,8 @@ function finishes(materials,car){
 }
 export function build({car,body,materials,state}){
  const outer=node(body,label(car,'exterior')),small=node(outer,label(car,'hardware')),form=new Form(outer,'A/shell'),detail=new Form(small,'A/fittings');
- const m=finishes(materials,car),marks=markings(m),leaves=[],ctx={car,body:outer,m,form,detail,marks,leaves};
+ const m=finishes(materials,car);form.station=detail.station=x=>station(car.no,x);
+ const marks=markings(m),leaves=[],ctx={car,body:outer,m,form,detail,marks,leaves};
  shell(ctx);
  const face=car.no===1||car.no===6?faces(ctx):null;
  const views={},reels=[],sideReel=appliance('side',car.no);
@@ -56,6 +58,7 @@ export function build({car,body,materials,state}){
   }
   const frontReel=appliance('front',car.no);
   views.frontRoll=frontReel.install(ctx,place,w,h,'frontRoll',open,slim);
+  for(const p of [views.frontRoll.position,views.frontRoll.target])p[0]=station(car.no,p[0]);
   reels.push(frontReel);
  }
  form.flush();detail.flush();

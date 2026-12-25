@@ -108,7 +108,7 @@ export function createField(cars,camera){
       if(wc)put(groups.wc,body,wc,2.04,no===1 ? .456:.405,6);
       put(groups.seat,body,0,1.96,0,7);put(groups.seat,body,-5.75,1.96,0,7);put(groups.seat,body,5.75,1.96,0,7);
       const front=m?.blinds?.front,side=m?.blinds?.side[no-1];
-      if(front?.moving&&(no===1||no===6))reel(body,entry,'frontRoll',front,no===1?10.89:-10.47,PORT_FRONT[no].q,PORT_FRONT[no].u);
+      if(front?.moving&&(no===1||no===6))reel(body,entry,'frontRoll',front,no===1?11:-10.43,PORT_FRONT[no].q,PORT_FRONT[no].u);
       if(side?.moving){
         reel(body,entry,'sideRoll',side,DEST_X[no],PORT_SIDE.y,1.407);
         reel(body,entry,'sideRollR',side,DEST_X[no],PORT_SIDE.y,-1.407);

@@ -6,9 +6,11 @@ import {salon} from './salon.js';
 import {deck} from './deck.js';
 import {bathroom} from './wc.js';
 import {cockpit} from './cab.js';
+import {station} from '../a/stations.js';
 export function build({car,body,materials,state,camera}) {
  const s=positions(car),mat=palette(materials||body),inside=group(body,car.id+'-interior',0,car.floor,0),near=group(inside,'near');
  const slides=[],b=new Batch(mat),hi=new Batch(mat),ctx={car,inside,near,mat,s,slides,b,hi,camera,wallFits:[]};
+ b.station=hi.station=x=>station(car.no,x);
  salon(ctx);deck(ctx);bathroom(ctx);cockpit(ctx);
  b.finish(inside,'shell');hi.finish(near,'outfit');
  const seats=buildSeats(ctx),views=presets(s);

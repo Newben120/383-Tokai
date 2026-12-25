@@ -115,6 +115,7 @@ export class Batch {
  geometries(id){
   const out=[];
   for(const [key,b] of this.groups){
+   if(this.station)for(let k=0;k<b.p.length;k+=3)b.p[k]=this.station(b.p[k]);
    const g=new T.BufferGeometry(); g.name='C.'+id+'.'+key;
    for(const [a,data,N] of [['position',b.p,3],['normal',b.n,3],['uv',b.uv,2],['color',b.c,3]])g.setAttribute(a,new T.Float32BufferAttribute(data,N));
    g.setIndex(b.i);

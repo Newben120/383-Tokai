@@ -112,6 +112,7 @@ export class Form{
   const objs=[];
   for(let [mat,b] of this.parts){
    if(!b.i.length)continue;
+   if(this.station)for(let k=0;k<b.p.length;k+=3)b.p[k]=this.station(b.p[k]);
    let g=new T.BufferGeometry();
    g.setAttribute('position',new T.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(b.t,2));
    g.setIndex(b.i);g.computeBoundingBox();g.computeBoundingSphere();

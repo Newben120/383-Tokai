@@ -259,7 +259,7 @@ function operator(ctx){
    const n=new Batch(mat);
    n.box('base',0x303331,0,0,-d*r*.346,.002,.005,r*.751);
    n.rod('base',0xe3ded4,-.003,0,0,.003,0,0,.011,12);
-   const needle=n.finish(inside,'speed-pointer');needle.position.set(x(.103),y,z(u));
+   const needle=n.finish(inside,'speed-pointer');needle.position.set(station(no,x(.103)),y,z(u));
    slides.push(m=>{needle.rotation.x=d*(.5+((m.speed||0)/160*1.5-.75))*Math.PI});
   }
  }

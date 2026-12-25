@@ -1,4 +1,5 @@
 import {layout} from '../a/layout.js';
+import {station} from '../a/stations.js';
 const limits=[null,[-6.51,7.17,-8.74],[ -8.875,7.03 ],[-8.05,8.9,-8.87],[-9,8.91],[-6.938,8.915,-8.91],[-6.895,8.92]];
 export function positions(car) {
  const spec=layout(car.no),{no}=spec,[aft,fore,lav]=limits[no];
@@ -15,7 +16,7 @@ export function positions(car) {
 }
 export function presets(s) {
  const {car,green,cab,no,aft,fore,wc,row1,pitch}=s;
- function cam(x,y,z,X,Y,Z,fov=58){return{position:[x,y+car.floor,z],target:[X,Y+car.floor,Z],fov}}
+ function cam(x,y,z,X,Y,Z,fov=58){return{position:[station(no,x),y+car.floor,z],target:[station(no,X),Y+car.floor,Z],fov}}
  const x=row1-pitch*(green?4:5),d=s.doors[0].x;
  const out={
   salon:cam(aft+.324,1.434,.018,fore-.72,1.052,-.013,66),
@@ -58,7 +59,7 @@ export const doorTravel=w=>Math.min(w+.022,1.307-w*.5);
 function rect(boxes,x0,x1,z0,z1){boxes.push([Math.min(x0,x1),Math.max(x0,x1),Math.min(z0,z1),Math.max(z0,z1)])}
 export function walkVolume(s,readMotion) {
  const {car,no,aft,fore,row1,last,lo,hi,wc,green,baggage}=s;
- const xMin=no===6?s.cab.partition+.205:-car.length*.5,xMax=green?s.cab.partition-.213:car.length*.5;
+ const xMin=no===6?station(6,s.cab.partition)+.205:-car.length*.5,xMax=green?station(1,s.cab.partition)-.213:car.length*.5;
  const closed=[];
  const block=(...args)=>rect(closed,...args);
  for(const d of [-1,1]){
