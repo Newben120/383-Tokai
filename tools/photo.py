@@ -144,7 +144,7 @@ c=bpy.data.cameras.new('写真');c.sensor_width=36;c.sensor_fit='HORIZONTAL';c.l
 c.dof.use_dof=True;c.dof.focus_distance=(v3((10.4,1.6,.4*math.copysign(1,eye[2])))-E).length;c.dof.aperture_fstop=float(opt('f','2.8'));scene.camera=o
 W,H=map(int,opt('size','1920x1280').split('x'));R=scene.render;R.resolution_x,R.resolution_y,R.resolution_percentage=W,H,100;scene.cycles.samples=int(opt('samples','128'));scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.02;scene.cycles.use_denoising=True;scene.cycles.sample_clamp_indirect=6
 if int(opt('threads','0')):R.threads_mode='FIXED';R.threads=int(opt('threads','0'))
-scene.view_settings.exposure=float(opt('ev','.3'));R.filepath=str(Path(out).resolve());
+scene.view_settings.exposure=float(opt('ev','.3'));scene.view_settings.look=opt('look','AgX - Medium High Contrast');R.filepath=str(Path(out).resolve());
 glare=float(opt('glare','0' if mood=='golden' else '.3'))
 if glare:
     # Veil of light a real lens spreads round lit lamps.
