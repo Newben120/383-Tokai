@@ -147,7 +147,7 @@ export function vehicleMaterials(tex,lights) {
     white:[.006,.075,.014],orange:[.016,.076,.016],roof:[.007,.13,.094],
     dark:[.004,.059,.11],iron:[.008,.087,.114],wheel:[.04,.042,.065]
   })) {
-    addProgram(m[key],'v7finish',{dGrain:{value:tex.grain},dFinish:{value:new T.Vector3(...params)}},sh=>{
+    addProgram(m[key],'v8finish',{dGrain:{value:tex.grain},dFinish:{value:new T.Vector3(...params)}},sh=>{
       // Set the anisotropic lobe along the rolling direction, independent of an
       // atlas' UV rotation. Vertically oriented finish on an end face fades into
       // a stable fallback; dot product test avoids polar/surface-normal singularities.
@@ -176,7 +176,20 @@ export function vehicleMaterials(tex,lights) {
         'diffuseColor.rgb*=1.+dLine*.93-dRain*dFinish.y*.51;\n'+
         'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.166,.134,.102),dDustFit);')
        .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+
-        'normal=normalize(normal+mat3(viewMatrix)*vec3(dScuff*.007,dLine*.21+dWash.b*.017,.001*dTex.b));');
+        'normal=normalize(normal+mat3(viewMatrix)*vec3(dScuff*.007,dLine*.21+dWash.b*.017,.001*dTex.b));')
+       // What a body side mirrors below the horizon is the ballast it stands on, not the
+       // meadow of the wide probe: lower panels are grey-brown in photographs (A5, A8, A102).
+       .replace('#include <lights_fragment_maps>',[
+        '#include <lights_fragment_maps>',
+        '#if defined( RE_IndirectSpecular ) && defined( USE_ENVMAP )',
+        ' {float dBelow=1.-smoothstep(-.18,.10,(reflect(-geometryViewDir,normal)*mat3(viewMatrix)).y);',
+        ' radiance=mix(radiance,dot(radiance,vec3(.2126,.7152,.0722))*vec3(1.10,1.,.87),.88*dBelow);',
+        ' #ifdef USE_CLEARCOAT',
+        '  clearcoatRadiance=mix(clearcoatRadiance,dot(clearcoatRadiance,vec3(.2126,.7152,.0722))*vec3(1.10,1.,.87),.88*dBelow);',
+        ' #endif',
+        ' float dUnder=1.-smoothstep(-.55,.45,(normal*mat3(viewMatrix)).y);',
+        ' iblIrradiance=mix(iblIrradiance,dot(iblIrradiance,vec3(.2126,.7152,.0722))*vec3(1.05,1.,.92),.75*dUnder);}',
+        '#endif'].join('\n'));
     });
   }
   return m;
