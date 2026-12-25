@@ -5,9 +5,10 @@ import {opening,lowerHole} from './nose-optics.js';
 const both=(list)=>list.flatMap(p=>[1,-1].map(s=>({...p,u:p.u*s})));
 export function fittings(no){
  if(no===1)return {
-  lowers:both([{u:.578,q:1.833,r:.102,ry:.112,kind:'head'},{u:.818,q:1.834,r:.087,ry:.095,kind:'tail',clear:true}]),
-  uppers:both([{u:.796,q:3.135,w:.231,h:.124,corner:.012}]),
-  wipers:[1,-1].map(s=>({pivot:[s*.545,1.957],blade:[[s*.626,2.045],[s*.930,2.545]],hand:s}))
+  // metres: camera-right, height above rail (A2 head-on, both sides averaged)
+  lowers:both([{u:.591,q:1.480,r:.104,ry:.121,kind:'head'},{u:.841,q:1.480,r:.085,ry:.099,kind:'tail',clear:true}]),
+  uppers:both([{u:.838,q:3.020,w:.206,h:.196,corner:.024,upright:true}]),
+  wipers:[1,-1].map(s=>({pivot:[s*.545,1.790],blade:[[s*.955,1.915],[s*.900,2.440]],hand:s}))
  };
  return {
   panels:[1,-1].map(s=>({u:s*.806,q:1.430,w:.476,h:.190,corner:.016,rake:s,bottomWidth:.432,depth:.060,bezel:true})),

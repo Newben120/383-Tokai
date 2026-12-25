@@ -1,31 +1,33 @@
 /** A · cabin end details on two genuinely different 3-D envelopes.
  * The front apron is a loft with a separate underside, not a vehicle-scaled box.
  */
-import {lin} from './form.js';
+import {lin,mix} from './form.js';
 import {frontLoft,PORTAL} from './head-loft.js';
 import {apron} from './apron.js';
 import {noseOptics} from './nose-optics.js';
 import {fittings} from './nose-layout.js';
 
+// Paint station of height y in column u of the panoramic face.
+function qAt(f,u,y){let lo=.842,hi=2.974;for(let i=0;i<34;i++){const q=(lo+hi)/2;if(f.raw(u,q)[1]<y)lo=q;else hi=q;}return (lo+hi)/2;}
 function joint(ctx,f,pan){
  const {form,m,detail}=ctx;
  if(pan){
+  const at=(x,y,d=0)=>f(...f.place(x,y),d);
+  // Coupler hatch: near-vertical sides that run out through the lower lip.
+  const foot=f(f.place(.555,.72)[0],.842)[1]+.002,HW=.546,HT=1.127;
+  const line=[...lin(foot,HT,22).map(y=>at(-mix(.556,HW,(y-foot)/(HT-foot)),y,.0009)),...lin(-HW,HW,26).slice(1,-1).map(x=>at(x,HT,.0009)),...lin(HT,foot,22).map(y=>at(mix(.556,HW,(y-foot)/(HT-foot)),y,.0009))];
+  detail.pipe(m.hatchJoint,line,.0034,6);
   for(const s of [-1,1]){
-    const path=lin(.842,1.43,18).map(q=>f(.545*s,q,.0017));
-    detail.pipe(m.gasket,path,.0025,5);
-    for(const [u,q] of [[.468,1.352]]) {
-     detail.pipe(m.dark,[f(s*u,q,.001),f(s*u,q,.005)],.013,9);
-     detail.pipe(m.brushed,[f(s*u,q,.005),f(s*u,q,.007)],.009,7);
-    }
+   detail.pipe(m.dark,[at(s*.488,1.066,.0004),at(s*.488,1.066,.0020)],.0125,14);
+   detail.pipe(m.gasket,[at(s*.488,1.066,.0018),at(s*.488,1.066,.0030)],.0070,6);
   }
-  // The lamps and the roll sign sit behind one framed, glazed fascia panel.
-  const edge=[],U=1.0,Q=[1.783,1.941],n=26;
-  for(let i=0;i<=n;i++)edge.push(f(-U+2*U*i/n,Q[0],.0012));
-  for(let i=1;i<=10;i++)edge.push(f(U,Q[0]+(Q[1]-Q[0])*i/10,.0012));
-  for(let i=1;i<=n;i++)edge.push(f(U-2*U*i/n,Q[1],.0012));
-  for(let i=1;i<=10;i++)edge.push(f(-U,Q[1]+(Q[0]-Q[1])*i/10,.0012));
-  detail.pipe(m.fasciaJoint,edge,.0030,5,false);
-  detail.pipe(m.gasket,lin(-.545,.545,16).map(u=>f(u,1.43,.0017)),.0025,5);
+  // Lamps and roll sign sit behind one glazed fascia panel between the pillars.
+  const U=1.0,edge=[],Q=[1.352,1.731],n=30,rim=(u,y)=>{return f(u,qAt(f,u,y),.0009)};
+  for(let i=0;i<=n;i++)edge.push(rim(-U+2*U*i/n,Q[0]));
+  for(let i=1;i<=10;i++)edge.push(rim(U,mix(Q[0],Q[1],i/10)));
+  for(let i=1;i<=n;i++)edge.push(rim(U-2*U*i/n,Q[1]));
+  for(let i=1;i<=10;i++)edge.push(rim(-U,mix(Q[1],Q[0],i/10)));
+  detail.pipe(m.fasciaJoint,edge,.0026,5,false);
  }else{
   for(const s of [-1,1]){
    // Centre cut at the base of the cab doors: retain the exposed sill above B's coupler.

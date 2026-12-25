@@ -2,11 +2,12 @@
  * All positions are in nominal metres in the common car-local frame.
  * Join conventions and evidence levels: see docs/A.md.
  */
+import {crewDoor,crewHoles,roundCorners} from './crew-door.js';
 import {Form,node,label,ringXY,lin,mix,clamp,frame,axis} from './form.js';
 import {layout} from './layout.js';
 import {pressings} from './pressing.js';
 import {DEST_X,RULE_X,PORT_SIDE} from './register.js';
-import {SHAPE,S,headEnd,endwall,sheet,roof,bottom,CAB_START,EAVES,SOLE} from './profile.js';
+import {SHAPE,S,bandAt,capInset,CAP0,headEnd,endwall,sheet,roof,bottom,CAB_START,CAB_WHITE,EAVES,SOLE} from './profile.js';
 
 // A rounded return consists of four rolled corners and straight gasket runs.
 // The long vertical runs pick up intermediate stations from the section;
@@ -30,9 +31,9 @@ export function gasket(form,f,sign,x,y,w,h,spec,n=3,k=4){
   let b=spec[j],q=r(b);form.link(b[3],l,q,sign);l=q
  }return l;
 }
-function glass(form,m,f,side,p,{r=.074,half=.021,back=1.323,metal=false,thick=false,entryInner=false}={}){
+function glass(form,m,f,side,p,{r=.074,half=.021,back=1.323,metal=false,thick=false,entryInner=false,round=0}={}){
  const {x,y,w,h}=p;
- const profile=[[0,.0001,-.002],[.002,r+.008,.002,m.black],[.007,r+.003,.005,metal?m.brushed:m.black],[.012,r-.002,.009,m.rubber],[half-.008,r-.009,.006,m.black],[half,r-.017,-.005,m.rubber],[half+.004,r-.021,-.013,m.black]];
+ const profile=[[0,round||.0001,-.002],[.002,r+.008-(round?.002:0),.002,m.black],[.007,r+.003,.005,metal?m.brushed:m.black],[.012,r-.002,.009,m.rubber],[half-.008,r-.009,.006,m.black],[half,r-.017,-.005,m.rubber],[half+.004,r-.021,-.013,m.black]];
  const lip=gasket(form,f,side,x,y,w,h,profile,4,7);
  const plane=Math.abs(f(x,y+h/2)[2])-.005;
  const uv=(a,b,d=0)=>[a,b,(plane+d)*side];
@@ -112,29 +113,6 @@ function entry(ctx,s,sign,d,i){
   for(const y0 of [1.145,1.207,2.958])detail.pipe(m.brushed,[s(p,y0),s(p,y0,.005)],.0065,7);
  }
 }
-function crew(ctx,s,side,crew,direction){
- const {form,m,detail,marks}=ctx;
- const {x}=crew,w=.511,h=1.828,y=2.07;
- const f=(x,y,q=0)=>s(x,y,q-.009),back=(x,y,q=0)=>[x,y,side*(1.329-q)];
- sheet(form,m,x-w*.5,x+w*.5,y-h*.5,y+h*.5,[crew],f,side,{cab:true});
- sheet(form,m,x-w*.5,x+w*.5,y-h*.5,y+h*.5,[crew],back,side,{flat:m.inner,inside:true});
- glass(form,m,f,side,crew,{r:.027,half:.019,back:1.328,thick:true});
- gasket(form,s,side,x,y,w+.025,h+.021,[[0,0,-.0001],[.002,.069,.002,m.black],[.012,.059,.007,m.rubber],[.019,.054,-.008,m.gasket],[.023,.049,-.011,m.rubber]],5,12);
- for(let t of [-1,1]){
-  const p=x+t*.315;
-  const ys=[1.385,1.400,1.431,1.521,1.684,1.909,2.229,2.572,2.609,2.63];
-  detail.pipe(m.chrome,ys.map((y,i)=>s(p,y,[.001,.028,.042,.045,.045,.045,.045,.044,.028,0][i])),.0125,10);
-  for(let v of [1.385,2.63])detail.slab(m.dark,s,p,v,.029,.038,.004,.001,.008,.003,2,side);
- }
- const lx=x-direction*.161;
- form.slab(m.black,s,lx,1.806,.151,.105,.042,-.008,.001,.003,4,side);
- detail.slab(m.chrome,s,lx,1.813,.14,.097,.045,.001,.005,.004,5,side);
- detail.slab(m.dark,s,lx,1.808,.129,.06,.028,.005,.007,.002,4,side);
- detail.pipe(m.chrome,[s(lx-.054,1.804,.004),s(lx-.044,1.815,.018),s(lx+.046,1.815,.019),s(lx+.058,1.816,.005)],.0095,8);
- detail.pipe(m.brushed,[s(lx,1.739,.0001),s(lx,1.739,.006)],.014,8);
- for(let yy of [1.326,1.94,2.662])detail.slab(m.chrome,s,x+direction*.246,yy,.019,.084,.004,-.01,.008,.002,3,side);
- marks.crew(form,s,side,x+direction*.482);
-}
 function vent(f,m,s,side,x){
  f.slab(m.brushed,s,x,2.53,.391,.476,.011,-.004,.004,.002,3,side);
  f.slab(m.black,s,x,2.53,.361,.454,.005,.003,.006,.001,2,side);
@@ -146,11 +124,11 @@ function vent(f,m,s,side,x){
 }
 function wall(ctx,side,x0,x1){
  const {m,form,car,detail,marks}=ctx,n=car.no;
- const p=layout(n,side),s=S(side);
- const holes=[{x:DEST_X[n],y:PORT_SIDE.y,w:PORT_SIDE.w+.014,h:PORT_SIDE.h+.010},...p.doors.map(d=>({...d,y:d.y+d.h/2})),...p.windows.map(g=>g.kind==='crew'?{...g,w:.536,h:1.849,y:2.07}:g)];
+ const p=layout(n,side),base=S(side),s=n===1?(x,y,w=0)=>base(x,y,y>2.76&&x>CAP0?w-capInset(x,y):w):base;
+ const holes=[{x:DEST_X[n],y:PORT_SIDE.y,w:PORT_SIDE.w+.014,h:PORT_SIDE.h+.010},...p.doors.map(d=>({...d,y:d.y+d.h/2})),...p.windows.flatMap(g=>g.kind==='crew'?crewHoles(g.x):[g])];
  const c=CAB_START[n];
- if(n===1){sheet(form,m,x0,c,SOLE,EAVES,holes,s,side);sheet(form,m,c,x1,SOLE,EAVES,holes,s,side,{cab:true})}
- else if(n===6){sheet(form,m,x0,-c,SOLE,EAVES,holes,s,side,{cab:true});sheet(form,m,-c,x1,SOLE,EAVES,holes,s,side)}
+ if(n===1){sheet(form,m,x0,c,SOLE,EAVES,holes,s,side);sheet(form,m,c,x1,SOLE,EAVES,holes,s,side,{cab:CAB_WHITE[1],fine:lin(CAP0,x1,32)})}
+ else if(n===6){sheet(form,m,x0,-c,SOLE,EAVES,holes,s,side,{cab:CAB_WHITE[6]});sheet(form,m,-c,x1,SOLE,EAVES,holes,s,side)}
  else sheet(form,m,x0,x1,SOLE,EAVES,holes,s,side);
  const cabin=p.windows.filter(g=>g.kind==='saloon');
  for(let i=1;i<cabin.length;i++){
@@ -159,7 +137,11 @@ function wall(ctx,side,x0,x1){
   for(let t of [lo+.028,hi-.028])detail.patch(m.rubber,s,t-.004,t+.004,1.833,2.718,.0045,side,1,8);
  }
  for(const pane of p.windows){
-   if(pane.kind==='crew')crew(ctx,s,side,pane,car.no===1?1:-1);
+   if(pane.kind==='crew')crewDoor(ctx,s,side,pane,car.no===1?1:-1,glass);
+   else if(pane.kind==='cab'){
+     const {x,y,w,h}=pane;roundCorners(form,v=>bandAt(v,m,CAB_WHITE[n]),s,side,x-w/2,x+w/2,y-h/2,y+h/2,.060);
+     glass(form,m,s,side,pane,{r:.052,half:.015,round:.060});
+   }
    else glass(form,m,s,side,pane,{r:pane.kind==='saloon'?.056:.039,half:pane.kind==='saloon'?.022:.019});
  }
  p.doors.forEach((d,i)=>entry(ctx,s,side,d,i));

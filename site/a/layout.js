@@ -1,7 +1,7 @@
 // A4: local X to Nagano; Y up; Z to the right of an observer facing Nagano.
 // Recovered from the 17 Dec 00:42 JST aperture register; see docs/A.md.
 export const WINDOW_BOTTOM=1.85,WINDOW_HEIGHT=.85,INNER_Z=1.325;
-export const CAB1={partition:7.17,desk:9.38,front:10.29,driver:8.95,door:8.35};
+export const CAB1={partition:7.17,desk:9.38,front:10.29,driver:8.95,door:8.33};
 export const CAB6={partition:-8.52,desk:-9.73,front:-10.31,driver:-9.43,door:-9.30};
 const all=[
  null,
@@ -24,7 +24,8 @@ export function layout(no,side=0){
  }
  if(no===1 && side<=0) windows.push({x:-8.85,w:.56,y:2.37,h:.63,kind:'service',side:-1});
  if(no===2 && side<=0) windows.push({x:9.55,w:.37,y:2.37,h:.63,kind:'service',side:-1});
- if(no===1) windows.push(side>0?{x:9.023,w:.549,y:2.333,h:1.149,kind:'cab'}:{x:9.00,w:.31,y:2.40,h:.57,kind:'cab'});
- if(cab) windows.push({x:cab.door,w:.32,y:2.46,h:.73,kind:'crew'});
+ // One small fixed light each side (A2 head-on, Kuro383-2 broadside).
+ if(no===1) windows.push({x:8.957,w:.342,y:2.360,h:.600,kind:'cab'});
+ if(cab) windows.push({x:cab.door,w:.334,y:2.4215,h:.737,kind:'crew'});
  return {no,row1,pitch,rows,doors,windows,ends,cab};
 }

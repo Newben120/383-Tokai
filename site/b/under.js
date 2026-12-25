@@ -354,7 +354,7 @@ function mainDriveCabinet(g){
 }
 
 function chassis(g,car){
-  const x0=-car.length/2+(car.no===6?1.325:.277), x1=car.length/2-(car.no===1?1.002:.277);
+  const x0=-car.length/2+(car.no===6?1.325:.277), x1=car.length/2-(car.no===1?1.650:.277);
   const len=x1-x0,mid=(x1+x0)/2;
   // Deep edge beams, with a shallower central run above the steerable trucks.
   g.box('sole',mid,1.001,0,len,.047,2.446,.008);

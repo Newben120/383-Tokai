@@ -71,13 +71,16 @@ function create(){
    }
  });
  part('fcode',1280,711,280,154,()=>text(c,'A4',140,79,233,128,'#ededdb',{latin:true,tracking:38}));
+ part('crewSign',1294,884,150,70,()=>{
+   text(c,'乗務員室',75,24,140,34,'#e9ebe8',{tracking:40});text(c,'Crew',75,55,62,24,'#e9ebe8',{latin:true});
+ });
+ part('crewNo',1462,884,120,70,()=>text(c,'A4',60,36,100,58,'#e9ebe8',{latin:true,tracking:30}));
  part('notice',1678,490,353,155,()=>{
    rounded(c,0,0,353,155,3,'#eeefdf');
    c.fillStyle='#bc4036';c.fillRect(0,0,353,52);
    text(c,'ご注意',176,28,125,35,'#fff',{tracking:170});
    text(c,'ドアにご注意ください',176,101,324,38,ink);
  });
- part('cab',1293,891,347,106,()=>text(c,'乗務員室',174,51,304,76,ink,{tracking:100}));
  const map=texture(board,'exterior-print-atlas');
  const mat=mk('decal',0xffffff,.42,.08,{map,alphaTest:.24,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
  const sign=mk('reservation',0xf8f6e3,.42,.1,{map,emissiveMap:map,emissive:0xf1eacc,emissiveIntensity:.1,alphaTest:.4});
@@ -108,12 +111,15 @@ export function markings(m){
      if(n===2&&d.x>0)patch(form,s,'wheelchair',dir,x,2.568,.156,.161,.0044);
    }
  }
- function crew(form,s,dir,x){patch(form,s,'label',dir,x,1.372,.150,.084,.004)}
+ function crew(form,s,dir,x,pane){
+  patch(form,s,'label',dir,x,1.362,.157,.080,.002);
+  patch(form,pane.at,'crewSign',dir,pane.x,2.516,.118,.055,0);patch(form,pane.at,'crewNo',dir,pane.x,2.142,.069,.040,0);
+ }
  function door(form,back,dir,x,top,move,w){
   // Small operator notice on the inside upper corner of the metal leaf.
   patch(form,back,'notice',-dir,x-.147*move,top-.064,.19,.072,.0021)
  }
- function code(form,f,no){patch(form,f,'fcode',1,no===1?-.882:-.61,no===1?2.055:2.151,.133,.055,.006,mat,true)}
+ function code(form,f,no){patch(form,f,'fcode',1,no===1?-.76:-.61,no===1?2.050:2.151,.133,.055,.006,mat,true)}
  return{side,door,crew,code,update(state){sign.emissiveIntensity=(state.time==='night'?.44:.12)*(state.rollLight===false?0:1)}}
 }
 

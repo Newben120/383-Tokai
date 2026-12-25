@@ -21,7 +21,7 @@ function finishes(materials,car){
    ['warm',0x66625d,.46,.16],['hair',0x8a8883,.37,.61],['inner',0xc6b79e,.62,.05],
    ['apron',0xa3a4a1,.56,.06],['apronEdge',0xa4a5a2,.52,.07],['fasciaJoint',0x4b4e50,.42,.18],
    ['bowl',0xd5d2bf,.20,.84],['redBowl',0x602729,.35,.57],['ember',0x36191b,.29,.41],
-   ['doorReveal',0xc5c6c0,.34,.45],['prism',0xb7b0a3,.25,.56],['redPrism',0x68222a,.28,.32]
+   ['doorReveal',0xc5c6c0,.34,.45],['grab',0xb9bcbd,.30,.72],['pocketWarm',0x24221f,.62,.06],['pocketWhite',0x7d8181,.60,.04],['pocketOrange',0x7a2d10,.58,.04],['signReveal',0xa4a9ab,.46,.30],['hatchJoint',0x3a3d3f,.62,.05],['paneTrim',0x6f7578,.34,.55],['prism',0xb7b0a3,.25,.56],['redPrism',0x68222a,.28,.32]
   ])x[k]=mk(k,c,r,v);
   x.entryInner=doorLaminate();
   cache.set(materials,x);
@@ -43,11 +43,11 @@ export function build({car,body,materials,state}){
  }
  reels.push(sideReel);
  if(face){
-  const {u,q,w,h}=PORT_FRONT[car.no];
-  const center=face(u,q,.004),right=unit(sub(face(u+.001,q),face(u-.001,q)));
+  const {u,q,w,h,open}=PORT_FRONT[car.no];
+  const center=face(u,q,open?.0012:.004),right=unit(sub(face(u+.001,q),face(u-.001,q)));
   const vertical=unit(sub(face(u,q+.001),face(u,q-.001)));
   const frontReel=appliance('front',car.no);
-  views.frontRoll=frontReel.install(ctx,frame(center,right,vertical),w,h,'frontRoll');
+  views.frontRoll=frontReel.install(ctx,frame(center,right,vertical),w,h,'frontRoll',open);
   reels.push(frontReel);
  }
  form.flush();detail.flush();

@@ -48,21 +48,29 @@ export function appliance(kind,no){
     `);
  };
  mat.customProgramCacheKey=()=>'383-printed-sheet-1';
- function install(ctx,f,w,h,id){
+ function install(ctx,f,w,h,id,open){
   const {form,m,detail}=ctx,r=.014;
-  const loop=(width,height,rad,d)=>ringXY(0,0,width,height,rad,5).map(([x,y])=>f(x,y,d));
-  const rings=[
+  const loop=(width,height,rad,d)=>ringXY(0,0,width,height,rad,open?8:5).map(([x,y])=>f(x,y,d));
+  // Behind the glazed fascia there is no black bezel: a light reveal runs back
+  // from the opening to the print (A2 head-on, low sun).
+  const [ow,oh]=open??[],DEPTH=open?.036:.023,LIFT=open?.008:0;
+  const rings=open?[
+    [ow+.012,oh+.012,.034,-.004],[ow+.012,oh+.012,.034,.0008,m.gasket],[ow-.002,oh-.002,.030,.0008,m.gasket],
+    [w+.020,h+.020,.022,-DEPTH+.003,m.signReveal],[w,h,r,-DEPTH+.001,m.dark],[w,h,r,-DEPTH,m.dark]
+  ]:[
     [w+.054,h+.049,r+.017,-.008],[w+.054,h+.049,r+.017,.004,m.rubber],
     [w+.043,h+.039,r+.014,.009,m.gasket],[w+.024,h+.023,r+.009,.012,m.black],
     [w+.012,h+.012,r+.003,.009,m.rubber],[w+.004,h+.004,r,.002,m.gasket],
     [w,h,r,-.023,m.dark]
   ];
-  let prev=loop(...rings[0]);
-  for(let i=1;i<rings.length;i++){const a=rings[i],next=loop(...a);form.link(a[4],prev,next);prev=next}
+  const seat=(a,i)=>{const g=open&&i>2?LIFT:0;return g?ringXY(0,g,a[0],a[1],a[2],8).map(([x,y])=>f(x,y,a[3])):loop(...a)};
+  let prev=seat(rings[0],0);
+  for(let i=1;i<rings.length;i++){const a=rings[i],next=seat(a,i);form.link(a[4],prev,next);prev=next}
   const xy=ringXY(0,0,w,h,r,5),uv=xy.map(([x,y])=>[clamp(.5+x/w),clamp(.5+y/h)]);
-  form.fill(mat,xy.map(([x,y])=>f(x,y,-.023)),1,uv);
-  form.fill(m.rollGlass,loop(w+.007,h+.007,r+.002,.0106));
-  for(const s of [-1,1]){
+  form.fill(mat,xy.map(([x,y])=>f(x,y+LIFT,-DEPTH)),1,uv);
+  if(open)form.fill(m.rollGlass,loop(ow-.003,oh-.003,.029,.0010));
+  else form.fill(m.rollGlass,loop(w+.007,h+.007,r+.002,.0106));
+  if(!open)for(const s of [-1,1]){
    for(const t of [-1,1]){
     const p=s*(w*.5+.014),q=t*(h*.5+.010);
     detail.pipe(m.dark,[f(p,q,.008),f(p,q,.01)],.0026,6);

@@ -19,7 +19,20 @@ function column(f,u,q){
  * actual surface normal (not body X). Uses projected first derivatives to
  * place nominal lamp apertures on curved faces without mirror transforms.
  */
-export function metricFace(f,u,q) {
+export function metricFace(f,u,q,upright=false) {
+ if(f.place){
+  // (u,q) are metres here: camera-right and height above rail.
+  const F=(s,y,d=0)=>f(...f.place(s,y),d);
+  if(upright){
+   // Sides stay vertical when seen from ahead (roof lamps).
+   const h=1e-3,ts=scale(sub(F(u+h,q),F(u-h,q)),500),ty=scale(sub(F(u,q+h),F(u,q-h)),500),Y=unit(ty),k=dot(ts,Y),w=Math.sqrt(dot(ts,ts)-k*k),l=Math.sqrt(dot(ty,ty));
+   const chart=(x,y)=>f.place(u+x/w,q+(y-x/w*k)/l),map=(x,y,z=0)=>f(...chart(x,y),z);map.chart=chart;return map;
+  }
+  const {aa,ab,bb}=column(F,u,q);
+  const chart=(x,y)=>{const dq=y/bb;return f.place(u+(x-ab*dq)/aa,q+dq);};
+  const map=(x,y,z=0)=>f(...chart(x,y),z);
+  map.chart=chart;return map;
+ }
  const {aa,ab,bb}=column(f,u,q);
  const chart=(x,y)=>{
    const dq=y/bb;return [u+(x-ab*dq)/aa,q+dq];
@@ -42,7 +55,7 @@ function roundRing(s,pad=0,n=8) {
  * Returned array is ordered CCW on the face, [u,q] pairs.
  */
 export function opening(f,s){
- const at=metricFace(f,s.u,s.q);
+ const at=metricFace(f,s.u,s.q,s.upright);
  return roundRing(s,s.pad||0).map(([x,y])=>at.chart(x,y));
 }
 export function lowerHole(l){
@@ -143,7 +156,7 @@ function wiper(ctx,f,s){
  const {pivot,blade,hand=1}=s,[u0,q0]=pivot,[[u1,q1],[u2,q2]]=blade;
  const centre=[(u1+u2)*.5,(q1+q2)*.5],du=centre[0]-u0,dq=centre[1]-q0;
  const len=Math.hypot(du,dq)||1,px=-dq/len,py=du/len;
- const at=(u,q,d=0)=>f(u,q,d);
+ const at=f.place?(s,y,d=0)=>f(...f.place(s,y),d):(u,q,d=0)=>f(u,q,d);
  const pivotF=metricFace(f,u0,q0);
  const p0=pivotF(0,0,-.003),p1=pivotF(0,0,.009),p2=pivotF(0,0,.020);
  form.pipe(m.gasket,[p0,p1,p2],[.031,.032,.026],18,true);
@@ -194,7 +207,7 @@ export function noseOptics(ctx,f,opts={}){
      p.base??(pan?0:-.006),p.depth??.042,p.clear);
  }
  for(const p of opts.uppers||[]){
-    const at=metricFace(f,p.u,p.q);
+    const at=metricFace(f,p.u,p.q,p.upright);
     rectangularCavity(form,m,at,p,{depth:p.depth??.042,base:0});
     const r=p.r??Math.min(p.w*.35,p.h*.408),ry=p.ry??r;
     bulb(ctx,at,r,ry,'upper',-.013,p.depth??.038);
