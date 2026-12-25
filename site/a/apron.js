@@ -134,8 +134,9 @@ export function apron(ctx,f,pan){
   // The nose overhangs the fairing by some 7 cm: painted return under its lower edge.
   const ss=lin(-1.12,1.12,56);
   ctx.form.grid(ctx.m.white,ss,lin(0,1,4),(s,t)=>{const a=f(s,SOLE),z=a[2]*mix(1,.985,t),x=T.x(Math.min(Math.abs(z),T.b*.9995))-.012;const w=t*(1-smooth(.96,1.12,Math.abs(s))),X=mix(a[0],Math.min(a[0],x),w);return [X,Math.max(a[1],mix(a[1],topY(X)+.003,w))+.006*Math.sin(Math.PI*t),mix(a[2],z,w)];},-1);
-  // A wide shallow slot under the hatch as well (A7 twice, A2; not visible from higher up).
-  fairing(ctx,kuroApron,{slots:[[uAt(-.175),uAt(.175),0,.098,.010],[uAt(.496),uAt(.612),.012,.165,.012],[uAt(.744),.642,.012,.200,.024]],backing:[[uAt(-.22),uAt(.22),.16],[uAt(.496)-.05,.80,.32]]});
+  // No slot under the hatch: A7 has one (2010, 2026), A9 (2019, 2020) and two sets seen in April 2026
+  // do not. A4 itself is not documented here, so the commoner form is built.
+  fairing(ctx,kuroApron,{slots:[[uAt(.496),uAt(.612),.012,.165,.012],[uAt(.744),.642,.012,.200,.024]],backing:[[uAt(.496)-.05,.80,.32]]});
  }
  else{
   // Painted return under the chamfered edge: the fairing hangs back from it.

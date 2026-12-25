@@ -209,7 +209,7 @@ function roofPanAux(g){
 // Cross-team contract: seat both cab antennae in A's actual varying roof crown,
 // not a single height copied from the tip of the cab. Seal follows the skin
 // and the mast stands upright on a levelled cast pad (fasteners approximate).
-export const AERIAL_SEAL_OVERLAP_M=.004; // includes analytic vs tessellated A-shell discrepancy
+export const AERIAL_SEAL_OVERLAP_M=.015; // reaches the floor of the roof grooves (.013)
 export function aerialMount(no,secondary=false){
   const dir=no===1?1:-1,x0=no===1?7.610:-8.212;
   const x=secondary?x0+dir*(no===1?.254:.105):x0,z=secondary?(no===1?-.427:.48):.004,r=secondary?.066:.119;

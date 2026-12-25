@@ -66,8 +66,8 @@ export function vehicleMaterials(tex,lights) {
   // The cab is painted. The side panels are brushed steel, not chrome.
   // In service it reflects about a third of what it faces: brown over ballast,
   // slate blue under a clear sky (Kuro383-7, Kumoha383-5, Kumoha383-205).
-  mat('steel',0xa39f97,.74,.33);
-  mat('steelVertex',0xa39f97,.74,.33,{vertexColors:true});
+  mat('steel',0xa5a4a3,.74,.33);
+  mat('steelVertex',0xa5a4a3,.74,.33,{vertexColors:true});
   mat('brushed',0xd7d8d6,.74,.32);
   mat('white',0xf2f2eb,.059,.28);
   mat('orange',0xf4672a,.06,.36);

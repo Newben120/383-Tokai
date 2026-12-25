@@ -45,7 +45,8 @@ export function laminated(base,name,tau,f0,veil,opacity){
 // The wrap-round panes are seen one through another. Far (back) faces first, near
 // faces second; a single pass blended them in index order, as a row of saw teeth.
 // Seen from ahead the real tint is a neutral grey-brown, not blue (A2, 2024).
-function twoPass(t){t.forceSinglePass=false;t.color.setHex(0x4b5152);return t;}
+// The large panes of the gangway end are greener than its door panes (A101, A6, A7).
+function twoPass(t,tint=0x4b5152){t.forceSinglePass=false;t.color.setHex(tint);return t;}
 /** Keeps the strength of the mirrored sky but only part `k` of its colour. */
 function calmSky(t,k){
   const prev=t.onBeforeCompile,key=t.customProgramCacheKey.bind(t);
@@ -103,6 +104,10 @@ function gateMap(kind){
   const r=Math.hypot(u,v),a=Math.atan2(v,u)/(2*Math.PI)+.5;
   if(kind==='spill'){const g=Math.pow(Math.max(0,1-r*r),2.2);return [1,1,1,g];}
   const fall=clamp((1-r)*14);
+  if(kind==='gate-round'){ // Nagano end: burnt-out centre in a gold rim with one brighter ring (A9; A5, A2 at night)
+   const core=Math.exp(-Math.pow(r/.80,9)),ring=Math.exp(-Math.pow((r-.885)/.035,2)),fine=.94+.06*Math.cos(a*2*Math.PI*36),g=[1,.70+.20*ring,(.34+.36*ring)*fine];
+   return [0,1,2].map(i=>mix(g[i],[1,.975,.90][i],core)).concat(clamp((1-r)*20)*(.90+.10*core));
+  }
   if(kind==='gate-tail'){
    const n=9.5,y=v*n,row=Math.round(y/.866),x=u*n-(row&1?.5:0),dx=x-Math.round(x),dy=(y-row*.866),b=Math.exp(-(dx*dx+dy*dy)*11),w=.72+.42*hash(Math.round(x)+31,row+17),e=1-.55*Math.pow(r,5);
    return [Math.min(1,(.70+.34*b*w)*e),(.02+.20*b*w*(1-.7*r))*e,(.15+.22*b*w)*e,clamp((1-r)*45)];
@@ -146,7 +151,7 @@ export function noseFinishes(ctx){
   // B/C own the aperture outlines and matching surface normals. The dark
   // protective fascia is an opaque black backing with a smooth clear cover;
   // lamp and roll apertures receive separate optically transparent faces.
-  windshield:twoPass(laminated(b.windshield,'windscreen-panorama',.405,.045,.008,.62)),
+  windshield:twoPass(laminated(b.windshield,'windscreen-panorama',.405,.045,.008,.62),dir<0?0x375c62:undefined),
   doorWindshield:twoPass(laminated(b.windshield,'windscreen-gangway',.300,.050,.011,.70)),
   // One large glazed cover over a black backing: it mirrors sky and wires sharply (A9, A5).
   fascia:calmSky(Object.assign(repaint(b.black,'fascia-black',0x1d1b19,.86),{roughness:.075,metalness:.02}),.45),
@@ -177,7 +182,7 @@ export function noseFinishes(ctx){
   wiperPaint:P('wiper-black-metal',0x303232,.37,.44,{clearcoat:.21,clearcoatRoughness:.18}),
   screw:S('weathered-fastener',0x5d605d,.45,.76),
   sealFilm:S('matte-internal-print-mask',0x1c2020,.64,.03),
-  headExit:exit(dir<0?'gate-head':'head',dir),upperExit:exit('upper',dir),tailExit:exit(dir<0?'gate-tail':'tail',dir),
+  headExit:exit(dir<0?'gate-head':'gate-round',dir),upperExit:exit('upper',dir),tailExit:exit(dir<0?'gate-tail':'tail',dir),
   headSpill:spill('head-spill',0xffb45c),tailSpill:spill('tail-spill',0xd8103c)
  };
  m.lampGlass.userData.lens=true;
@@ -199,6 +204,6 @@ export function updateNoseLights(ctx,s){
  m.redMirror.emissiveIntensity=4.2*t;m.clearTail.emissiveIntensity=1.25*t;m.redCup.emissiveIntensity=9*t;m.drumLens.emissiveIntensity=8*h;m.redLens.emissiveIntensity=1.3*t;
  for(const [k,v,o] of [['headSpill',h,.80],['tailSpill',t,.80]]){m[k].opacity=o*v;m[k].visible=v>.001;}
  for(const [k,v] of [['headExit',h],['upperExit',h],['tailExit',t]]){
-  m[k].opacity=(k==='tailExit'?(ctx.car.no===1?.22:.96):k==='headExit'&&ctx.car.no===1?.80:.98)*v;m[k].visible=v>.001;
+  m[k].opacity=(k==='tailExit'?(ctx.car.no===1?.22:.96):k==='headExit'&&ctx.car.no===1?.95:.98)*v;m[k].visible=v>.001;
  }
 }

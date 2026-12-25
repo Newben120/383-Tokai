@@ -86,23 +86,37 @@ export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=nu
   span(x,hi);
  }
 }
+// Corrugated roof sheet: 17 grooves counted across the gangway end from above (A-set leaving a curve,
+// photo 05), 122 mm apart by the cab aerials (z 0 and .48) and the edge of the cooler (z .91). Depth and
+// width of a groove are estimates. The sheet stops short of the shoulders, which are plain steel.
+export const GROOVE={n:17,pitch:.122,floor:.019,mid:.026,top:.033,depth:.013,edge:1.04};
+const grooveAt=z=>{const k=Math.round(z/GROOVE.pitch);return Math.abs(k)<=(GROOVE.n-1)/2?GROOVE.depth*(1-smooth(GROOVE.floor,GROOVE.top,Math.abs(z-k*GROOVE.pitch))):0;};
+const roofStrips=(()=>{
+ const G=GROOVE,out=[],flat=(a,b)=>partition(a,b,roofZ);let from=-G.edge;
+ for(let i=0;i<G.n;i++){const c=(i-(G.n-1)/2)*G.pitch;
+  out.push([0,partition(from,c-G.mid,[...roofZ.filter(z=>Math.abs(z)>.95||z===0),i?c-G.pitch+G.top:-9,c-G.top])]);
+  out.push([1,[c-G.mid,c-G.floor,c+G.floor,c+G.mid]]);from=c+G.mid;}
+ out.push([0,partition(from,G.edge,[(G.n-1)/2*G.pitch+G.top,...roofZ])]);
+ return {ribbed:out,left:flat(-1.376,-G.edge),right:flat(G.edge,1.376),plain:flat(-G.edge,G.edge)};
+})();
 export function roof(form,m,x0,x1,no){
  if(no===1)x1=ROOF_TRIM[1];if(no===6)x0=-ROOF_TRIM[6];
  const edge=no===1?7.274:no===6?-CAB_START[6]:null;
  // Kumoha: the end of the white cap stands almost upright and rounds over with the shoulder (A205, A6).
  const lean=(x,z)=>no===6?-.030*smooth(EAVES,3.36,crown(x,z,6))*Math.max(0,1-Math.abs(x-edge)/.32):0;
- const U=partition(x0,x1,edge!==null?[edge,...lin(edge-.34,edge+.84,20),...(no===6?lin(-8.9,-4.2,32):[])]:[]);
+ const ends=[no===6?edge:x0,no===1?edge:x1],run=x=>smooth(0,.045,Math.min(x-ends[0],ends[1]-x));
+ const U=partition(x0,x1,[ends[0]+.022,ends[0]+.045,ends[1]-.045,ends[1]-.022,...(edge!==null?[edge,...lin(edge-.34,edge+.84,20),...(no===6?lin(-8.9,-4.2,32):[])]:[])]);
  for(let i=1;i<U.length;i++){
    let x=U[i],prev=U[i-1],isCab=edge!==null&&(no===1?prev>=edge:x<=edge);
-   for(let k=0;k<3;k++){
-    const [a,b]=[[-1.376,-1.27],[-1.27,1.27],[1.27,1.376]][k];
+   for(const [k,zs] of [[2,roofStrips.left],...(isCab?[[0,roofStrips.plain]]:roofStrips.ribbed),[2,roofStrips.right]]){
     // The same narrowing of the section as the surface below; one-sided at the eaves.
     const across=(x,t)=>no===1&&x>CAP0||no===6&&x<-7.9?t*capEdge(x,no)/1.376:t;
     const norm=(x,t)=>{
       const e=capEdge(x,no)-.004,w=clamp(across(x,t),-e,e),u=(crown(x+.001,w,no)-crown(x-.001,w,no))*500,v=(crown(x,w+.001,no)-crown(x,w-.001,no))*500;
       let d=1/Math.hypot(u,1,v);return [u*d,-d,v*d];
     };
-    form.grid(isCab?m.white:k===1?m.roof:m.steel,[prev,x],roofZ.filter(t=>t>=a&&t<=b),(x,t)=>{const z=across(x,t);x+=lean(x,z);return [x,crown(x,z,no),z]},-1,null,norm);
+    const cut=isCab||k===2?null:(x,t)=>{const [nx,ny,nz]=norm(x,t),q=run(x),v=(grooveAt(t+.0005)-grooveAt(t-.0005))*1000*q,w=nz/-ny-v,d=1/Math.hypot(1,nx,w);return [nx*d,-d,w*d];};
+    form.grid(isCab?m.white:k===2?m.steel:k?m.roofGroove:m.roof,[prev,x],zs,(x,t)=>{const z=across(x,t),d=cut?grooveAt(t)*run(x):0;x+=lean(x,z);return [x,crown(x,z,no)-d,z]},-1,null,cut||norm);
    }
  }
  const steelX=no===6?edge:x0,end=no===1?edge:x1;

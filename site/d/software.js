@@ -18,10 +18,10 @@ const SW={
  overcast:{sky:0xc8d2d6,ground:0xb0ac9d,hemi:0xd9e3e6,far:0xa9b0aa,wood:0x647267,shade:.15}
 };
 const spectral=[
- ['steel',0x96938d,.67,.34],['steelVertex',0x96938d,.67,.34],['brushed',0xbec1bf,.72,.32],
+ ['steel',0x979693,.67,.34],['steelVertex',0x979693,.67,.34],['brushed',0xbec1bf,.72,.32],
  ['white',0xf4f2eb,.059,.29],['orange',0xf36c19,.08,.34],['rubber',0x292c30,.016,.82],
  ['black',0x1d262b,.09,.30],['chrome',0xd5dadc,.82,.19],['iron',0x5e6161,.36,.59],
- ['dark',0x414649,.25,.71],['roof',0x928f88,.30,.64],['gasket',0x40423e,.021,.81],
+ ['dark',0x414649,.25,.71],['roof',0x928f88,.30,.64],['roofGroove',0x74716b,.30,.64],['gasket',0x40423e,.021,.81],
  ['ceramic',0xe2dfd3,.04,.29],['copper',0xa97048,.5,.55],['wheel',0x989e9e,.67,.32],
  ['glass',0x44504f,.03,.11,.50],['windshield',0x3f5d71,.04,.09,.56],['lens',0xcdd9dc,.02,.13,.14],
  ['rollGlass',0x7b909b,.02,.14,.065]
