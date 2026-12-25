@@ -1,4 +1,6 @@
 import {layout} from '../a/layout.js';
+import {lin} from '../a/form.js';
+import {CAP0,JOIN_RIGHT,roofAt,sideAt} from '../a/kuro-section.js';
 const white=0xe9e8e1,edge=0xb6b6ae,metal=0x9d9c96,pvc=0xb2a394;
 function floor(ctx) {
  const {s,b,hi}=ctx;
@@ -30,15 +32,27 @@ function floor(ctx) {
   hi.box('base',0xd5b257,x,.0189,d*1.201,w,.002,.021);
  }
 }
+/** Cab lining of the panoramic car: the saloon section carried forward, held clear of
+ * the skin where the roof drops and the shoulders turn in. */
+const under=(fl,x,y,z)=>{const w=Math.min(z,sideAt(x,Math.min(y+fl,3.43))-.040);return [Math.min(y,x>CAP0?roofAt(x,Math.max(0,w))-fl-.034:9),Math.max(0,w)];};
+function brow(ctx,d,section,tip){
+ const {s,b}=ctx,fl=s.car.floor,xs=[...lin(s.fore,8.2,4),...lin(8.2,tip,12).slice(1)];
+ const at=(x,i)=>{const [y,z]=under(fl,x,...section[i]);return [x,y,z*d];};
+ for(let j=1;j<xs.length;j++)for(let i=1;i<section.length;i++){
+  const q=[at(xs[j-1],i-1),at(xs[j-1],i),at(xs[j],i),at(xs[j],i-1)];if(d>0)q.reverse();
+  b.quad('base',0x979b97,...q);
+ }
+}
 function ceiling(ctx) {
  const {s,b,hi}=ctx,L=s.fore-s.aft,mid=(s.fore+s.aft)*.5;
  // The panoramic brow falls away here; a full-length lining pierced the roof.
  const tip=s.green?s.right-.17:s.right;
  const section=[[2.086,0],[2.084,.316],[2.074,.394],[2.057,.449],[2.055,.72],[2.035,.917],[2.004,1.042],[1.978,1.133],[1.916,1.238],[1.873,1.288],[1.825,1.325]];
  for(const d of [-1,1]) {
+  if(s.green)brow(ctx,d,section,tip);
   for(let i=1;i<section.length;i++){
    const [p,q]=section[i-1],[r,t]=section[i];
-   const runs=s.green?[[s.left,s.fore,0],[s.fore,tip,1]]:s.no===6?[[s.left,s.cab.partition,1],[s.cab.partition,s.right,0]]:[[s.left,s.right,0]];
+   const runs=s.green?[[s.left,s.fore,0]]:s.no===6?[[s.left,s.cab.partition,1],[s.cab.partition,s.right,0]]:[[s.left,s.right,0]];
    for(const [a,e,cab] of runs)b.rail('base',cab?0x979b97:i<7?white:0xd3d2cb,a,e,[p,q*d],[r,t*d],d<0);
   }
   b.box('base',0xa2a098,mid,2.048,d*.584,L-.053,.023,.281);
@@ -59,7 +73,8 @@ function ceiling(ctx) {
    }
   }
  }
- for(const [u,v] of [[s.left,s.aft],[s.fore,tip]]){
+ for(let [u,v] of [[s.left,s.aft],[s.fore,tip]]){
+  if(s.green&&u===s.fore)v=8.45; // the flat panel stops where the brow begins
   const x=.5*(u+v),l=v-u;
   if(l<.14)continue;
   b.box('base',s.green&&u===s.fore||s.no===6&&u===s.left?0x828888:0xd1cec3,x,2.01,0,l,.037,2.233);
@@ -113,10 +128,20 @@ function windows(ctx,d) {
  const {s,b,hi}=ctx,{left,right}=s;
  const openings=[...layout(s.no,d).windows,...s.doors.map(o=>({...o,y:o.y+o.h*.5,kind:'door'}))].sort((a,b)=>a.x-b.x);
  const wcolor=s.green?0xdcd8cc:0xf1f0eb;
+ // Panoramic cab: the lining follows the skin inwards, and beside the long pane of the
+ // left-hand seat (d>0) it is only a low board.
+ const long=JOIN_RIGHT+.025,sill=1.765-s.car.floor;
+ function skirt(x0,x1,y0,y1){
+  if(x1<=x0)return;
+  if(d>0&&x1>long&&y1>sill){if(x0<long)skirt(x0,long,y0,y1);skirt(Math.max(x0,long),x1,y0,Math.min(y1,sill));return;}
+  if(y1<=y0)return;
+  const xs=lin(x0,x1,Math.max(1,Math.ceil((x1-x0)/.09))),ys=lin(y0,y1,Math.max(1,Math.ceil((y1-y0)/.12))),at=(x,y)=>[x,y,d*Math.min(1.325,sideAt(x,y+s.car.floor)-.040)];
+  for(let i=1;i<xs.length;i++)for(let j=1;j<ys.length;j++){const q=[at(xs[i-1],ys[j-1]),at(xs[i-1],ys[j]),at(xs[i],ys[j]),at(xs[i],ys[j-1])];if(d<0)q.reverse();b.quad('base',0x777e7b,...q);}
+ }
  function line(x0,x1,y0,y1){
   if(x1-x0<=.0001||y1-y0<=.0001)return;
   const cut=s.cab?s.cab.partition:100,f=(a,e,paint)=>{if(e>a)b.face('base',paint,(a+e)*.5,(y0+y1)*.5,d*1.325,e-a,y1-y0,0,-d)};
-  if(s.green){f(x0,Math.min(x1,cut),wcolor);f(Math.max(cut,x0),x1,0x777e7b)}
+  if(s.green){f(x0,Math.min(x1,cut),wcolor);skirt(Math.max(cut,x0),x1,y0,y1);}
   else if(s.no===6){f(x0,Math.min(x1,cut),0x808780);f(Math.max(cut,x0),x1,wcolor)}
   else f(x0,x1,wcolor);
  }

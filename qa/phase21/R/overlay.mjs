@@ -14,7 +14,7 @@ for(const [k,c] of Object.entries(cams)){
   const car=a.cars[c.no-1],cam=a.camera,L=new T.Matrix4().makeBasis(new T.Vector3(...c.right),new T.Vector3(...c.down).negate(),new T.Vector3(...c.ahead).negate());
   L.setPosition(...c.eye);L.premultiply(car.root.matrixWorld);
   cam.matrixAutoUpdate=true;L.decompose(cam.position,cam.quaternion,cam.scale);
-  cam.clearViewOffset();cam.aspect=W/H;cam.fov=c.vfov;cam.near=1;let w=W,h=H;if(crop){const [x0,y0,x1,y1]=crop,k=1280/(x1-x0);w=1280;h=Math.round((y1-y0)*k);cam.setViewOffset(W*k,H*k,x0*k,y0*k,w,h)}cam.updateProjectionMatrix();cam.updateMatrixWorld(true);
+  cam.clearViewOffset();cam.aspect=W/H;cam.fov=c.vfov;cam.near=1;let w=W,h=H;const ox=c.c?W/2-c.c[0]:0,oy=c.c?H/2-c.c[1]:0;if(crop){const [x0,y0,x1,y1]=crop,k=1280/(x1-x0);w=1280;h=Math.round((y1-y0)*k);cam.setViewOffset(W*k,H*k,(x0+ox)*k,(y0+oy)*k,w,h)}else if(ox||oy)cam.setViewOffset(W,H,ox,oy,W,H);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);
   const roots=new Set(a.cars.map(q=>q.root)),off=[];for(const o of a.scene.children)if(!roots.has(o)&&!o.isLight&&o.visible){let lit=false;o.traverse(q=>{if(q.isLight)lit=true});if(!lit){off.push(o);o.visible=false}}
   const old=a.scene.background;a.scene.background=new T.Color(0x9fb2bd);
   if(hide)car.body.traverse(o=>{if(o.isMesh&&o.visible&&new RegExp(hide).test(o.name||o.parent?.name)){off.push(o);o.visible=false}});

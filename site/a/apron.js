@@ -107,7 +107,7 @@ function fairing(ctx,chart,{slots,port=0,joints=[0],backing}){
  return {at,skin,normal};
 }
 export function apron(ctx,f,pan){
- if(pan)fairing(ctx,kuroApron,{slots:[[uAt(.455),uAt(.585),.015,.235,.012],[uAt(.735),.640,.015,.215,.024]],backing:[uAt(.455)-.10,.80]});
+ if(pan)fairing(ctx,kuroApron,{slots:[[uAt(.496),uAt(.612),.012,.165,.012],[uAt(.744),.648,.012,.200,.024]],backing:[uAt(.496)-.10,.80]});
  else{
   // Two slots and a drilled hole, on the observer's right only (A101, A6, A205).
   const {skin}=fairing(ctx,gateApron,{slots:[[uAt(.708),uAt(.773),0,.212,.020],[uAt(.823),.700,0,.205,.026]],port:uAt(.557),joints:[-uAt(.52),uAt(.52)],backing:[uAt(.66),.82]});

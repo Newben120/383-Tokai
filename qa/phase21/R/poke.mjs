@@ -5,6 +5,7 @@ const rows=await page.evaluate(async NO=>{
  const T=await import('three'),P=await import('/a/nose-panorama.js').catch(()=>import('./a/nose-panorama.js'));
  const G=await import('/a/nose-gangway.js').catch(()=>import('./a/nose-gangway.js')),F=await import('/a/profile.js').catch(()=>import('./a/profile.js'));
  const H=await import('/a/head-loft.js').catch(()=>import('./a/head-loft.js'));
+ const K=await import('/a/kuro-section.js').catch(()=>import('./a/kuro-section.js'));
  const out=[],v=new T.Vector3();
  const skinAt=(G,x,z)=>{let lo=3.0451,hi=3.44;for(let i=0;i<24;i++){const q=(lo+hi)/2;if(-G.point(Math.min(1.68,G.faceU(z,3.045)),q)[0]>x)lo=q;else hi=q;}return [Math.min(1.68,G.faceU(z,3.045)),lo];};
  for(const no of [NO]){
@@ -20,8 +21,9 @@ const rows=await page.evaluate(async NO=>{
       const e=v.y>3.045?v.y-(x>8.97&&Math.abs(v.z)<1.35?G.point(...skinAt(G,x,v.z))[1]:F.crown(v.x,v.z,6)):x>9.6?(x>G.planX(0,v.y)?.05:x>9.8?Math.min(Math.abs(v.z)-G.planS(x,v.y),x-G.planX(Math.min(Math.abs(v.z),G.planS(9.8,v.y)),v.y)):Math.abs(v.z)-G.planS(x,v.y)):Math.abs(v.z)-F.SHAPE(v.y)+F.cabNarrow(x,v.y);
       if(e>-.004){n++;if(e>worst){worst=e;where=[v.x,v.y,v.z].map(q=>+q.toFixed(3))}}continue;
      }
-     if(v.x<9.18||v.y>3.0||v.y<.70)continue;
-     const lim=P.planS(v.x,v.y),e=v.x>P.planX(0,v.y)?.05:Math.abs(v.z)-lim;
+     // One family of sections from sole to roof: compare half widths, or heights on the flat of the roof.
+     if(v.x<7.35||v.y<.86||v.y>3.45)continue;
+     const e=v.y>3.05?v.y-K.roofAt(v.x,Math.abs(v.z)):v.x>P.planX(0,v.y)?.05:Math.abs(v.z)-K.sideAt(v.x,v.y);
      if(e>-.004){n++;if(e>worst){worst=e;where=[v.x,v.y,v.z].map(q=>+q.toFixed(3))}}}}
    if(n)out.push([o.name||o.parent?.name||'?',o.material?.name,vis,n,+worst.toFixed(3),where]);
   });

@@ -40,7 +40,7 @@ function where(t,q,no,m){
    if(q<GAN.PANE.top&&q>(t<-GAN.PORTAL.w?FRAME_L:GAN.PANE.frame)&&u<GAN.U_POST)return m.black;
    if(q>=BANDS.brown)return m.warm;
  }
- if(q<=BANDS.thinHigh&&u<(no===1?PAN:GAN).U_THIN)return m.white;
+ if(q<=BANDS.thinHigh&&u<(no===1?PAN.U_THIN(t):GAN.U_THIN))return m.white;
  return bandAt(q,m,true);
 }
 /** Gangway front: flat black metal frames about each light, mitred at the corners
@@ -103,7 +103,7 @@ export function frontLoft(ctx){
  const ports=apertures(f,no);
  for(const {box} of ports){uCuts.push(box[0],box[1]);vCuts.push(box[2],box[3]);}
  const t0=[0,.24,.48,.67,.81,.933,1.081,1.205,1.257,1.302,1.352,1.388,1.419,1.449,1.475,1.506,1.545,1.565,1.593,1.604,1.634,1.662];
- if(no===1)t0.splice(0,t0.length,...lin(0,PAN.U_IN,20),...lin(PAN.U_IN,PAN.U_OUT,4),...lin(PAN.U_OUT,PAN.U_REAR,34),...lin(PAN.U_REAR,L,8),PAN.U_POST,PAN.U_THIN);
+ if(no===1)t0.splice(0,t0.length,...lin(0,PAN.U_IN,20),...lin(PAN.U_IN,PAN.U_OUT,4),...lin(PAN.U_OUT,PAN.U_REAR,44),...lin(PAN.U_REAR,L,8),PAN.U_POST,PAN.U_THIN(1),PAN.U_THIN(-1));
  if(no===6)t0.splice(0,t0.length,...lin(0,GAN.FLAT,24),...lin(GAN.FLAT,GAN.U_REAR,24),...lin(GAN.U_REAR,L,10),...[-.008,-.005,-.002,0,.002].map(d=>GAN.PORTAL.w+d),STEP[2],GAN.U_POST,GAN.U_THIN);
  // Regular infill: the original stations alone left 0.24 m chords whose
  // skewed triangles streaked the white enamel in grazing light.
@@ -156,11 +156,7 @@ export function frontLoft(ctx){
  else gateFrames(nose,f,curtain);
  if(no===1){
    // Lap behind the eaves joint, where long side sheets meet the finer roof mesh.
-   for(const s of [-1,1])form.grid(m.white,lin(7.29,9.16,60),[EAVES-.004,EAVES,EAVES+.003],(x,y)=>[x,y,s*(capEdge(x)-Math.max(0,y-EAVES)*.75)],s);
-   // Real centre windscreen joint: narrow seal follows both cambers rather
-   // than a structural post that would obstruct the panorama from inside.
-   const seal=lin(panes1[0][2]+.001,panes1[0][3]-.001,27).map(q=>f(0,q,.0005));
-   form.pipe(m.black,seal,.0036,6);
+   for(const s of [-1,1])form.grid(m.white,lin(7.29,s>0?8.72:8.80,60),[EAVES-.004,EAVES,EAVES+.003],(x,y)=>[x,y,s*(capEdge(x)-Math.max(0,y-EAVES)*.75)],s);
  }
  return f;
 }

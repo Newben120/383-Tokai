@@ -15,19 +15,19 @@ function joint(ctx,f,pan){
  if(pan){
   const at=(x,y,d=0)=>f(...f.place(x,y),d);
   // Coupler hatch: near-vertical sides that run out through the lower lip.
-  const foot=f(f.place(.555,.72)[0],.842)[1]+.002,HW=.546,HT=1.127;
-  const line=[...lin(foot,HT,22).map(y=>at(-mix(.556,HW,(y-foot)/(HT-foot)),y,.0009)),...lin(-HW,HW,26).slice(1,-1).map(x=>at(x,HT,.0009)),...lin(HT,foot,22).map(y=>at(mix(.556,HW,(y-foot)/(HT-foot)),y,.0009))];
+  const foot=f(f.place(.572,.72)[0],.842)[1]+.002,HW=.560,HT=1.119;
+  const line=[...lin(foot,HT,22).map(y=>at(-mix(.573,HW,(y-foot)/(HT-foot)),y,.0009)),...lin(-HW,HW,26).slice(1,-1).map(x=>at(x,HT,.0009)),...lin(HT,foot,22).map(y=>at(mix(.573,HW,(y-foot)/(HT-foot)),y,.0009))];
   detail.pipe(m.hatchJoint,line,.0034,6);
   for(const s of [-1,1]){
-   detail.pipe(m.dark,[at(s*.488,1.066,.0004),at(s*.488,1.066,.0020)],.0125,14);
-   detail.pipe(m.gasket,[at(s*.488,1.066,.0018),at(s*.488,1.066,.0030)],.0070,6);
+   detail.pipe(m.dark,[at(s*.498,1.060,.0004),at(s*.498,1.060,.0020)],.0125,14);
+   detail.pipe(m.gasket,[at(s*.498,1.060,.0018),at(s*.498,1.060,.0030)],.0070,6);
   }
   // Lamps and roll sign sit behind one glazed fascia panel between the pillars.
-  const U=1.0,edge=[],Q=[1.352,1.731],n=30,rim=(u,y)=>{return f(u,qAt(f,u,y),.0009)};
-  for(let i=0;i<=n;i++)edge.push(rim(-U+2*U*i/n,Q[0]));
-  for(let i=1;i<=10;i++)edge.push(rim(U,mix(Q[0],Q[1],i/10)));
+  const U=1.0,edge=[],n=30,low=u=>1.325+.039*Math.abs(u)**3,Q=[0,1.737],rim=(u,y)=>f(u,qAt(f,u,y),.0009);
+  for(let i=0;i<=n;i++){const u=-U+2*U*i/n;edge.push(rim(u,low(u)));};
+  for(let i=1;i<=10;i++)edge.push(rim(U,mix(low(U),Q[1],i/10)));
   for(let i=1;i<=n;i++)edge.push(rim(U-2*U*i/n,Q[1]));
-  for(let i=1;i<=10;i++)edge.push(rim(-U,mix(Q[1],Q[0],i/10)));
+  for(let i=1;i<=10;i++)edge.push(rim(-U,mix(Q[1],low(U),i/10)));
   detail.pipe(m.fasciaJoint,edge,.0026,5,false);
  }else{
   const at=(x,y,d=0)=>f(...f.place(x,y),d),{w,top,r,bottom}=PORTAL,foot=f(STEP[2],SOLE)[1],T=-.040;
