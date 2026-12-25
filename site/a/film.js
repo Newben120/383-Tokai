@@ -21,34 +21,30 @@ export function status(kind,frame){
  if((front?[1,2,3,4,5,6,7,8,10,11,12,13,15]:[2,10,12,13,14,15,16,17,19,20,22]).includes(frame))return '複数資料による推定';
  return '資料不足'
 }
+// Layout read from four real signs: A7 and A1 (Kumoha end), A7 and A9 (Kuro end).
+// Mint ground, seven slim brown trunks with a pale edge, thin upswept twigs.
 function trees(c){
- c.fillStyle='#75b493';c.fillRect(0,0,1500,600);
- const trunks=[[-7,21,25],[141,17,61],[364,28,37],[685,42,79],[921,27,64],[1246,23,83],[1385,16,43],[1556,20,60]];
- // Asymmetrical strokes rather than a repeated tree mask.
- for(const [i,[x,r,y0]] of trunks.entries()){
-   c.save();c.translate(x,0);
-   c.fillStyle='#fffff5';c.fillRect(-r-13,0,2*r+26,600);
-   c.fillStyle='#594133';c.fillRect(-r+4,0,r*2-8,600);
-   for(let j=0;j<5;j++){
-     const y=y0+104*j+(j%2)*22;
-     const arm=68+((i*23+j*13)%85);
-     for(let s of [-1,1]){
-      c.save();c.scale(s,1);c.translate(r+12,s>0?y+25:y);
-      c.fillStyle='#fefff0';c.beginPath();c.moveTo(-5,28);
-      c.quadraticCurveTo(arm*.71,7,arm+16,-70);
-      c.quadraticCurveTo(arm*.58,-16,-5,-4);c.closePath();c.fill();
-      if(i%3===0&&j%2===0){line(c,arm*.42,-10,arm*.62,-65,9,'#fdfded')}
-      c.restore();
-     }
-     if((i+j)%2===1)line(c,-r-11,y+7,r+11,y+7,11,'#fdfded');
-   }c.restore();
+ c.fillStyle='#86c8aa';c.fillRect(0,0,1500,600);
+ const pale='#e9efdc';c.lineCap='round';
+ for(const [i,[x,r]] of [[-34,13],[118,12],[352,14],[652,14],[898,13],[1226,13],[1368,10],[1530,13]].entries()){
+  for(let j=0;j<7;j++)for(const s of [-1,1]){
+   const y=70+92*j+((i*37+j*11+(s>0?46:0))%52),arm=78+((i*31+j*17+(s>0?9:0))%64),up=54+((i*13+j*29)%30);
+   c.strokeStyle=pale;c.lineWidth=8.5;c.beginPath();c.moveTo(x+s*r,y);c.quadraticCurveTo(x+s*(r+arm*.62),y-up*.18,x+s*(r+arm),y-up);c.stroke();
+   if((i+j)%3===0){c.lineWidth=6;c.beginPath();c.moveTo(x+s*(r+arm*.52),y-up*.24);c.quadraticCurveTo(x+s*(r+arm*.60),y-up*.62,x+s*(r+arm*.56),y-up*1.02);c.stroke();}
+  }
+  c.fillStyle=pale;c.fillRect(x-r-8,0,2*r+16,600);
+  c.fillStyle='#80716a';c.fillRect(x-r,0,r*2,600);
+  for(let j=0;j<4;j++)line(c,x-r,72+158*j+(i*61)%97,x+r,68+158*j+(i*61)%97,7,pale);
  }
+ c.lineCap='butt';
 }
-function shinano(c){
+function shinano(c,aged){
  trees(c);
  // Splayed, italic title: 'shi', 'na', and a split-stem 'no'. Dimensions
  // are measured proportionally, not digital traces or an embedded original mark.
- const blue='#073574',ivory='#fffef4';
+ // Dark blue behind the Kuro's fascia (A7, A9); on every Kumoha seen in daylight
+ // (A1, A6, A7, A101) the lettering has greyed.
+ const ink=aged?'#4b484b':'#22407c',ivory='#f3efe6';
  const chars=[
   'M330 150L412 150L353 324Q331 387 398 387Q484 386 510 314L588 314Q548 460 381 460C270 460 228 395 264 312Z',
   'M576 179H629L643 146H718L705 179H821L797 242H679L622 371H543L602 242H551Z',
@@ -56,8 +52,8 @@ function shinano(c){
   'M1122 146C1260 140 1308 216 1261 330Q1219 440 1072 460L1097 393Q1166 380 1188 309Q1217 223 1153 217L1075 373C1031 454 965 481 911 437Q854 391 902 281Q960 150 1122 146ZM1078 218Q1008 225 972 310C954 352 955 390 976 385Q993 380 1004 355Z'
  ];
  c.lineJoin='round';
- for(let t of chars){const p=new Path2D(t);c.strokeStyle=ivory;c.lineWidth=44;c.stroke(p)}
- c.fillStyle=blue;
+ for(let t of chars){const p=new Path2D(t);c.strokeStyle=ivory;c.lineWidth=30;c.stroke(p)}
+ c.fillStyle=ink;
  for(let t of chars)c.fill(new Path2D(t),'evenodd');
 }
 function chikuma(c){
@@ -132,11 +128,11 @@ function side(c,lineSpec) {
  text(c,label,226,388,label.length*29+19,54,ink,{latin:true,tracking:3});
  stationBlock(c,destination)
 }
-function front(c,{no,service}){
+function front(c,{no,service},aged){
  if(no<=4){
    text(c,service,750,304,service.length===3?1180:1017,270,black,{tracking:service.length===3?217:1054,stroke:41});return;
  }
- if(no<=7){shinano(c);return}
+ if(no<=7){shinano(c,aged);return}
  if(no===8){text(c,service,743,291,1290,174,black,{stroke:35});return}
  if(no===9){chikuma(c);return}
  if(no<=12){spur(c,no-10,true);return}
@@ -147,13 +143,13 @@ function front(c,{no,service}){
  }
 }
 // Canonical unlit print. No synthetic text on undocumented sections.
-export function renderFrame(kind,frame,width=1350){
+export function renderFrame(kind,frame,width=1350,aged=false){
  const data=catalog(kind)[frame];
  const w=Math.max(16,Math.min(8192,Math.round(width))),h=Math.round(w/aspect(kind));
  const im=canvas(w,h),c=im.getContext('2d');
  c.scale(w/1500,h/(kind==='front'?600:525));
  c.fillStyle=paper;c.fillRect(0,0,1500,600);
- if(data&&!data.unknown)(kind==='front'?front:side)(c,data);
+ if(data&&!data.unknown)(kind==='front'?front:side)(c,data,aged);
  return im;
 }
 

@@ -82,7 +82,7 @@ function create(){
    text(c,'ドアにご注意ください',176,101,324,38,ink);
  });
  const map=texture(board,'exterior-print-atlas');
- const mat=mk('decal',0xffffff,.42,.08,{map,alphaTest:.24,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+ const mat=mk('decal',0xffffff,.42,.08,{map,alphaTest:.24,alphaToCoverage:true,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
  const sign=mk('reservation',0xf8f6e3,.42,.1,{map,emissiveMap:map,emissive:0xf1eacc,emissiveIntensity:.1,alphaTest:.4});
  mat.userData.outerShadow=sign.userData.outerShadow=false;
  return {parts,map,mat,sign}

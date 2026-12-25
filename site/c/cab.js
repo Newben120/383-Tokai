@@ -76,8 +76,8 @@ function partition(ctx){
  }
 }
 function floor(ctx){
- const {s,b}=ctx,green=s.green;
- const edges=green?[[s.right,1.326],[9.48,1.31],[9.83,1.257],[10.29,1.067]]:[[-10.45,.75],[-10.35,.92],[-10.24,1.045],[-10.08,1.150],[-9.90,1.225],[s.left,1.268]];
+ const {s,b,hi}=ctx,green=s.green;
+ const edges=green?[[s.right,1.326],[9.48,1.31],[9.83,1.257],[10.29,1.067]]:[[-10.45,.75],[-10.35,.92],[-10.24,1.045],[-10.08,1.150],[-9.90,1.205],[s.left,1.238]];
  for(let i=1;i<edges.length;i++){
   const [a,l]=edges[i-1],[q,r]=edges[i];
   b.quad('base',0x6b6a64,[a,0,-l],[a,0,l],[q,0,r],[q,0,-r]);
@@ -95,9 +95,17 @@ function floor(ctx){
    b.box('base',0x686c68,-10.258,1.264,d*.389,.107,.978,.077);
    b.box('base',0xaca999,-10.189,1.882,d*.405,.36,.233,.105)
   }
-  b.box('base',0x565d5d,-10.244,1.235,0,.068,.949,.049);
-  b.box('base',0x6b6a5d,-10.276,.747,0,.061,.041,.832);
-  b.box('base',0x989c90,-10.245,1.909,0,.078,.266,.776)
+  // Passage behind the gangway doors (A101, A6, A1 through the glass): a pale rail
+  // 20-25 cm in, 2.14-2.19 m above the rail, a grey board below it, cream side
+  // walls from floor to ceiling that shut off the driver's compartment.
+  b.box('base',0x7c807f,-10.258,.892,0,.030,.300,.800);
+  b.box('base',0xb4b5ad,-10.262,1.042,0,.046,.050,.806);
+  b.box('base',0x565d5d,-10.262,1.44,0,.040,.76,.040);
+  b.box('base',0x989c90,-10.245,1.909,0,.078,.266,.776);
+  for(const d of [-1,1]){
+   b.box('base',0xc4bca9,-9.915,1.44,d*.418,.735,1.34,.042);
+   hi.box('base',0x9b978b,-9.552,1.40,d*.418,.012,1.42,.052);
+  }
  }
 }
 // Photograph: 2023-07-11, panoramic lead cab, 快速踊り子, Wikimedia Commons
@@ -206,27 +214,34 @@ function operator(ctx){
   // corner is ahead of the lining protrudes through the white body.
   const pts=[[-10.177,.442],[-10.177,1.046],[-10.061,1.141],[-9.85,1.18],[-9.772,1.17],[-9.772,.442]];
   const shape=(y,i)=>[pts[i][0],y,pts[i][1]];
-  for(let i=0;i<pts.length;i++){const n=(i+1)%pts.length;b.quad('base',base,shape(.012,i),shape(.805,i),shape(.805,n),shape(.012,n));}
-  for(let i=1;i<pts.length-1;i++)b.quad('base',base,shape(.805,0),shape(.805,i),shape(.805,i+1),shape(.805,i+1));
+  for(let i=0;i<pts.length;i++){const n=(i+1)%pts.length;b.quad('base',0x7b867f,shape(.012,i),shape(.805,i),shape(.805,n),shape(.012,n));}
+  for(let i=1;i<pts.length-1;i++)b.quad('base',0x7b867f,shape(.805,0),shape(.805,i),shape(.805,i+1),shape(.805,i+1));
  }
- b.round('cabTop',g?0x797b79:0x444a4a,x(.193),.797,g?-.661:center,g?.706:.586,.085,g?.884:width+.035,.035,2);
- hi.box('cabTop',g?0x909491:0x575f5c,x(.032),.851,g?-.661:center,.38,.061,g?.858:width-.026);
+ b.round('cabTop',g?0x797b79:0x68736d,x(.193),.797,g?-.661:center,g?.706:.586,.085,g?.884:width+.035,.035,2);
+ hi.box('cabTop',g?0x909491:0x6d7772,x(.032),.851,g?-.661:center,.38,.061,g?.858:width-.026);
  if(g){
   for(const u of [-.396,.397])hi.box('metal',0xb1b3a9,x(.025),.881,z(u-.036),.352,.007,.011);
   hi.box('base',0x383d3e,x(-.16),.817,-.661,.018,.098,.838);
   hi.rod('base',0x882e3e,x(-.168),.813,z(-.038),x(-.179),.813,z(-.038),.015,11);
  }
  // Shallow hood shading scale face, meter surrounds, timeline holder, mimic indicator banks.
- b.box('base',0x343d3d,x(.323),1.003,center,.294,.342,width-.009);
+ const drop=g?0:.098;
+ if(g)b.box('base',0x343d3d,x(.323),1.003,center,.294,.342,width-.009);
+ else b.box('base',0x84908a,x(.262),.888,center,.220,.170,width-.009);
  if(g){
   // Narrow rounded metal brow continuous with the two side wraps, not a thick hanging visor.
   b.round('cabTop',0x666c6b,x(.322),1.179,center,.316,.029,width+.012,.012,3);
   for(const k of [-1,1])hi.box('cabTop',0x696d69,x(.262),1.117,center+width*.495*k,.193,.133,.021);
- }else b.round('base',0x252d30,x(.303),1.188,center,.441,.057,width+.032,.024,2);
- b.box('cabTop',g?0x838582:0x545955,x(.162),1.019,center,.032,.299,width-.017);
+ }else{
+  // Grey-green hood, 2.10 m above the rail at the glass and 2.18 m at the driver's side.
+  b.box('base',0x86918b,x(.262),1.022,center,.262,.022,width+.012,0,0,.345);
+  for(const k of [-1,1])b.box('base',0x7b8680,x(.262),.955,center+k*(width*.5-.004),.216,.150,.012);
+  hi.box('base',0x3a4142,x(.146),1.055,center,.020,.026,width+.012);
+ }
+ b.box('cabTop',g?0x838582:0x545955,x(.162),g?1.019:.922,center,.032,g?.299:.232,width-.017);
  const gauges=g?[[-.227,.048,1],[-.051,.05,0]]:[[-.201,.068,1],[0,.087,0]];
  for(const [u,r,i] of gauges){
-  const y=1.024;
+  const y=1.024-drop;
   hi.rod('base',0x272826,x(.118),y,z(u),x(.159),y,z(u),r+.009,24);
   hi.rod('metal',0xb0aba0,x(.115),y,z(u),x(.118),y,z(u),r+.005,24);
   hi.tagdisc('dial'+i,x(.111),y,z(u),r,-d,0);
@@ -266,10 +281,10 @@ function operator(ctx){
   for(let j=0;j<2;j++)hi.box('base',0x9c9f94,x(-.084),.851,z(-.269+j*.11),.114,.013,.059);
   hi.box('base',0xa75249,x(-.146),.805,z(-.002),.006,.016,.017);
  }else{
-  hi.box('base',0x252c2c,x(.121),1.012,z(.171),.042,.19,.149);
-  hi.tag('cabmonitor',x(.095),1.013,z(.171),.139,.141,-d,0);
+  hi.box('base',0x252c2c,x(.121),1.012-drop,z(.171),.042,.19,.149);
+  hi.tag('cabmonitor',x(.095),1.013-drop,z(.171),.139,.141,-d,0);
   hi.tag('switches',x(.142),.847,z(.062),.315,.073,-d,0);
-  hi.tag('chart',x(.116),1.011,z(.291),.103,.202,-d,0)
+  hi.tag('chart',x(.116),1.011-drop,z(.291),.103,.202,-d,0)
  }
  if(g){
   // Distinct shapes: a short longitudinal hand control on the left and a low

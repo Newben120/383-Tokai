@@ -84,7 +84,7 @@ export function noseFinishes(ctx){
   // protective fascia is an opaque black backing with a smooth clear cover;
   // lamp and roll apertures receive separate optically transparent faces.
   windshield:twoPass(laminated(b.windshield,'windscreen-panorama',.405,.045,.008,.62)),
-  doorWindshield:twoPass(laminated(b.windshield,'windscreen-gangway',.463,.047,.009,.57)),
+  doorWindshield:twoPass(laminated(b.windshield,'windscreen-gangway',.300,.050,.011,.70)),
   // Glazed black surround: the sky used to turn it navy.
   fascia:repaint(b.black,'fascia-black',0x1b1a19,.62),
   // Tint is neutral for covers, not nearly-black windshield opacity.

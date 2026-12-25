@@ -9,15 +9,15 @@ import {canvas,texture} from './print.js';
 import {roundSheet} from './nose-optics.js';
 import {ringXY,lin,clamp,mk,sub,add,scale,unit} from './form.js';
 const imageCache=new Map(), MAX_PAIRS=6;
-function pair(kind,base,W){
- const key=kind+base+'/'+W;
+function pair(kind,base,W,aged){
+ const key=kind+base+'/'+W+(aged?'g':'');
  if(imageCache.has(key)){
   const im=imageCache.get(key);imageCache.delete(key);imageCache.set(key,im);return im;
  }
  const max=catalog(kind).length-1,H=Math.round(W/aspect(kind)),gap=Math.max(6,Math.round(H*.062)),im=canvas(W,H*2+gap),p=im.getContext('2d');
  p.fillStyle='#f5f1df';p.fillRect(0,0,im.width,im.height);
- p.drawImage(renderFrame(kind,base,W),0,0);
- p.drawImage(renderFrame(kind,Math.min(max,base+1),W),0,H+gap);
+ p.drawImage(renderFrame(kind,base,W,aged),0,0);
+ p.drawImage(renderFrame(kind,Math.min(max,base+1),W,aged),0,H+gap);
  // Very slight fall-off from the roller edges applies to the moving film, not the ink alone.
  const edges=p.createLinearGradient(0,0,W,0);edges.addColorStop(0,'rgba(31,32,24,.12)');edges.addColorStop(.05,'rgba(31,32,24,0)');edges.addColorStop(.95,'rgba(31,32,24,0)');edges.addColorStop(1,'rgba(31,32,24,.13)');
  p.fillStyle=edges;p.fillRect(0,0,W,im.height);
@@ -27,7 +27,7 @@ function pair(kind,base,W){
 export function appliance(kind,no){
  const max=catalog(kind).length-1,W=1024,H=Math.round(W/aspect(kind)),gap=Math.max(6,Math.round(H*.062)),pitch=H+gap,total=2*H+gap;
  const current=kind==='front'?5:8;let previous=current,last=NaN,lit=NaN;
- const tex=texture(pair(kind,current,W),kind+'-printed-roll-'+no);
+ const tex=texture(pair(kind,current,W,no===6),kind+'-printed-roll-'+no);
  tex.repeat.set(1,H/total);tex.offset.set(0,1-H/total);
  const mat=mk('roll-film-'+kind+'-'+no,0xfaf9f1,.75,.015,
    {map:tex,emissiveMap:tex,emissive:0xfff3c9,emissiveIntensity:.22});

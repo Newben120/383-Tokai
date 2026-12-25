@@ -120,6 +120,29 @@ function deepWell(form,m,at,p){
  });
  for(const w of [-1,1])form.grid(m.carrier,p.plates.map(v=>dir*v),Y,(x,y)=>[x,y,p.split],w);
 }
+/** Roof lamp of the gangway nose: a rectangular sealed beam that stands square to
+ * the track 9 cm behind the opening (parallax between A101 and A6). */
+function sealedBeam(ctx,f,at,p){
+ const {form,detail}=ctx,m=noseFinishes(ctx),{w,h,x}=p.beam,dir=f.dir;
+ const lip=ringAt(at,p,-.001),edge=ringAt(at,p,.0012,.0022),seat=ringAt(at,p,-.0035,-.0045),far=dir*(x-.030);
+ form.link(m.gasket,lip,edge);form.link(m.gasket,edge,seat);
+ form.link(m.inner,seat,seat.map(q=>[Math.min(Math.abs(q[0]),Math.abs(far))*dir,q[1],q[2]]),1,true);
+ const o=frame([dir*x,p.q,p.u],[0,0,-dir],[0,1,0],[dir,0,0]),ring=(k,z,d=0)=>ringAt(o,{w:w*k,h:h*k,corner:.030*k},z,d);
+ roundSheet(form,m.inner,o,{w:w+.10,h:h+.10,corner:.01},-.030,false,8);
+ form.link(m.graphite,ring(1,-.030),ring(1,-.002),1,true);form.link(m.rimMetal,ring(1,-.002),ring(1,.002,-.0035),1,true);
+ let prev=ring(1,-.002,-.0055);form.link(m.rimMetal,ring(1,.002,-.0035),prev,1,true);
+ for(let i=1;i<=9;i++){const k=1-i*.095,next=ring(k,-.002-.026*(1-k*k),-.0055*k);form.link(m.upperMirror,prev,next,1,true);prev=next;}
+ form.fill(m.upperMirror,prev);
+ detail.pipe(m.screw,[o(0,0,-.027),o(0,0,-.016)],.010,12);detail.pipe(m.upperFilament,[o(0,0,-.016),o(0,0,-.008)],.011,14,true);
+ const lens={w:w-.011,h:h-.011,corner:.026};
+ roundSheet(form,m.lampGlass,(a,b,z)=>o(a,b,z+.007*(1-(2*a/w)**2)*(1-(2*b/h)**2)),lens,.0005,true,20);
+ // Moulded prism ribs of the lens: vertical columns and three cross bars.
+ for(let i=-4;i<=4;i++)detail.pipe(m.lampGlass,lin(-1,1,6).map(t=>o(i*w*.104,t*h*.43,.0025+.006*(1-t*t)*(1-(i*.2)**2))),.0011,4);
+ for(const v of [-.24,0,.24])detail.pipe(m.lampGlass,lin(-1,1,8).map(t=>o(t*w*.45,v*h,.0025+.006*(1-t*t)*(1-4*v*v))),.0011,4);
+ roundSheet(form,m.upperExit,o,{w:w-.016,h:h-.016,corner:.024},.0092,true,16);
+ const top={...p,w:p.w-.010,h:p.h-.010,corner:Math.max(.005,(p.corner??.018)-.005)};
+ roundSheet(form,m.lampGlass,at,top,.0014,true,22);
+}
 function bulb(ctx,at,r,ry,kind,z,depth,clear=false,plain=false){
  const {form,detail}=ctx, m=noseFinishes(ctx),tail=kind==='tail',upper=kind==='upper';
  // Gasket, machined edge, reflector dish, separate filament volume, and
@@ -213,6 +236,11 @@ function wiper(ctx,f,s){
  }
  detail.pipe(m.screw,[q(.5,.033),q(.5,.041)],.0038,10);
 }
+/** Washer hose that leaves the wiper foot and loops into the skin (A6, A101, A1). */
+function hose(ctx,f,list){
+ const m=noseFinishes(ctx),p=list.map(([s,y,d])=>f(...f.place(s,y),d));
+ ctx.detail.pipe(m.blade,p,.0052,7);ctx.detail.pipe(m.rim,[f(...f.place(list.at(-1)[0],list.at(-1)[1]),-.002),p.at(-1)],.0135,12,true);
+}
 export function noseOptics(ctx,f,opts={}){
  const {form}=ctx,m=noseFinishes(ctx),pan=ctx.car.no===1;
  // Lower pair housing needed on the gangway nose only. Panoramic lower lamps
@@ -235,6 +263,7 @@ export function noseOptics(ctx,f,opts={}){
  }
  for(const p of opts.uppers||[]){
     const at=metricFace(f,p.u,p.q,p.upright);
+    if(p.beam){sealedBeam(ctx,f,at,p);continue;}
     rectangularCavity(form,m,at,p,{depth:p.depth??.042,base:0});
     const r=p.r??Math.min(p.w*.35,p.h*.408),ry=p.ry??r;
     bulb(ctx,at,r,ry,'upper',-.013,p.depth??.038);
@@ -246,6 +275,7 @@ export function noseOptics(ctx,f,opts={}){
     roundSheet(form,m.upperExit,at,glow,.0021,true,18);
  }
  for(const w of opts.wipers||[])wiper(ctx,f,w);
+ for(const h of opts.hoses||[])hose(ctx,f,h);
  const update=s=>updateNoseLights(ctx,s);
  (ctx.noseUpdates??=[]).push(update);
  return {update,m};

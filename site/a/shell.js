@@ -176,6 +176,10 @@ export function shell(ctx){
  for(let s of [-1,1])wall(ctx,s,x0,x1);
  if(n!==6)endwall(form,m,x0,-1,n===1?.92:.87);
  if(n!==1)endwall(form,m,x1,1,n===2?.92:.87);
- roof(form,m,x0,x1,n);bottom(form,m,x0,x1);
+ roof(form,m,x0,x1,n);if(n===6){
+  // The cab is drawn in below the crew door: its frame follows, clear of the skin.
+  const w=SHAPE(SOLE)-cabNarrow(9.3,SOLE)-.022;bottom(form,m,-CAB_START[6],x1);
+  form.box(m.iron,(x0-CAB_START[6])*.5,.975,0,-CAB_START[6]-x0,.20,2*w);
+ }else bottom(form,m,x0,x1);
 }
 

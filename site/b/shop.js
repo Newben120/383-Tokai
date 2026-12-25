@@ -15,8 +15,8 @@ const finishes={
   copper:[0x947966,.57,.54], steel:[0x818583,.48,.61], belt:[0x575751,.68,.2],
   blue:[0x577782,.5,.07], washed:[0xd3d6d4,.57,.28],
   // Nagoya-end coupler (A101, A7): rust-brown face, khaki castings, grey roller cover.
-  rust:[0x84583c,.80,.10], khaki:[0x8d7f69,.72,.14], castGrey:[0x757370,.66,.24], cover:[0x9aa1a9,.44,.32],
-  soot:[0x24221f,.93,.02], beamGrey:[0x9b9992,.62,.12], rustbox:[0x6d5039,.84,.05], hoseBrown:[0x775c45,.80,.02]
+  rust:[0x64493a,.86,.08], khaki:[0x857a69,.74,.12], castGrey:[0x757370,.66,.24], cover:[0x9aa1a9,.44,.32],
+  soot:[0x24221f,.93,.02], beamGrey:[0x9b9992,.62,.12], rustbox:[0x5e4a3b,.88,.04], hoseBrown:[0x6d5848,.84,.02]
 };
 const palette={}, orm=new Uint8Array(4*Object.keys(finishes).length);
 Object.entries(finishes).forEach(([id,[rgb,r,m]],i)=>{
