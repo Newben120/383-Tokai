@@ -9,7 +9,7 @@ import {pressings} from './pressing.js';
 import {DEST_X,RULE_X,PORT_SIDE} from './register.js';
 import {hull as hull6} from './nose-gangway.js';
 import {HEAD_JOIN,CAB6_TAPER,cabNarrow,SHAPE,S,bandAt,STRIP,capInset,CAP0,headEnd,endwall,sheet,roof,bottom,CAB_START,CAB_WHITE,EAVES,SOLE} from './profile.js';
-import {sheetX,JOIN_RIGHT} from './kuro-section.js';
+import {sheetX,JOIN_RIGHT,liningAt} from './kuro-section.js';
 
 // A rounded return consists of four rolled corners and straight gasket runs.
 // The long vertical runs pick up intermediate stations from the section;
@@ -33,18 +33,20 @@ export function gasket(form,f,sign,x,y,w,h,spec,n=3,k=4){
   let b=spec[j],q=r(b);form.link(b[3],l,q,sign);l=q
  }return l;
 }
-function glass(form,m,f,side,p,{r=.074,half=.021,back=1.323,metal=false,thick=false,entryInner=false,round=0}={}){
+function glass(form,m,f,side,p,{lining=null,r=.074,half=.021,back=1.323,metal=false,thick=false,entryInner=false,round=0}={}){
  const {x,y,w,h}=p;
  const profile=[[0,round||.0001,-.002],[.002,r+.008-(round?.002:0),.002,m.black],[.007,r+.003,.005,metal?m.brushed:m.black],[.012,r-.002,.009,m.rubber],[half-.008,r-.009,.006,m.black],[half,r-.017,-.005,m.rubber],[half+.004,r-.021,-.013,m.black]];
  const lip=gasket(form,f,side,x,y,w,h,profile,4,7);
  const plane=Math.abs(f(x,y+h/2)[2])-.005;
  const uv=(a,b,d=0)=>[a,b,(plane+d)*side];
+ // Room side of the frame: flat, or on a lining that curves away from the plane.
+ const room=lining?(a,b,d=0)=>[a,b,Math.min(plane+d,lining(a,b)-.002+plane+d-back)*side]:uv;
  const pad=half+.005;
  // Pane inset is planar, not an alpha texture on top of uncut steel.
  const pane=rim(uv,x,y,w-pad*2,h-pad*2,r-.022,-.012,4,7);
  form.link(m.rubber,lip,pane,side);
  form.fill(m.glass,pane,side);
- const inner=rim(uv,x,y,w-pad*2+.013,h-pad*2+.013,r-.018,back-plane,4,7);
+ const inner=rim(room,x,y,w-pad*2+.013,h-pad*2+.013,r-.018,back-plane,4,7);
  form.link(m.rubber,pane,inner,side);
  if(entryInner){
    // Visible vestibule face: radiused slim metal reveal, dark seal immediately
@@ -58,10 +60,10 @@ function glass(form,m,f,side,p,{r=.074,half=.021,back=1.323,metal=false,thick=fa
    form.link(m.doorReveal,outer,flange,side);
    return;
  }
- const cap=rim(uv,x,y,w+(thick?.075:.018),h+(thick?.05:.018),r+.002,back-plane,4,7);
+ const cap=rim(room,x,y,w+(thick?.075:.018),h+(thick?.05:.018),lining?.026:r+.002,back-plane,4,7);
  form.link(m.gasket,inner,cap,side);
  if(thick){
-  const ring=rim(uv,x,y,w+.056,h+.036,r-.002,back-plane-.006,4,7);
+  const ring=rim(room,x,y,w+.056,h+.036,r-.002,back-plane-.006,4,7);
   form.link(m.brushed,cap,ring,-side);form.link(m.gasket,ring,inner,-side);
  }
 }
@@ -154,7 +156,7 @@ function wall(ctx,side,x0,x1){
    if(pane.kind==='crew')crewDoor(ctx,s,side,pane,car.no===1?1:-1,glass);
    else if(pane.kind==='cab'){
      const {x,y,w,h}=pane;roundCorners(form,v=>bandAt(v,m,CAB_WHITE[n]),s,side,x-w/2,x+w/2,y-h/2,y+h/2,.060);
-     glass(form,m,s,side,pane,{r:.052,half:.015,round:.060});
+     glass(form,m,s,side,pane,{r:.052,half:.015,round:.060,lining:liningAt});
    }
    else glass(form,m,s,side,pane,{r:pane.kind==='saloon'?.056:.039,half:pane.kind==='saloon'?.022:.019});
  }

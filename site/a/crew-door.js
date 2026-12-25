@@ -22,7 +22,7 @@ export function roundCorners(form,paint,s,side,x0,x1,y0,y1,R){
   // Same shading as the sheet round it, which leans both ways towards the nose.
   const dx=(b[2]-a[2])/(b[0]-a[0]),dz=(q[2]-p[2])/(2*h)-dx*(q[0]-p[0])/(2*h),k=1/Math.hypot(1,dz,dx);
   const arc=t=>{const a=t*Math.PI/2;return [cx+sx*R*Math.cos(a),cy+sy*R*Math.sin(a)];};
-  form.grid(paint(py-sy*R*.4),[0,1],lin(0,1,10),(k,t)=>{const [a,b]=arc(t);return s(mix(px,a,k),mix(py,b,k));},side*w,null,()=>[-dx*k*w,-dz*k*w,k*w]);
+  form.grid(paint(py-sy*R*.4),lin(0,1,6),lin(0,1,10),(k,t)=>{const [a,b]=arc(t);return s(mix(px,a,k),mix(py,b,k));},side*w,null,()=>[-dx*k*w,-dz*k*w,k*w]);
  }
 }
 export function crewDoor(ctx,s,side,pane,direction,glass){
@@ -79,7 +79,7 @@ export function crewDoor(ctx,s,side,pane,direction,glass){
    form.grid(mat,[l,r],v,(u,y)=>s(u,y,D),side);
    form.grid(mat,[0,1],v,(t,y)=>s(l,y,D*t),side);form.grid(mat,[0,1],v,(t,y)=>s(r,y,D*t),-side);
   }
-  for(const [y,sg] of [[C.p0,-1],[C.p1,1]])form.grid(dim(paint(y),m),[l,r],[0,1],(u,t)=>s(u,y,D*t),side*sg);
+  for(const [y,sg] of [[C.p0,-1],[C.p1,1]])form.grid(dim(paint(y-sg*.002),m),[l,r],[0,1],(u,t)=>s(u,y,D*t),side*sg);
   const bx=x+e*C.bar,run=lin(C.p0+.004,C.p1-.004,16);
   form.pipe(m.grab,run.map((y,i)=>s(bx,y,i===0||i===16?.004:.010)),.0105,10);
   for(const y of [C.p0+.010,C.p1-.010])detail.pipe(m.grab,[s(bx,y,.010),s(bx+e*.016,y,-.010)],.0075,7);

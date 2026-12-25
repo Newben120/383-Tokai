@@ -56,6 +56,9 @@ export const joinX=spline([[2.72,JOIN,0],[2.845,9.145],[2.90,9.115],[2.96,9.030]
 export const sheetX=(x,y)=>x<=WARP||y<=2.72?x:WARP+(x-WARP)*(joinX(y)-WARP)/(JOIN-WARP);
 export const capInset=(x,y)=>x<=CAP0||y<=2.001?0:SHAPE(Math.min(y,EAVES))-sideAt(x,Math.min(y,EAVES));
 export const edgeAt=x=>sideAt(x,EAVES);
+/** Clearance between the cab lining and the skin, and the half width of that lining. */
+export const liningGap=x=>.050+.040*smooth(8.7,9.1,x);
+export const liningAt=(x,y)=>sideAt(x,Math.min(y,3.40))-liningGap(x);
 /** The dome is a local swelling above the cab: from about x = 8.5 back it sinks, shoulders
  * first, into the ordinary body roof and meets it without a step (outlines of A2, A7 twice,
  * A8 and A9; 1.3 cm rms). The level sections alone would carry it level to the joint. */

@@ -1,12 +1,13 @@
 import {layout} from '../a/layout.js';
 import {lin,smooth} from '../a/form.js';
-import {SHAPE,CAB6_TAPER,cabNarrow} from '../a/profile.js';
-import {CAP0,JOIN_RIGHT,roofAt,sideAt} from '../a/kuro-section.js';
+import {SHAPE,CAB6_TAPER,cabNarrow,partition} from '../a/profile.js';
+import {CAP0,JOIN_RIGHT,roofAt,liningGap as gap,liningAt} from '../a/kuro-section.js';
 const white=0xe9e8e1,edge=0xb6b6ae,metal=0x9d9c96,pvc=0xb2a394;
 function floor(ctx) {
  const {s,b,hi}=ctx;
- function paving(x0,x1,g,edge=1.327){
+ function paving(x0,x1,g,e0=1.327,e1=e0){
   if(x1<=x0)return;
+  const edge=Math.min(e0,e1);
   const L=x1-x0,mid=(x0+x1)*.5;
   b.box('base',0x554f46,mid,-.011,0,L,.019,2*edge-.014);
   const z=s.green&&g?.326:.347;
@@ -21,12 +22,16 @@ function floor(ctx) {
   for(const d of [-1,1]){
    const band=.0018;
    rug(0,Math.min(d*z,d*(z+band)),Math.max(d*z,d*(z+band)),'base',g&&s.green?0x7c736b:0x777872);
-   rug(0,Math.min(d*(z+band),d*edge),Math.max(d*(z+band),d*edge),fm,g?(s.green?0xfbf7ef:0x85918b):0xaaa9a7);
+   const tone=g?(s.green?0xfbf7ef:0x85918b):0xaaa9a7,scale=g?1.36:1.9,i=d*(z+band),o=d*(edge-(e0===e1?0:.004));
+   rug(0,Math.min(i,o),Math.max(i,o),fm,tone);
+   // Tapered strip along a wall that draws in.
+   if(e0!==e1){const q=[[x0,0,o],[x0,0,d*e0],[x1,0,d*e1],[x1,0,o]],w=[o*scale,d*edge*scale];
+    if(d>0)b.quad(fm,tone,...q,[w[0],x0*scale,w[1],x1*scale]);else b.quad(fm,tone,q[1],q[0],q[3],q[2],[w[1],x0*scale,w[0],x1*scale]);}
   }
   if(!g)for(let k=x0+.28;k<x1;k+=.42)hi.box('base',0x706c64,k,.0006,0,.002,.0008,2*edge-.016);
  }
- // The Nagoya cab narrows below the waist; keep its floor inside the shell.
- if(s.no===6){paving(s.left,-8.05,false,1.268);paving(-8.05,s.aft,false);}else paving(s.left,s.aft,false);paving(s.aft,s.fore,true);paving(s.fore,s.right,false);
+ // The Nagoya cab narrows toward the nose: its floor runs 4 mm in under the lining all the way.
+ if(s.no===6){const X=lin(s.left,s.cab.partition,5),edge=x=>lining6(s.car.floor,x,0)+.004;for(let i=1;i<X.length;i++)paving(X[i-1],X[i],false,edge(X[i-1]),edge(X[i]));paving(X.at(-1),s.aft,false);}else paving(s.left,s.aft,false);paving(s.aft,s.fore,true);paving(s.fore,s.right,false);
  for(const {x,w} of s.doors)for(const d of [-1,1]){
   b.box('metal',0xaaa7a0,x,.009,d*1.283,w,.018,.17);
   for(let k=0;k<5;k++)hi.box('base',0x5b5c5e,x,.0188,d*(1.218+.029*k),w,.002,.006);
@@ -35,12 +40,19 @@ function floor(ctx) {
 }
 /** Cab lining of the panoramic car: the saloon section carried forward, held clear of
  * the skin where the roof drops and the shoulders turn in. */
-const gap=x=>.050+.040*smooth(8.7,9.1,x),shoulder=(fl,x,y)=>sideAt(x,Math.min(y+fl,3.40))-gap(x);
+const shoulder=(fl,x,y)=>liningAt(x,y+fl);
+/** Stations shared by the curved ceiling and wall of the panoramic cab: no T joints, no pinholes. */
+const LONG=JOIN_RIGHT+.025,inCab=o=>o.kind==='cab'||o.kind==='crew';
+const browX=s=>partition(s.fore,9.44,[...lin(s.fore,8.2,4),...lin(8.2,9.44,18),8.957,8.963,LONG,...[-1,1].flatMap(d=>layout(s.no,d).windows.filter(inCab).flatMap(o=>[o.x-o.w*.5,o.x+o.w*.5]))]);
 const under=(fl,x,y,z)=>{const top=w=>x>CAP0?roofAt(x,w)-fl-gap(x)*1.15:9,h=Math.min(y,top(0)),w=Math.max(0,Math.min(z,shoulder(fl,x,h)));return [Math.min(h,top(w)),w];};
-function brow(ctx,d,section){
- const {s,b}=ctx,fl=s.car.floor,xs=[...lin(s.fore,8.2,4),...lin(8.2,9.44,18).slice(1)];
+/** Half width of the lining of the gangway car, which is drawn in toward the nose. */
+const lining6=(fl,x,y)=>{const h=Math.min(y+fl,3.045);return Math.min(1.325,SHAPE(h)-(x<-CAB6_TAPER[0]?cabNarrow(x,h):0)-.047);};
+function brow(ctx,d,profile){
+ // Stations on both sides of the edges of the lamp housing keep it a crisp box.
+ const section=profile.flatMap((p,i)=>i?[...[.600,.604,1.001,1.005].filter(z=>z>profile[i-1][1]&&z<p[1]).map(z=>[profile[i-1][0]+(p[0]-profile[i-1][0])*(z-profile[i-1][1])/(p[1]-profile[i-1][1]),z]),p]:[p]);
+ const {s,b}=ctx,fl=s.car.floor,xs=browX(s);
  // Housings of the roof lamps show as a pod in the lining at either corner.
- const pod=(x,z)=>x>8.96&&z>.6&&z<1?2.915-fl:9,at=(x,i)=>{const [y,z]=under(fl,x,...section[i]);return [x,Math.min(y,pod(x,z)),z*d];};
+ const pod=(x,z)=>x>8.96&&z>.602&&z<1.003?2.915-fl:9,at=(x,i)=>{const [y,z]=under(fl,x,...section[i]);return [x,Math.min(y,pod(x,z)),z*d];};
  for(let j=1;j<xs.length;j++)for(let i=1;i<section.length;i++){
   const q=[at(xs[j-1],i-1),at(xs[j-1],i),at(xs[j],i),at(xs[j],i-1)];if(d>0)q.reverse();
   // Clipped points may coincide: start the quad at its widest corner, so that it has a normal.
@@ -136,17 +148,19 @@ function windows(ctx,d) {
  const wcolor=s.green?0xdcd8cc:0xf1f0eb;
  // Panoramic cab: the lining follows the skin inwards, and beside the long pane of the
  // left-hand seat (d>0) it is only a low board.
- const long=JOIN_RIGHT+.025,sill=1.765-s.car.floor;
+ const long=LONG,sill=1.765-s.car.floor;
+ const near=openings.filter(inCab),gridX=browX(s),gridY=[...lin(0,1.8,15),sill,...near.flatMap(o=>[o.y-o.h*.5-s.car.floor,o.y+o.h*.5-s.car.floor])];
  function skirt(x0,x1,y0,y1){
   if(x1<=x0)return;
   if(d>0&&x1>long&&y1>sill){if(x0<long)skirt(x0,long,y0,y1);skirt(Math.max(x0,long),x1,y0,Math.min(y1,sill));return;}
   if(y1<=y0)return;
-  const xs=lin(x0,x1,Math.max(1,Math.ceil((x1-x0)/.09))),ys=lin(y0,y1,Math.max(1,Math.ceil((y1-y0)/.12))),at=(x,y)=>[x,y,d*Math.min(1.325,shoulder(s.car.floor,x,y))];
+  // One set of stations for every piece, so that neighbours share all their corners.
+  const xs=partition(x0,x1,gridX),ys=partition(y0,y1,gridY),at=(x,y)=>[x,y,d*Math.min(1.325,shoulder(s.car.floor,x,y))];
   for(let i=1;i<xs.length;i++)for(let j=1;j<ys.length;j++){const q=[at(xs[i-1],ys[j-1]),at(xs[i-1],ys[j]),at(xs[i],ys[j]),at(xs[i],ys[j-1])];if(d<0)q.reverse();b.quad('base',0x777e7b,...q);}
  }
  // The gangway cab is drawn in toward the nose; its lining stays inside that skin.
  function drawn(x0,x1,y0,y1){
-  if(x1<=x0)return;const turn=-CAB6_TAPER[0],Y=lin(y0,y1,Math.max(1,Math.ceil((y1-y0)/.12))),X=x1>turn&&x0<turn?[...lin(x0,turn,4),x1]:lin(x0,x1,4),at=(x,y)=>[x,y,d*Math.min(1.325,SHAPE(Math.min(y+s.car.floor,3.045))-(x<turn?cabNarrow(x,Math.min(y+s.car.floor,3.045)):0)-.047)];
+  if(x1<=x0)return;const turn=-CAB6_TAPER[0],Y=lin(y0,y1,Math.max(1,Math.ceil((y1-y0)/.12))),X=x1>turn&&x0<turn?[...lin(x0,turn,4),x1]:lin(x0,x1,4),at=(x,y)=>[x,y,d*lining6(s.car.floor,x,y)];
   for(let i=1;i<X.length;i++)for(let j=1;j<Y.length;j++){const q=[at(X[i-1],Y[j-1]),at(X[i-1],Y[j]),at(X[i],Y[j]),at(X[i],Y[j-1])];if(d<0)q.reverse();b.quad('base',0x808780,...q);}
  }
  function line(x0,x1,y0,y1){
@@ -175,9 +189,10 @@ function windows(ctx,d) {
    }
   }
   if(kind!=='saloon')continue;
-  b.box('base',0xcac6bc,x,y0-.028,d*1.259,w+.1,.053,.132);
-  hi.box('base',0xf4f0e4,x,y0-.006,d*1.252,w+.067,.013,.115);
-  hi.box('base',0x737577,x,y0-.052,d*1.199,w+.079,.009,.011);
+  // Shallow ledge: it ends clear of the window-side arm rests, which stand at the same height.
+  b.box('base',0xcac6bc,x,y0-.028,d*1.306,w+.1,.053,.042);
+  hi.box('base',0xf4f0e4,x,y0-.006,d*1.3035,w+.067,.013,.043);
+  hi.box('base',0x737577,x,y0-.052,d*1.2865,w+.079,.009,.009);
   for(const p of [lo,up]){
    const sign=p===lo?1:-1;
    b.box('base',0xb8afa2,p-sign*.009,(y0+y1)*.5,d*1.308,.021,h,.036);

@@ -12,6 +12,9 @@ const srgb=x=>Math.min(255,Math.max(0,x<=.0031308?3294.6*x:269.03*Math.pow(Math.
 const tbl=new Float32Array(4097);for(let i=0;i<tbl.length;i++)tbl[i]=srgb(i/4096);
 const cv=x=>tbl[Math.min(4096,Math.max(0,x*4096|0))];
 const RGB={day:[.68,.58,1.03,1.00,.97],morning:[.59,.67,1.09,1.00,.88],evening:[.39,.72,1.13,.87,.70],night:[.22,.16,.63,.74,.99],overcast:[.83,.23,.91,.98,1.06]};
+/** Without a tone curve a strong deep-coloured lamp clips channel by channel and red turns
+ * yellow: hold saturated emitters at full level of their strongest channel instead. */
+function glow(m){const e=m.emissive,v=m.emissiveIntensity??1;if(!e)return v;const hi=Math.max(e.r,e.g,e.b),lo=Math.min(e.r,e.g,e.b),peak=hi*v;return peak<=1||lo>hi*.12?v:v/peak;}
 const TX=new WeakMap(), empty={};const DATA=new WeakMap();
 const SF=10; // clipX clipY clipZ clipW / screenX screenY / ndcZ,1/W / U/W,V/W
 function winding(u,mode){return mode===RepeatWrapping?u-Math.floor(u):mode===MirroredRepeatWrapping?1-Math.abs(((u%2)+2)%2-1):MAX(u,0,.999999)}
@@ -149,7 +152,7 @@ export class SoftwareRenderer{
   for(const gr of groups){const m=mats[gr.materialIndex||0];if(!drawMaterial(m)||!!(m.transparent||m.transmission>.1)!==trans)continue;
    const tx=m.map,img=tx?pixels(tx):null;if(img)this.TEXT.add(tx.id);if(img&&tx.matrixAutoUpdate)tx.updateMatrix();
    const cfg={m,img,tm:tx?.matrix?.elements,wu:tx?.wrapS,wv:tx?.wrapT,flipY:tx?.flipY,alpha:trans?MAX(m.opacity<.99?m.opacity:.40,0,1):1,alphaTest:m.alphaTest||0,side:m.side,transparent:trans,zwrite:m.depthWrite!==false&&!trans,
-    factor:color||white,metal:m.metalness||0,em:m.emissive||null,ev:m.emissiveIntensity??1,vert:!!(m.vertexColors&&g.ca),mcolor:m.color||white,basic:m.isMeshBasicMaterial,display:m.userData?.cpuDisplayMapped===true,poly:m.polygonOffset?m.polygonOffsetUnits*(1/1e6):0};
+    factor:color||white,metal:m.metalness||0,em:m.emissive||null,ev:glow(m),vert:!!(m.vertexColors&&g.ca),mcolor:m.color||white,basic:m.isMeshBasicMaterial,display:m.userData?.cpuDisplayMapped===true,poly:m.polygonOffset?m.polygonOffsetUnits*(1/1e6):0};
    const end=Math.min(gr.start+gr.count,stop,g.index?.length??g.count);
    for(let t=Math.max(base,gr.start);t+2<end;t+=3){
     const a=g.index?.[t]??t,b=g.index?.[t+1]??t+1,c=g.index?.[t+2]??t+2,ak=a*SF,bk=b*SF,ck=c*SF;
