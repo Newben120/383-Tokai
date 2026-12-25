@@ -4,7 +4,7 @@
  * both the exterior/inside skins by its producer before installation.
  * No duplication of the old Phase1 light/wiper meshes.
  */
-import {frame,lin,mix,clamp,ringXY,oval,add,sub,scale,dot,cross,unit,surfNormal} from './form.js';
+import {frame,lin,mix,clamp,smooth,ringXY,oval,add,sub,scale,dot,cross,unit,surfNormal} from './form.js';
 import {noseFinishes,updateNoseLights} from '../d/nose-materials.js';
 export {noseFinishes,updateNoseLights};
 function column(f,u,q){
@@ -253,14 +253,23 @@ function wiper(ctx,f,s){
   const offset=hand*(k?.034:0),w=k?.012:.024;
   const a=(t,j,h)=>at(u0+du*t+px*(offset+j*w/2),
      q0+dq*t+py*(offset+j*w/2),.028+(k?.003:0)+.011*Math.sin(Math.PI*t)+h);
-  const seg=lin(.036,.987,22),A=seg.map(t=>a(t,-1,.006)),B=seg.map(t=>a(t,1,.006)),
+  const seg=lin(.16,.987,22),A=seg.map(t=>a(t,-1,.006)),B=seg.map(t=>a(t,1,.006)),
     C=seg.map(t=>a(t,1,-.004)),D=seg.map(t=>a(t,-1,-.004));
   // Indexed strip bodies, including thickness; contour follows small glass curvature.
   form.grid(m.wiperPaint,seg,[-1,1],(t,j)=>a(t,j,.006),1);
   form.grid(m.wiperPaint,seg,[-1,1],(t,j)=>a(t,j,-.004),-1);
   form.grid(m.wiperPaint,seg,[-.004,.006],(t,h)=>a(t,1,h),1);
   form.grid(m.wiperPaint,seg,[-.004,.006],(t,h)=>a(t,-1,h),-1);
-  detail.pipe(m.screw,[pivotF(px*offset,py*offset,.021),a(.053,0,-.005)],.0075,8);
+ }
+ // Arm head: a chunky cast box round the spindle, from which both bars start (A9 close-up).
+ {
+  const h=1e-3,o=pivotF(0,0,0),X=scale(sub(pivotF(h,0),pivotF(-h,0)),500),Y=scale(sub(pivotF(0,h),pivotF(0,-h)),500),aim=sub(at(u0+du*.12,q0+dq*.12),o),ax=dot(aim,X),ay=dot(aim,Y),k=Math.hypot(ax,ay),c=ax/k,e=ay/k;
+  const side=(ax*py-ay*px)*hand>0?1:-1,head=(x,y,z)=>pivotF(c*y-e*x*side,e*y+c*x*side,z);
+  const body=lin(-.026,.105,8),half=y=>mix(.030,.022,smooth(-.026,.105,y)),mid=y=>.017*smooth(0,.05,y),top=y=>mix(.041,.036,smooth(0,.105,y));
+  const ring=y=>[[1,.004],[1,.82],[.78,1],[-.78,1],[-1,.82],[-1,.004]].map(([a,b])=>head(mid(y)+a*half(y),y,b*top(y)));
+  for(let i=1;i<body.length;i++){const A=ring(body[i-1]),B=ring(body[i]);for(let j=1;j<A.length;j++)for(const w of [1,-1])form.grid(m.gasket,[0,1],[0,1],(s,t)=>(t?(s?B[j]:B[j-1]):(s?A[j]:A[j-1])),w);}
+  for(const y of [body[0],body.at(-1)])for(const w of [1,-1])form.fill(m.gasket,ring(y),w);
+  detail.pipe(m.screw,[head(0,0,.040),head(0,0,.046)],.0085,12,true);
  }
  const q=(t,dep=0)=>at(mix(u1,u2,t),mix(q1,q2,t),dep);
  // Physical blade: compressed rubber line at 4 mm; separate metal carriage

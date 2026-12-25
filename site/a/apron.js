@@ -5,7 +5,7 @@
  *  - one light-grey painted pressing, NOT a black panel over a silver plough;
  *  - the plan narrows downwards; the toe turns out by a few cm at the centre
  *    only and dies out before the side;
- *  - service slots exist on the observer's right-hand side only.
+ *  - two service slots exist on the observer's right-hand side only.
  * Section offsets are read from photographs, not from drawings.
  */
 import {mix,clamp,smooth,lin,spline,surfNormal,add,scale} from './form.js';
@@ -15,7 +15,8 @@ import {hull as hull6} from './nose-gangway.js';
 /** Kuro 383: a separate loft with its own plan at three levels.
  * a = 0..1 runs from the centre joint round the corner, 1..2 along the side.
  * Heights and corners are read from Kuro383-2 broadside and A2 head-on; the toe,
- * crease and rear edge sit .11 m behind the first reading (camera re-solved). */
+ * crease and rear edge sit .11 m behind the first reading (camera re-solved).
+ * The toe keeps turning out round the front corners (A5, A7 broadside). */
 const WRAP=9.46,TAIL=8.42,KNEE=.62;
 const level=(tip,wide,m,n,W=WRAP)=>({b:wide,
  x:s=>W+(tip-W)*Math.pow(clamp(1-Math.pow(clamp(s/wide),m)),1/n),
@@ -23,9 +24,9 @@ const level=(tip,wide,m,n,W=WRAP)=>({b:wide,
 });
 const wide=spline([[.14,.99],[.24,1.035],[.34,1.062],[.50,1.110],[.67,1.158],[SOLE,1.232]]);
 const kneeY=spline([[8.4,.42],[9.5,.392],[9.97,.364],[10.17,.340],[10.30,.322,0]]);
-const footY=spline([[TAIL,.838],[8.521,.752],[8.638,.662],[8.847,.543],[9.093,.425],[9.215,.348],[9.300,.293],[9.387,.253],[9.500,.236,-.04],[9.748,.232],[9.93,.233],[10.043,.228],[10.18,.203],[10.27,.171],[10.364,.140]]);
+const footY=spline([[TAIL,.838],[8.521,.752],[8.638,.662],[8.847,.543],[9.093,.425],[9.215,.348],[9.300,.293],[9.387,.253],[9.500,.236,-.04],[9.748,.232],[9.90,.230],[10.00,.219],[10.12,.198],[10.21,.177],[10.29,.157],[10.364,.140]]);
 const lip=spline([[9.16,.842],[9.35,.828],[9.60,.806],[10.07,.759],[10.32,.731],[10.49,.709],[10.62,.690]]),topY=x=>x>9.16?lip(x):SOLE;
-const T=level(10.515,1.158,4.0,2.45),K=level(10.288,1.052,2.35,2.55),F=level(10.366,1.020,2.1,2.3);
+const T=level(10.515,1.158,4.0,2.45),K=level(10.288,1.052,2.7,2.75),F=level(10.366,1.020,3.2,2.8);
 function row(l,a,W=WRAP){const s0=.80;if(a<=.6)return [l.x(s0*a/.6),s0*a/.6/l.b];const x=mix(l.x(s0),W,Math.min(1,(a-.6)/.4));return [x,l.s(x)/l.b];}
 export function kuroApron(u,v){
  const a=Math.abs(u),sign=Math.sign(u);let x,y,k;
@@ -84,8 +85,13 @@ function fairing(ctx,chart,{slots,port=0,joints=[0],backing}){
   }
  }
  form.grid(m.apron,us,[0,1],(u,k)=>k?at(u,1):liner(u,1));
- // Dark well behind the service openings (receptacles are not legible).
- if(backing)form.grid(m.well,lin(backing[0],backing[1],10),lin(0,.42,4),(u,v)=>{const p=liner(u,v);return [p[0]-dir*.075,p[1],p[2]*.93]},-1);
+ // Closed dark box behind the service openings (receptacles are not legible).
+ for(const [a,b,low] of backing??[]){
+  const span=lin(a,b,Math.max(8,Math.ceil((b-a)*24))),deep=(u,v)=>{const p=liner(u,v),n=normal(u,v),t=.085;return [p[0]-n[0]*t,p[1],p[2]-n[2]*t];},wall=(u,v,k)=>{const p=liner(u,v),q=deep(u,v);return p.map((x,i)=>mix(x,q[i],k));};
+  form.grid(m.well,span,lin(0,low,4),deep,-1);
+  for(const u of [a,b])for(const w of [1,-1])form.grid(m.well,[0,1],lin(0,low,4),(k,v)=>wall(u,v,k),w);
+  for(const v of [0,low])for(const w of [1,-1])form.grid(m.well,span,[0,1],(u,k)=>wall(u,v,k),w);
+ }
  for(const [a,b,c,d,r] of cuts){
   // Rounded corners: fill between the square grid gap and the real outline.
   const cu=(a+b)/2,cv=(c+d)/2,um=Math.min(Math.abs(a),Math.abs(b)),ku=b-a>.5?2*b*.8/.6:Math.hypot(at(b,cv)[0]-at(a,cv)[0],at(b,cv)[2]-at(a,cv)[2]),kv=Math.hypot(...at(b,c).map((x,i)=>x-at(b,d)[i]));
@@ -99,11 +105,11 @@ function fairing(ctx,chart,{slots,port=0,joints=[0],backing}){
   // Follow the curved skin along long straight sides.
   const ring=edge.flatMap((p,i)=>{const q=edge[(i+1)%edge.length],n=Math.max(1,Math.ceil(Math.abs(q[0]-p[0])/.05));return lin(0,1,n).slice(0,-1).map(t=>[mix(p[0],q[0],t),mix(p[1],q[1],t)]);});
   if(c===0){const k=ring.findIndex((p,i)=>p[1]===0&&ring[(i+1)%ring.length][1]!==0),open=[...ring.slice(k),...ring.slice(0,k)].filter((p,i,l)=>p[1]>0||i===0||l[i-1]?.[1]>0);
-   form.grid(m.apron,open.map((_,i)=>i),[0,1],(i,k)=>k?at(...open[i]):liner(...open[i]),1);form.grid(m.apron,open.map((_,i)=>i),[0,1],(i,k)=>k?at(...open[i]):liner(...open[i]),-1);
-  }else form.link(m.apron,ring.map(p=>at(...p)),ring.map(p=>liner(...p)),1);
+   form.grid(m.well,open.map((_,i)=>i),[0,1],(i,k)=>k?at(...open[i]):liner(...open[i]),1);form.grid(m.well,open.map((_,i)=>i),[0,1],(i,k)=>k?at(...open[i]):liner(...open[i]),-1);
+  }else form.link(m.well,ring.map(p=>at(...p)),ring.map(p=>liner(...p)),1);
  }
  const line=(u,list)=>detail.pipe(m.gasket,list.map(v=>skin(u,v,.0004)),.0024,5);
- for(const u of joints){if(!(port&&Math.abs(u)<port))line(u,lin(.004,KNEE,14));line(u,lin(KNEE,.995,6));}
+ for(const u of joints){if(!(port&&Math.abs(u)<port))line(u,lin(Math.max(.004,...slots.filter(([a,b,c])=>u>a&&u<b&&c<.05).map(r=>r[3]+.004)),KNEE,14));line(u,lin(KNEE,.995,6));}
  for(const part of port?[us.filter(u=>u<=-port),us.filter(u=>u>=port)]:[us])detail.pipe(m.gasket,part.map(u=>skin(u,.0,.0005)),.0050,5);
  return {at,skin,normal};
 }
@@ -112,11 +118,12 @@ export function apron(ctx,f,pan){
   // The nose overhangs the fairing by some 7 cm: painted return under its lower edge.
   const ss=lin(-1.12,1.12,56);
   ctx.form.grid(ctx.m.white,ss,lin(0,1,4),(s,t)=>{const a=f(s,SOLE),z=a[2]*mix(1,.985,t),x=T.x(Math.min(Math.abs(z),T.b*.9995))-.012;return [mix(a[0],Math.min(a[0],x),t),a[1]+.006*Math.sin(Math.PI*t),z];},-1);
-  fairing(ctx,kuroApron,{slots:[[uAt(.496),uAt(.612),.012,.165,.012],[uAt(.744),.642,.012,.200,.024]],backing:[uAt(.496)-.10,.80]});
+  // A wide shallow slot under the hatch as well (A7 twice, A2; not visible from higher up).
+  fairing(ctx,kuroApron,{slots:[[uAt(-.175),uAt(.175),0,.098,.010],[uAt(.496),uAt(.612),.012,.165,.012],[uAt(.744),.642,.012,.200,.024]],backing:[[uAt(-.22),uAt(.22),.16],[uAt(.496)-.05,.80,.32]]});
  }
  else{
   // Two slots and a drilled hole, on the observer's right only (A101, A6, A205).
-  const {skin}=fairing(ctx,gateApron,{slots:[[uAt(.708),uAt(.773),0,.212,.020],[uAt(.823),.700,0,.205,.026]],port:uAt(.557),joints:[-uAt(.52),uAt(.52)],backing:[uAt(.66),.82]});
+  const {skin}=fairing(ctx,gateApron,{slots:[[uAt(.708),uAt(.773),0,.212,.020],[uAt(.823),.700,0,.205,.026]],port:uAt(.557),joints:[-uAt(.52),uAt(.52)],backing:[[uAt(.66),.82,.32]]});
   ctx.detail.pipe(ctx.m.gasket,[skin(uAt(.655),.238,-.010),skin(uAt(.655),.238,.0012)],.0235,20,true);
  }
  chassisBox(ctx.form,ctx.m,pan);

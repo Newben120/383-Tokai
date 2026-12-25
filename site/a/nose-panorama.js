@@ -18,14 +18,14 @@ const X1=centreX(EAVES),X2=centreX(TOP);
 const roofX=(x0,q,JT)=>{const end=7.98+(X2-7.98)*(x0-JT)/(X1-JT);return x0-(X1-centreX(Math.min(TOP,q)))*(x0-end)/(X1-X2);};
 const spread=(x,JT)=>x>=JT?1:edgeAt(x)/edgeAt(JT);
 // Pillar: inboard edge (windscreen) and outboard edge (side pane).
-const pillarIn=spline([[.60,1.02],[1.0,1.035],[1.36,1.026],[1.74,1.064],[2.14,1.062],[2.37,1.054],[2.59,1.043],[2.84,1.018],[2.90,1.002],[2.96,.980],[EAVES,.940]]);
-const pillarOut=spline([[.60,1.065],[1.0,1.080],[1.36,1.085],[1.74,1.124],[2.14,1.130],[2.50,1.115],[2.84,1.082],[2.90,1.062],[2.96,1.037],[EAVES,1.000]]);
+const pillarIn=spline([[.60,1.02],[1.0,1.035],[1.36,1.026],[1.74,1.064],[2.14,1.062],[2.37,1.054],[2.59,1.043],[2.78,1.024],[2.84,1.013],[2.90,.992],[2.96,.980],[EAVES,.940]]);
+const pillarOut=spline([[.60,1.065],[1.0,1.080],[1.36,1.085],[1.74,1.124],[2.14,1.130],[2.50,1.115],[2.78,1.086],[2.84,1.070],[2.90,1.041],[2.96,1.037],[EAVES,1.000]]);
 export const U_IN=1.005,U_OUT=1.057,U_REAR=1.633,U_POST=1.656;
 /** The two sides differ (A2, A5, A7, A8, A9 agree). Driver's side, u > 0: a triangular pane
  * that ends well ahead of the crew door, with a small separate light behind it. Other
  * side, u < 0: one long pane that runs back to the crew door, and no separate light. */
 const flat=x=>()=>x;
-const LEFT={rear:spline([[2.845,9.355,0],[2.90,9.330],[2.96,9.230],[EAVES,9.00]]),post:spline([[2.845,9.285,0],[2.90,9.272],[2.96,9.165],[EAVES,8.93]]),join:joinX},
+const LEFT={rear:spline([[2.30,9.355,0],[2.55,9.342],[2.70,9.326],[2.845,9.300],[2.90,9.286],[2.96,9.225],[EAVES,9.00]]),post:spline([[2.30,9.285,0],[2.55,9.274],[2.70,9.259],[2.845,9.233],[2.90,9.219],[2.96,9.150],[EAVES,8.92]]),join:joinX},
  RIGHT={rear:flat(8.757),post:flat(8.714),join:flat(JOIN_RIGHT)};
 const part=u=>u<0?RIGHT:LEFT;
 /** signed face coordinate u -> [|s|, x] at height y */

@@ -52,13 +52,15 @@ export function apronFinish(base,name,color,upper){
   t.onBeforeCompile=function(sh,r){prev.call(this,sh,r);
     sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_maps>',[
       'float dRun=vDLocal.z-sign(vDLocal.z)*abs(vDLocal.x);',
-      'float dPatch=texture2D(dGrain,vec2(dRun*.11,vDLocal.y*.23)+.31).b-.5+.5*(texture2D(dGrain,vec2(dRun*.41,vDLocal.y*.55)).b-.5);',
-      'float dSoil=clamp('+(upper?'.46':'mix(.46,.12,smoothstep(9.45,10.05,abs(vDLocal.x)))')+'+1.5*dPatch,0.,1.);', // the clean toe dies out along the side
-      'float dRear=1.-smoothstep(8.9,9.9,abs(vDLocal.x));',
+      // Rain and brake dust run downwards: tall narrow streaks over a fine even speckle.
+      'float dRunny=texture2D(dGrain,vec2(dRun*1.35,vDLocal.y*.055)+.31).b-.5,dFine=texture2D(dGrain,vec2(dRun*1.9,vDLocal.y*2.3)).b-.5;',
+      'float dHang=smoothstep(.45,.72,vDLocal.y);',
+      'float dSoil=clamp('+(upper?'.40+.20*dHang':'mix(.42,.12,smoothstep(9.45,10.05,abs(vDLocal.x)))')+'+.26*dRunny+.26*dFine,0.,1.);', // the clean toe dies out along the side
+      'float dRear=1.-smoothstep(8.7,9.6,abs(vDLocal.x));',
       'diffuseColor.rgb*=(1.-.42*dSoil)'+(upper?'':'*mix(.836,1.,smoothstep(9.45,10.05,abs(vDLocal.x)))')+';',
-      'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.190,.128,.082),clamp((dSoil+.25)*dRear*.8,0.,.62));',
+      'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.190,.140,.100),clamp((dSoil+.10)*dRear*.55,0.,.40));',
       '#include <normal_fragment_maps>'].join('\n'));};
-  t.customProgramCacheKey=()=>key()+'|apronE'+(upper?1:0);return t;
+  t.customProgramCacheKey=()=>key()+'|apronF'+(upper?1:0);return t;
 }
 function fieldMap(kind) {
  const upper=kind==='upper',tail=kind==='tail',size=256,data=new Uint8Array(size*size*4);
@@ -119,10 +121,10 @@ export function noseFinishes(ctx){
   upperFilament:S('upper-filament',0xa29c85,.35,.5,{emissive:0xffdfaa,emissiveIntensity:0}),
   redMirror:S('tail-lamp-backing',0x421821,.32,.65,{emissive:0xff102d,emissiveIntensity:0}),
   clearTail:S('tail-lamp-clear-reflector',0x8d8f8d,.33,.62,{emissive:0xff2406,emissiveIntensity:0}),
-  redCup:P('tail-recessed-red-lens',0x780b0c,.24,.04,{clearcoat:.5,clearcoatRoughness:.10,envMapIntensity:.6,emissive:0xff6414,emissiveIntensity:0}),
+  redCup:P('tail-recessed-red-lens',0x341416,.34,.10,{clearcoat:.35,clearcoatRoughness:.14,envMapIntensity:.35,emissive:0xff6414,emissiveIntensity:0}),
   drumLens:P('head-recessed-drum-lens',0xc9ccc8,.16,.55,{clearcoat:.9,clearcoatRoughness:.05,envMapIntensity:1.1,emissive:0xffe0ac,emissiveIntensity:0}),
   carrier:S('lamp-housing-carrier',0x3a3b3a,.52,.16),
-  redLens:P('tail-moulded-dark-red-lens',0x580d19,.125,.045,{clearcoat:.9,clearcoatRoughness:.06,envMapIntensity:1.05,transparent:true,depthWrite:false,opacity:.46,emissive:0xe70812,emissiveIntensity:0}),
+  redLens:P('tail-moulded-dark-red-lens',0x3c0a11,.125,.045,{clearcoat:.9,clearcoatRoughness:.06,envMapIntensity:1.05,transparent:true,depthWrite:false,opacity:.46,emissive:0xe70812,emissiveIntensity:0}),
   blade:S('wiper-rubber',0x202222,.88,.02),
   wiperPaint:P('wiper-black-metal',0x303232,.37,.44,{clearcoat:.21,clearcoatRoughness:.18}),
   screw:S('weathered-fastener',0x5d605d,.45,.76),

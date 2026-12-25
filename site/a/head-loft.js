@@ -5,8 +5,8 @@ import {noseFinishes} from '../d/nose-materials.js';
 import {mix,clamp,lin,add,scale,spline,smooth,surfNormal,ringXY,unit,sub,cross} from './form.js';
 import {cutFront} from './register.js';
 import {apertures} from './nose-layout.js';
-import {crown,capEdge,EAVES,SOLE,HEAD_JOIN,ROOF_TRIM,SHAPE,BANDS,bandAt,partition,roofZ} from './profile.js';
-import {sideAt,JOIN_RIGHT} from './kuro-section.js';
+import {CAB_WHITE,crown,capEdge,EAVES,SOLE,HEAD_JOIN,ROOF_TRIM,SHAPE,BANDS,bandAt,partition,roofZ} from './profile.js';
+import {sideAt,joinX,JOIN_RIGHT} from './kuro-section.js';
 import * as PAN from './nose-panorama.js';
 import * as GAN from './nose-gangway.js';
 export const L=1.68;
@@ -16,7 +16,7 @@ export function chart(no){
  const f=(u,q,d=0)=>d?add(raw(u,q),scale(surfNormal(raw,u,q),d)):raw(u,q);
  f.dir=dir;f.raw=raw;f.no=no;f.place=skin.place;f.roofNormal=skin.roofNormal;f.top=skin.TOP;return f;
 }
-const panes1=[[-PAN.U_IN,PAN.U_IN,1.997,2.91,.020],[-PAN.U_REAR,-PAN.U_OUT,1.763,2.91,.017],[PAN.U_OUT,PAN.U_REAR,1.763,2.91,.017]];
+const panes1=[[-PAN.U_IN,PAN.U_IN,1.997,2.91,.020],[-PAN.U_REAR,-PAN.U_OUT,1.763,2.902,.017],[PAN.U_OUT,PAN.U_REAR,1.763,2.898,.011]];
 // Nagoya end, metres from A101 head-on: the two gangway-door lights, then the
 // windscreens. The observer's left one starts higher, above the roll sign.
 const panes6=[[-.370,-.080,1.832,2.796,.012],[.080,.370,1.832,2.796,.012],[-GAN.U_REAR,-.529,1.990,2.796,.016],[.523,GAN.U_REAR,1.832,2.796,.016]];
@@ -157,11 +157,14 @@ export function frontLoft(ctx){
  form.grid(m.gasket,ts,[0,1],(t,v)=>add(cap(t,v),[0,-.026,0]),-1);
  if(no===1)curtain.forEach((pane,i)=>paneFrame(nose,f,pane,i?.022:.030,i>0));
  else gateFrames(nose,f,curtain);
+ // Lap behind the joint of the white cap and the body roof: two meshes of different pitch meet there.
+ form.grid(m.white,lin(dir*seam-.03,dir*seam+.03,4),roofZ,(x,t)=>{const z=t*capEdge(Math.abs(x),no)/1.376;return [x,crown(x,z,no)-.0024,z];},-1,null,()=>[0,-1,0]);
  if(no===1){
    // Lap behind the eaves joint, where long side sheets meet the finer roof mesh.
    for(const s of [-1,1])form.grid(m.white,lin(7.29,s>0?8.72:8.80,60),[EAVES-.004,EAVES,EAVES+.003],(x,y)=>[x,y,s*(capEdge(x)-.0016-Math.max(0,y-EAVES)*.75)],s);
-   // The same behind the upright joint ahead of the right-hand crew door.
-   form.grid(m.white,lin(JOIN_RIGHT-.03,JOIN_RIGHT+.03,6),lin(2.902,EAVES+.002,12),(x,y)=>[x,y,sideAt(x,Math.min(y,EAVES))-.0022],1);
+   // The same behind the two upright joints between face and side sheets, in the paint of each band.
+   const rows=partition(SOLE,EAVES,[...Object.values(BANDS),CAB_WHITE[1],...lin(SOLE,EAVES,30)]);
+   for(const side of [-1,1])for(let k=1;k<rows.length;k++)form.grid(bandAt((rows[k-1]+rows[k])/2,m,CAB_WHITE[1]),[-.03,0,.03],[rows[k-1],rows[k]],(d,y)=>{const x=(side>0?JOIN_RIGHT:joinX(y))+d;return [x,y,side*(sideAt(x,y)-.0026)];},side);
  }
  return f;
 }

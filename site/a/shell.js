@@ -134,7 +134,7 @@ function wall(ctx,side,x0,x1){
  const p=layout(n,side),base=S(side),s=n===1?(x,y,w=0)=>base(x,y,y>2.001&&x>CAP0?w-capInset(x,y):w):n===6?(x,y,w=0)=>base(x,y,x<-CAB6_TAPER[0]?w-cabNarrow(x,y):w):base;
  const holes=[{x:DEST_X[n],y:PORT_SIDE.y,w:PORT_SIDE.w+.014,h:PORT_SIDE.h+.010},...p.doors.map(d=>({...d,y:d.y+d.h/2})),...p.windows.flatMap(g=>g.kind==='crew'?crewHoles(g.x):[g])];
  const c=CAB_START[n],cabin=p.windows.filter(g=>g.kind==='saloon'),strip=[cabin.at(-1).x-cabin.at(-1).w/2-STRIP.beyond,cabin[0].x+cabin[0].w/2+STRIP.beyond];
- if(n===1){const long=side>0,end=long?JOIN_RIGHT:x1;sheet(form,m,x0,c,SOLE,EAVES,holes,s,side,{strip});sheet(form,m,c,end,SOLE,EAVES,holes,long?s:(x,y,w)=>s(sheetX(x,y),y,w),side,{cab:CAB_WHITE[1],fine:lin(CAP0,end,40),fineFrom:2.34,rows:[2.36,2.42,2.50,2.59,2.68,2.74,2.80,2.85,2.91,2.96,3.0]})}
+ if(n===1){const long=side>0,end=long?JOIN_RIGHT:x1;sheet(form,m,x0,c,SOLE,EAVES,holes,s,side,{strip});sheet(form,m,c,end,SOLE,EAVES,holes,long?s:(x,y,w)=>s(sheetX(x,y),y,w),side,{cab:CAB_WHITE[1],fine:lin(CAP0,end,40),fineFrom:1.99,rows:[2.06,2.14,2.29,2.36,2.42,2.50,2.59,2.68,2.74,2.80,2.85,2.91,2.96,3.0]})}
  else if(n===6){sheet(form,m,x0,-c,SOLE,EAVES,holes,s,side,{cab:CAB_WHITE[6],fine:lin(x0,-c,16),fineFrom:0});sheet(form,m,-c,x1,SOLE,EAVES,holes,s,side,{fine:lin(-c,-CAB6_TAPER[0],6),fineFrom:0,strip});
   // The hull line starts to fall ahead of the crew door.
   form.grid(m.white,lin(-HEAD_JOIN[6],-9.10,12),[0,1],(x,v)=>s(x,mix(SOLE,hull6(-x),v)),-side);
@@ -183,8 +183,8 @@ export function shell(ctx){
  if(n!==1)endwall(form,m,x1,1,n===2?.92:.87);
  roof(form,m,x0,x1,n);if(n===6){
   // The cab is drawn in below the crew door: its frame follows, clear of the skin.
-  const w=SHAPE(SOLE)-cabNarrow(9.3,SOLE)-.022;bottom(form,m,-CAB_START[6],x1);
+  const w=SHAPE(SOLE)-cabNarrow(9.3,SOLE)-.022;bottom(form,m,-CAB_START[6],x1,true);
   form.box(m.iron,(x0-CAB_START[6])*.5,.975,0,-CAB_START[6]-x0,.20,2*w);
- }else bottom(form,m,x0,x1);
+ }else bottom(form,m,x0,x1,n===1);
 }
 

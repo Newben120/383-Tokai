@@ -18,9 +18,11 @@ const dim=(mat,m)=>mat===m.white?m.pocketWhite:mat===m.orange?m.pocketOrange:m.p
 /** Skin between a square sheet opening and the round-cornered fitting in it. */
 export function roundCorners(form,paint,s,side,x0,x1,y0,y1,R){
  for(const [sx,sy] of [[1,1],[-1,1],[-1,-1],[1,-1]]){
-  const px=sx>0?x1:x0,py=sy>0?y1:y0,cx=px-sx*R,cy=py-sy*R,h=1e-3,p=s(px,py-h),q=s(px,py+h),dz=(q[2]-p[2])/(2*h),k=1/Math.hypot(1,dz),w=-sx*sy;
+  const px=sx>0?x1:x0,py=sy>0?y1:y0,cx=px-sx*R,cy=py-sy*R,h=1e-3,p=s(px,py-h),q=s(px,py+h),a=s(px-h,py),b=s(px+h,py),w=-sx*sy;
+  // Same shading as the sheet round it, which leans both ways towards the nose.
+  const dx=(b[2]-a[2])/(b[0]-a[0]),dz=(q[2]-p[2])/(2*h)-dx*(q[0]-p[0])/(2*h),k=1/Math.hypot(1,dz,dx);
   const arc=t=>{const a=t*Math.PI/2;return [cx+sx*R*Math.cos(a),cy+sy*R*Math.sin(a)];};
-  form.grid(paint(py-sy*R*.4),[0,1],lin(0,1,10),(k,t)=>{const [a,b]=arc(t);return s(mix(px,a,k),mix(py,b,k));},side*w,null,()=>[0,-dz*k*w,k*w]);
+  form.grid(paint(py-sy*R*.4),[0,1],lin(0,1,10),(k,t)=>{const [a,b]=arc(t);return s(mix(px,a,k),mix(py,b,k));},side*w,null,()=>[-dx*k*w,-dz*k*w,k*w]);
  }
 }
 export function crewDoor(ctx,s,side,pane,direction,glass){

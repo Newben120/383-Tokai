@@ -4,6 +4,16 @@
 import * as T from 'three';
 import {fastIBL} from './baked-ibl.js';
 
+/** Three rotates its five shadow taps by a screen-space noise, which showed as fine hatching
+ * on softly shaded paint (the skirt toe above all). Nine fixed taps give the same soft edge. */
+{
+ const chunk=T.ShaderChunk.shadowmap_pars_fragment,five=/float phi = interleavedGradientNoise\( gl_FragCoord\.xy \) \* PI2;\s*shadow = \(\s*texture\( shadowMap, vec3\([\s\S]*?\) \* 0\.2;/;
+ if(five.test(chunk)){
+  const tap=i=>`texture( shadowMap, vec3( shadowCoord.xy + vogelDiskSample( ${i}, 9, .7 ) * radius, shadowCoord.z ) )`;
+  T.ShaderChunk.shadowmap_pars_fragment=chunk.replace(five,`shadow = ( ${Array.from({length:9},(_,i)=>tap(i)).join(' + ')} ) / 9.0;`);
+ }
+}
+
 export const SUN={
   morning:  {dir:[.72,.36,.57], color:0xffdaa1,power:2.75,hemi:.41,ground:0xe1c395,air:0xc5ddfc,
     apex:[.105,.289,.54], horizon:[.91,.691,.51], glow:[2.2,1.28,.62], mountain:[.081,.124,.119],

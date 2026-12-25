@@ -46,6 +46,8 @@ export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=nu
  const raised=y=>seams.some(v=>Math.abs(v-y)<1e-6)||ribs.some(v=>Math.abs(y-v)<RIB+1e-6)?.0022:0;
  const onRib=y=>ribs.some(v=>Math.abs(y-v)<RIB+.0021),onStep=y=>seams.find(v=>y>v-.0049&&y<v+.0071);
  const sign=inside?-side:side;
+ // Every row breaks at the edges of every opening: rows that meet share all their corners, no pinholes.
+ const edges=holes.flatMap(h=>[h.x-h.w*.5,h.x+h.w*.5]);
  for(let j=1;j<ys.length;j++){
   const y0=ys[j-1],y1=ys[j],y=(y0+y1)*.5;
   const step=onStep(y),mat=flat||(onRib(y)?m.rib:step?(y>step?m.brushed:m.gasket):bandAt(y,m,cab)),glazed=strip&&y>STRIP.low&&y<STRIP.high;
@@ -53,8 +55,8 @@ export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=nu
   let x=lo;
   function span(x0,x1){
    if(x1-x0<.000005)return;
-   if(fine&&y>fineFrom){const xs=partition(x0,x1,fine);if(xs.length>2){for(let i=1;i<xs.length;i++)cell(xs[i-1],xs[i]);return;}}
-   cell(x0,x1);
+   const xs=partition(x0,x1,fine&&y>fineFrom?[...edges,...fine]:edges);
+   for(let i=1;i<xs.length;i++)cell(xs[i-1],xs[i]);
   }
   function cell(x0,x1){
    if(glazed){const [a,b]=strip;for(const c of [a,b])if(x0<c-1e-6&&x1>c+1e-6){cell(x0,c);cell(c,x1);return;}}
@@ -113,12 +115,14 @@ export function roof(form,m,x0,x1,no){
    }
  }
 }
-export function bottom(form,m,x0,x1){
+export function bottom(form,m,x0,x1,lead=false){
  const l=SHAPE(SOLE);
  form.box(m.iron,(x0+x1)*.5,.964,0,x1-x0,.24,2*l-.0004);
  for(let side of [-1,1]){
    const chart=S(side);
-   form.pipe(m.dark,[chart(x0+.004,SOLE,.001),chart(x1-.004,SOLE,.001)],.014,6);
+   // The leading cars show no bead along the foot, only a shadow line (A2, A7 broadside).
+   if(lead)form.pipe(m.dark,[chart(x0+.004,SOLE,-.007),chart(x1-.004,SOLE,-.007)],.005,6);
+   else form.pipe(m.dark,[chart(x0+.004,SOLE,.001),chart(x1-.004,SOLE,.001)],.014,6);
    form.patch(m.iron,chart,x0,x1,SOLE,1.12,-.027,-side,1,6);
    form.grid(m.iron,[x0,x1],[1.266,1.326],(x,z)=>[x,1.095,side*z],-side);
  }
