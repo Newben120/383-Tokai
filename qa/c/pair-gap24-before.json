@@ -1,0 +1,343 @@
+{
+  "method": "virtual YZ bins, triangle AABB; adjacent rows on both sides; centreline reference from model; not measured vehicle dimensions",
+  "cell": 0.038,
+  "yTestMin": 0.035,
+  "ranges": [
+    {
+      "rank": 109,
+      "r": 0,
+      "table": 1,
+      "recline": 1,
+      "footrest": 1,
+      "car": 1,
+      "rows": [
+        1,
+        2
+      ],
+      "d": -1,
+      "gap": 0.31495,
+      "heightRange": [
+        0.608,
+        0.646
+      ],
+      "zRange": [
+        -1.233,
+        -1.195
+      ],
+      "parts": [
+        "C.pair_hi.C.table.base",
+        "C.pair_hi.C.seat-base.base"
+      ]
+    },
+    {
+      "rank": 119,
+      "r": 0.671875,
+      "table": 0,
+      "recline": 0,
+      "footrest": 1,
+      "car": 1,
+      "rows": [
+        2,
+        3
+      ],
+      "d": -1,
+      "gap": 0.19638,
+      "heightRange": [
+        0.11399999999999999,
+        0.152
+      ],
+      "zRange": [
+        -0.7010000000000001,
+        -0.663
+      ],
+      "parts": [
+        "C.pair_hi.C.footrest-footboard.base",
+        "C.pair_hi.C.footrest-footboard.base"
+      ]
+    },
+    {
+      "rank": 111,
+      "r": 0,
+      "table": 1,
+      "recline": 1,
+      "footrest": 1,
+      "car": 1,
+      "rows": [
+        1,
+        2
+      ],
+      "d": 1,
+      "gap": 0.31495,
+      "heightRange": [
+        0.608,
+        0.646
+      ],
+      "zRange": [
+        0.32499999999999996,
+        0.363
+      ],
+      "parts": [
+        "C.pair_hi.C.table.base",
+        "C.pair_hi.C.seat-base.base"
+      ]
+    },
+    {
+      "rank": 121,
+      "r": 0.671875,
+      "table": 0,
+      "recline": 0,
+      "footrest": 1,
+      "car": 1,
+      "rows": [
+        2,
+        3
+      ],
+      "d": 1,
+      "gap": 0.19638,
+      "heightRange": [
+        0.11399999999999999,
+        0.152
+      ],
+      "zRange": [
+        0.667,
+        0.7049999999999998
+      ],
+      "parts": [
+        "C.pair_hi.C.footrest-footboard.base",
+        "C.pair_hi.C.footrest-footboard.base"
+      ]
+    },
+    {
+      "rank": 209,
+      "r": 0,
+      "table": 1,
+      "recline": 1,
+      "footrest": 1,
+      "car": 2,
+      "rows": [
+        1,
+        2
+      ],
+      "d": -1,
+      "gap": 0.12596,
+      "heightRange": [
+        0.608,
+        0.646
+      ],
+      "zRange": [
+        -1.233,
+        -1.195
+      ],
+      "parts": [
+        "C.pair_hi.C.table.base",
+        "C.pair_hi.C.seat-base.base"
+      ]
+    },
+    {
+      "rank": 219,
+      "r": 0.1875,
+      "table": 0,
+      "recline": 0,
+      "footrest": 0,
+      "car": 2,
+      "rows": [
+        2,
+        3
+      ],
+      "d": -1,
+      "gap": 0.08886,
+      "heightRange": [
+        0.22799999999999998,
+        0.266
+      ],
+      "zRange": [
+        -1.195,
+        -1.157
+      ],
+      "parts": [
+        "C.pair_hi.C.footrest-footboard.base",
+        "C.pair_hi.C.seat-base.base"
+      ]
+    },
+    {
+      "rank": 211,
+      "r": 1,
+      "table": 1,
+      "recline": 1,
+      "footrest": 1,
+      "car": 2,
+      "rows": [
+        1,
+        2
+      ],
+      "d": 1,
+      "gap": -0.21508,
+      "heightRange": [
+        0.608,
+        0.646
+      ],
+      "zRange": [
+        0.8189999999999997,
+        0.857
+      ],
+      "parts": [
+        "C.accessible_hi.C.table.base",
+        "C.pair_hi.C.table.base"
+      ]
+    },
+    {
+      "rank": 221,
+      "r": 0.1875,
+      "table": 0,
+      "recline": 0,
+      "footrest": 0,
+      "car": 2,
+      "rows": [
+        2,
+        3
+      ],
+      "d": 1,
+      "gap": 0.08886,
+      "heightRange": [
+        0.22799999999999998,
+        0.266
+      ],
+      "zRange": [
+        0.363,
+        0.401
+      ],
+      "parts": [
+        "C.pair_hi.C.footrest-footboard.base",
+        "C.pair_hi.C.seat-base.base"
+      ]
+    }
+  ],
+  "tested": 664,
+  "potential": [
+    {
+      "r": 1,
+      "table": 0.5,
+      "recline": 0.5,
+      "footrest": 1,
+      "car": 2,
+      "rows": [
+        1,
+        2
+      ],
+      "d": 1,
+      "gap": -0.06087,
+      "heightRange": [
+        0.7979999999999999,
+        0.836
+      ],
+      "zRange": [
+        0.8189999999999997,
+        0.857
+      ],
+      "parts": [
+        "C.accessible_hi.C.table.base",
+        "C.pair_hi.C.table.base"
+      ]
+    },
+    {
+      "r": 1,
+      "table": 0.5,
+      "recline": 1,
+      "footrest": 1,
+      "car": 2,
+      "rows": [
+        1,
+        2
+      ],
+      "d": 1,
+      "gap": -0.12297,
+      "heightRange": [
+        0.76,
+        0.7979999999999999
+      ],
+      "zRange": [
+        0.8189999999999997,
+        0.857
+      ],
+      "parts": [
+        "C.accessible_hi.C.table.base",
+        "C.pair_hi.C.table.base"
+      ]
+    },
+    {
+      "r": 1,
+      "table": 1,
+      "recline": 0,
+      "footrest": 1,
+      "car": 2,
+      "rows": [
+        1,
+        2
+      ],
+      "d": 1,
+      "gap": -0.11855,
+      "heightRange": [
+        0.646,
+        0.6839999999999999
+      ],
+      "zRange": [
+        0.8189999999999997,
+        0.857
+      ],
+      "parts": [
+        "C.accessible_hi.C.table.base",
+        "C.pair_hi.C.table.base"
+      ]
+    },
+    {
+      "r": 1,
+      "table": 1,
+      "recline": 0.5,
+      "footrest": 1,
+      "car": 2,
+      "rows": [
+        1,
+        2
+      ],
+      "d": 1,
+      "gap": -0.16877,
+      "heightRange": [
+        0.646,
+        0.6839999999999999
+      ],
+      "zRange": [
+        0.8189999999999997,
+        0.857
+      ],
+      "parts": [
+        "C.accessible_hi.C.table.base",
+        "C.pair_hi.C.table.base"
+      ]
+    },
+    {
+      "r": 1,
+      "table": 1,
+      "recline": 1,
+      "footrest": 1,
+      "car": 2,
+      "rows": [
+        1,
+        2
+      ],
+      "d": 1,
+      "gap": -0.21508,
+      "heightRange": [
+        0.608,
+        0.646
+      ],
+      "zRange": [
+        0.8189999999999997,
+        0.857
+      ],
+      "parts": [
+        "C.accessible_hi.C.table.base",
+        "C.pair_hi.C.table.base"
+      ]
+    }
+  ]
+}

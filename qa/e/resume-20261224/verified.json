@@ -1,0 +1,209 @@
+{
+  "author": "/root/train383_e_ultra",
+  "phase": "Phase 1",
+  "at": "2026-12-24T07:44:03.767Z",
+  "three": "183",
+  "step": 0.008333333333333333,
+  "sha256": {
+    "acoustics": "1fd1bd8d7af434ba483cc8b9cc2ae36c2aee8315aa2bbef2c07795afbb1db5e2",
+    "blinds": "20717b2e56606989411df10f3fcb8c86c7f63917ac1653018a962bddbc32dcc5",
+    "field": "f2a04edcc9cbcbe862c49b0fc54db9cb56fcd6671700833b125d206b29af1adc",
+    "foley": "055ff55e3f05413081964628600edb6d06ece726d10b6ea97501803c0ea7dba0",
+    "foley-worker": "a8cd2d5e97d238db25ed2a158a4717154777ee2402db35ceb27e14ccb457c56e",
+    "index": "b1861f5c3243e60ee7c0757d50b50ff5a907585d08fbd64dd93984a688f7baa0",
+    "mileage": "896b85aa34fb29afb011c6317565fd52f5eb317bb051dcc8594dc164e1aee544",
+    "motion": "84b1acaeda53143531393e1562762d3cfff663fb10a9e0368629b1b916b7651c",
+    "sound": "63c56de552e756ade9db90e5783482b6368638338d220c6fe2bd3a9d608ca8b2",
+    "track": "766f7cc4cab073b9cfa9118c7e284a178f9bca8944e6ce8f9059e7b86054807b",
+    "traction": "d6bfccd34c31167ed922c4535a9ff75a86c4e51d0706604cdb712c9487400f95"
+  },
+  "tests": {
+    "enclosure": {
+      "carRelativeCentresAndTilts": 6,
+      "softWallSamples": 53,
+      "maxChangeAt1cm": 0.05757851615839782,
+      "bothWalls": 0.5,
+      "positiveIsInside": true,
+      "registeredDoors": true,
+      "gangwayVersusFullWidth": true,
+      "soloGapOpen": true,
+      "method": "interpolated geometry not acoustic calibration"
+    },
+    "curve": {
+      "leadOn": 0.09166666666666666,
+      "tailOn": 11.9,
+      "delayAt32kmh": 11.8925,
+      "reached": [
+        {
+          "cars": 1,
+          "sec": 0.008333333333333333,
+          "distance": 0.075
+        },
+        {
+          "cars": 2,
+          "sec": 2.425,
+          "distance": 21.824999999999882
+        },
+        {
+          "cars": 3,
+          "sec": 4.791666666666667,
+          "distance": 43.125000000000206
+        },
+        {
+          "cars": 4,
+          "sec": 7.158333333333333,
+          "distance": 64.425000000001
+        },
+        {
+          "cars": 5,
+          "sec": 9.525,
+          "distance": 85.72500000000181
+        },
+        {
+          "cars": 6,
+          "sec": 11.9,
+          "distance": 107.10000000000262
+        }
+      ],
+      "steadyDegrees": 1.0160872882317598,
+      "stationaryTailAfterTravel": {
+        "s": 106.95682870368788,
+        "time": 12.133333333333333
+      }
+    },
+    "distanceInterpolation": {
+      "samples": 487686,
+      "travelMetres": 10608.523051179336,
+      "bufferSlots": 444,
+      "spacingMetres": 0.25,
+      "maxCurvatureErrorPerMetre": 4.714277532431345e-8,
+      "maxBankErrorRadians": 8.79703653762498e-7,
+      "maxLagSeconds": 130.96510007549932
+    },
+    "soundOrigins": {
+      "cassetteCentersTakenFromModel": true,
+      "threeEstimatedControllerCases": true,
+      "controlAndMotorRaysSeparated": true,
+      "soloIntermediateHornSources": 0,
+      "naganoHeadRange": 25.320586979768063,
+      "nagoyaHeadRange": 102.398664542073,
+      "hiddenCassetteExcluded": true,
+      "ringingHornStaysAtOriginalCab": true
+    },
+    "transport": {
+      "labels": [
+        {
+          "n": 7,
+          "label": "しなの　名古屋",
+          "t": 2.0083333333333333
+        },
+        {
+          "n": 8,
+          "label": "しなの　長野",
+          "t": 2.4916666666666667
+        },
+        {
+          "n": 9,
+          "label": "しなの　松本",
+          "t": 3.25
+        },
+        {
+          "n": 10,
+          "label": "ちくま　大阪",
+          "t": 4.016666666666667
+        },
+        {
+          "n": 11,
+          "label": "しなの　白馬",
+          "t": 4.783333333333333
+        },
+        {
+          "n": 12,
+          "label": "しなの　妙高高原",
+          "t": 5.541666666666667
+        },
+        {
+          "n": 13,
+          "label": "しなの　南小谷",
+          "t": 6.308333333333334
+        },
+        {
+          "n": 14,
+          "label": "ホームライナー",
+          "t": 7.066666666666666
+        },
+        {
+          "n": 15,
+          "label": "ちくま　長野",
+          "t": 7.833333333333333
+        },
+        {
+          "n": 16,
+          "label": "シュプール",
+          "t": 8.6
+        },
+        {
+          "n": 17,
+          "label": "シュプールつがいけ",
+          "t": 9.358333333333333
+        },
+        {
+          "n": 18,
+          "label": "シュプール栂池八方",
+          "t": 10.125
+        },
+        {
+          "n": 19,
+          "label": "つがいけ　名古屋",
+          "t": 10.883333333333333
+        },
+        {
+          "n": 20,
+          "label": "つがいけ　信濃森上",
+          "t": 11.65
+        },
+        {
+          "n": 21,
+          "label": "記載なし",
+          "t": 12.416666666666666
+        },
+        {
+          "n": 22,
+          "label": "しなの　木曽福島",
+          "t": 13.174999999999999
+        }
+      ],
+      "frontFrames": 19,
+      "sideFrames": 30
+    },
+    "footboard": {
+      "forwardS": 0.48333333333333334,
+      "maxInc": 0.02603622457454563,
+      "releaseMidway": 0.7913698351312843,
+      "partial": 0.77,
+      "released": 0
+    },
+    "quasiStatic": {
+      "independentExample": {
+        "source": "VTI 595A (2007), table 2-1 row 1 / eq 2-3",
+        "speedKmh": 113,
+        "radiusM": 1000,
+        "cantMM": 0,
+        "bodyTilt": false,
+        "referenceMagnitude": 0.98,
+        "renderedSignedRight": -0.9852623456790124,
+        "toleranceMS2": 0.01
+      },
+      "cases": 36,
+      "units": "m/s^2, right looking to Nagano positive",
+      "sample": {
+        "speed": 90,
+        "dir": 1,
+        "cant": 55,
+        "bodyOn": -0.19100128764323565,
+        "bodyOff": -1.0556011254326518
+      },
+      "notMeasuredOnCar": true
+    }
+  }
+}

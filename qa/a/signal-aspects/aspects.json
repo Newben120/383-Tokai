@@ -1,0 +1,322 @@
+[
+  {
+    "x": {
+      "A/headLit": 5.9,
+      "A/redLit": 0,
+      "A/upperLit": 5
+    },
+    "points": [
+      {
+        "name": "whiteLow",
+        "side": -1,
+        "px": 258,
+        "py": 254,
+        "median_sRGB_5px": [
+          234.0,
+          223.0,
+          200.0
+        ]
+      },
+      {
+        "name": "red",
+        "side": -1,
+        "px": 227,
+        "py": 253,
+        "median_sRGB_5px": [
+          4.0,
+          2.0,
+          6.0
+        ]
+      },
+      {
+        "name": "whiteTop",
+        "side": -1,
+        "px": 248,
+        "py": 77,
+        "median_sRGB_5px": [
+          209.0,
+          193.0,
+          160.0
+        ]
+      },
+      {
+        "name": "whiteLow",
+        "side": 1,
+        "px": 402,
+        "py": 254,
+        "median_sRGB_5px": [
+          234.0,
+          225.0,
+          203.0
+        ]
+      },
+      {
+        "name": "red",
+        "side": 1,
+        "px": 433,
+        "py": 253,
+        "median_sRGB_5px": [
+          4.0,
+          2.0,
+          5.0
+        ]
+      },
+      {
+        "name": "whiteTop",
+        "side": 1,
+        "px": 412,
+        "py": 77,
+        "median_sRGB_5px": [
+          214.0,
+          192.0,
+          160.0
+        ]
+      }
+    ],
+    "lead": true,
+    "time": "night",
+    "reverse": false,
+    "car": 1,
+    "name": "car1-headlights"
+  },
+  {
+    "x": {
+      "A/headLit": 0,
+      "A/redLit": 4.8,
+      "A/upperLit": 0
+    },
+    "points": [
+      {
+        "name": "whiteLow",
+        "side": -1,
+        "px": 258,
+        "py": 254,
+        "median_sRGB_5px": [
+          11.0,
+          16.0,
+          15.0
+        ]
+      },
+      {
+        "name": "red",
+        "side": -1,
+        "px": 227,
+        "py": 253,
+        "median_sRGB_5px": [
+          155.0,
+          113.0,
+          117.0
+        ]
+      },
+      {
+        "name": "whiteTop",
+        "side": -1,
+        "px": 248,
+        "py": 77,
+        "median_sRGB_5px": [
+          9.0,
+          21.0,
+          34.0
+        ]
+      },
+      {
+        "name": "whiteLow",
+        "side": 1,
+        "px": 402,
+        "py": 254,
+        "median_sRGB_5px": [
+          8.0,
+          14.0,
+          14.0
+        ]
+      },
+      {
+        "name": "red",
+        "side": 1,
+        "px": 433,
+        "py": 253,
+        "median_sRGB_5px": [
+          155.0,
+          113.0,
+          117.0
+        ]
+      },
+      {
+        "name": "whiteTop",
+        "side": 1,
+        "px": 412,
+        "py": 77,
+        "median_sRGB_5px": [
+          6.0,
+          18.0,
+          32.0
+        ]
+      }
+    ],
+    "lead": false,
+    "time": "night",
+    "reverse": true,
+    "car": 1,
+    "name": "car1-red-tail"
+  },
+  {
+    "x": {
+      "A/headLit": 0,
+      "A/redLit": 4.8,
+      "A/upperLit": 0
+    },
+    "points": [
+      {
+        "name": "whiteLow",
+        "side": -1,
+        "px": 245,
+        "py": 280,
+        "median_sRGB_5px": [
+          13.0,
+          17.0,
+          9.0
+        ]
+      },
+      {
+        "name": "red",
+        "side": -1,
+        "px": 219,
+        "py": 280,
+        "median_sRGB_5px": [
+          128.0,
+          93.0,
+          92.0
+        ]
+      },
+      {
+        "name": "whiteTop",
+        "side": -1,
+        "px": 242,
+        "py": 58,
+        "median_sRGB_5px": [
+          11.0,
+          23.0,
+          35.0
+        ]
+      },
+      {
+        "name": "whiteLow",
+        "side": 1,
+        "px": 415,
+        "py": 280,
+        "median_sRGB_5px": [
+          16.0,
+          19.0,
+          11.0
+        ]
+      },
+      {
+        "name": "red",
+        "side": 1,
+        "px": 441,
+        "py": 280,
+        "median_sRGB_5px": [
+          125.0,
+          88.0,
+          87.0
+        ]
+      },
+      {
+        "name": "whiteTop",
+        "side": 1,
+        "px": 418,
+        "py": 58,
+        "median_sRGB_5px": [
+          16.0,
+          28.0,
+          41.0
+        ]
+      }
+    ],
+    "lead": false,
+    "time": "night",
+    "reverse": false,
+    "car": 6,
+    "name": "car6-red-tail"
+  },
+  {
+    "x": {
+      "A/headLit": 5.9,
+      "A/redLit": 0,
+      "A/upperLit": 5
+    },
+    "points": [
+      {
+        "name": "whiteLow",
+        "side": -1,
+        "px": 245,
+        "py": 280,
+        "median_sRGB_5px": [
+          227.0,
+          220.0,
+          199.0
+        ]
+      },
+      {
+        "name": "red",
+        "side": -1,
+        "px": 219,
+        "py": 280,
+        "median_sRGB_5px": [
+          4.0,
+          3.0,
+          2.0
+        ]
+      },
+      {
+        "name": "whiteTop",
+        "side": -1,
+        "px": 242,
+        "py": 58,
+        "median_sRGB_5px": [
+          229.0,
+          217.0,
+          192.0
+        ]
+      },
+      {
+        "name": "whiteLow",
+        "side": 1,
+        "px": 415,
+        "py": 280,
+        "median_sRGB_5px": [
+          229.0,
+          221.0,
+          200.0
+        ]
+      },
+      {
+        "name": "red",
+        "side": 1,
+        "px": 441,
+        "py": 280,
+        "median_sRGB_5px": [
+          4.0,
+          4.0,
+          3.0
+        ]
+      },
+      {
+        "name": "whiteTop",
+        "side": 1,
+        "px": 418,
+        "py": 58,
+        "median_sRGB_5px": [
+          230.0,
+          219.0,
+          194.0
+        ]
+      }
+    ],
+    "lead": true,
+    "time": "night",
+    "reverse": true,
+    "car": 6,
+    "name": "car6-headlights"
+  }
+]

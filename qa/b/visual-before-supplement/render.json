@@ -1,0 +1,31 @@
+{
+  "chromium": "158.0.8127.0",
+  "errors": [],
+  "captures": [
+    {
+      "frame": "02-roofPlan-LOD0",
+      "environment": "Headless Chromium / WebGL2 / software fixture",
+      "captured": "2026-12-24T16:30:33+09:00",
+      "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+      "calls": 4,
+      "triangles": 24796,
+      "geos": 4,
+      "textures": 3,
+      "webgl": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "frame": "02-motor-LOD0",
+      "environment": "Headless Chromium / WebGL2 / software fixture",
+      "captured": "2026-12-24T16:30:34+09:00",
+      "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+      "calls": 10,
+      "triangles": 50874,
+      "geos": 8,
+      "textures": 3,
+      "webgl": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    }
+  ],
+  "baseline": "restored recovery v3"
+}

@@ -1,0 +1,10 @@
+{
+  "author": "train383_e_ultra",
+  "time": "2026-12-24T16:38:30+09:00",
+  "specificTest": "Optional additional integration test for keyboard/touch entering cab enclosure",
+  "engine": "WebGL2/SwiftShader under concurrent full-session rendering",
+  "result": "failed before app ready",
+  "error": "Page.evaluate: Target crashed",
+  "cause": "unconfirmed; concurrent environment reported about 1.2 GiB available with no swap, and high CPU load. This is correlation, not proven root cause.",
+  "alreadyPassed": "Desktop + touch UI controls and separate bounded physical/audio fixtures. Separate CPU-fallback rerun does not erase this failed attempt."
+}

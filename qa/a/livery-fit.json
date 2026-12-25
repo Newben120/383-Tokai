@@ -1,0 +1,186 @@
+{
+  "reference": "https://www.mikanmike.com/13074",
+  "date": "2025-09-13",
+  "car": "A4 KuRo383-4 east elevation",
+  "samples": [
+    {
+      "x": 19720,
+      "observedTop": 312,
+      "observedBottom": 323,
+      "modelTop": 312,
+      "modelBottom": 323
+    },
+    {
+      "x": 19728,
+      "observedTop": 312,
+      "observedBottom": 323,
+      "modelTop": 312,
+      "modelBottom": 323
+    },
+    {
+      "x": 19736,
+      "observedTop": 312,
+      "observedBottom": 322,
+      "modelTop": 312,
+      "modelBottom": 323
+    },
+    {
+      "x": 19744,
+      "observedTop": 313,
+      "observedBottom": 322,
+      "modelTop": 312,
+      "modelBottom": 323
+    },
+    {
+      "x": 19752,
+      "observedTop": 313,
+      "observedBottom": 322,
+      "modelTop": 312,
+      "modelBottom": 323
+    },
+    {
+      "x": 19760,
+      "observedTop": 314,
+      "observedBottom": 323,
+      "modelTop": 312.0165134509125,
+      "modelBottom": 323.00154574882765
+    },
+    {
+      "x": 19768,
+      "observedTop": 315,
+      "observedBottom": 323,
+      "modelTop": 313.1278056771177,
+      "modelBottom": 323.1160158836293
+    },
+    {
+      "x": 19776,
+      "observedTop": 317,
+      "observedBottom": 323,
+      "modelTop": 315.331543843355,
+      "modelBottom": 323.3863596749189
+    },
+    {
+      "x": 19784,
+      "observedTop": 319,
+      "observedBottom": 324,
+      "modelTop": 317.72488523558445,
+      "modelBottom": 323.7792675442373
+    },
+    {
+      "x": 19792,
+      "observedTop": 321,
+      "observedBottom": 325,
+      "modelTop": 319.8980990115599,
+      "modelBottom": 324.8514047853048
+    },
+    {
+      "x": 19800,
+      "observedTop": 323,
+      "observedBottom": 326,
+      "modelTop": 322.2673559651315,
+      "modelBottom": 327.0257462218209
+    },
+    {
+      "x": 19808,
+      "observedTop": 325,
+      "observedBottom": 328,
+      "modelTop": 324.5669980845142,
+      "modelBottom": 329.2664367293102
+    },
+    {
+      "x": 19816,
+      "observedTop": 328,
+      "observedBottom": 330,
+      "modelTop": 326.8364133795335,
+      "modelBottom": 331.7328543737311
+    },
+    {
+      "x": 19824,
+      "observedTop": 330,
+      "observedBottom": 333,
+      "modelTop": 329.122246135568,
+      "modelBottom": 334.2606323163315
+    },
+    {
+      "x": 19832,
+      "observedTop": 332,
+      "observedBottom": 335,
+      "modelTop": 331.3637871662114,
+      "modelBottom": 336.26479359171435
+    },
+    {
+      "x": 19840,
+      "observedTop": 335,
+      "observedBottom": 338,
+      "modelTop": 333.53367172455586,
+      "modelBottom": 337.8777904383866
+    },
+    {
+      "x": 19848,
+      "observedTop": 337,
+      "observedBottom": 340,
+      "modelTop": 335.6159560721473,
+      "modelBottom": 339.4472785890914
+    },
+    {
+      "x": 19856,
+      "observedTop": 340,
+      "observedBottom": 343,
+      "modelTop": 337.7214852867953,
+      "modelBottom": 341.2012797843501
+    },
+    {
+      "x": 19864,
+      "observedTop": 342,
+      "observedBottom": 345,
+      "modelTop": 339.9975140603704,
+      "modelBottom": 343.1858874010518
+    },
+    {
+      "x": 19872,
+      "observedTop": 344,
+      "observedBottom": 348,
+      "modelTop": 342.2953538715972,
+      "modelBottom": 345.289699881533
+    },
+    {
+      "x": 19880,
+      "observedTop": 346,
+      "observedBottom": 349,
+      "modelTop": 344.4534643351834,
+      "modelBottom": 347.3632608188859
+    },
+    {
+      "x": 19888,
+      "observedTop": 348,
+      "observedBottom": 351,
+      "modelTop": 345.9805351534459,
+      "modelBottom": 348.8959366407051
+    },
+    {
+      "x": 19896,
+      "observedTop": 349,
+      "observedBottom": 352,
+      "modelTop": 347.0955666195089,
+      "modelBottom": 350.05532499544603
+    },
+    {
+      "x": 19904,
+      "observedTop": 351,
+      "observedBottom": 352,
+      "modelTop": 347.6374468193765,
+      "modelBottom": 350.72900893852363
+    },
+    {
+      "x": 19912,
+      "observedTop": 349,
+      "observedBottom": 351,
+      "modelTop": 347.87168,
+      "modelBottom": 351.18407649585123
+    }
+  ],
+  "averageAbsoluteTopPx": 1.3016671243012434,
+  "averageAbsoluteBottomPx": 0.9824928487447755,
+  "nonmonotoneSampleCount": 0,
+  "limitations": "Broadside in-sample projection only. Flat paint rows registered as anchors. Does not validate real 3D, lens scattering or print hue."
+}

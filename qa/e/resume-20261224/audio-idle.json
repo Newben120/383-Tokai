@@ -1,0 +1,144 @@
+{
+  "createdBy": "/root/train383_e_ultra",
+  "scope": "headless Chromium real-time AudioContext lifecycle; no validation on physical iOS / speakers",
+  "startedJST": "2026-12-24T16:42:39+09:00",
+  "errors": [],
+  "failed": [],
+  "console": [],
+  "results": [
+    {
+      "mode": "idle",
+      "elapsedWallMs": 2101.100000000093,
+      "simulatedTimeBefore": 2.183333333333333,
+      "simulatedTimeAfter": 2.183333333333333,
+      "events": {
+        "doorOpen": 1,
+        "latch": 1,
+        "compressor": 1
+      },
+      "mobileEmulation": false
+    },
+    {
+      "mode": "mute",
+      "contextAfterMute": "suspended",
+      "cancelled": true,
+      "resumed": "running",
+      "events": {
+        "doorOpen": 1,
+        "latch": 1
+      },
+      "mobileEmulation": false
+    },
+    {
+      "mode": "close",
+      "closed": true,
+      "pendingAfterClose": false,
+      "mobileEmulation": false
+    },
+    {
+      "mode": "solo-no-cab",
+      "hornAccepted": false,
+      "events": {},
+      "mobileEmulation": false
+    },
+    {
+      "mode": "solo-cab6",
+      "hornAccepted": true,
+      "events": {
+        "horn": 1
+      },
+      "mobileEmulation": false
+    },
+    {
+      "mode": "demo-first",
+      "mobileEmulation": false,
+      "audioContext": "running",
+      "events": {
+        "release": 1
+      },
+      "pending": true
+    },
+    {
+      "mode": "demo-cancelled",
+      "mobileEmulation": false,
+      "audioContext": "running",
+      "events": {},
+      "pending": false
+    },
+    {
+      "mode": "demo-muted",
+      "mobileEmulation": false,
+      "audioContext": "none",
+      "events": {},
+      "pending": false
+    },
+    {
+      "mode": "idle",
+      "elapsedWallMs": 1955.5,
+      "simulatedTimeBefore": 2.183333333333333,
+      "simulatedTimeAfter": 2.183333333333333,
+      "events": {
+        "doorOpen": 1,
+        "latch": 1,
+        "compressor": 1
+      },
+      "mobileEmulation": true
+    },
+    {
+      "mode": "mute",
+      "contextAfterMute": "suspended",
+      "cancelled": true,
+      "resumed": "running",
+      "events": {
+        "doorOpen": 1,
+        "latch": 1
+      },
+      "mobileEmulation": true
+    },
+    {
+      "mode": "close",
+      "closed": true,
+      "pendingAfterClose": false,
+      "mobileEmulation": true
+    },
+    {
+      "mode": "solo-no-cab",
+      "hornAccepted": false,
+      "events": {},
+      "mobileEmulation": true
+    },
+    {
+      "mode": "solo-cab6",
+      "hornAccepted": true,
+      "events": {
+        "horn": 1
+      },
+      "mobileEmulation": true
+    },
+    {
+      "mode": "demo-first",
+      "mobileEmulation": true,
+      "audioContext": "running",
+      "events": {
+        "release": 1
+      },
+      "pending": true
+    },
+    {
+      "mode": "demo-cancelled",
+      "mobileEmulation": true,
+      "audioContext": "running",
+      "events": {},
+      "pending": false
+    },
+    {
+      "mode": "demo-muted",
+      "mobileEmulation": true,
+      "audioContext": "none",
+      "events": {},
+      "pending": false
+    }
+  ],
+  "browser": "158.0.8127.0",
+  "finishedJST": "2026-12-24T16:43:05+09:00"
+}

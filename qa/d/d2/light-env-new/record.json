@@ -1,0 +1,397 @@
+{
+  "script": "qa/d/low-env.html",
+  "author": "/root/train383_d_ultra",
+  "mode": "environment only, no vehicles, headless Chromium WebGL2 SwiftShader, 320x180 DPR1, 4 post-warm-up synchronous draws / still camera; no physical GPU or iPhone",
+  "dateJST": "2026-12-24T16:35:10.480236+09:00",
+  "errors": [],
+  "log": [
+    "[.WebGL-0x38e4003b2a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x38e4003b2a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x38e4003b2a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x38e4003b2a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "conditions": [
+    {
+      "id": 1,
+      "time": "day",
+      "quality": "low",
+      "frames": [
+        3676.899999999907,
+        238.39999999990687,
+        95.20000000018626,
+        46.799999999813735,
+        53.8000000002794
+      ],
+      "gl": 0,
+      "pixel": [
+        71,
+        106,
+        101,
+        255
+      ],
+      "draw": 17,
+      "tri": 4764,
+      "stats": {
+        "time": "day",
+        "quality": "low",
+        "probes": 0,
+        "pmrem": true,
+        "bakedLow": true,
+        "bakedFailures": [],
+        "probeScene": "sky",
+        "probeBase": [
+          0,
+          2.35,
+          0
+        ],
+        "adaptedCabin": 0,
+        "exposure": 1.04,
+        "interiorMaterials": 0,
+        "liteEnvironment": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 0,
+          "hdrGlassProbe": false,
+          "prelitMetal": null,
+          "lampReceivers": 1256,
+          "shadeReceivers": 0,
+          "shadeForCar": 0,
+          "drawables": 27,
+          "triangles": 7760,
+          "trackGaugeM": 1.067
+        },
+        "missing": []
+      }
+    },
+    {
+      "id": 2,
+      "time": "morning",
+      "quality": "low",
+      "frames": [
+        595.6000000000931,
+        207.89999999990687,
+        126,
+        145.79999999981374,
+        153.60000000009313
+      ],
+      "gl": 0,
+      "pixel": [
+        117,
+        123,
+        112,
+        255
+      ],
+      "draw": 17,
+      "tri": 4764,
+      "stats": {
+        "time": "morning",
+        "quality": "low",
+        "probes": 0,
+        "pmrem": true,
+        "bakedLow": true,
+        "bakedFailures": [],
+        "probeScene": "sky",
+        "probeBase": [
+          0,
+          2.35,
+          0
+        ],
+        "adaptedCabin": 0,
+        "exposure": 1.06,
+        "interiorMaterials": 0,
+        "liteEnvironment": {
+          "time": "morning",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 0,
+          "hdrGlassProbe": false,
+          "prelitMetal": null,
+          "lampReceivers": 1256,
+          "shadeReceivers": 0,
+          "shadeForCar": 0,
+          "drawables": 27,
+          "triangles": 7760,
+          "trackGaugeM": 1.067
+        },
+        "missing": []
+      }
+    },
+    {
+      "id": 3,
+      "time": "evening",
+      "quality": "low",
+      "frames": [
+        691.3000000002794,
+        164.6999999997206,
+        146.70000000018626,
+        60.8000000002794,
+        72.39999999990687
+      ],
+      "gl": 0,
+      "pixel": [
+        113,
+        101,
+        96,
+        255
+      ],
+      "draw": 17,
+      "tri": 4764,
+      "stats": {
+        "time": "evening",
+        "quality": "low",
+        "probes": 0,
+        "pmrem": true,
+        "bakedLow": true,
+        "bakedFailures": [],
+        "probeScene": "sky",
+        "probeBase": [
+          0,
+          2.35,
+          0
+        ],
+        "adaptedCabin": 0,
+        "exposure": 1.11,
+        "interiorMaterials": 0,
+        "liteEnvironment": {
+          "time": "evening",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 0,
+          "hdrGlassProbe": false,
+          "prelitMetal": null,
+          "lampReceivers": 1256,
+          "shadeReceivers": 0,
+          "shadeForCar": 0,
+          "drawables": 27,
+          "triangles": 7760,
+          "trackGaugeM": 1.067
+        },
+        "missing": []
+      }
+    },
+    {
+      "id": 4,
+      "time": "night",
+      "quality": "low",
+      "frames": [
+        380.79999999981374,
+        60.5,
+        49.59999999962747,
+        113.3000000002794,
+        97.79999999981374
+      ],
+      "gl": 0,
+      "pixel": [
+        3,
+        28,
+        53,
+        255
+      ],
+      "draw": 17,
+      "tri": 4764,
+      "stats": {
+        "time": "night",
+        "quality": "low",
+        "probes": 0,
+        "pmrem": true,
+        "bakedLow": true,
+        "bakedFailures": [],
+        "probeScene": "sky",
+        "probeBase": [
+          0,
+          2.35,
+          0
+        ],
+        "adaptedCabin": 0,
+        "exposure": 1.52,
+        "interiorMaterials": 0,
+        "liteEnvironment": {
+          "time": "night",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 0,
+          "hdrGlassProbe": false,
+          "prelitMetal": null,
+          "lampReceivers": 1256,
+          "shadeReceivers": 0,
+          "shadeForCar": 0,
+          "drawables": 27,
+          "triangles": 7760,
+          "trackGaugeM": 1.067
+        },
+        "missing": []
+      }
+    },
+    {
+      "id": 5,
+      "time": "overcast",
+      "quality": "low",
+      "frames": [
+        824.1999999997206,
+        83.60000000009313,
+        91.79999999981374,
+        108.6999999997206,
+        158.8000000002794
+      ],
+      "gl": 0,
+      "pixel": [
+        113,
+        132,
+        126,
+        255
+      ],
+      "draw": 17,
+      "tri": 4764,
+      "stats": {
+        "time": "overcast",
+        "quality": "low",
+        "probes": 0,
+        "pmrem": true,
+        "bakedLow": true,
+        "bakedFailures": [],
+        "probeScene": "sky",
+        "probeBase": [
+          0,
+          2.35,
+          0
+        ],
+        "adaptedCabin": 0,
+        "exposure": 1.11,
+        "interiorMaterials": 0,
+        "liteEnvironment": {
+          "time": "overcast",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 0,
+          "hdrGlassProbe": false,
+          "prelitMetal": null,
+          "lampReceivers": 1256,
+          "shadeReceivers": 0,
+          "shadeForCar": 0,
+          "drawables": 27,
+          "triangles": 7760,
+          "trackGaugeM": 1.067
+        },
+        "missing": []
+      }
+    },
+    {
+      "id": 6,
+      "time": "day",
+      "quality": "standard",
+      "frames": [
+        18758.900000000373,
+        1238.8000000002794,
+        973.1999999997206,
+        675.7000000001863,
+        1255.8000000002794
+      ],
+      "gl": 0,
+      "pixel": [
+        75,
+        101,
+        94,
+        255
+      ],
+      "draw": 16,
+      "tri": 199426,
+      "stats": {
+        "time": "day",
+        "quality": "standard",
+        "probes": 1,
+        "pmrem": true,
+        "bakedLow": false,
+        "bakedFailures": [],
+        "probeScene": "terrain/woodlands/trackbed/sky",
+        "probeBase": [
+          0,
+          2.35,
+          0
+        ],
+        "adaptedCabin": 0,
+        "exposure": 1.04,
+        "interiorMaterials": 0,
+        "liteEnvironment": null,
+        "missing": []
+      }
+    },
+    {
+      "id": 7,
+      "time": "day",
+      "quality": "low",
+      "frames": [
+        56.200000000186265,
+        73.6999999997206,
+        87.8000000002794,
+        76.79999999981374,
+        73.8000000002794
+      ],
+      "gl": 0,
+      "pixel": [
+        71,
+        106,
+        101,
+        255
+      ],
+      "draw": 17,
+      "tri": 4764,
+      "stats": {
+        "time": "day",
+        "quality": "low",
+        "probes": 1,
+        "pmrem": true,
+        "bakedLow": true,
+        "bakedFailures": [],
+        "probeScene": "terrain/woodlands/trackbed/sky",
+        "probeBase": [
+          0,
+          2.35,
+          0
+        ],
+        "adaptedCabin": 0,
+        "exposure": 1.04,
+        "interiorMaterials": 0,
+        "liteEnvironment": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 0,
+          "hdrGlassProbe": false,
+          "prelitMetal": null,
+          "lampReceivers": 1256,
+          "shadeReceivers": 0,
+          "shadeForCar": 0,
+          "drawables": 27,
+          "triangles": 7760,
+          "trackGaugeM": 1.067
+        },
+        "missing": []
+      }
+    }
+  ]
+}

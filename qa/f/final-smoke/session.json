@@ -1,0 +1,176 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "A external & rolls, B mechanical, C interior, D light & landscape, E dynamics & sound, F viewer and assembly",
+  "render": "train383_f_ultra",
+  "qa": "train383_f_ultra",
+  "jst": "2026-12-24T16:45:52.477+09:00",
+  "viewport": {
+    "width": 920,
+    "height": 610
+  },
+  "dpr": 1,
+  "mobile_emulation": false,
+  "live": false,
+  "fixture": false,
+  "webgl": false,
+  "captures": [],
+  "checks": [
+    {
+      "test": "User selected cabRegistered",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:46:47.624+09:00"
+    },
+    {
+      "test": "Registered cab tilt 2.24 degrees",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:46:47.625+09:00"
+    },
+    {
+      "test": "User selected crewHall",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:46:48.306+09:00"
+    },
+    {
+      "test": "User selected serviceCounter",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:46:48.830+09:00"
+    },
+    {
+      "test": "User selected urinal",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:46:49.287+09:00"
+    },
+    {
+      "test": "User selected underR",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:47:31.635+09:00"
+    },
+    {
+      "test": "User selected rear",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:47:46.590+09:00"
+    },
+    {
+      "test": "User selected nagoyaPartition",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:47:47.819+09:00"
+    },
+    {
+      "test": "Links to actual reference/roll photographs",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:47:48.087+09:00"
+    },
+    {
+      "test": "Six individually credited owner plates",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:47:48.919+09:00"
+    },
+    {
+      "test": "All 49 physical reel stops present",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:48:01.729+09:00"
+    },
+    {
+      "test": "Unknown stops explicitly marked",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:48:01.842+09:00"
+    },
+    {
+      "test": "At least 14 real viewpoint photos",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:48:02.321+09:00"
+    },
+    {
+      "test": "No missing local assets or runtime errors",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:48:02.322+09:00"
+    }
+  ],
+  "console": [],
+  "errors": [],
+  "missing": [],
+  "failed": [],
+  "chromium": "158.0.8127.0",
+  "initial": {
+    "renderer": "Canvas2D / authored CPU rasterizer",
+    "vendor": "JS",
+    "version": "CPU-1",
+    "revision": "183",
+    "frame": 1,
+    "draw": 629,
+    "triangles": 219039,
+    "textures": 18,
+    "geometries": 264,
+    "materials": 0,
+    "backend": "Canvas2D CPU",
+    "quality": "low",
+    "scale": 1,
+    "buffer": [
+      435,
+      289
+    ],
+    "lod": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "software",
+      "pmrem": false,
+      "probes": 0,
+      "interiorMaterials": 0,
+      "missing": [],
+      "software": true,
+      "skyModes": 5,
+      "hdrGlassProbe": true,
+      "prelitMetal": {
+        "geometry": 9,
+        "vertices": 9642,
+        "materials": 3
+      },
+      "lampReceivers": 1256,
+      "shadeReceivers": 2960,
+      "shadeForCar": 0,
+      "drawables": 27,
+      "triangles": 10000,
+      "trackGaugeM": 1.067
+    },
+    "timing": {
+      "init": 48.60000000009313,
+      "models": [
+        7352.300000000279,
+        1729.7999999998137,
+        1167.7999999998137,
+        318.89999999990687,
+        308,
+        994.7000000001863
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 1299.3999999999069,
+      "data": 17569.299999999814,
+      "first": 27248.600000000093
+    }
+  },
+  "end": "2026-12-24T16:48:02.323+09:00"
+}

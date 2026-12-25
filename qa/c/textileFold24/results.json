@@ -1,0 +1,221 @@
+{
+  "agent": "train383_phase1_c",
+  "role": "C separate interior test with D environment; not the Sites release",
+  "viewport": [
+    960,
+    640
+  ],
+  "quality": "standard",
+  "exteriorIncluded": true,
+  "bogiesIncluded": true,
+  "jst": "2026-12-24T16:26:39+09:00",
+  "tests": [
+    {
+      "no": 1,
+      "id": "seat",
+      "time": "day",
+      "override": {},
+      "q": {
+        "position": [
+          2.192,
+          2.471,
+          0.037
+        ],
+        "target": [
+          1.6340000000000001,
+          1.83,
+          0.772
+        ],
+        "fov": 69
+      },
+      "elapsed": 41276.299999999814,
+      "repeat": [],
+      "adaptive": 1,
+      "seatsDetail": {
+        "near": 9,
+        "far": 2,
+        "rows": 11,
+        "mask": 511,
+        "hardware": "shared instanced seat banks"
+      },
+      "render": {
+        "frame": 31,
+        "calls": 163,
+        "triangles": 477675,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 451,
+        "textures": 30
+      },
+      "gl": 0,
+      "name": "1_seat",
+      "captured": "2026-12-24T16:26:55+09:00",
+      "saved": "2026-12-24T16:27:41+09:00",
+      "sha": "f4c2a8a990cdcfb49e05e703cf65e3f988d1d0bc47a82d53052ce5ede8f89998"
+    },
+    {
+      "no": 2,
+      "id": "seat",
+      "time": "day",
+      "override": {},
+      "q": {
+        "position": [
+          1.862,
+          2.471,
+          0.037
+        ],
+        "target": [
+          1.304,
+          1.83,
+          0.772
+        ],
+        "fov": 69
+      },
+      "elapsed": 14546.600000000093,
+      "repeat": [],
+      "adaptive": 1,
+      "seatsDetail": {
+        "near": 11,
+        "far": 4,
+        "rows": 15,
+        "mask": 2047,
+        "hardware": "shared instanced seat banks"
+      },
+      "render": {
+        "frame": 32,
+        "calls": 162,
+        "triangles": 432387,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 514,
+        "textures": 33
+      },
+      "gl": 0,
+      "name": "2_seat",
+      "captured": "2026-12-24T16:27:42+09:00",
+      "saved": "2026-12-24T16:27:57+09:00",
+      "sha": "50ecd371c76221e04e399e260da042e9ad8be83925d1dd785d8dedc9cefa01e4"
+    },
+    {
+      "no": 1,
+      "id": "moquette",
+      "time": "day",
+      "override": {},
+      "q": {
+        "position": [
+          2.051,
+          2.106,
+          0.354
+        ],
+        "target": [
+          1.5950000000000002,
+          2.011,
+          0.641
+        ],
+        "fov": 47
+      },
+      "elapsed": 30586.30000000028,
+      "repeat": [],
+      "adaptive": 1,
+      "seatsDetail": {
+        "near": 11,
+        "far": 0,
+        "rows": 11,
+        "mask": 2047,
+        "hardware": "shared instanced seat banks"
+      },
+      "render": {
+        "frame": 33,
+        "calls": 515,
+        "triangles": 746451,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 588,
+        "textures": 40
+      },
+      "gl": 0,
+      "name": "1_moquette",
+      "captured": "2026-12-24T16:27:58+09:00",
+      "saved": "2026-12-24T16:28:29+09:00",
+      "sha": "fde81b0057566c0f70ef0361bcb5f4a79e0c4430ff2de3b2e18f83f71e05bd29"
+    },
+    {
+      "no": 1,
+      "id": "aisles",
+      "time": "day",
+      "override": {
+        "rotate": 1
+      },
+      "q": {
+        "position": [
+          6.929,
+          2.552,
+          -0.017
+        ],
+        "target": [
+          -6.2,
+          2.274,
+          0.018
+        ],
+        "fov": 68
+      },
+      "elapsed": 33354.10000000009,
+      "repeat": [],
+      "adaptive": 1,
+      "seatsDetail": {
+        "near": 6,
+        "far": 5,
+        "rows": 11,
+        "mask": 63,
+        "hardware": "shared instanced seat banks"
+      },
+      "render": {
+        "frame": 34,
+        "calls": 618,
+        "triangles": 653971,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 611,
+        "textures": 40
+      },
+      "gl": 0,
+      "name": "1_aisles_rotate-1",
+      "captured": "2026-12-24T16:28:30+09:00",
+      "saved": "2026-12-24T16:29:04+09:00",
+      "sha": "1bb54d964fbc1d8db155dd69fc9edcadeda44039eb22fc45dfdaadcfee032cd6"
+    }
+  ],
+  "errors": [],
+  "console": [
+    "[.WebGL-0x10fc00382a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "source": {
+    "site/c/layout.js": "3d24f3116184b39a875c5254d5fa6354ea395193c4bdfd338329a64b8cdc4cf0",
+    "site/c/seats.js": "1e266e7606bf26b7de30d860f3450535a41a7ee04bc1a580a851ff18f842524d",
+    "site/c/salon.js": "c71c64c8744b70fb9a8e3f599f74b2146aed86271426f0dbde1e67981240b197",
+    "site/c/index.js": "95d62216e7c288239807d0e3558efaa07efc051bd6f616c4709fd4e1c70fb187",
+    "site/c/deck.js": "e84c38b102b6d0299c0ce08cc6d93e4c50e006ba0dd2cfbfb7c99bbc2d6c9d4d",
+    "site/c/wc.js": "b28416063b0a0d08fe1bca0c13c35a1027cdda31ef94446be1125d442363b255",
+    "site/c/mesh.js": "1be8b927121f7b94dd1390f422ba3e4cc196dfcd22555e6aaccbc83ebc3af7c0",
+    "site/c/cab.js": "40ed4674eba6e3130a25d64a0122da1e0c0a21bb777a8140d0e5a6d7046e22d4",
+    "site/c/finish.js": "ffee61f149636aad000d387ab83ba74ad6200c5bb67fe60f86b38f236b079077"
+  },
+  "init": {
+    "buildMs": 11150.299999999814,
+    "ready": {
+      "missing": []
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "three": "183",
+    "EXT": true
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "chromium": "158.0.8127.0",
+  "errors": [],
+  "captures": [
+    {
+      "frame": "02-gear-LOD0",
+      "environment": "Headless Chromium / WebGL2 / software fixture",
+      "captured": "2026-12-24T15:53:16+09:00",
+      "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+      "calls": 11,
+      "triangles": 56626,
+      "geos": 9,
+      "textures": 3,
+      "webgl": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "frame": "02-east-LOD0",
+      "environment": "Headless Chromium / WebGL2 / software fixture",
+      "captured": "2026-12-24T15:53:16+09:00",
+      "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+      "calls": 10,
+      "triangles": 54411,
+      "geos": 11,
+      "textures": 3,
+      "webgl": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "frame": "02-trucks-LOD0",
+      "environment": "Headless Chromium / WebGL2 / software fixture",
+      "captured": "2026-12-24T15:53:16+09:00",
+      "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+      "calls": 17,
+      "triangles": 82704,
+      "geos": 11,
+      "textures": 3,
+      "webgl": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "frame": "02-axle-LOD0",
+      "environment": "Headless Chromium / WebGL2 / software fixture",
+      "captured": "2026-12-24T15:53:16+09:00",
+      "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+      "calls": 10,
+      "triangles": 50874,
+      "geos": 11,
+      "textures": 3,
+      "webgl": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "frame": "02-pan-LOD0",
+      "environment": "Headless Chromium / WebGL2 / software fixture",
+      "captured": "2026-12-24T15:53:16+09:00",
+      "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+      "calls": 12,
+      "triangles": 51083,
+      "geos": 16,
+      "textures": 3,
+      "webgl": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "frame": "03-roof-LOD0",
+      "environment": "Headless Chromium / WebGL2 / software fixture",
+      "captured": "2026-12-24T15:53:17+09:00",
+      "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+      "calls": 10,
+      "triangles": 47501,
+      "geos": 20,
+      "textures": 3,
+      "webgl": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "frame": "01-west-LOD0",
+      "environment": "Headless Chromium / WebGL2 / software fixture",
+      "captured": "2026-12-24T15:53:17+09:00",
+      "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+      "calls": 11,
+      "triangles": 57476,
+      "geos": 24,
+      "textures": 3,
+      "webgl": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "frame": "06-coupler-LOD0",
+      "environment": "Headless Chromium / WebGL2 / software fixture",
+      "captured": "2026-12-24T15:53:17+09:00",
+      "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+      "calls": 25,
+      "triangles": 93139,
+      "geos": 30,
+      "textures": 3,
+      "webgl": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "frame": "01-gear-LOD0",
+      "environment": "Headless Chromium / WebGL2 / software fixture",
+      "captured": "2026-12-24T15:53:17+09:00",
+      "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+      "calls": 11,
+      "triangles": 57476,
+      "geos": 30,
+      "textures": 3,
+      "webgl": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "frame": "02-gear-LOD1",
+      "environment": "Headless Chromium / WebGL2 / software fixture",
+      "captured": "2026-12-24T15:53:17+09:00",
+      "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+      "calls": 11,
+      "triangles": 16080,
+      "geos": 39,
+      "textures": 3,
+      "webgl": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "frame": "02-gear-LOD2",
+      "environment": "Headless Chromium / WebGL2 / software fixture",
+      "captured": "2026-12-24T15:53:18+09:00",
+      "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+      "calls": 9,
+      "triangles": 3448,
+      "geos": 47,
+      "textures": 3,
+      "webgl": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    }
+  ]
+}

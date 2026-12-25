@@ -1,0 +1,455 @@
+{
+  "creator": "/root/train383_e_ultra",
+  "browser": "158.0.8127.0",
+  "startedJST": "2026-12-24T16:25:25+09:00",
+  "rows": {
+    "enabled": {
+      "idle": {
+        "state": "waiting",
+        "attempted": 0,
+        "prepared": 0,
+        "cold": 0,
+        "abandoned": 0,
+        "keys": 0
+      },
+      "boot": {
+        "state": "working",
+        "attempted": 1,
+        "prepared": 0,
+        "cold": 0,
+        "abandoned": 0,
+        "keys": 0
+      },
+      "resumed": null,
+      "end": {
+        "state": "ready",
+        "attempted": 1,
+        "prepared": 14,
+        "cold": 0,
+        "abandoned": 0,
+        "keys": 14
+      },
+      "lookup": {
+        "state": "ready",
+        "attempted": 1,
+        "prepared": 14,
+        "cold": 0,
+        "abandoned": 0,
+        "keys": 14
+      },
+      "prepMS": 1118.7999999998137,
+      "results": [
+        {
+          "name": "release",
+          "sampleCount": 114000,
+          "coldMS": 328.10000000009313,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "joint0",
+          "sampleCount": 7440,
+          "coldMS": 6.7000000001862645,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "joint1",
+          "sampleCount": 7440,
+          "coldMS": 10.800000000279397,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "joint2",
+          "sampleCount": 7440,
+          "coldMS": 7,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "compressor",
+          "sampleCount": 129601,
+          "coldMS": 382.10000000009313,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "doorOpen",
+          "sampleCount": 41232,
+          "coldMS": 124.29999999981374,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "doorClose",
+          "sampleCount": 47472,
+          "coldMS": 97.20000000018626,
+          "accessMS": 0.10000000009313226,
+          "maxDifference": 0
+        },
+        {
+          "name": "horn",
+          "sampleCount": 31680,
+          "coldMS": 187.79999999981374,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "pantoUp",
+          "sampleCount": 94800,
+          "coldMS": 49.700000000186265,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "pantoDown",
+          "sampleCount": 82080,
+          "coldMS": 12,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "releaseShort",
+          "sampleCount": 78720,
+          "coldMS": 100.39999999990687,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "apply",
+          "sampleCount": 25440,
+          "coldMS": 7.800000000279397,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "blend",
+          "sampleCount": 36000,
+          "coldMS": 22.09999999962747,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "swivel",
+          "sampleCount": 61680,
+          "coldMS": 61.89999999990687,
+          "accessMS": 0,
+          "maxDifference": 0
+        }
+      ],
+      "cachedBytes": 3060100,
+      "afterDispose": {
+        "state": "disposed",
+        "attempted": 1,
+        "prepared": 14,
+        "cold": 0,
+        "abandoned": 0,
+        "keys": 0
+      },
+      "noAudioOutput": true
+    },
+    "cancel-cooperative": {
+      "idle": {
+        "state": "waiting",
+        "attempted": 0,
+        "prepared": 0,
+        "cold": 0,
+        "abandoned": 0,
+        "keys": 0
+      },
+      "boot": {
+        "state": "working",
+        "attempted": 1,
+        "prepared": 0,
+        "cold": 0,
+        "abandoned": 0,
+        "keys": 0
+      },
+      "resumed": {
+        "state": "working",
+        "attempted": 2,
+        "prepared": 0,
+        "cold": 0,
+        "abandoned": 1,
+        "keys": 0
+      },
+      "end": {
+        "state": "ready",
+        "attempted": 2,
+        "prepared": 14,
+        "cold": 0,
+        "abandoned": 1,
+        "keys": 14
+      },
+      "lookup": {
+        "state": "ready",
+        "attempted": 2,
+        "prepared": 14,
+        "cold": 0,
+        "abandoned": 1,
+        "keys": 14
+      },
+      "prepMS": 1899.0999999996275,
+      "results": [
+        {
+          "name": "release",
+          "sampleCount": 114000,
+          "coldMS": 363.3000000002794,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "joint0",
+          "sampleCount": 7440,
+          "coldMS": 7.2999999998137355,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "joint1",
+          "sampleCount": 7440,
+          "coldMS": 2.3999999999068677,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "joint2",
+          "sampleCount": 7440,
+          "coldMS": 1.7999999998137355,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "compressor",
+          "sampleCount": 129601,
+          "coldMS": 90,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "doorOpen",
+          "sampleCount": 41232,
+          "coldMS": 24.300000000279397,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "doorClose",
+          "sampleCount": 47472,
+          "coldMS": 37.60000000009313,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "horn",
+          "sampleCount": 31680,
+          "coldMS": 65.5,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "pantoUp",
+          "sampleCount": 94800,
+          "coldMS": 60.5,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "pantoDown",
+          "sampleCount": 82080,
+          "coldMS": 30.699999999720603,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "releaseShort",
+          "sampleCount": 78720,
+          "coldMS": 89.10000000009313,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "apply",
+          "sampleCount": 25440,
+          "coldMS": 4.699999999720603,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "blend",
+          "sampleCount": 36000,
+          "coldMS": 6,
+          "accessMS": 0,
+          "maxDifference": 0
+        },
+        {
+          "name": "swivel",
+          "sampleCount": 61680,
+          "coldMS": 22.800000000279397,
+          "accessMS": 0,
+          "maxDifference": 0
+        }
+      ],
+      "cachedBytes": 3060100,
+      "afterDispose": {
+        "state": "disposed",
+        "attempted": 2,
+        "prepared": 14,
+        "cold": 0,
+        "abandoned": 1,
+        "keys": 0
+      },
+      "noAudioOutput": true
+    },
+    "constructor-denied": {
+      "idle": {
+        "state": "waiting",
+        "attempted": 0,
+        "prepared": 0,
+        "cold": 0,
+        "abandoned": 0,
+        "keys": 0
+      },
+      "boot": {
+        "state": "fallback",
+        "attempted": 1,
+        "prepared": 0,
+        "cold": 0,
+        "abandoned": 0,
+        "keys": 0
+      },
+      "resumed": null,
+      "end": {
+        "state": "fallback",
+        "attempted": 1,
+        "prepared": 0,
+        "cold": 0,
+        "abandoned": 0,
+        "keys": 0
+      },
+      "lookup": {
+        "state": "fallback",
+        "attempted": 1,
+        "prepared": 0,
+        "cold": 14,
+        "abandoned": 0,
+        "keys": 14
+      },
+      "prepMS": 56,
+      "results": [
+        {
+          "name": "release",
+          "sampleCount": 114000,
+          "coldMS": 210.29999999981374,
+          "accessMS": 97.10000000009313,
+          "maxDifference": 0
+        },
+        {
+          "name": "joint0",
+          "sampleCount": 7440,
+          "coldMS": 2.6000000000931323,
+          "accessMS": 3.2000000001862645,
+          "maxDifference": 0
+        },
+        {
+          "name": "joint1",
+          "sampleCount": 7440,
+          "coldMS": 2.099999999627471,
+          "accessMS": 20.40000000037253,
+          "maxDifference": 0
+        },
+        {
+          "name": "joint2",
+          "sampleCount": 7440,
+          "coldMS": 2.400000000372529,
+          "accessMS": 2.5,
+          "maxDifference": 0
+        },
+        {
+          "name": "compressor",
+          "sampleCount": 129601,
+          "coldMS": 73.90000000037253,
+          "accessMS": 132.89999999990687,
+          "maxDifference": 0
+        },
+        {
+          "name": "doorOpen",
+          "sampleCount": 41232,
+          "coldMS": 23.399999999906868,
+          "accessMS": 34,
+          "maxDifference": 0
+        },
+        {
+          "name": "doorClose",
+          "sampleCount": 47472,
+          "coldMS": 18.399999999906868,
+          "accessMS": 24.399999999906868,
+          "maxDifference": 0
+        },
+        {
+          "name": "horn",
+          "sampleCount": 31680,
+          "coldMS": 47.1999999997206,
+          "accessMS": 33.10000000009313,
+          "maxDifference": 0
+        },
+        {
+          "name": "pantoUp",
+          "sampleCount": 94800,
+          "coldMS": 10.5,
+          "accessMS": 16.299999999813735,
+          "maxDifference": 0
+        },
+        {
+          "name": "pantoDown",
+          "sampleCount": 82080,
+          "coldMS": 10.200000000186265,
+          "accessMS": 36.799999999813735,
+          "maxDifference": 0
+        },
+        {
+          "name": "releaseShort",
+          "sampleCount": 78720,
+          "coldMS": 47,
+          "accessMS": 44.89999999990687,
+          "maxDifference": 0
+        },
+        {
+          "name": "apply",
+          "sampleCount": 25440,
+          "coldMS": 2.7999999998137355,
+          "accessMS": 2.400000000372529,
+          "maxDifference": 0
+        },
+        {
+          "name": "blend",
+          "sampleCount": 36000,
+          "coldMS": 4.400000000372529,
+          "accessMS": 4.199999999720603,
+          "maxDifference": 0
+        },
+        {
+          "name": "swivel",
+          "sampleCount": 61680,
+          "coldMS": 11,
+          "accessMS": 12.100000000093132,
+          "maxDifference": 0
+        }
+      ],
+      "cachedBytes": 3060100,
+      "afterDispose": {
+        "state": "disposed",
+        "attempted": 1,
+        "prepared": 0,
+        "cold": 14,
+        "abandoned": 0,
+        "keys": 0
+      },
+      "noAudioOutput": true
+    }
+  },
+  "pageErrors": [],
+  "scope": "Isolated 24 kHz transient generation in Chromium (not actual phone, frame rate, cloud distribution or perceived sound). 14 exact buffers; deferred until sound enable; worker not required.",
+  "finishedJST": "2026-12-24T16:25:34+09:00"
+}

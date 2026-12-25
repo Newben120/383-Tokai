@@ -1,0 +1,45 @@
+{
+  "author": "Agent D / train383_phase1_d",
+  "phase": "383/1",
+  "saved": "2026-12-24T07:20:41.131Z",
+  "scope": "Geometric assertions, Node 24.24.0 Three 183, no rendering. Measurements check implementation, not surveyed accuracy.",
+  "axes": 9396,
+  "rails": 2550,
+  "rails_max_abs_error_m": 0.000026677250509532513,
+  "transform_max_error_m": 3.552713678800501e-15,
+  "wirePoints": 3000,
+  "wire_max_abs_error_m": 0.00001125369792722376,
+  "checkedVertices": 523806,
+  "checkedInstances": 15902,
+  "checkedTieConfigurations": 120,
+  "triangles": {
+    "low": {
+      "allVisible": 173034,
+      "batches": 15
+    },
+    "standard": {
+      "allVisible": 199414,
+      "batches": 15
+    },
+    "high": {
+      "allVisible": 246932,
+      "batches": 16
+    },
+    "ultra": {
+      "allVisible": 282828,
+      "batches": 16
+    }
+  },
+  "axleCenter": true,
+  "railHeightM": 0.17399999499320984,
+  "shapeChange": {
+    "n": 60,
+    "medianMs": 11.664224000000104,
+    "p95Ms": 25.651162999999997
+  },
+  "rest": {
+    "n": 256,
+    "medianMs": 0.0009920000002239249,
+    "p95Ms": 0.00161199999956807
+  }
+}

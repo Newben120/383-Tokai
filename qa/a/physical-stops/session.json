@@ -1,0 +1,4864 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "A external & rolls, B mechanical, C interior, D light & landscape, E dynamics & sound, F viewer and assembly",
+  "render": "train383_a_ultra",
+  "qa": "train383_a_ultra",
+  "jst": "2026-12-24T16:23:59.447+09:00",
+  "viewport": {
+    "width": 700,
+    "height": 410
+  },
+  "dpr": 1,
+  "mobile_emulation": false,
+  "live": false,
+  "fixture": false,
+  "webgl": true,
+  "captures": [
+    {
+      "file": "front-01.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:24:31.391+09:00",
+      "hud": false,
+      "start": 29844,
+      "elapsed": 22114,
+      "stats": {
+        "revision": "183",
+        "frame": 2,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 1,
+      "saved": "2026-12-24T16:24:53.722+09:00",
+      "sha256": "5ae8d9b9482324cbcedd229d16952cbbc457f719c85afe156842a55f268d6df8",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 1,
+        "target": 1,
+        "pos": 1,
+        "moving": false,
+        "ticks": 125
+      },
+      "catalog": {
+        "no": 1,
+        "name": "回送",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "front-02.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:24:53.764+09:00",
+      "hud": false,
+      "start": 52091.39999999991,
+      "elapsed": 3344,
+      "stats": {
+        "revision": "183",
+        "frame": 3,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 2,
+      "saved": "2026-12-24T16:24:57.159+09:00",
+      "sha256": "b3c2ac455a6a2305280980deefd59e3d5343c6965b4ec5ecf9bff09d8c40f81c",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 2,
+        "target": 2,
+        "pos": 2,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 2,
+        "name": "試運転",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "front-03.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:24:57.192+09:00",
+      "hud": false,
+      "start": 55519.5,
+      "elapsed": 3635.7999999998137,
+      "stats": {
+        "revision": "183",
+        "frame": 4,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 3,
+      "saved": "2026-12-24T16:25:01.075+09:00",
+      "sha256": "63dcd1b690ccc149bbe4685c87730d7c72193401272b06dea0e7f9eedc0a7775",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 3,
+        "target": 3,
+        "pos": 3,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 3,
+        "name": "臨時",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "front-04.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:25:01.234+09:00",
+      "hud": false,
+      "start": 59563.5,
+      "elapsed": 3767.7999999998137,
+      "stats": {
+        "revision": "183",
+        "frame": 5,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 4,
+      "saved": "2026-12-24T16:25:05.045+09:00",
+      "sha256": "61f0a907d9d423ff7ac5fc94043d97a89c67fd4eca8b8368193df39ef570cbfe",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 4,
+        "target": 4,
+        "pos": 4,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 4,
+        "name": "団体",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "front-05.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:25:05.070+09:00",
+      "hud": false,
+      "start": 63399.09999999963,
+      "elapsed": 3175.9000000003725,
+      "stats": {
+        "revision": "183",
+        "frame": 6,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:25:08.311+09:00",
+      "sha256": "e0713c25251bff8ab4a02badbcbd885ac77c3eccacae9216a08d03b233aa026b",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 5,
+        "target": 5,
+        "pos": 5,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 5,
+        "name": "しなの",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "front-06.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:25:08.344+09:00",
+      "hud": false,
+      "start": 66674.09999999963,
+      "elapsed": 4161.200000000186,
+      "stats": {
+        "revision": "183",
+        "frame": 7,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 6,
+      "saved": "2026-12-24T16:25:12.559+09:00",
+      "sha256": "e0713c25251bff8ab4a02badbcbd885ac77c3eccacae9216a08d03b233aa026b",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 6,
+        "target": 6,
+        "pos": 6,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 6,
+        "name": "しなの",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "front-07.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:25:12.590+09:00",
+      "hud": false,
+      "start": 70914.3999999999,
+      "elapsed": 5558.799999999814,
+      "stats": {
+        "revision": "183",
+        "frame": 8,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 7,
+      "saved": "2026-12-24T16:25:18.178+09:00",
+      "sha256": "e0713c25251bff8ab4a02badbcbd885ac77c3eccacae9216a08d03b233aa026b",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 7,
+        "target": 7,
+        "pos": 7,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 7,
+        "name": "しなの",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "front-08.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:25:18.228+09:00",
+      "hud": false,
+      "start": 76559.19999999972,
+      "elapsed": 4589.100000000093,
+      "stats": {
+        "revision": "183",
+        "frame": 9,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 8,
+      "saved": "2026-12-24T16:25:22.857+09:00",
+      "sha256": "9c1d78335e63943dca52a919502b03d13df83030a734420e54aa164a131ac728",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 8,
+        "target": 8,
+        "pos": 8,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 8,
+        "name": "ホームライナー",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "front-09.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:25:22.889+09:00",
+      "hud": false,
+      "start": 81235.29999999981,
+      "elapsed": 6061,
+      "stats": {
+        "revision": "183",
+        "frame": 10,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 9,
+      "saved": "2026-12-24T16:25:29.010+09:00",
+      "sha256": "0e6b1728ba054200532a17f775ce2e451c885af454aa1e075bd8bdd912285aab",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 9,
+        "target": 9,
+        "pos": 9,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 9,
+        "name": "ちくま",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "front-10.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:25:29.086+09:00",
+      "hud": false,
+      "start": 87416.3999999999,
+      "elapsed": 4919.199999999721,
+      "stats": {
+        "revision": "183",
+        "frame": 11,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 10,
+      "saved": "2026-12-24T16:25:34.031+09:00",
+      "sha256": "6350adae358ed7b6a521db495bb0eabf8d05130bc8f7db40a15c930bf24f62dc",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 10,
+        "target": 10,
+        "pos": 10,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 10,
+        "name": "シュプール",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "front-11.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:25:34.114+09:00",
+      "hud": false,
+      "start": 92445.09999999963,
+      "elapsed": 3117.7000000001863,
+      "stats": {
+        "revision": "183",
+        "frame": 12,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 11,
+      "saved": "2026-12-24T16:25:37.274+09:00",
+      "sha256": "f5709b39eea0a099d6decea3c3cf678c911048b9bbf4a75e93d3dc412fb8dc4f",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 11,
+        "target": 11,
+        "pos": 11,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 11,
+        "name": "シュプールつがいけ",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "front-12.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:25:37.287+09:00",
+      "hud": false,
+      "start": 95610.5,
+      "elapsed": 3621.5,
+      "stats": {
+        "revision": "183",
+        "frame": 13,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 12,
+      "saved": "2026-12-24T16:25:40.925+09:00",
+      "sha256": "a1db8848053d34af98f27c62ca8b7019a86042a6bbb3b3c6620ca677b1766879",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 12,
+        "target": 12,
+        "pos": 12,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 12,
+        "name": "シュプール栂池八方",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "front-13.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:25:40.945+09:00",
+      "hud": false,
+      "start": 99283.79999999981,
+      "elapsed": 2286.600000000093,
+      "stats": {
+        "revision": "183",
+        "frame": 14,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 13,
+      "saved": "2026-12-24T16:25:43.271+09:00",
+      "sha256": "e586a4998a649f8e999be4b1e814bdb08d3a29d5d276f3a87c3a1653239dc01d",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 13,
+        "target": 13,
+        "pos": 13,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 13,
+        "name": "つがいけ",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "front-14.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:25:43.290+09:00",
+      "hud": false,
+      "start": 101619.69999999972,
+      "elapsed": 2714.2000000001863,
+      "stats": {
+        "revision": "183",
+        "frame": 15,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 14,
+      "saved": "2026-12-24T16:25:46.047+09:00",
+      "sha256": "c1077b174ebe616380ec32bb4b5eec9c87a3e385f1f97f6401861d4cb4d76cff",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 14,
+        "target": 14,
+        "pos": 14,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 14,
+        "name": "記載なし",
+        "confidence": "収録内容未確認"
+      }
+    },
+    {
+      "file": "front-15.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:25:46.063+09:00",
+      "hud": false,
+      "start": 104392.29999999981,
+      "elapsed": 3519.7999999998137,
+      "stats": {
+        "revision": "183",
+        "frame": 16,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 15,
+      "saved": "2026-12-24T16:25:49.622+09:00",
+      "sha256": "e52500916dcddee753e5f0808d0dc7732442db33c59f5d9233100280c29ff7d8",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 15,
+        "target": 15,
+        "pos": 15,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 15,
+        "name": "セントラルライナー",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "front-16.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:25:49.657+09:00",
+      "hud": false,
+      "start": 107992.29999999981,
+      "elapsed": 3941.7999999998137,
+      "stats": {
+        "revision": "183",
+        "frame": 17,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 16,
+      "saved": "2026-12-24T16:25:53.659+09:00",
+      "sha256": "c1077b174ebe616380ec32bb4b5eec9c87a3e385f1f97f6401861d4cb4d76cff",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 16,
+        "target": 16,
+        "pos": 16,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 16,
+        "name": "記載なし",
+        "confidence": "収録内容未確認"
+      }
+    },
+    {
+      "file": "front-17.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:25:53.683+09:00",
+      "hud": false,
+      "start": 112009.29999999981,
+      "elapsed": 2758.100000000093,
+      "stats": {
+        "revision": "183",
+        "frame": 18,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 17,
+      "saved": "2026-12-24T16:25:56.475+09:00",
+      "sha256": "c1077b174ebe616380ec32bb4b5eec9c87a3e385f1f97f6401861d4cb4d76cff",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 17,
+        "target": 17,
+        "pos": 17,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 17,
+        "name": "記載なし",
+        "confidence": "収録内容未確認"
+      }
+    },
+    {
+      "file": "front-18.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:25:56.523+09:00",
+      "hud": false,
+      "start": 114856.79999999981,
+      "elapsed": 3586,
+      "stats": {
+        "revision": "183",
+        "frame": 19,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 18,
+      "saved": "2026-12-24T16:26:00.156+09:00",
+      "sha256": "c1077b174ebe616380ec32bb4b5eec9c87a3e385f1f97f6401861d4cb4d76cff",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 18,
+        "target": 18,
+        "pos": 18,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 18,
+        "name": "記載なし",
+        "confidence": "収録内容未確認"
+      }
+    },
+    {
+      "file": "front-19.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:26:00.219+09:00",
+      "hud": false,
+      "start": 118557.79999999981,
+      "elapsed": 5943.899999999907,
+      "stats": {
+        "revision": "183",
+        "frame": 20,
+        "draw": 110,
+        "triangles": 571773,
+        "textures": 38,
+        "geometries": 556,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 19,
+      "saved": "2026-12-24T16:26:06.410+09:00",
+      "sha256": "c1077b174ebe616380ec32bb4b5eec9c87a3e385f1f97f6401861d4cb4d76cff",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 19,
+        "target": 19,
+        "pos": 19,
+        "moving": false,
+        "ticks": 37
+      },
+      "catalog": {
+        "no": 19,
+        "name": "記載なし",
+        "confidence": "収録内容未確認"
+      }
+    },
+    {
+      "file": "side-01.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:26:06.555+09:00",
+      "hud": false,
+      "start": 125619.8999999999,
+      "elapsed": 8527.100000000093,
+      "stats": {
+        "revision": "183",
+        "frame": 21,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 1,
+      "front": 19,
+      "saved": "2026-12-24T16:26:15.863+09:00",
+      "sha256": "10539e871a3d1ce20451ce9f384f537541b63e3e7aa719611709836bc63fde4f",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 1,
+        "target": 1,
+        "pos": 1,
+        "moving": false,
+        "ticks": 167
+      },
+      "catalog": {
+        "no": 1,
+        "name": "回送",
+        "confidence": "実物資料確認済み"
+      }
+    },
+    {
+      "file": "side-02.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:26:15.915+09:00",
+      "hud": false,
+      "start": 134251.3999999999,
+      "elapsed": 5587.799999999814,
+      "stats": {
+        "revision": "183",
+        "frame": 22,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 2,
+      "front": 19,
+      "saved": "2026-12-24T16:26:21.555+09:00",
+      "sha256": "d3e1c664581c6432cdefb7d7f9cd6419d0d893db62c5e68b17eb471077c4797c",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 2,
+        "target": 2,
+        "pos": 2,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 2,
+        "name": "試運転",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "side-03.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:26:21.630+09:00",
+      "hud": false,
+      "start": 139963.59999999963,
+      "elapsed": 4048.5,
+      "stats": {
+        "revision": "183",
+        "frame": 23,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 3,
+      "front": 19,
+      "saved": "2026-12-24T16:26:25.763+09:00",
+      "sha256": "dbef754b3bc3d54e0c3836f1a2064b2ea820581bbbac787b2306f2670174bf5d",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 3,
+        "target": 3,
+        "pos": 3,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 3,
+        "name": "臨時",
+        "confidence": "実物資料確認済み"
+      }
+    },
+    {
+      "file": "side-04.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:26:25.846+09:00",
+      "hud": false,
+      "start": 144194.2999999998,
+      "elapsed": 3960.600000000093,
+      "stats": {
+        "revision": "183",
+        "frame": 24,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 4,
+      "front": 19,
+      "saved": "2026-12-24T16:26:29.930+09:00",
+      "sha256": "c8b4d5f779636abd713c1204a8445965d086c3b972abf2291201f01b0894cf79",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 4,
+        "target": 4,
+        "pos": 4,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 4,
+        "name": "団体",
+        "confidence": "実物資料確認済み"
+      }
+    },
+    {
+      "file": "side-05.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:26:30.038+09:00",
+      "hud": false,
+      "start": 148378.09999999963,
+      "elapsed": 5217.4000000003725,
+      "stats": {
+        "revision": "183",
+        "frame": 25,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 5,
+      "front": 19,
+      "saved": "2026-12-24T16:26:35.291+09:00",
+      "sha256": "b176bdacd839ce8763feaf886d54179e8e8e11b38bd1f9fe7232bcc4bb8ffd1c",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 5,
+        "target": 5,
+        "pos": 5,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 5,
+        "name": "記載なし",
+        "confidence": "収録内容未確認"
+      }
+    },
+    {
+      "file": "side-06.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:26:35.372+09:00",
+      "hud": false,
+      "start": 153699.5,
+      "elapsed": 5205.799999999814,
+      "stats": {
+        "revision": "183",
+        "frame": 26,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 6,
+      "front": 19,
+      "saved": "2026-12-24T16:26:40.640+09:00",
+      "sha256": "e6310409aa9c6df15961b877ac1f4d455412d5725d48814bfdc7431ed16a4f8a",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 6,
+        "target": 6,
+        "pos": 6,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 6,
+        "name": "しなの　大阪",
+        "confidence": "実物資料確認済み"
+      }
+    },
+    {
+      "file": "side-07.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:26:40.683+09:00",
+      "hud": false,
+      "start": 159009.69999999972,
+      "elapsed": 5261.700000000186,
+      "stats": {
+        "revision": "183",
+        "frame": 27,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 7,
+      "front": 19,
+      "saved": "2026-12-24T16:26:45.986+09:00",
+      "sha256": "546d51d0c93bef100c0080f2ddece34b48f9250e13c078e15d76dbc0f860c132",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 7,
+        "target": 7,
+        "pos": 7,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 7,
+        "name": "しなの　名古屋",
+        "confidence": "実物資料確認済み"
+      }
+    },
+    {
+      "file": "side-08.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:26:46.100+09:00",
+      "hud": false,
+      "start": 164536.59999999963,
+      "elapsed": 3170.600000000093,
+      "stats": {
+        "revision": "183",
+        "frame": 28,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 19,
+      "saved": "2026-12-24T16:26:49.424+09:00",
+      "sha256": "2fe1467dfcd9992507d5b12d4b57954a42307fc7872e7ba1e28e744fc1adb32c",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 8,
+        "target": 8,
+        "pos": 8,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 8,
+        "name": "しなの　長野",
+        "confidence": "実物資料確認済み"
+      }
+    },
+    {
+      "file": "side-09.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:26:49.459+09:00",
+      "hud": false,
+      "start": 167791.19999999972,
+      "elapsed": 3222.3000000002794,
+      "stats": {
+        "revision": "183",
+        "frame": 29,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 9,
+      "front": 19,
+      "saved": "2026-12-24T16:26:52.761+09:00",
+      "sha256": "189af838362a7e97f1eb5e8a9784c02ed5afa618c97b5464212cf087dcf247b9",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 9,
+        "target": 9,
+        "pos": 9,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 9,
+        "name": "しなの　松本",
+        "confidence": "実物資料確認済み"
+      }
+    },
+    {
+      "file": "side-10.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:26:52.836+09:00",
+      "hud": false,
+      "start": 171161,
+      "elapsed": 2791.5,
+      "stats": {
+        "revision": "183",
+        "frame": 30,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 10,
+      "front": 19,
+      "saved": "2026-12-24T16:26:55.654+09:00",
+      "sha256": "d79d947a84170b28ce9f3dd7b04859bc1880457e24db37e1ff5b5097647566ae",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 10,
+        "target": 10,
+        "pos": 10,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 10,
+        "name": "ちくま　大阪",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "side-11.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:26:55.671+09:00",
+      "hud": false,
+      "start": 174003.2999999998,
+      "elapsed": 4707.5,
+      "stats": {
+        "revision": "183",
+        "frame": 31,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 11,
+      "front": 19,
+      "saved": "2026-12-24T16:27:00.460+09:00",
+      "sha256": "6995aefca72c57fc8a4ec25302d1b6470d2772ee64707cf2b8273dbf038e6595",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 11,
+        "target": 11,
+        "pos": 11,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 11,
+        "name": "しなの　白馬",
+        "confidence": "実物資料確認済み"
+      }
+    },
+    {
+      "file": "side-12.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:27:00.547+09:00",
+      "hud": false,
+      "start": 178879.19999999972,
+      "elapsed": 4155.899999999907,
+      "stats": {
+        "revision": "183",
+        "frame": 32,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 12,
+      "front": 19,
+      "saved": "2026-12-24T16:27:04.737+09:00",
+      "sha256": "5a3174e52b6724050b2e000674f2fa07e6e04911602d3a042f0c8ab8850fa5d4",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 12,
+        "target": 12,
+        "pos": 12,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 12,
+        "name": "しなの　妙高高原",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "side-13.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:27:04.778+09:00",
+      "hud": false,
+      "start": 183103.19999999972,
+      "elapsed": 4236.899999999907,
+      "stats": {
+        "revision": "183",
+        "frame": 33,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 13,
+      "front": 19,
+      "saved": "2026-12-24T16:27:09.043+09:00",
+      "sha256": "e8872cc44f35bb421671cecc2d910cdb5fd5077195f6fb78b38e1a6762495ae1",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 13,
+        "target": 13,
+        "pos": 13,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 13,
+        "name": "しなの　南小谷",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "side-14.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:27:09.078+09:00",
+      "hud": false,
+      "start": 187410.69999999972,
+      "elapsed": 4700.899999999907,
+      "stats": {
+        "revision": "183",
+        "frame": 34,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 14,
+      "front": 19,
+      "saved": "2026-12-24T16:27:13.854+09:00",
+      "sha256": "c5423edd3f0c737e1502374e29f3f5aac9314a8cfb2a9551202151c4dfbacbf4",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 14,
+        "target": 14,
+        "pos": 14,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 14,
+        "name": "ホームライナー",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "side-15.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:27:13.948+09:00",
+      "hud": false,
+      "start": 192286.7999999998,
+      "elapsed": 5611.399999999907,
+      "stats": {
+        "revision": "183",
+        "frame": 35,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 15,
+      "front": 19,
+      "saved": "2026-12-24T16:27:19.628+09:00",
+      "sha256": "03a4b0fd4e3d54d8c330681c2a9c55c4a2fa50a1fcd2ab0b1d2832d486def096",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 15,
+        "target": 15,
+        "pos": 15,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 15,
+        "name": "ちくま　長野",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "side-16.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:27:19.667+09:00",
+      "hud": false,
+      "start": 197999.5,
+      "elapsed": 20827.899999999907,
+      "stats": {
+        "revision": "183",
+        "frame": 36,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 16,
+      "front": 19,
+      "saved": "2026-12-24T16:27:40.638+09:00",
+      "sha256": "6e5cb97688f7e7a94a64b47f316b12e52c2ac1f9ebb4dccb91df1b000f384142",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 16,
+        "target": 16,
+        "pos": 16,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 16,
+        "name": "シュプール",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "side-17.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:27:40.685+09:00",
+      "hud": false,
+      "start": 219197.2999999998,
+      "elapsed": 5374.100000000093,
+      "stats": {
+        "revision": "183",
+        "frame": 37,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 17,
+      "front": 19,
+      "saved": "2026-12-24T16:27:46.276+09:00",
+      "sha256": "49860cff4484ceab6cd51550df1d572cc5d2cdb19c2911aab573652c5137dad6",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 17,
+        "target": 17,
+        "pos": 17,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 17,
+        "name": "シュプールつがいけ",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "side-18.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:27:46.341+09:00",
+      "hud": false,
+      "start": 224684,
+      "elapsed": 10412.799999999814,
+      "stats": {
+        "revision": "183",
+        "frame": 38,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 18,
+      "front": 19,
+      "saved": "2026-12-24T16:27:56.816+09:00",
+      "sha256": "83fdaf0f2dab308fbea705a69f978a4639f83936b11adde4dac1efb604bc61f1",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 18,
+        "target": 18,
+        "pos": 18,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 18,
+        "name": "シュプール栂池八方",
+        "confidence": "実物資料確認済み"
+      }
+    },
+    {
+      "file": "side-19.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:27:56.878+09:00",
+      "hud": false,
+      "start": 235203.69999999972,
+      "elapsed": 6477.600000000093,
+      "stats": {
+        "revision": "183",
+        "frame": 39,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 19,
+      "front": 19,
+      "saved": "2026-12-24T16:28:03.377+09:00",
+      "sha256": "cf8fcd6b1a830d231f340524b76bae20e45c056f830e48fcc4103341129b8b66",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 19,
+        "target": 19,
+        "pos": 19,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 19,
+        "name": "つがいけ　名古屋",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "side-20.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:28:03.422+09:00",
+      "hud": false,
+      "start": 241748.69999999972,
+      "elapsed": 5082,
+      "stats": {
+        "revision": "183",
+        "frame": 40,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 20,
+      "front": 19,
+      "saved": "2026-12-24T16:28:08.590+09:00",
+      "sha256": "039da86867e343dd69f6f083c72cfef70d279196e7e99513ca20791fef8bf543",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 20,
+        "target": 20,
+        "pos": 20,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 20,
+        "name": "つがいけ　信濃森上",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "side-21.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:28:08.715+09:00",
+      "hud": false,
+      "start": 247044,
+      "elapsed": 5426.799999999814,
+      "stats": {
+        "revision": "183",
+        "frame": 41,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 21,
+      "front": 19,
+      "saved": "2026-12-24T16:28:14.190+09:00",
+      "sha256": "b176bdacd839ce8763feaf886d54179e8e8e11b38bd1f9fe7232bcc4bb8ffd1c",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 21,
+        "target": 21,
+        "pos": 21,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 21,
+        "name": "記載なし",
+        "confidence": "収録内容未確認"
+      }
+    },
+    {
+      "file": "side-22.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:28:14.239+09:00",
+      "hud": false,
+      "start": 252566,
+      "elapsed": 7513.5,
+      "stats": {
+        "revision": "183",
+        "frame": 42,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 22,
+      "front": 19,
+      "saved": "2026-12-24T16:28:21.840+09:00",
+      "sha256": "5ec61fe1a5b1cc1d028841f0546a11ac7b8dfd17962f6209ea85e2905ae32421",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 22,
+        "target": 22,
+        "pos": 22,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 22,
+        "name": "しなの　木曽福島",
+        "confidence": "複数資料による推定"
+      }
+    },
+    {
+      "file": "side-23.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:28:22.288+09:00",
+      "hud": false,
+      "start": 260637.19999999972,
+      "elapsed": 4736.300000000279,
+      "stats": {
+        "revision": "183",
+        "frame": 43,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 23,
+      "front": 19,
+      "saved": "2026-12-24T16:28:27.094+09:00",
+      "sha256": "b176bdacd839ce8763feaf886d54179e8e8e11b38bd1f9fe7232bcc4bb8ffd1c",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 23,
+        "target": 23,
+        "pos": 23,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 23,
+        "name": "記載なし",
+        "confidence": "収録内容未確認"
+      }
+    },
+    {
+      "file": "side-24.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:28:27.194+09:00",
+      "hud": false,
+      "start": 265555.5,
+      "elapsed": 3935.0999999996275,
+      "stats": {
+        "revision": "183",
+        "frame": 44,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 24,
+      "front": 19,
+      "saved": "2026-12-24T16:28:31.189+09:00",
+      "sha256": "b176bdacd839ce8763feaf886d54179e8e8e11b38bd1f9fe7232bcc4bb8ffd1c",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 24,
+        "target": 24,
+        "pos": 24,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 24,
+        "name": "記載なし",
+        "confidence": "収録内容未確認"
+      }
+    },
+    {
+      "file": "side-25.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:28:31.257+09:00",
+      "hud": false,
+      "start": 269590.5,
+      "elapsed": 6954.899999999907,
+      "stats": {
+        "revision": "183",
+        "frame": 45,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 25,
+      "front": 19,
+      "saved": "2026-12-24T16:28:38.319+09:00",
+      "sha256": "fe012f1fc8edae1e8a5a21534ae0fb2843cbe34f74dfac0f16d2e454b3ba80d6",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 25,
+        "target": 25,
+        "pos": 25,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 25,
+        "name": "セントラルライナー　名古屋",
+        "confidence": "資料不足"
+      }
+    },
+    {
+      "file": "side-26.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:28:38.385+09:00",
+      "hud": false,
+      "start": 276711.6999999997,
+      "elapsed": 10451.30000000028,
+      "stats": {
+        "revision": "183",
+        "frame": 46,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 26,
+      "front": 19,
+      "saved": "2026-12-24T16:28:48.884+09:00",
+      "sha256": "1d8f5ee4930b9635596cb69997b83016ad9bdb079aec17e76a7c0005c6ab1a73",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 26,
+        "target": 26,
+        "pos": 26,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 26,
+        "name": "セントラルライナー　中津川",
+        "confidence": "実物資料確認済み"
+      }
+    },
+    {
+      "file": "side-27.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:28:48.945+09:00",
+      "hud": false,
+      "start": 287280.8999999999,
+      "elapsed": 6200.899999999907,
+      "stats": {
+        "revision": "183",
+        "frame": 47,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 27,
+      "front": 19,
+      "saved": "2026-12-24T16:28:55.213+09:00",
+      "sha256": "b176bdacd839ce8763feaf886d54179e8e8e11b38bd1f9fe7232bcc4bb8ffd1c",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 27,
+        "target": 27,
+        "pos": 27,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 27,
+        "name": "記載なし",
+        "confidence": "収録内容未確認"
+      }
+    },
+    {
+      "file": "side-28.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:28:55.284+09:00",
+      "hud": false,
+      "start": 293619.3999999999,
+      "elapsed": 6046.899999999907,
+      "stats": {
+        "revision": "183",
+        "frame": 48,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 28,
+      "front": 19,
+      "saved": "2026-12-24T16:29:01.368+09:00",
+      "sha256": "b176bdacd839ce8763feaf886d54179e8e8e11b38bd1f9fe7232bcc4bb8ffd1c",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 28,
+        "target": 28,
+        "pos": 28,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 28,
+        "name": "記載なし",
+        "confidence": "収録内容未確認"
+      }
+    },
+    {
+      "file": "side-29.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:29:01.433+09:00",
+      "hud": false,
+      "start": 299768.5,
+      "elapsed": 4006.5,
+      "stats": {
+        "revision": "183",
+        "frame": 49,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 29,
+      "front": 19,
+      "saved": "2026-12-24T16:29:05.482+09:00",
+      "sha256": "b176bdacd839ce8763feaf886d54179e8e8e11b38bd1f9fe7232bcc4bb8ffd1c",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 29,
+        "target": 29,
+        "pos": 29,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 29,
+        "name": "記載なし",
+        "confidence": "収録内容未確認"
+      }
+    },
+    {
+      "file": "side-30.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 3,
+        "time": "day",
+        "quality": "high"
+      },
+      "jst": "2026-12-24T16:29:05.553+09:00",
+      "hud": false,
+      "start": 303895.1999999997,
+      "elapsed": 4209.800000000279,
+      "stats": {
+        "revision": "183",
+        "frame": 50,
+        "draw": 83,
+        "triangles": 548410,
+        "textures": 40,
+        "geometries": 628,
+        "materials": 43,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          700,
+          410
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        2.9875000000000034,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 30,
+      "front": 19,
+      "saved": "2026-12-24T16:29:09.932+09:00",
+      "sha256": "b176bdacd839ce8763feaf886d54179e8e8e11b38bd1f9fe7232bcc4bb8ffd1c",
+      "size": [
+        700,
+        410
+      ],
+      "measured": {
+        "ok": true,
+        "current": 30,
+        "target": 30,
+        "pos": 30,
+        "moving": false,
+        "ticks": 30
+      },
+      "catalog": {
+        "no": 30,
+        "name": "記載なし",
+        "confidence": "収録内容未確認"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "test": "Exactly 19 + 30 stopped mechanical plates, including registration blanks",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:29:09.950+09:00"
+    },
+    {
+      "test": "Zero reported WebGL errors",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:29:09.956+09:00"
+    },
+    {
+      "test": "No script, missing-file or failed-request error",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:29:09.960+09:00"
+    }
+  ],
+  "console": [],
+  "errors": [],
+  "missing": [],
+  "failed": [],
+  "window_material": "train383_a_ultra / train383_d_ultra",
+  "actuator": "train383_e_ultra",
+  "original": "raw original files without metadata margin; timestamps and checksums retained in session.json",
+  "chromium": "158.0.8127.0",
+  "initial": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "revision": "183",
+    "frame": 1,
+    "draw": 495,
+    "triangles": 756721,
+    "textures": 38,
+    "geometries": 548,
+    "materials": 41,
+    "backend": "WebGL 2",
+    "quality": "high",
+    "scale": 1,
+    "buffer": [
+      700,
+      410
+    ],
+    "lod": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "high",
+      "probes": 1,
+      "pmrem": true,
+      "bakedLow": false,
+      "bakedFailures": [],
+      "probeScene": "terrain/woodlands/trackbed/sky",
+      "probeBase": [
+        0,
+        2.35,
+        0
+      ],
+      "adaptedCabin": 0,
+      "exposure": 1.04,
+      "interiorMaterials": 25,
+      "liteEnvironment": null,
+      "missing": []
+    },
+    "timing": {
+      "init": 50.1999999997206,
+      "models": [
+        5742,
+        1125.4000000003725,
+        238.20000000018626,
+        270,
+        270,
+        606.6999999997206
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 352.39999999990687,
+      "data": 11749.799999999814,
+      "first": 27010.799999999814
+    }
+  },
+  "end": "2026-12-24T16:29:11.811+09:00"
+}

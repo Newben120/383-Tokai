@@ -1,0 +1,131 @@
+{
+  "kind": "speed-80-coast",
+  "opts": {
+    "volume": 0.85,
+    "muted": false,
+    "speed": 80,
+    "drive": "coast",
+    "inside": false
+  },
+  "rate": 48000,
+  "sec": 3.25,
+  "scheduled": 28.9000000001397,
+  "elapsed": 255.10000000009313,
+  "marks": [],
+  "cues": [
+    [
+      0.5,
+      80,
+      "coast",
+      8,
+      583.8488212189459
+    ],
+    [
+      1,
+      80,
+      "coast",
+      8,
+      583.8488212189459
+    ],
+    [
+      1.5,
+      80,
+      "coast",
+      8,
+      583.8488212189459
+    ],
+    [
+      2,
+      80,
+      "coast",
+      8,
+      583.8488212189459
+    ],
+    [
+      2.5,
+      80,
+      "coast",
+      8,
+      583.8488212189459
+    ],
+    [
+      3,
+      80,
+      "coast",
+      8,
+      583.8488212189459
+    ]
+  ],
+  "peak": 0.3371259868144989,
+  "rms": 0.06437144003248975,
+  "bytes": 624000,
+  "maxJS": 4.400000000139698,
+  "p95JS": 0.19999999995343387,
+  "before": {
+    "voices": 29,
+    "shots": 2,
+    "triggered": 40,
+    "events": {
+      "joint1": 15,
+      "joint2": 12,
+      "joint0": 13
+    },
+    "highWater": 7,
+    "skipped": 0,
+    "sampleBytes": 89280,
+    "noiseBytes": 224736,
+    "muted": false,
+    "disposed": false,
+    "orders": {
+      "wheel": 8.732781513958592,
+      "gear": 681.1569580887702,
+      "motor": 48.654068434912155,
+      "fe": 97.30813686982431,
+      "speed": 80,
+      "load": 0,
+      "brake": false,
+      "carrier": 362,
+      "asyn": 0,
+      "order30": 0,
+      "order18": 0,
+      "order10": 0,
+      "order6": 0,
+      "audible": 583.8488212189459
+    },
+    "spooling": false
+  },
+  "afterShots": 2,
+  "disposed": {
+    "voices": 0,
+    "shots": 0,
+    "triggered": 40,
+    "events": {
+      "joint1": 15,
+      "joint2": 12,
+      "joint0": 13
+    },
+    "highWater": 7,
+    "skipped": 0,
+    "sampleBytes": 0,
+    "noiseBytes": 0,
+    "muted": true,
+    "disposed": true,
+    "orders": {
+      "wheel": 8.732781513958592,
+      "gear": 681.1569580887702,
+      "motor": 48.654068434912155,
+      "fe": 97.30813686982431,
+      "speed": 80,
+      "load": 0,
+      "brake": false,
+      "carrier": 362,
+      "asyn": 0,
+      "order30": 0,
+      "order18": 0,
+      "order10": 0,
+      "order6": 0,
+      "audible": 583.8488212189459
+    },
+    "spooling": false
+  }
+}

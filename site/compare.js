@@ -1,0 +1,1 @@
+document.querySelector('#jump').addEventListener('click',()=>{const row=document.getElementById(document.querySelector('#place').value); if(row){row.tabIndex=-1;row.focus({preventScroll:true});row.scrollIntoView({block:'start'});}});

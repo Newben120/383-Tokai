@@ -1,0 +1,10 @@
+{
+  "source": "actual display capture",
+  "phase": "383/A4 Phase1",
+  "creation": "A–E 3D、F integration/camera/QA",
+  "jst": "2026-12-24T16:48:02.058+09:00",
+  "saved_jst": "2026-12-24T16:48:47.979+09:00",
+  "capture_environment": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "original": "00-hero_1_day_high.png",
+  "source_sha256": "ac067b44df92547360acaad141997e75d67ce62b49972b572563dfec780f4c97"
+}

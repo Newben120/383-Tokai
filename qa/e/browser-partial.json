@@ -1,0 +1,264 @@
+{
+  "author": "train383_phase1_e",
+  "phase": 1,
+  "timestampJST": "2026-12-17T20:36:47+09:00",
+  "browser": "158.0.8127.0",
+  "scope": "Web Audio modules, offline transport; no Site, GPU or physical device claim",
+  "offline": {
+    "speed-65": {
+      "kind": "speed-65",
+      "rate": 48000,
+      "sec": 3.25,
+      "peak": 0.3686373829841614,
+      "rms": 0.0723838482416713,
+      "scheduled": 62.5,
+      "elapsed": 271.60000000009313,
+      "p95JS": 0.30000000004656613,
+      "maxJS": 3.5,
+      "afterShots": 4,
+      "voices": 29,
+      "highWater": 6,
+      "triggered": 34,
+      "skipped": 0,
+      "sampleBytes": 89280,
+      "events": {
+        "joint1": 13,
+        "joint2": 9,
+        "joint0": 12
+      },
+      "sha256": "3eb39315f507d67cf3b67387991f91fcb51c218411b8a4f3b3c072ea5ebc8d71",
+      "jst": "2026-12-17T20:36:49+09:00"
+    },
+    "accel": {
+      "kind": "accel",
+      "rate": 48000,
+      "sec": 22,
+      "peak": 0.4491317570209503,
+      "rms": 0.07818798355902966,
+      "scheduled": 144.10000000009313,
+      "elapsed": 1746.9000000001397,
+      "p95JS": 0.10000000009313226,
+      "maxJS": 34.10000000009313,
+      "afterShots": 1,
+      "voices": 29,
+      "highWater": 4,
+      "triggered": 55,
+      "skipped": 0,
+      "sampleBytes": 1063684,
+      "events": {
+        "release": 1,
+        "compressor": 1,
+        "joint1": 20,
+        "joint2": 16,
+        "joint0": 17
+      },
+      "sha256": "f302cb63884e2a4cfa4aef769470e9cb2add0c526001078bd58b4ed91eb96795",
+      "jst": "2026-12-17T20:36:51+09:00"
+    },
+    "blind": {
+      "kind": "blind",
+      "rate": 48000,
+      "sec": 17,
+      "peak": 0.17021377384662628,
+      "rms": 0.028683780495049445,
+      "scheduled": 46.800000000046566,
+      "elapsed": 964.6000000000931,
+      "p95JS": 0.10000000009313226,
+      "maxJS": 3.6000000000931323,
+      "afterShots": 0,
+      "voices": 29,
+      "highWater": 1,
+      "triggered": 6,
+      "skipped": 0,
+      "sampleBytes": 50880,
+      "events": {
+        "reelOn": 3,
+        "reelOff": 3
+      },
+      "sha256": "d20d262040944f685c384b0aee3f97b65f50a7b1afc476a9110a508dcf86da0b",
+      "jst": "2026-12-17T20:36:52+09:00"
+    }
+  },
+  "live": [
+    {
+      "mobileEmulation": false,
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "blank": {
+        "gesture": 0,
+        "horns": 0,
+        "rests": 0,
+        "started": 0,
+        "roll": {
+          "kind": "side",
+          "no": 2,
+          "position": 8,
+          "current": 8,
+          "target": 8,
+          "moving": false,
+          "speed": 0,
+          "light": 1,
+          "fullSpeed": 1.31,
+          "phase": "still",
+          "paused": false,
+          "stopping": false,
+          "lightState": 1,
+          "passed": 0,
+          "distance": 0
+        },
+        "available": true,
+        "context": "none",
+        "rate": 0,
+        "error": "",
+        "audio": null,
+        "disposed": false,
+        "dropped": 0
+      },
+      "denied": {
+        "ok": false,
+        "diag": {
+          "available": true,
+          "context": "none",
+          "rate": 0,
+          "error": "mocked deny",
+          "audio": null,
+          "disposed": false,
+          "dropped": 0
+        },
+        "position": 8.126570048309187
+      },
+      "rounds": [
+        {
+          "triggerMs": 73.79999999981374,
+          "triggerRate": 44100,
+          "voices": 29,
+          "events": {
+            "horn": 1,
+            "release": 1,
+            "doorOpen": 1,
+            "pantoDown": 1,
+            "table": 1,
+            "reelOn": 1
+          },
+          "angle": 8.126570048309187,
+          "muted": true,
+          "paused": "suspended",
+          "resumed": "running",
+          "disposed": true
+        },
+        {
+          "triggerMs": 24.699999999953434,
+          "triggerRate": 44100,
+          "voices": 29,
+          "events": {
+            "horn": 1,
+            "release": 1,
+            "doorOpen": 1,
+            "pantoDown": 1,
+            "table": 1,
+            "reelOn": 1
+          },
+          "angle": 8.126570048309187,
+          "muted": true,
+          "paused": "suspended",
+          "resumed": "running",
+          "disposed": true
+        }
+      ]
+    },
+    {
+      "mobileEmulation": true,
+      "size": {
+        "width": 393,
+        "height": 852
+      },
+      "blank": {
+        "gesture": 0,
+        "horns": 0,
+        "rests": 0,
+        "started": 0,
+        "roll": {
+          "kind": "side",
+          "no": 2,
+          "position": 8,
+          "current": 8,
+          "target": 8,
+          "moving": false,
+          "speed": 0,
+          "light": 1,
+          "fullSpeed": 1.31,
+          "phase": "still",
+          "paused": false,
+          "stopping": false,
+          "lightState": 1,
+          "passed": 0,
+          "distance": 0
+        },
+        "available": true,
+        "context": "none",
+        "rate": 0,
+        "error": "",
+        "audio": null,
+        "disposed": false,
+        "dropped": 0
+      },
+      "denied": {
+        "ok": false,
+        "diag": {
+          "available": true,
+          "context": "none",
+          "rate": 0,
+          "error": "mocked deny",
+          "audio": null,
+          "disposed": false,
+          "dropped": 0
+        },
+        "position": 8.126570048309187
+      },
+      "rounds": [
+        {
+          "triggerMs": 15.899999999906868,
+          "triggerRate": 44100,
+          "voices": 29,
+          "events": {
+            "horn": 1,
+            "release": 1,
+            "doorOpen": 1,
+            "pantoDown": 1,
+            "table": 1,
+            "reelOn": 1
+          },
+          "angle": 8.126570048309187,
+          "muted": true,
+          "paused": "suspended",
+          "resumed": "running",
+          "disposed": true
+        },
+        {
+          "triggerMs": 16.5999999998603,
+          "triggerRate": 44100,
+          "voices": 29,
+          "events": {
+            "horn": 1,
+            "release": 1,
+            "doorOpen": 1,
+            "pantoDown": 1,
+            "table": 1,
+            "reelOn": 1
+          },
+          "angle": 8.126570048309187,
+          "muted": true,
+          "paused": "suspended",
+          "resumed": "running",
+          "disposed": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "console": [],
+  "finishedJST": "2026-12-17T20:36:54+09:00"
+}

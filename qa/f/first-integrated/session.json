@@ -1,0 +1,755 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "A external & rolls, B mechanical, C interior, D light & landscape, E dynamics & sound, F viewer and assembly",
+  "render": "train383_phase1_f",
+  "qa": "train383_phase1_f",
+  "jst": "2026-12-24T15:52:23.168+09:00",
+  "viewport": {
+    "width": 900,
+    "height": 510
+  },
+  "dpr": 1.0,
+  "mobile_emulation": false,
+  "live": false,
+  "fixture": false,
+  "webgl": true,
+  "captures": [
+    {
+      "file": "00-UI.png",
+      "input": null,
+      "jst": "2026-12-24T15:52:32.445+09:00",
+      "hud": true,
+      "start": 8669,
+      "elapsed": 8.400000000023283,
+      "stats": {
+        "revision": "183",
+        "frame": 2,
+        "draw": 474,
+        "triangles": 728024,
+        "textures": 30,
+        "geometries": 502,
+        "materials": 35,
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          900,
+          510
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "hero",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "hero",
+      "sky": "day",
+      "position": [
+        71.88250000000001,
+        2.44,
+        -6.849999999999999
+      ],
+      "quaternion": [
+        -0.012278337676463894,
+        0.8672741376800472,
+        0.021416513435826772,
+        0.4972184082347376
+      ],
+      "fov": 30.5,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T15:52:40.335+09:00",
+      "sha256": "3f86442b26d6c4cc20683682297164158e9098b9fcbb6e457dfffe9725e9d1c4",
+      "size": [
+        900,
+        510
+      ]
+    },
+    {
+      "file": "01-hero_1.png",
+      "input": {
+        "view": "hero",
+        "no": 1,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T15:52:40.341+09:00",
+      "hud": false,
+      "start": 16573.199999999953,
+      "elapsed": 1777.1000000000931,
+      "stats": {
+        "revision": "183",
+        "frame": 3,
+        "draw": 474,
+        "triangles": 728024,
+        "textures": 30,
+        "geometries": 502,
+        "materials": 37,
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          900,
+          510
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "hero",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "hero",
+      "sky": "day",
+      "position": [
+        71.88250000000001,
+        2.44,
+        -6.849999999999999
+      ],
+      "quaternion": [
+        -0.012278337676463894,
+        0.8672741376800472,
+        0.021416513435826772,
+        0.4972184082347376
+      ],
+      "fov": 30.5,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T15:52:42.178+09:00",
+      "sha256": "5422f03c69fa431b8249f7de0b5cc61f436fc9db430fb2096e438fef1876356a",
+      "size": [
+        900,
+        510
+      ]
+    },
+    {
+      "file": "02-rear_6.png",
+      "input": {
+        "view": "rear",
+        "no": 6,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T15:52:42.180+09:00",
+      "hud": false,
+      "start": 18429.599999999977,
+      "elapsed": 1961.5999999999767,
+      "stats": {
+        "revision": "183",
+        "frame": 4,
+        "draw": 477,
+        "triangles": 747190,
+        "textures": 32,
+        "geometries": 586,
+        "materials": 37,
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          900,
+          510
+        ],
+        "lod": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          0
+        ],
+        "view": "rear",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 6,
+      "view": "rear",
+      "sky": "day",
+      "position": [
+        -71.88250000000001,
+        2.44,
+        -6.8500000000000005
+      ],
+      "quaternion": [
+        0.012278337676463894,
+        0.8672741376800472,
+        0.021416513435826772,
+        -0.4972184082347376
+      ],
+      "fov": 30.5,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T15:52:44.257+09:00",
+      "sha256": "194fb333d255eb25d2ba7edd214a7ec59a8867a3d287a068d1f936d00a306b7a",
+      "size": [
+        900,
+        510
+      ]
+    },
+    {
+      "file": "03-all_1.png",
+      "input": {
+        "view": "all",
+        "no": 1,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T15:52:44.258+09:00",
+      "hud": false,
+      "start": 20488.900000000023,
+      "elapsed": 1232.6999999999534,
+      "stats": {
+        "revision": "183",
+        "frame": 5,
+        "draw": 537,
+        "triangles": 415719,
+        "textures": 32,
+        "geometries": 587,
+        "materials": 37,
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          900,
+          510
+        ],
+        "lod": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "all",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "all",
+      "sky": "day",
+      "position": [
+        45.78243476325746,
+        27.779179457072804,
+        -159.66232426758828
+      ],
+      "quaternion": [
+        -0.00896073441771403,
+        0.9903841505202955,
+        0.07783157156337474,
+        0.11402274380518608
+      ],
+      "fov": 29.000000000000004,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T15:52:45.553+09:00",
+      "sha256": "f0d24f7d3a169ce228b0cf9c6c4a970eb22a1529b68293303cd0501bc6f36e16",
+      "size": [
+        900,
+        510
+      ]
+    },
+    {
+      "file": "04-salon_1.png",
+      "input": {
+        "view": "salon",
+        "no": 1,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T15:52:45.555+09:00",
+      "hud": false,
+      "start": 21792.5,
+      "elapsed": 1426.6999999999534,
+      "stats": {
+        "revision": "183",
+        "frame": 6,
+        "draw": 98,
+        "triangles": 381118,
+        "textures": 32,
+        "geometries": 590,
+        "materials": 37,
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          900,
+          510
+        ],
+        "lod": [
+          0,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "salon",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "salon",
+      "sky": "day",
+      "position": [
+        47.139,
+        2.5540000000000003,
+        0.018
+      ],
+      "quaternion": [
+        -0.010697708072095673,
+        -0.706158246337852,
+        -0.010671495492413235,
+        0.7078927951003663
+      ],
+      "fov": 66,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T15:52:47.036+09:00",
+      "sha256": "c5b88d9722c5ef0618cd9dd7787f6e845775c5fc92b7bdc75250ee23845a51c8",
+      "size": [
+        900,
+        510
+      ]
+    },
+    {
+      "file": "05-seat_2.png",
+      "input": {
+        "view": "seat",
+        "no": 2,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T15:52:47.037+09:00",
+      "hud": false,
+      "start": 23268.5,
+      "elapsed": 1300.5,
+      "stats": {
+        "revision": "183",
+        "frame": 7,
+        "draw": 197,
+        "triangles": 446910,
+        "textures": 32,
+        "geometries": 623,
+        "materials": 37,
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          900,
+          510
+        ],
+        "lod": [
+          1,
+          0,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "seat",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 2,
+      "view": "seat",
+      "sky": "day",
+      "position": [
+        33.429500000000004,
+        2.471,
+        0.037
+      ],
+      "quaternion": [
+        -0.09535307582652737,
+        0.9044237857406318,
+        0.28329361226902905,
+        0.3044176998214284
+      ],
+      "fov": 69,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T15:52:48.396+09:00",
+      "sha256": "69aeca3448de2e68fa911b66c4433b2558ec4e7e393ec2e4014d39fdf5649a7c",
+      "size": [
+        900,
+        510
+      ]
+    },
+    {
+      "file": "06-sideRoll_2.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 2,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T15:52:48.406+09:00",
+      "hud": false,
+      "start": 24736,
+      "elapsed": 1260.3000000000466,
+      "stats": {
+        "revision": "183",
+        "frame": 8,
+        "draw": 81,
+        "triangles": 485750,
+        "textures": 32,
+        "geometries": 646,
+        "materials": 37,
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          900,
+          510
+        ],
+        "lod": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 2,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        36.3875,
+        3.085039807919161,
+        2.4312847220320855
+      ],
+      "quaternion": [
+        -0.06070803343806064,
+        0,
+        0,
+        0.9981555663703345
+      ],
+      "fov": 20.5,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T15:52:49.798+09:00",
+      "sha256": "1f2957e2d97e2c2a490d3b1478ec7c26c5db7a4e2779fb2e8f31a6f55b867a34",
+      "size": [
+        900,
+        510
+      ]
+    },
+    {
+      "file": "07-frontRoll_1.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T15:52:49.799+09:00",
+      "hud": false,
+      "start": 26031.800000000047,
+      "elapsed": 1141.7999999999302,
+      "stats": {
+        "revision": "183",
+        "frame": 9,
+        "draw": 86,
+        "triangles": 507674,
+        "textures": 32,
+        "geometries": 646,
+        "materials": 37,
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          900,
+          510
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.09001908742746,
+        2.13159009091427,
+        -1.0603972774615658e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 20.5,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T15:52:50.980+09:00",
+      "sha256": "46d94cedaa5b8229b522898f677dc26a7d12380582e24500bdf79fbfb22dc25d",
+      "size": [
+        900,
+        510
+      ]
+    },
+    {
+      "file": "08-bogie_2.png",
+      "input": {
+        "view": "bogie",
+        "no": 2,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T15:52:50.982+09:00",
+      "hud": false,
+      "start": 27207.699999999953,
+      "elapsed": 1719.2000000000698,
+      "stats": {
+        "revision": "183",
+        "frame": 10,
+        "draw": 112,
+        "triangles": 510302,
+        "textures": 32,
+        "geometries": 649,
+        "materials": 37,
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          900,
+          510
+        ],
+        "lod": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "view": "bogie",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 2,
+      "view": "bogie",
+      "sky": "day",
+      "position": [
+        39.7175,
+        0.694,
+        -4.860000000000001
+      ],
+      "quaternion": [
+        -0.0024433992123328143,
+        0.993718015664551,
+        0.022138769625696768,
+        0.10967410826378632
+      ],
+      "fov": 33,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T15:52:52.758+09:00",
+      "sha256": "fc986fa1965c93866a03c571bcd09277f4dc92024c78fcdd6f1b016a19b72724",
+      "size": [
+        900,
+        510
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "test": "GL errors",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T15:52:52.760+09:00"
+    },
+    {
+      "test": "No script errors",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T15:52:52.761+09:00"
+    },
+    {
+      "test": "All local files available",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T15:52:52.762+09:00"
+    }
+  ],
+  "console": [],
+  "errors": [],
+  "missing": [],
+  "failed": [],
+  "chromium": "158.0.8127.0",
+  "initial": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "revision": "183",
+    "frame": 1,
+    "draw": 474,
+    "triangles": 728024,
+    "textures": 30,
+    "geometries": 502,
+    "materials": 35,
+    "quality": "high",
+    "scale": 1,
+    "buffer": [
+      900,
+      510
+    ],
+    "lod": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "high",
+      "probes": 1,
+      "pmrem": true,
+      "interiorMaterials": 16,
+      "missing": []
+    },
+    "timing": {
+      "init": 32,
+      "models": [
+        1317.2999999999302,
+        92.30000000004657,
+        67.10000000009313,
+        84,
+        111.19999999995343,
+        227.19999999995343
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 198.69999999995343,
+      "data": 4078,
+      "first": 7853.400000000023
+    }
+  },
+  "end": "2026-12-24T15:52:52.763+09:00"
+}

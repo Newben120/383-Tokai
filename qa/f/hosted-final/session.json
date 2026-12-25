@@ -1,0 +1,44 @@
+{
+  "author": "F",
+  "started_jst": "2026-12-24T16:56:29.026240+09:00",
+  "finished_jst": "2026-12-24T16:56:38.289452+09:00",
+  "artifact": "383-site-final.tar",
+  "archive_sha256": "51d449037d2ccff5bd884af8126a75132e6acc687583c6ff114824b754c8925f",
+  "checks": [
+    {
+      "test": "Actual HTTP delivery restores car 6, rear, dusk and live CPU 3D.",
+      "pass": true
+    },
+    {
+      "test": "Touching the registered cab opens actual car 1.",
+      "pass": true
+    },
+    {
+      "test": "All 49 original reel stops have pictures.",
+      "pass": true
+    },
+    {
+      "test": "Disclosure separates actual from all 49.",
+      "pass": true
+    },
+    {
+      "test": "Comparison plates served from same archive.",
+      "pass": true
+    },
+    {
+      "test": "No external fetches, JS errors or 4xx/5xx.",
+      "pass": true
+    }
+  ],
+  "resource_count": 103,
+  "errors": [],
+  "matches": [
+    6,
+    "rear",
+    "evening",
+    true,
+    456
+  ],
+  "reference_confirmed_rolls": 11,
+  "scope": "Real unmocked loopback HTTP response from files extracted from the exact deployment tar; Chromium 158 touch viewport 393×852. Not an authenticated request to live ChatGPT Sites and not physical iOS."
+}

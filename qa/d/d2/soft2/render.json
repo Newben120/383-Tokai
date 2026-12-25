@@ -1,0 +1,323 @@
+{
+  "agent": "/root/train383_d_ultra",
+  "contributors": "A: shell, B: running, C: interior, D: graphics/shots/technical record, E: state; D component harness, not Sites/UI QA.",
+  "phase": "383 Phase 1",
+  "variant": "soft2",
+  "scene": "actual-A4-all-modules",
+  "dVersion": "D2 work",
+  "checked": "2026-12-24T16:19:54+09:00",
+  "source_sha256": {
+    "site/a/film.js": "ce8a36decfac59f9713679ee59151fd18671224292186db35d90cdb6d7dbc3ec",
+    "site/a/form.js": "0a810401aa5bce64a804bd9f24597f71545b1a861f56a91081a73ce0b362f06d",
+    "site/a/glyphs.js": "ad22c96cef07ec5a697c850f9ad38a93a0afce5133ada3e371f12b5d6aa1f1a6",
+    "site/a/head-loft.js": "10f60f5724e25c3c2fa4e05f207355aad2f4736113dfcea275ed5c866098f8f5",
+    "site/a/heads.js": "edce51127845db6c95618fb47ba1479f79bed0a58d6a19cd693d33e88352d8c2",
+    "site/a/index.js": "8485e2167f95d51bb295fe12213a4d0006e92fc1a7e95d06455d63afc06d17e2",
+    "site/a/layout.js": "494490f741bfc5fc7e7e514116013dba326efb8f76db2352ecf3d86a2aa2eee6",
+    "site/a/lettering.js": "1f500e5973222b8afcb0b90041f1f8a44c0574d6c54f5945defd572a092256d4",
+    "site/a/print.js": "371832673b7daf3fa9b8957922b0a8d7418bc7466f2f31e851bb046d0b83082e",
+    "site/a/profile.js": "d15ca50d83d851b0f07af3462553763f6c5826c73b4bf078155bc965c8c583e2",
+    "site/a/receiver.js": "b45ca9d76fb2e905ccbb8949bdb3af9675fd5eb51d2e7e4c83fe75e8078eb3c6",
+    "site/a/register.js": "eb9a8d76757a9c966cd42045fca44c22f24c93657fcba6fe5fb4dae60d6328a4",
+    "site/a/shell.js": "9e94d9709ca189154e14c5157399b46c560862f4dd1bc0bc8a7400600a421ad1",
+    "site/b/bogie.js": "6d83acc2bd5d9b2e020cbd26325efd38ede572afb6b98b3ab5204fe750e29de2",
+    "site/b/castframe.js": "bea033bf002d070a0227388e7281d871250b99e075458641c38d9559fcb0e1bc",
+    "site/b/collector.js": "1c61345a8a96086179fb43e5f615a7039a1d0106b255a87cc87c1590afd256b0",
+    "site/b/gangway.js": "10ba6b5f8573f40e03f89765d6f9c67ca857c9de8b7d57c080b10c5f493fdd6c",
+    "site/b/index.js": "44edd028ecc4122757b6c75e5e5312417e01a2f52f27ca819b2a954cfdaf944d",
+    "site/b/observations.js": "9e603e901d75ba0e409900833e12e626ae99953a9b36f1782b3de0a88d66ec55",
+    "site/b/roof.js": "1abb3146ce454fc01bc7b8dcc88c51daa33b4fa5d6af362d252d7ac1e09b7272",
+    "site/b/screens.js": "c7e9a69587b1d47318aa18c2be9648ceac25825bc9adc382792d531c4c039eac",
+    "site/b/shop.js": "176573614369051cce1a326a555fa22ff56db50b02a6ab196e462f46a8974238",
+    "site/b/under.js": "3d6625815e3576c62aa7623ce3210a972aefa4accef20069c9589e439ef3ef9e",
+    "site/c/cab.js": "f541b16ffa6ee06d647c54df2787d8b0c5641fba3fb664f3b53fdb99ced02615",
+    "site/c/deck.js": "e84c38b102b6d0299c0ce08cc6d93e4c50e006ba0dd2cfbfb7c99bbc2d6c9d4d",
+    "site/c/finish.js": "04d18b3ee9e36fd78f1dc26b972b24a98816a1bfebea4bc35ec84aa76518a19a",
+    "site/c/index.js": "95d62216e7c288239807d0e3558efaa07efc051bd6f616c4709fd4e1c70fb187",
+    "site/c/layout.js": "3d24f3116184b39a875c5254d5fa6354ea395193c4bdfd338329a64b8cdc4cf0",
+    "site/c/mesh.js": "0730fe83823f4a113f5fb7168338cc9f37041b15351e063eeeb10981f19da554",
+    "site/c/salon.js": "6b6c8bff69f90b1b1bbd650347e25a52ab567d16de74e78db171ae1679411849",
+    "site/c/seats.js": "e4e5fe968f9e896b3c1d1589332885baadc5b8157babc73d4f8f63751c686883",
+    "site/c/wc.js": "b28416063b0a0d08fe1bca0c13c35a1027cdda31ef94446be1125d442363b255",
+    "site/d/index.js": "24e6be4beb7310aee93b17ed12fff8dd46d25371113195630cc718ae03064b52",
+    "site/d/landscape.js": "dcfe676bc7f6e81620634934b49b707f910df32f8834251ba51395c00744ed38",
+    "site/d/materials.js": "8352d3fe6bb7f37a32659a442283266f69d2c18c8a67a4a8323564e85f50645a",
+    "site/d/mesh.js": "8b714810e57db361e20baf37a76ddca08d175da561f643eed46075e19981353d",
+    "site/d/sky.js": "84272006400a95f6461b0497e0c961fa4e162e5790144a5cf2cf60a882e535c5",
+    "site/d/soft-finish.js": "407fc822c8b77e8d2829f989db4413f77d30caa5f37f5c722dca358a67287af5",
+    "site/d/soft-optics.js": "372cf9af9d98d48c5cd7f329a9d6fe904738c6bb1fa22d79624f7009c9e3052d",
+    "site/d/software.js": "1e2dec66c9403f1aca93a748d7d043aed2337a80da1f5be314fb867e6a258576",
+    "site/d/track.js": "556d7cd23ae3e81d03bc39272a3ccd15cf6e0620441b8c9d6e22a0ef36cf4f7e",
+    "site/e/blinds.js": "20717b2e56606989411df10f3fcb8c86c7f63917ac1653018a962bddbc32dcc5",
+    "site/e/field.js": "edfcb11ed36fd521dae74e1173287f6e466bb9f36ec60d3f320d41e9752f1d92",
+    "site/e/foley.js": "60d27043db4318ec3fc93c8a363292e2c6c9d11130831e19fbc887e2baed4094",
+    "site/e/index.js": "b1861f5c3243e60ee7c0757d50b50ff5a907585d08fbd64dd93984a688f7baa0",
+    "site/e/mileage.js": "896b85aa34fb29afb011c6317565fd52f5eb317bb051dcc8594dc164e1aee544",
+    "site/e/motion.js": "84b1acaeda53143531393e1562762d3cfff663fb10a9e0368629b1b916b7651c",
+    "site/e/sound.js": "408bcdd9778565e679aa4505ac4a22856f25e7a98b891d3b5896d2b0a334b3ca",
+    "site/e/track.js": "766f7cc4cab073b9cfa9118c7e284a178f9bca8944e6ce8f9059e7b86054807b",
+    "site/e/traction.js": "d6bfccd34c31167ed922c4535a9ff75a86c4e51d0706604cdb712c9487400f95"
+  },
+  "viewport": [
+    768,
+    432
+  ],
+  "dpr": 1,
+  "device": "Offscreen Chromium via Playwright; not a hardware/phone test.",
+  "gl_errors": [],
+  "js_errors": [],
+  "console": [],
+  "tests": [
+    {
+      "input": {
+        "view": "maker",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 3219.6999999997206,
+        "frames": [],
+        "calls": 1840,
+        "triangles": 550420,
+        "gl": null,
+        "renderTarget": [
+          661,
+          371
+        ],
+        "memory": {
+          "textures": 26,
+          "geometries": 535
+        },
+        "programs": 0,
+        "env": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 5,
+          "hdrGlassProbe": true,
+          "prelitMetal": {
+            "geometry": 18,
+            "vertices": 19296,
+            "materials": 3
+          },
+          "drawables": 33,
+          "triangles": 10060,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "00-maker-day-standard-1.png",
+      "shot": "2026-12-24T16:20:17+09:00",
+      "saved": "2026-12-24T16:20:17+09:00",
+      "sha256": "c3b097514656eb2b2128cb0d0c770a73e298cc64c3ddb031c9a10c134344d51b",
+      "mean": 115.46902126736111,
+      "shadows": 0.0,
+      "clipped": 0.00959985050154321
+    },
+    {
+      "input": {
+        "view": "train",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 164.20000000018626,
+        "frames": [],
+        "calls": 1821,
+        "triangles": 437710,
+        "gl": null,
+        "renderTarget": [
+          661,
+          371
+        ],
+        "memory": {
+          "textures": 26,
+          "geometries": 562
+        },
+        "programs": 0,
+        "env": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 5,
+          "hdrGlassProbe": true,
+          "prelitMetal": {
+            "geometry": 18,
+            "vertices": 19296,
+            "materials": 3
+          },
+          "drawables": 33,
+          "triangles": 10060,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "01-train-day-standard-1.png",
+      "shot": "2026-12-24T16:20:17+09:00",
+      "saved": "2026-12-24T16:20:18+09:00",
+      "sha256": "e102e3f7144a2082419912bfd6311dae3aaaec37feb59c75356dfbaa88a5557f",
+      "mean": 100.97151391300154,
+      "shadows": 0.0,
+      "clipped": 0.0022485050154320988
+    },
+    {
+      "input": {
+        "view": "side",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 241,
+        "frames": [],
+        "calls": 192,
+        "triangles": 109608,
+        "gl": null,
+        "renderTarget": [
+          661,
+          371
+        ],
+        "memory": {
+          "textures": 26,
+          "geometries": 562
+        },
+        "programs": 0,
+        "env": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 5,
+          "hdrGlassProbe": true,
+          "prelitMetal": {
+            "geometry": 18,
+            "vertices": 19296,
+            "materials": 3
+          },
+          "drawables": 33,
+          "triangles": 10060,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "02-side-day-standard-1.png",
+      "shot": "2026-12-24T16:20:18+09:00",
+      "saved": "2026-12-24T16:20:18+09:00",
+      "sha256": "7a4667a2f939c72020a2d1a883797eeeb7eb8f95d7f1e8072536b2e6e46aed44",
+      "mean": 106.71805977527006,
+      "shadows": 0.0,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "cab1",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 218.5,
+        "frames": [],
+        "calls": 59,
+        "triangles": 80770,
+        "gl": null,
+        "renderTarget": [
+          661,
+          371
+        ],
+        "memory": {
+          "textures": 26,
+          "geometries": 562
+        },
+        "programs": 0,
+        "env": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 5,
+          "hdrGlassProbe": true,
+          "prelitMetal": {
+            "geometry": 18,
+            "vertices": 19296,
+            "materials": 3
+          },
+          "drawables": 33,
+          "triangles": 10060,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "03-cab1-day-standard-1.png",
+      "shot": "2026-12-24T16:20:19+09:00",
+      "saved": "2026-12-24T16:20:20+09:00",
+      "sha256": "3002c8cabb4d6e2fbde7a0cc1b6771724d33ebd5a09a7794af5c822386162eec",
+      "mean": 84.40702763310185,
+      "shadows": 0.0,
+      "clipped": 0.0
+    }
+  ],
+  "environment": {
+    "make": 530.8999999999069,
+    "maps": 6700.799999999814,
+    "first": 9131.299999999814,
+    "vendor": "F CPU rasterizer / Canvas2D",
+    "rev": "183",
+    "webgl": "unavailable (intentionally disabled for this test)"
+  },
+  "boot": {
+    "time": 9129.899999999907,
+    "frames": [],
+    "calls": 272,
+    "triangles": 107558,
+    "gl": null,
+    "renderTarget": [
+      661,
+      371
+    ],
+    "memory": {
+      "textures": 17,
+      "geometries": 101
+    },
+    "programs": 0,
+    "env": {
+      "time": "day",
+      "quality": "software",
+      "pmrem": false,
+      "probes": 0,
+      "interiorMaterials": 0,
+      "missing": [],
+      "software": true,
+      "skyModes": 5,
+      "hdrGlassProbe": true,
+      "prelitMetal": {
+        "geometry": 18,
+        "vertices": 19296,
+        "materials": 3
+      },
+      "drawables": 33,
+      "triangles": 10060,
+      "trackGaugeM": 1.067
+    }
+  }
+}

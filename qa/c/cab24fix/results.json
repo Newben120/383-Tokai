@@ -1,0 +1,338 @@
+{
+  "agent": "train383_phase1_c",
+  "role": "C separate interior test with D environment; not the Sites release",
+  "viewport": [
+    800,
+    450
+  ],
+  "quality": "standard",
+  "exteriorIncluded": true,
+  "jst": "2026-12-24T16:04:58+09:00",
+  "tests": [
+    {
+      "no": 1,
+      "id": "panorama",
+      "time": "day",
+      "override": {},
+      "q": {
+        "position": [
+          6.452,
+          2.302,
+          0.532
+        ],
+        "target": [
+          11.08,
+          2.346,
+          0.3
+        ],
+        "fov": 63
+      },
+      "elapsed": 9927.699999999953,
+      "repeat": [],
+      "render": {
+        "frame": 31,
+        "calls": 82,
+        "triangles": 424246,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 343,
+        "textures": 24
+      },
+      "gl": 0,
+      "name": "1_panorama",
+      "captured": "2026-12-24T16:05:04+09:00",
+      "saved": "2026-12-24T16:05:14+09:00",
+      "sha": "c48978063c973d7fb38f9adbe38a613ece6a8785ad3f856d2191085b3b6481f1"
+    },
+    {
+      "no": 1,
+      "id": "frontpartition",
+      "time": "day",
+      "override": {},
+      "q": {
+        "position": [
+          4.140000000000001,
+          2.6130000000000004,
+          0.031
+        ],
+        "target": [
+          7.53,
+          2.386,
+          0.009
+        ],
+        "fov": 62
+      },
+      "elapsed": 2162.6999999999534,
+      "repeat": [],
+      "render": {
+        "frame": 32,
+        "calls": 84,
+        "triangles": 426094,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 344,
+        "textures": 24
+      },
+      "gl": 0,
+      "name": "1_frontpartition",
+      "captured": "2026-12-24T16:05:15+09:00",
+      "saved": "2026-12-24T16:05:17+09:00",
+      "sha": "23ffed253e88097e0848a777c361511ee5eca9ed6e92433de37fe179f31c07ea"
+    },
+    {
+      "no": 1,
+      "id": "cab",
+      "time": "day",
+      "override": {},
+      "q": {
+        "position": [
+          8.918,
+          2.483,
+          -0.617
+        ],
+        "target": [
+          10.174,
+          2.135,
+          -0.57
+        ],
+        "fov": 72
+      },
+      "elapsed": 1817.7000000001863,
+      "repeat": [],
+      "render": {
+        "frame": 33,
+        "calls": 70,
+        "triangles": 418494,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 344,
+        "textures": 24
+      },
+      "gl": 0,
+      "name": "1_cab",
+      "captured": "2026-12-24T16:05:17+09:00",
+      "saved": "2026-12-24T16:05:19+09:00",
+      "sha": "504c18004ef818384fec60dafbc9617c22b636f5a0af8659f8596b2578b672f8"
+    },
+    {
+      "no": 6,
+      "id": "cab",
+      "time": "day",
+      "override": {},
+      "q": {
+        "position": [
+          -9.29,
+          2.4770000000000003,
+          0.808
+        ],
+        "target": [
+          -10.265,
+          2.135,
+          0.792
+        ],
+        "fov": 77
+      },
+      "elapsed": 1667,
+      "repeat": [],
+      "render": {
+        "frame": 34,
+        "calls": 68,
+        "triangles": 428066,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 381,
+        "textures": 26
+      },
+      "gl": 0,
+      "name": "6_cab",
+      "captured": "2026-12-24T16:05:19+09:00",
+      "saved": "2026-12-24T16:05:21+09:00",
+      "sha": "cfcd01dfb9acb1a8eee14b45c9c33bb3fb442a0791d14e3e47495ec405b4b69f"
+    },
+    {
+      "no": 1,
+      "id": "wash",
+      "time": "day",
+      "override": {},
+      "q": {
+        "position": [
+          -8.693,
+          2.38,
+          0.64
+        ],
+        "target": [
+          -8.48,
+          1.77,
+          1.16
+        ],
+        "fov": 73
+      },
+      "elapsed": 1120.5,
+      "repeat": [],
+      "render": {
+        "frame": 35,
+        "calls": 103,
+        "triangles": 439610,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 402,
+        "textures": 27
+      },
+      "gl": 0,
+      "name": "1_wash",
+      "captured": "2026-12-24T16:05:21+09:00",
+      "saved": "2026-12-24T16:05:22+09:00",
+      "sha": "ca9f7fcc9c0e96408bfa40ca7a4e3252ba36c847b9d0db4159360c05a25755a7"
+    },
+    {
+      "no": 3,
+      "id": "toilet",
+      "time": "day",
+      "override": {
+        "wc": 1
+      },
+      "q": {
+        "position": [
+          -8.847999999999999,
+          2.62,
+          0.046
+        ],
+        "target": [
+          -9.216,
+          1.7040000000000002,
+          0.974
+        ],
+        "fov": 79
+      },
+      "elapsed": 1468,
+      "repeat": [],
+      "render": {
+        "frame": 36,
+        "calls": 130,
+        "triangles": 452938,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 450,
+        "textures": 29
+      },
+      "gl": 0,
+      "name": "3_toilet_wc-1",
+      "captured": "2026-12-24T16:05:22+09:00",
+      "saved": "2026-12-24T16:05:24+09:00",
+      "sha": "64ffa78b739b1174b4ab38c53df0eca687b28326ee95de612750cd3389c50d44"
+    },
+    {
+      "no": 5,
+      "id": "toilet",
+      "time": "day",
+      "override": {
+        "wc": 1
+      },
+      "q": {
+        "position": [
+          -8.888,
+          2.62,
+          0.046
+        ],
+        "target": [
+          -9.256,
+          1.7040000000000002,
+          0.974
+        ],
+        "fov": 79
+      },
+      "elapsed": 1544.8999999999069,
+      "repeat": [],
+      "render": {
+        "frame": 37,
+        "calls": 120,
+        "triangles": 456930,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 485,
+        "textures": 29
+      },
+      "gl": 0,
+      "name": "5_toilet_wc-1",
+      "captured": "2026-12-24T16:05:24+09:00",
+      "saved": "2026-12-24T16:05:25+09:00",
+      "sha": "b4cb100e7e9ba781d7eb4054680be2b8cebb4e36754619c65aa9d04fd213a1aa"
+    },
+    {
+      "no": 1,
+      "id": "rack",
+      "time": "day",
+      "override": {},
+      "q": {
+        "position": [
+          2.116,
+          2.423,
+          0.238
+        ],
+        "target": [
+          1.5040000000000002,
+          2.7590000000000003,
+          1.01
+        ],
+        "fov": 59
+      },
+      "elapsed": 1330.8999999999069,
+      "repeat": [],
+      "render": {
+        "frame": 38,
+        "calls": 158,
+        "triangles": 493922,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 493,
+        "textures": 30
+      },
+      "gl": 0,
+      "name": "1_rack",
+      "captured": "2026-12-24T16:05:26+09:00",
+      "saved": "2026-12-24T16:05:27+09:00",
+      "sha": "6a958dc16076e0e0b9cad75d221f891e1e09360cb31c3f32ca27e7d8f10950a5"
+    }
+  ],
+  "errors": [],
+  "console": [
+    "[.WebGL-0x2d6c003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "source": {
+    "site/c/layout.js": "9fb0d98fe4079a74f611719b8b9cd2f487fadfd2abc2b0363b9a38d17b4e9a22",
+    "site/c/seats.js": "950e6b6f97df8e7e866e547f68d5373229d2d662eb88b95df953a7988a8f4453",
+    "site/c/salon.js": "6b6c8bff69f90b1b1bbd650347e25a52ab567d16de74e78db171ae1679411849",
+    "site/c/index.js": "66683c4b38393d1b07c005cef071348e5e800626355571f10db4258345647004",
+    "site/c/deck.js": "04b6161d87ed41ccfedb7930b1b12e66f5f90e80ddd274e14c1e1b8e1b8c5d83",
+    "site/c/wc.js": "cf0cd8e701edbfef5d9dd47c46c32a7b52435b27827841d9b5b2936fa710eef6",
+    "site/c/mesh.js": "0730fe83823f4a113f5fb7168338cc9f37041b15351e063eeeb10981f19da554",
+    "site/c/cab.js": "d453e15ea565e533ab17d91ff0b5a14bbfb307e518707d11aa7f92c532e3dce8",
+    "site/c/finish.js": "5d93c4009bd2f0b51025e2a4a2cc7f8edeb48f92464f82d439f8e739f10f2f90"
+  },
+  "init": {
+    "buildMs": 4353.5,
+    "ready": {
+      "missing": []
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "three": "183",
+    "EXT": true
+  }
+}

@@ -1,0 +1,365 @@
+{
+  "wall": 2022.5,
+  "top": [
+    {
+      "time": 172.9000000001397,
+      "n": 7,
+      "tris": 15680,
+      "name": "D/CPU/360°・季節空と遠山/D / CPU 展示線/_"
+    },
+    {
+      "time": 82.80000000004657,
+      "n": 7,
+      "tris": 1344,
+      "name": "D/CPU/木立 0/D / CPU 展示線/_"
+    },
+    {
+      "time": 66.10000000032596,
+      "n": 7,
+      "tris": 1960,
+      "name": "D/CPU/草地 0/D / CPU 展示線/_"
+    },
+    {
+      "time": 48.39999999990687,
+      "n": 203,
+      "tris": 17864,
+      "name": "C.pair_lo.C.seat-base.fabric0/C.seats-silhouette/C.A4-2-interior/rail_A4-2__body__C__C__01/rail_A4-2__tilt__C__C__01/rail_A4-2__chassis__C__C__01/_"
+    },
+    {
+      "time": 48.299999999813735,
+      "n": 7,
+      "tris": 2044,
+      "name": "rail_A4-1__solebar__C__C__01/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 46.200000000419095,
+      "n": 7,
+      "tris": 21770,
+      "name": "C.shell.base/C.shell/C.A4-1-interior/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 45.6999999997206,
+      "n": 7,
+      "tris": 29008,
+      "name": "C.shell.base/C.shell/C.A4-3-interior/rail_A4-3__body__C__C__01/rail_A4-3__tilt__C__C__01/rail_A4-3__chassis__C__C__01/_"
+    },
+    {
+      "time": 41.5999999998603,
+      "n": 7,
+      "tris": 10584,
+      "name": "A/shell_D/CPU/windshield/rail_A4-1__exterior__C__C__01/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 41.200000000186265,
+      "n": 21,
+      "tris": 5880,
+      "name": "D/CPU/草地 -1/D / CPU 展示線/_"
+    },
+    {
+      "time": 37.90000000107102,
+      "n": 224,
+      "tris": 19712,
+      "name": "C.pair_lo.C.seat-base.fabric0/C.seats-silhouette/C.A4-3-interior/rail_A4-3__body__C__C__01/rail_A4-3__tilt__C__C__01/rail_A4-3__chassis__C__C__01/_"
+    },
+    {
+      "time": 37.60000000055879,
+      "n": 154,
+      "tris": 28336,
+      "name": "C.pair_lo.C.recliner.fabric1/C.seats-silhouette/C.A4-1-interior/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 32.9000000001397,
+      "n": 7,
+      "tris": 336,
+      "name": "rail_A4-3__swing-bolster__B__C__01/rail_A4-3__body__C__C__01/rail_A4-3__tilt__C__C__01/rail_A4-3__chassis__C__C__01/_"
+    },
+    {
+      "time": 32.300000000046566,
+      "n": 21,
+      "tris": 4648,
+      "name": "D/CPU/木立 -1/D / CPU 展示線/_"
+    },
+    {
+      "time": 31.899999999441206,
+      "n": 7,
+      "tris": 35056,
+      "name": "A/shell_D/CPU/rubber/rail_A4-5__exterior__C__C__01/rail_A4-5__body__C__C__01/rail_A4-5__tilt__C__C__01/rail_A4-5__chassis__C__C__01/_"
+    },
+    {
+      "time": 31.600000000325963,
+      "n": 154,
+      "tris": 3696,
+      "name": "C.pair_lo.C.table.base/C.seats-silhouette/C.A4-1-interior/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 29.90000000037253,
+      "n": 7,
+      "tris": 588,
+      "name": "D/CPU/道床 1/D / CPU 展示線/_"
+    },
+    {
+      "time": 28.90000000130385,
+      "n": 182,
+      "tris": 33488,
+      "name": "C.pair_lo.C.recliner.fabric0/C.seats-silhouette/C.A4-4-interior/rail_A4-4__body__C__C__01/rail_A4-4__tilt__C__C__01/rail_A4-4__chassis__C__C__01/_"
+    },
+    {
+      "time": 28.90000000037253,
+      "n": 7,
+      "tris": 1540,
+      "name": "C.shell.metal/C.shell/C.A4-1-interior/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 28.100000000093132,
+      "n": 203,
+      "tris": 37352,
+      "name": "C.pair_lo.C.recliner.fabric0/C.seats-silhouette/C.A4-2-interior/rail_A4-2__body__C__C__01/rail_A4-2__tilt__C__C__01/rail_A4-2__chassis__C__C__01/_"
+    },
+    {
+      "time": 28.09999999962747,
+      "n": 7,
+      "tris": 3976,
+      "name": "A/shell_D/CPU/steel/rail_A4-1__exterior__C__C__01/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 27.299999999813735,
+      "n": 7,
+      "tris": 31276,
+      "name": "C.shell.base/C.shell/C.A4-4-interior/rail_A4-4__body__C__C__01/rail_A4-4__tilt__C__C__01/rail_A4-4__chassis__C__C__01/_"
+    },
+    {
+      "time": 26.699999999720603,
+      "n": 7,
+      "tris": 39382,
+      "name": "A/shell_D/CPU/dark/rail_A4-1__exterior__C__C__01/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 26.199999999720603,
+      "n": 7,
+      "tris": 59248,
+      "name": "A/shell_D/CPU/black/rail_A4-1__exterior__C__C__01/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 25.399999999906868,
+      "n": 154,
+      "tris": 3696,
+      "name": "C.pair_lo.C.footrest-footboard.base/C.seats-silhouette/C.A4-1-interior/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 25.299999999580905,
+      "n": 7,
+      "tris": 29414,
+      "name": "C.shell.base/C.shell/C.A4-2-interior/rail_A4-2__body__C__C__01/rail_A4-2__tilt__C__C__01/rail_A4-2__chassis__C__C__01/_"
+    },
+    {
+      "time": 24.899999999674037,
+      "n": 7,
+      "tris": 9464,
+      "name": "rail_A4-1__underframe__C__L__01/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 23,
+      "n": 7,
+      "tris": 25452,
+      "name": "rail_A4-1__frame__A__C__01/rail_A4-1__C-TR245A__A__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 22.399999999906868,
+      "n": 7,
+      "tris": 25452,
+      "name": "rail_A4-1__frame__B__C__01/rail_A4-1__C-TR245A__B__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 21.0999999998603,
+      "n": 203,
+      "tris": 4872,
+      "name": "C.pair_lo.C.footrest-footboard.base/C.seats-silhouette/C.A4-2-interior/rail_A4-2__body__C__C__01/rail_A4-2__tilt__C__C__01/rail_A4-2__chassis__C__C__01/_"
+    },
+    {
+      "time": 20.300000000046566,
+      "n": 7,
+      "tris": 28700,
+      "name": "C.shell.base/C.shell/C.A4-5-interior/rail_A4-5__body__C__C__01/rail_A4-5__tilt__C__C__01/rail_A4-5__chassis__C__C__01/_"
+    },
+    {
+      "time": 20.100000000093132,
+      "n": 7,
+      "tris": 52276,
+      "name": "A/shell_D/CPU/rubber/rail_A4-1__exterior__C__C__01/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 19.00000000023283,
+      "n": 7,
+      "tris": 35896,
+      "name": "A/shell_D/CPU/white/rail_A4-1__exterior__C__C__01/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 18.999999998137355,
+      "n": 203,
+      "tris": 7308,
+      "name": "C.pair_lo.C.seat-base.base/C.seats-silhouette/C.A4-2-interior/rail_A4-2__body__C__C__01/rail_A4-2__tilt__C__C__01/rail_A4-2__chassis__C__C__01/_"
+    },
+    {
+      "time": 18.699999999953434,
+      "n": 7,
+      "tris": 8540,
+      "name": "rail_A4-4__flexible-joint__B__C__01/rail_A4-4__body__C__C__01/rail_A4-4__tilt__C__C__01/rail_A4-4__chassis__C__C__01/_"
+    },
+    {
+      "time": 18.100000000093132,
+      "n": 224,
+      "tris": 41216,
+      "name": "C.pair_lo.C.recliner.fabric0/C.seats-silhouette/C.A4-3-interior/rail_A4-3__body__C__C__01/rail_A4-3__tilt__C__C__01/rail_A4-3__chassis__C__C__01/_"
+    },
+    {
+      "time": 17.5999999998603,
+      "n": 7,
+      "tris": 8512,
+      "name": "rail_A4-4__frame__B__C__01/rail_A4-4__C-DT61A__B__C__01/rail_A4-4__chassis__C__C__01/_"
+    },
+    {
+      "time": 16.40000000037253,
+      "n": 7,
+      "tris": 2772,
+      "name": "A/shell_A/apronEdge/rail_A4-1__exterior__C__C__01/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 16.4000000001397,
+      "n": 7,
+      "tris": 1652,
+      "name": "A/slider_D/CPU/gasket/rail_A4-2__entry__A__R__01/rail_A4-2__exterior__C__C__01/rail_A4-2__body__C__C__01/rail_A4-2__tilt__C__C__01/rail_A4-2__chassis__C__C__01/_"
+    },
+    {
+      "time": 16.0999999998603,
+      "n": 168,
+      "tris": 3360,
+      "name": "C.pair_lo.C.recliner.cover/C.seats-silhouette/C.A4-4-interior/rail_A4-4__body__C__C__01/rail_A4-4__tilt__C__C__01/rail_A4-4__chassis__C__C__01/_"
+    },
+    {
+      "time": 15.300000000046566,
+      "n": 7,
+      "tris": 1092,
+      "name": "rail_A4-2__underframe__C__L__01/rail_A4-2__body__C__C__01/rail_A4-2__tilt__C__C__01/rail_A4-2__chassis__C__C__01/_"
+    },
+    {
+      "time": 15,
+      "n": 7,
+      "tris": 3430,
+      "name": "rail_A4-1__yaw-damper__A__R__01/rail_A4-1__C-TR245A__A__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 14.00000000023283,
+      "n": 7,
+      "tris": 2856,
+      "name": "rail_A4-1__swing-bolster__A__C__01/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 13.900000000139698,
+      "n": 7,
+      "tris": 35140,
+      "name": "A/shell_D/CPU/black/rail_A4-2__exterior__C__C__01/rail_A4-2__body__C__C__01/rail_A4-2__tilt__C__C__01/rail_A4-2__chassis__C__C__01/_"
+    },
+    {
+      "time": 13.799999999580905,
+      "n": 7,
+      "tris": 44002,
+      "name": "A/shell_D/CPU/gasket/rail_A4-1__exterior__C__C__01/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 13.500000000931323,
+      "n": 154,
+      "tris": 5544,
+      "name": "C.pair_lo.C.seat-base.base/C.seats-silhouette/C.A4-1-interior/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 13.399999999441206,
+      "n": 7,
+      "tris": 8176,
+      "name": "A/shell_D/CPU/lens/rail_A4-1__exterior__C__C__01/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 12.899999999674037,
+      "n": 7,
+      "tris": 2450,
+      "name": "A/shell_D/CPU/iron/rail_A4-1__exterior__C__C__01/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 12.800000000046566,
+      "n": 7,
+      "tris": 10304,
+      "name": "A/shell_D/CPU/brushed/rail_A4-1__exterior__C__C__01/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 12.800000000046566,
+      "n": 7,
+      "tris": 32228,
+      "name": "A/shell_D/CPU/black/rail_A4-3__exterior__C__C__01/rail_A4-3__body__C__C__01/rail_A4-3__tilt__C__C__01/rail_A4-3__chassis__C__C__01/_"
+    },
+    {
+      "time": 12.799999999813735,
+      "n": 7,
+      "tris": 1960,
+      "name": "D/CPU/草地 1/D / CPU 展示線/_"
+    },
+    {
+      "time": 12.49999999976717,
+      "n": 7,
+      "tris": 3808,
+      "name": "A/shell_D/CPU/glass/rail_A4-2__exterior__C__C__01/rail_A4-2__body__C__C__01/rail_A4-2__tilt__C__C__01/rail_A4-2__chassis__C__C__01/_"
+    },
+    {
+      "time": 11.799999999813735,
+      "n": 7,
+      "tris": 1498,
+      "name": "rail_A4-4__ps27-lower__A__C__01/rail_A4-4__C-PS27__A__C__01/rail_A4-4__body__C__C__01/rail_A4-4__tilt__C__C__01/rail_A4-4__chassis__C__C__01/_"
+    },
+    {
+      "time": 11.699999999953434,
+      "n": 7,
+      "tris": 6426,
+      "name": "rail_A4-1__C-AU35S__C__C__01/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 11.5,
+      "n": 7,
+      "tris": 4592,
+      "name": "D/CPU/軌道・架線 1/D / CPU 展示線/_"
+    },
+    {
+      "time": 11.100000000093132,
+      "n": 7,
+      "tris": 9576,
+      "name": "A/shell_A/apron/rail_A4-1__exterior__C__C__01/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 10.700000000186265,
+      "n": 7,
+      "tris": 36848,
+      "name": "A/shell_D/CPU/rubber/rail_A4-2__exterior__C__C__01/rail_A4-2__body__C__C__01/rail_A4-2__tilt__C__C__01/rail_A4-2__chassis__C__C__01/_"
+    },
+    {
+      "time": 10.49999999976717,
+      "n": 154,
+      "tris": 13552,
+      "name": "C.pair_lo.C.seat-base.fabric1/C.seats-silhouette/C.A4-1-interior/rail_A4-1__body__C__C__01/rail_A4-1__tilt__C__C__01/rail_A4-1__chassis__C__C__01/_"
+    },
+    {
+      "time": 10.400000000139698,
+      "n": 203,
+      "tris": 4872,
+      "name": "C.pair_lo.C.table.base/C.seats-silhouette/C.A4-2-interior/rail_A4-2__body__C__C__01/rail_A4-2__tilt__C__C__01/rail_A4-2__chassis__C__C__01/_"
+    },
+    {
+      "time": 10.199999999953434,
+      "n": 7,
+      "tris": 2044,
+      "name": "A/slider_D/CPU/rubber/rail_A4-2__entry__B__R__02/rail_A4-2__exterior__C__C__01/rail_A4-2__body__C__C__01/rail_A4-2__tilt__C__C__01/rail_A4-2__chassis__C__C__01/_"
+    },
+    {
+      "time": 9.99999999976717,
+      "n": 224,
+      "tris": 8064,
+      "name": "C.pair_lo.C.seat-base.base/C.seats-silhouette/C.A4-3-interior/rail_A4-3__body__C__C__01/rail_A4-3__tilt__C__C__01/rail_A4-3__chassis__C__C__01/_"
+    }
+  ]
+}

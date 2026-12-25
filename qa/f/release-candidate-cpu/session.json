@@ -1,0 +1,404 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "A external & rolls, B mechanical, C interior, D light & landscape, E dynamics & sound, F viewer and assembly",
+  "render": "train383_f_ultra",
+  "qa": "train383_f_ultra",
+  "jst": "2026-12-24T16:05:51.909+09:00",
+  "viewport": {
+    "width": 760,
+    "height": 470
+  },
+  "dpr": 1.0,
+  "mobile_emulation": false,
+  "live": false,
+  "fixture": false,
+  "webgl": false,
+  "captures": [
+    {
+      "file": "00-UI.png",
+      "input": null,
+      "jst": "2026-12-24T16:06:04.826+09:00",
+      "hud": true,
+      "start": 11309.199999999953,
+      "elapsed": 276,
+      "stats": {
+        "revision": "183",
+        "frame": 2,
+        "draw": 692,
+        "triangles": 257665,
+        "textures": 12,
+        "geometries": 326,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "low",
+        "scale": 1,
+        "buffer": [
+          451,
+          279
+        ],
+        "lod": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "hero",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "car": 1,
+      "view": "hero",
+      "sky": "day",
+      "position": [
+        71.88250000000001,
+        2.44,
+        -6.849999999999999
+      ],
+      "quaternion": [
+        -0.012278337676463894,
+        0.8672741376800472,
+        0.021416513435826772,
+        0.4972184082347376
+      ],
+      "fov": 30.5,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:06:09.627+09:00",
+      "sha256": "e774e4fc79fdc29c7e2f7b76cab1cd28cce190dfd52d3bf8d9b5ae6d199d94e4",
+      "size": [
+        760,
+        470
+      ]
+    },
+    {
+      "file": "01-hero_1.png",
+      "input": {
+        "view": "hero",
+        "no": 1,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:06:09.678+09:00",
+      "hud": false,
+      "start": 16146.199999999953,
+      "elapsed": 560.8999999999069,
+      "stats": {
+        "revision": "183",
+        "frame": 3,
+        "draw": 692,
+        "triangles": 258349,
+        "textures": 12,
+        "geometries": 327,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          760,
+          470
+        ],
+        "lod": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "hero",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "car": 1,
+      "view": "hero",
+      "sky": "day",
+      "position": [
+        71.88250000000001,
+        2.44,
+        -6.849999999999999
+      ],
+      "quaternion": [
+        -0.012278337676463894,
+        0.8672741376800472,
+        0.021416513435826772,
+        0.4972184082347376
+      ],
+      "fov": 30.5,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:06:10.334+09:00",
+      "sha256": "3872e14d779ae2f044b09500f54d8b1e0e8acff21db5c1fa01e86318bbb571a8",
+      "size": [
+        760,
+        470
+      ]
+    },
+    {
+      "file": "02-panto_2.png",
+      "input": {
+        "view": "panto",
+        "no": 2,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:06:10.335+09:00",
+      "hud": false,
+      "start": 17081.799999999814,
+      "elapsed": 1804,
+      "stats": {
+        "revision": "183",
+        "frame": 4,
+        "draw": 128,
+        "triangles": 118838,
+        "textures": 18,
+        "geometries": 371,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          760,
+          470
+        ],
+        "lod": [
+          2,
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "panto",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "car": 2,
+      "view": "panto",
+      "sky": "day",
+      "position": [
+        41.2885,
+        4.923,
+        -3.630000000000001
+      ],
+      "quaternion": [
+        -0.024485189598331906,
+        0.9583241278902874,
+        0.0865351261705806,
+        0.27115864974640874
+      ],
+      "fov": 33,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:06:12.568+09:00",
+      "sha256": "fed3f01138174c50740ef65f3b4bc113a9fff5c783f8a36b583c94d7fc39d6e8",
+      "size": [
+        760,
+        470
+      ]
+    },
+    {
+      "file": "03-sideRoll_4.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 4,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:06:12.571+09:00",
+      "hud": false,
+      "start": 19094.299999999814,
+      "elapsed": 1831.4000000001397,
+      "stats": {
+        "revision": "183",
+        "frame": 5,
+        "draw": 78,
+        "triangles": 93366,
+        "textures": 19,
+        "geometries": 390,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          760,
+          470
+        ],
+        "lod": [
+          2,
+          2,
+          2,
+          0,
+          2,
+          2
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "car": 4,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        -19.302499999999995,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:06:14.515+09:00",
+      "sha256": "519c6661b5f096f22f27a6a21480128b4639333375cf40a3237eba30d060cdcc",
+      "size": [
+        760,
+        470
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "test": "No script errors",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:06:14.535+09:00"
+    },
+    {
+      "test": "All local files available",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:06:14.535+09:00"
+    }
+  ],
+  "console": [],
+  "errors": [],
+  "missing": [],
+  "failed": [],
+  "chromium": "158.0.8127.0",
+  "initial": {
+    "renderer": "Canvas2D / authored CPU rasterizer",
+    "vendor": "JS",
+    "version": "CPU-1",
+    "revision": "183",
+    "frame": 1,
+    "draw": 692,
+    "triangles": 257665,
+    "textures": 12,
+    "geometries": 326,
+    "materials": 0,
+    "backend": "Canvas2D CPU",
+    "quality": "low",
+    "scale": 1,
+    "buffer": [
+      451,
+      279
+    ],
+    "lod": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "software",
+      "pmrem": false,
+      "probes": 0,
+      "interiorMaterials": 0,
+      "missing": [],
+      "software": true,
+      "drawables": 26,
+      "triangles": 6504,
+      "trackGaugeM": 1.067
+    },
+    "timing": {
+      "init": 34.89999999990687,
+      "models": [
+        3015.6999999999534,
+        744,
+        100.39999999990687,
+        105.20000000018626,
+        98.19999999995343,
+        319.29999999981374
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 630.2999999998137,
+      "data": 5289.899999999907,
+      "first": 9746.799999999814
+    }
+  },
+  "end": "2026-12-24T16:06:14.541+09:00"
+}

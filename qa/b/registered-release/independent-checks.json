@@ -1,0 +1,84 @@
+{
+  "units": "image pixels after aspect-preserving resample; y down",
+  "size": [
+    520,
+    146
+  ],
+  "method": "Photographs of the series (not of verified A4). Independent feature: median luminance across a horizontal section of the lower cast frame, strongest downward intensity fall in the 110:119 band. This band excludes the rail. Image measurements only. ROIs selected by B after optical inspection; not blind validation. Source exposure is different.",
+  "carTypes": {
+    "006": {
+      "source": "https://commons.wikimedia.org/wiki/File:JR_Central_383_series_EMU_006.jpg",
+      "registrationExcludes": [
+        "lower frame contour",
+        "paint luminance"
+      ],
+      "xBand": [
+        241,
+        260
+      ],
+      "referencePatchXYXY": [
+        225,
+        102,
+        280,
+        108
+      ],
+      "series": [
+        {
+          "kind": "photo",
+          "edgeY": 116.5,
+          "edgeContrastLuma": 96.075,
+          "medianCastPatchLuma_0_255": 139.21319999999997
+        },
+        {
+          "kind": "early B; not recovery v3",
+          "edgeY": 115.5,
+          "edgeContrastLuma": 25.288800000000002,
+          "medianCastPatchLuma_0_255": 47.431599999999996
+        },
+        {
+          "kind": "release B",
+          "edgeY": 115.5,
+          "edgeContrastLuma": 40.0706,
+          "medianCastPatchLuma_0_255": 82.0855
+        }
+      ]
+    },
+    "007": {
+      "source": "https://commons.wikimedia.org/wiki/File:JR_Central_383_series_EMU_007.jpg",
+      "registrationExcludes": [
+        "lower frame contour",
+        "paint luminance"
+      ],
+      "xBand": [
+        258,
+        272
+      ],
+      "referencePatchXYXY": [
+        243,
+        103,
+        282,
+        108
+      ],
+      "series": [
+        {
+          "kind": "photo",
+          "edgeY": 116.5,
+          "edgeContrastLuma": 132.196,
+          "medianCastPatchLuma_0_255": 138.3542
+        },
+        {
+          "kind": "early B; not recovery v3",
+          "edgeY": 116.5,
+          "edgeContrastLuma": 21.004000000000005,
+          "medianCastPatchLuma_0_255": 47.431599999999996
+        },
+        {
+          "kind": "release B",
+          "edgeY": 116.5,
+          "edgeContrastLuma": 21.637,
+          "medianCastPatchLuma_0_255": 82.6242
+        }
+      ]
+    }
+  }
+}

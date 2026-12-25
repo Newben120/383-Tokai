@@ -1,0 +1,219 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "Integrated A–F scene, B running gear",
+  "render": "train383_b_ultra",
+  "qa": "train383_b_ultra",
+  "jst": "2026-12-24T16:26:08.553+09:00",
+  "viewport": {
+    "width": 1280,
+    "height": 360
+  },
+  "dpr": 1,
+  "mobile_emulation": false,
+  "live": false,
+  "fixture": false,
+  "webgl": true,
+  "captures": [
+    {
+      "reference": "006",
+      "url": "https://commons.wikimedia.org/wiki/File:JR_Central_383_series_EMU_006.jpg",
+      "input": {
+        "car": 6,
+        "bogie": 1,
+        "label": "Powered | C-DT61 family",
+        "url": "https://commons.wikimedia.org/wiki/File:JR_Central_383_series_EMU_006.jpg",
+        "points": [
+          263,
+          206,
+          971,
+          205,
+          301
+        ],
+        "parameters": [
+          -0.0732075349366104,
+          0.4869874944632352,
+          9.191664959556737,
+          8.166528267767163,
+          -0.08092618843539441
+        ],
+        "eye": [
+          -0.0732075349366104,
+          1.7648881619771561,
+          -8.91727610533958
+        ],
+        "target": [
+          -0.0732075349366104,
+          0.4869874944632352,
+          -1.02
+        ],
+        "up": [
+          -0.0014124279696653877,
+          0.987158528498654,
+          0.15973742410469344
+        ],
+        "fov": 8.166528267767163,
+        "registrationErrorPx": [
+          -5.684341886080802e-14,
+          -1.1368683772161603e-13,
+          0.0,
+          -1.1368683772161603e-13,
+          -5.684341886080802e-14
+        ]
+      },
+      "saved": "2026-12-24T16:27:41.281+09:00",
+      "sha256": "eed820f5dc05d49953061afd555536d0a7a63ee31b6bcd38aea18f8d24979302",
+      "draw": 98,
+      "tris": 597305,
+      "gl": 0,
+      "cam": [
+        -60.90570753493661,
+        1.7648881619771561,
+        -8.91727610533958
+      ],
+      "quat": [
+        -0.0007039434770777434,
+        0.9967844606770838,
+        0.0801264014807485,
+        5.65864135018433e-05
+      ]
+    },
+    {
+      "reference": "007",
+      "url": "https://commons.wikimedia.org/wiki/File:JR_Central_383_series_EMU_007.jpg",
+      "input": {
+        "car": 1,
+        "bogie": 0,
+        "label": "Trailer | C-TR245 family",
+        "url": "https://commons.wikimedia.org/wiki/File:JR_Central_383_series_EMU_007.jpg",
+        "points": [
+          312,
+          213,
+          998,
+          213,
+          301
+        ],
+        "parameters": [
+          0.04919825072886303,
+          0.5151583408510715,
+          10.719155008381964,
+          8.419768568229053,
+          1.6513530819700197e-15
+        ],
+        "eye": [
+          0.04919825072886303,
+          2.0031192217603713,
+          -8.880405359578068
+        ],
+        "target": [
+          0.04919825072886303,
+          0.5151583408510715,
+          -1.02
+        ],
+        "up": [
+          2.8821548393332656e-17,
+          0.9825506699472585,
+          0.1859951101136625
+        ],
+        "fov": 8.419768568229053,
+        "registrationErrorPx": [
+          5.684341886080802e-14,
+          -5.684341886080802e-14,
+          0.0,
+          -5.684341886080802e-14,
+          -5.684341886080802e-14
+        ]
+      },
+      "saved": "2026-12-24T16:27:56.886+09:00",
+      "sha256": "66a411f9ea1e70b78b6c7d729842dc0952affc50bafd332d001f18056c6b4224",
+      "draw": 98,
+      "tris": 592001,
+      "gl": 0,
+      "cam": [
+        60.11669825072887,
+        2.0031192217603713,
+        -8.880405359578068
+      ],
+      "quat": [
+        1.43477718882916e-17,
+        0.9956281107791348,
+        0.09340591537140855,
+        -1.346051555050293e-18
+      ]
+    }
+  ],
+  "checks": [],
+  "console": [],
+  "errors": [],
+  "missing": [],
+  "failed": [],
+  "chromium": "158.0.8127.0",
+  "initial": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "revision": "183",
+    "frame": 1,
+    "draw": 657,
+    "triangles": 790540,
+    "textures": 42,
+    "geometries": 576,
+    "materials": 41,
+    "backend": "WebGL 2",
+    "quality": "high",
+    "scale": 1,
+    "buffer": [
+      1280,
+      360
+    ],
+    "lod": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "high",
+      "probes": 1,
+      "pmrem": true,
+      "bakedLow": false,
+      "bakedFailures": [],
+      "probeScene": "terrain/woodlands/trackbed/sky",
+      "probeBase": [
+        0,
+        2.35,
+        0
+      ],
+      "adaptedCabin": 0,
+      "exposure": 1.04,
+      "interiorMaterials": 25,
+      "liteEnvironment": null,
+      "missing": []
+    },
+    "timing": {
+      "init": 253.10000000009313,
+      "models": [
+        8142.600000000093,
+        1805.6000000000931,
+        266.60000000009313,
+        205.70000000018626,
+        399,
+        731.7000000001863
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 1331.6000000000931,
+      "data": 15403.799999999814,
+      "first": 35867.39999999991
+    }
+  },
+  "note": "Two axle centers and railhead used for registration, not independent accuracy proof.",
+  "referenceDate": "2008-04-05",
+  "referenceAuthor": "Tennen-Gas",
+  "comparisonLicense": "CC BY-SA 3.0",
+  "end": "2026-12-24T16:27:56.972+09:00"
+}

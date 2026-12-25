@@ -1,0 +1,805 @@
+{
+  "kind": "lowrate",
+  "opts": {
+    "volume": 0.85,
+    "muted": false
+  },
+  "rate": 22050,
+  "sec": 3.25,
+  "scheduled": 135.19999999995343,
+  "elapsed": 314.39999999990687,
+  "marks": [
+    [
+      "blind:start",
+      0.15
+    ],
+    [
+      "blind:start",
+      0.15
+    ],
+    [
+      "blind:start",
+      0.15
+    ],
+    [
+      "blind:start",
+      0.15
+    ],
+    [
+      "blind:start",
+      0.15
+    ],
+    [
+      "blind:start",
+      0.15
+    ],
+    [
+      "blind:start",
+      0.15
+    ],
+    [
+      "air:apply",
+      0.15
+    ],
+    [
+      "door:start",
+      0.15
+    ],
+    [
+      "saloon:start",
+      0.15
+    ],
+    [
+      "wc:start",
+      0.15
+    ],
+    [
+      "panto:start",
+      0.15
+    ],
+    [
+      "rotate:start",
+      0.15
+    ],
+    [
+      "air:release",
+      0.3
+    ],
+    [
+      "door:start",
+      0.3
+    ],
+    [
+      "saloon:start",
+      0.3
+    ],
+    [
+      "wc:start",
+      0.3
+    ],
+    [
+      "panto:start",
+      0.3
+    ],
+    [
+      "rotate:start",
+      0.3
+    ],
+    [
+      "saloon:end",
+      0.4166666666666667
+    ],
+    [
+      "rotate:end",
+      0.43333333333333335
+    ],
+    [
+      "air:apply",
+      0.45
+    ],
+    [
+      "door:start",
+      0.45
+    ],
+    [
+      "saloon:start",
+      0.45
+    ],
+    [
+      "wc:start",
+      0.45
+    ],
+    [
+      "panto:start",
+      0.45
+    ],
+    [
+      "rotate:start",
+      0.45
+    ],
+    [
+      "blind:end",
+      0.45
+    ],
+    [
+      "blind:start",
+      0.6
+    ],
+    [
+      "air:release",
+      0.6
+    ],
+    [
+      "door:start",
+      0.6
+    ],
+    [
+      "saloon:start",
+      0.6
+    ],
+    [
+      "wc:start",
+      0.6
+    ],
+    [
+      "panto:start",
+      0.6
+    ],
+    [
+      "rotate:start",
+      0.6
+    ],
+    [
+      "saloon:end",
+      0.7166666666666667
+    ],
+    [
+      "rotate:end",
+      0.7333333333333333
+    ],
+    [
+      "air:apply",
+      0.75
+    ],
+    [
+      "door:start",
+      0.75
+    ],
+    [
+      "saloon:start",
+      0.75
+    ],
+    [
+      "wc:start",
+      0.75
+    ],
+    [
+      "panto:start",
+      0.75
+    ],
+    [
+      "rotate:start",
+      0.75
+    ],
+    [
+      "air:release",
+      0.9
+    ],
+    [
+      "door:start",
+      0.9
+    ],
+    [
+      "saloon:start",
+      0.9
+    ],
+    [
+      "wc:start",
+      0.9
+    ],
+    [
+      "panto:start",
+      0.9
+    ],
+    [
+      "rotate:start",
+      0.9
+    ],
+    [
+      "blind:end",
+      0.9
+    ],
+    [
+      "saloon:end",
+      1.0166666666666666
+    ],
+    [
+      "rotate:end",
+      1.0333333333333334
+    ],
+    [
+      "blind:start",
+      1.05
+    ],
+    [
+      "air:apply",
+      1.05
+    ],
+    [
+      "door:start",
+      1.05
+    ],
+    [
+      "saloon:start",
+      1.05
+    ],
+    [
+      "wc:start",
+      1.05
+    ],
+    [
+      "panto:start",
+      1.05
+    ],
+    [
+      "rotate:start",
+      1.05
+    ],
+    [
+      "air:release",
+      1.2
+    ],
+    [
+      "door:start",
+      1.2
+    ],
+    [
+      "saloon:start",
+      1.2
+    ],
+    [
+      "wc:start",
+      1.2
+    ],
+    [
+      "panto:start",
+      1.2
+    ],
+    [
+      "rotate:start",
+      1.2
+    ],
+    [
+      "saloon:end",
+      1.3166666666666667
+    ],
+    [
+      "rotate:end",
+      1.3333333333333333
+    ],
+    [
+      "air:apply",
+      1.35
+    ],
+    [
+      "door:start",
+      1.35
+    ],
+    [
+      "saloon:start",
+      1.35
+    ],
+    [
+      "wc:start",
+      1.35
+    ],
+    [
+      "panto:start",
+      1.35
+    ],
+    [
+      "rotate:start",
+      1.35
+    ],
+    [
+      "air:release",
+      1.5
+    ],
+    [
+      "door:start",
+      1.5
+    ],
+    [
+      "saloon:start",
+      1.5
+    ],
+    [
+      "wc:start",
+      1.5
+    ],
+    [
+      "panto:start",
+      1.5
+    ],
+    [
+      "rotate:start",
+      1.5
+    ],
+    [
+      "saloon:end",
+      1.6166666666666667
+    ],
+    [
+      "rotate:end",
+      1.6333333333333333
+    ],
+    [
+      "air:apply",
+      1.65
+    ],
+    [
+      "door:start",
+      1.65
+    ],
+    [
+      "saloon:start",
+      1.65
+    ],
+    [
+      "wc:start",
+      1.65
+    ],
+    [
+      "panto:start",
+      1.65
+    ],
+    [
+      "rotate:start",
+      1.65
+    ],
+    [
+      "air:release",
+      1.8
+    ],
+    [
+      "door:start",
+      1.8
+    ],
+    [
+      "saloon:start",
+      1.8
+    ],
+    [
+      "wc:start",
+      1.8
+    ],
+    [
+      "panto:start",
+      1.8
+    ],
+    [
+      "rotate:start",
+      1.8
+    ],
+    [
+      "blind:end",
+      1.8833333333333333
+    ],
+    [
+      "saloon:end",
+      1.9166666666666667
+    ],
+    [
+      "rotate:end",
+      1.9333333333333333
+    ],
+    [
+      "blind:start",
+      1.95
+    ],
+    [
+      "air:apply",
+      1.95
+    ],
+    [
+      "door:start",
+      1.95
+    ],
+    [
+      "saloon:start",
+      1.95
+    ],
+    [
+      "wc:start",
+      1.95
+    ],
+    [
+      "panto:start",
+      1.95
+    ],
+    [
+      "rotate:start",
+      1.95
+    ],
+    [
+      "air:release",
+      2.1
+    ],
+    [
+      "door:start",
+      2.1
+    ],
+    [
+      "saloon:start",
+      2.1
+    ],
+    [
+      "wc:start",
+      2.1
+    ],
+    [
+      "panto:start",
+      2.1
+    ],
+    [
+      "rotate:start",
+      2.1
+    ],
+    [
+      "saloon:end",
+      2.216666666666667
+    ],
+    [
+      "rotate:end",
+      2.2333333333333334
+    ],
+    [
+      "air:apply",
+      2.25
+    ],
+    [
+      "door:start",
+      2.25
+    ],
+    [
+      "saloon:start",
+      2.25
+    ],
+    [
+      "wc:start",
+      2.25
+    ],
+    [
+      "panto:start",
+      2.25
+    ],
+    [
+      "rotate:start",
+      2.25
+    ],
+    [
+      "air:release",
+      2.4
+    ],
+    [
+      "door:start",
+      2.4
+    ],
+    [
+      "saloon:start",
+      2.4
+    ],
+    [
+      "wc:start",
+      2.4
+    ],
+    [
+      "panto:start",
+      2.4
+    ],
+    [
+      "rotate:start",
+      2.4
+    ],
+    [
+      "saloon:end",
+      2.5166666666666666
+    ],
+    [
+      "rotate:end",
+      2.533333333333333
+    ],
+    [
+      "air:apply",
+      2.55
+    ],
+    [
+      "door:start",
+      2.55
+    ],
+    [
+      "saloon:start",
+      2.55
+    ],
+    [
+      "wc:start",
+      2.55
+    ],
+    [
+      "panto:start",
+      2.55
+    ],
+    [
+      "rotate:start",
+      2.55
+    ],
+    [
+      "air:release",
+      2.7
+    ],
+    [
+      "door:start",
+      2.7
+    ],
+    [
+      "saloon:start",
+      2.7
+    ],
+    [
+      "wc:start",
+      2.7
+    ],
+    [
+      "panto:start",
+      2.7
+    ],
+    [
+      "rotate:start",
+      2.7
+    ],
+    [
+      "blind:end",
+      2.783333333333333
+    ],
+    [
+      "saloon:end",
+      2.816666666666667
+    ],
+    [
+      "rotate:end",
+      2.8333333333333335
+    ],
+    [
+      "blind:start",
+      2.85
+    ],
+    [
+      "air:apply",
+      2.85
+    ],
+    [
+      "door:start",
+      2.85
+    ],
+    [
+      "saloon:start",
+      2.85
+    ],
+    [
+      "wc:start",
+      2.85
+    ],
+    [
+      "panto:start",
+      2.85
+    ],
+    [
+      "rotate:start",
+      2.85
+    ],
+    [
+      "air:release",
+      3
+    ],
+    [
+      "door:start",
+      3
+    ],
+    [
+      "saloon:start",
+      3
+    ],
+    [
+      "wc:start",
+      3
+    ],
+    [
+      "panto:start",
+      3
+    ],
+    [
+      "rotate:start",
+      3
+    ],
+    [
+      "saloon:end",
+      3.1166666666666667
+    ],
+    [
+      "rotate:end",
+      3.1333333333333333
+    ],
+    [
+      "air:apply",
+      3.15
+    ],
+    [
+      "door:start",
+      3.15
+    ],
+    [
+      "saloon:start",
+      3.15
+    ],
+    [
+      "wc:start",
+      3.15
+    ],
+    [
+      "panto:start",
+      3.15
+    ],
+    [
+      "rotate:start",
+      3.15
+    ],
+    [
+      "blind:end",
+      3.15
+    ]
+  ],
+  "cues": [
+    [
+      0.5,
+      22.333333333333343,
+      "brake",
+      8.34471880032207,
+      764.5556462847788
+    ],
+    [
+      1,
+      52.5833333333333,
+      "power",
+      8.880272844056043,
+      667.4258974467717
+    ],
+    [
+      1.5,
+      82.08333333333334,
+      "power",
+      9.415046010346048,
+      612.0205930701916
+    ],
+    [
+      2,
+      112.33333333333337,
+      "brake",
+      9.951380931523987,
+      809.7410531282699
+    ],
+    [
+      2.5,
+      108.66666666666652,
+      "power",
+      10.48693497525796,
+      805.721315489067
+    ],
+    [
+      3,
+      76.16666666666623,
+      "power",
+      11.021708141547965,
+      569.393668563067
+    ]
+  ],
+  "peak": 0.676297128200531,
+  "rms": 0.1366873290806513,
+  "bytes": 286648,
+  "maxJS": 44,
+  "p95JS": 0.5999999998603016,
+  "before": {
+    "voices": 29,
+    "shots": 10,
+    "triggered": 172,
+    "events": {
+      "horn": 7,
+      "apply": 11,
+      "doorOpen": 11,
+      "pocket": 21,
+      "wc": 21,
+      "pantoDown": 11,
+      "swivel": 21,
+      "reelOn": 1,
+      "release": 5,
+      "doorClose": 10,
+      "pantoUp": 10,
+      "catch": 10,
+      "latch": 10,
+      "releaseShort": 5,
+      "joint2": 8,
+      "joint0": 7,
+      "joint1": 3
+    },
+    "highWater": 19,
+    "skipped": 33,
+    "sampleBytes": 2506396,
+    "noiseBytes": 206476,
+    "muted": false,
+    "disposed": false,
+    "orders": {
+      "wheel": 6.658745904393369,
+      "gear": 519.3821805426828,
+      "motor": 37.0987271816202,
+      "fe": 72.51745436324039,
+      "speed": 60.999999999999474,
+      "load": 0.5033917240785543,
+      "brake": true,
+      "carrier": 361,
+      "asyn": 0,
+      "order30": 0,
+      "order18": 0,
+      "order10": 0,
+      "order6": 0.5033917240785543,
+      "audible": 435.1047261794423
+    },
+    "spooling": true
+  },
+  "afterShots": 9,
+  "disposed": {
+    "voices": 0,
+    "shots": 0,
+    "triggered": 172,
+    "events": {
+      "horn": 7,
+      "apply": 11,
+      "doorOpen": 11,
+      "pocket": 21,
+      "wc": 21,
+      "pantoDown": 11,
+      "swivel": 21,
+      "reelOn": 1,
+      "release": 5,
+      "doorClose": 10,
+      "pantoUp": 10,
+      "catch": 10,
+      "latch": 10,
+      "releaseShort": 5,
+      "joint2": 8,
+      "joint0": 7,
+      "joint1": 3
+    },
+    "highWater": 19,
+    "skipped": 33,
+    "sampleBytes": 0,
+    "noiseBytes": 0,
+    "muted": true,
+    "disposed": true,
+    "orders": {
+      "wheel": 6.658745904393369,
+      "gear": 519.3821805426828,
+      "motor": 37.0987271816202,
+      "fe": 72.51745436324039,
+      "speed": 60.999999999999474,
+      "load": 0.5033917240785543,
+      "brake": true,
+      "carrier": 361,
+      "asyn": 0,
+      "order30": 0,
+      "order18": 0,
+      "order10": 0,
+      "order6": 0.5033917240785543,
+      "audible": 435.1047261794423
+    },
+    "spooling": false
+  }
+}

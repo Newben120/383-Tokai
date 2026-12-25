@@ -1,0 +1,27 @@
+{
+  "agent": "train383_phase1_c",
+  "role": "C separate interior test with D environment; not the Sites release",
+  "viewport": [
+    800,
+    450
+  ],
+  "quality": "standard",
+  "exteriorIncluded": true,
+  "jst": "2026-12-24T16:04:10+09:00",
+  "tests": [],
+  "errors": [
+    "ReferenceError: Cannot access 'h' before initialization\n    at railings (https://train383.invalid/site/c/salon.js:88:88)\n    at salon (https://train383.invalid/site/c/salon.js:171:40)\n    at build (https://train383.invalid/site/c/index.js:12:2)\n    at https://train383.invalid/qa/c/fixture.html?q=standard&a:28:6"
+  ],
+  "console": [],
+  "source": {
+    "site/c/layout.js": "9fb0d98fe4079a74f611719b8b9cd2f487fadfd2abc2b0363b9a38d17b4e9a22",
+    "site/c/seats.js": "950e6b6f97df8e7e866e547f68d5373229d2d662eb88b95df953a7988a8f4453",
+    "site/c/salon.js": "ece530d4fdc3149291144014ecbcb38d5c692660cb4d36a85444cbe505eccffa",
+    "site/c/index.js": "66683c4b38393d1b07c005cef071348e5e800626355571f10db4258345647004",
+    "site/c/deck.js": "04b6161d87ed41ccfedb7930b1b12e66f5f90e80ddd274e14c1e1b8e1b8c5d83",
+    "site/c/wc.js": "cf0cd8e701edbfef5d9dd47c46c32a7b52435b27827841d9b5b2936fa710eef6",
+    "site/c/mesh.js": "0730fe83823f4a113f5fb7168338cc9f37041b15351e063eeeb10981f19da554",
+    "site/c/cab.js": "d453e15ea565e533ab17d91ff0b5a14bbfb307e518707d11aa7f92c532e3dce8",
+    "site/c/finish.js": "5d93c4009bd2f0b51025e2a4a2cc7f8edeb48f92464f82d439f8e739f10f2f90"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "agent": "/root/train383_d_ultra",
+  "when": "2026-12-24T07:46:49.341Z",
+  "mode": "r183; state only; no browser or image; see C/F latest rendered comparison",
+  "phases": [
+    {
+      "label": "outside stable",
+      "dt": 0,
+      "geometricInside": 0,
+      "shadingSide": 0,
+      "exposureFraction": 0,
+      "multiplier": 1.04
+    },
+    {
+      "label": "enter cab / first simulated frame",
+      "dt": 0.016666666666666666,
+      "geometricInside": 1,
+      "shadingSide": 1,
+      "exposureFraction": 0.024211877678706473,
+      "multiplier": 1.04692459701611
+    },
+    {
+      "label": "settled cab",
+      "dt": 0.016666666666666666,
+      "geometricInside": 1,
+      "shadingSide": 1,
+      "exposureFraction": 0.9944617595189756,
+      "multiplier": 1.3244160632224273
+    },
+    {
+      "label": "leave cab / first simulated frame",
+      "dt": 0.016666666666666666,
+      "geometricInside": 0,
+      "shadingSide": 0,
+      "exposureFraction": 0.9506601143872936,
+      "multiplier": 1.3118887927147662
+    },
+    {
+      "label": "halfway across geometric fade",
+      "dt": 0.016666666666666666,
+      "geometricInside": 0.5,
+      "shadingSide": 0.5,
+      "exposureFraction": 0.9308105282001449,
+      "multiplier": 1.3062118110652414
+    },
+    {
+      "label": "deterministic still",
+      "dt": 0,
+      "geometricInside": 1,
+      "shadingSide": 1,
+      "exposureFraction": 1,
+      "multiplier": 1.3259999999999998
+    }
+  ]
+}

@@ -1,0 +1,567 @@
+{
+  "createdBy": "/root/train383_e_ultra",
+  "subject": "383 A4 Phase 1 / original machine effect render only (no music; not an actual field recording)",
+  "startJST": "2026-12-24T16:33:57+09:00",
+  "takes": {
+    "run": {
+      "kind": "run",
+      "seconds": 82,
+      "rate": 48000,
+      "modelId": "A4-2",
+      "actualAAnchor": [
+        -6.53,
+        2.947,
+        1.3983496738122736
+      ],
+      "perspective": {
+        "eye": [
+          4.35,
+          1.52,
+          3.75
+        ],
+        "target": [
+          7.2,
+          0.52,
+          0
+        ]
+      },
+      "solo": true,
+      "selected": 2,
+      "stepsPerSecond": 120,
+      "spatialUpdatesPerSecond": 60,
+      "peak": [
+        0.4498053789138794,
+        0.3287181854248047
+      ],
+      "rms": [
+        0.08439191118248267,
+        0.05770309228859524
+      ],
+      "byteLength": 15744000,
+      "timeline": [
+        {
+          "time": 0.5,
+          "label": "80秒走行デモ開始"
+        }
+      ],
+      "triggers": [
+        {
+          "at": 0.5,
+          "key": "air:release",
+          "phase": null
+        },
+        {
+          "at": 51.733333333333334,
+          "key": "air:apply",
+          "phase": null
+        },
+        {
+          "at": 77.91666666666667,
+          "key": "air:blend",
+          "phase": null
+        },
+        {
+          "at": 79.46666666666667,
+          "key": "wheel:stop",
+          "phase": null
+        }
+      ],
+      "events": {
+        "release": 1,
+        "joint1": 67,
+        "joint2": 43,
+        "joint0": 47,
+        "apply": 1,
+        "blend": 1,
+        "stop": 1
+      },
+      "sourceCount": 29,
+      "activeAfterDispose": 0,
+      "pcmSha256": "e0af7e99472bf36b43c12667bf94b17c6122b76e43965660856787b1d51f4666"
+    },
+    "modes": {
+      "kind": "modes",
+      "seconds": 11,
+      "rate": 48000,
+      "modelId": "A4-2",
+      "actualAAnchor": [
+        -6.53,
+        2.947,
+        1.3983496738122736
+      ],
+      "perspective": {
+        "eye": [
+          4.35,
+          1.52,
+          3.75
+        ],
+        "target": [
+          7.2,
+          0.52,
+          0
+        ]
+      },
+      "solo": true,
+      "selected": 2,
+      "stepsPerSecond": 120,
+      "spatialUpdatesPerSecond": 60,
+      "peak": [
+        0.4212031066417694,
+        0.2825770378112793
+      ],
+      "rms": [
+        0.08598892055019887,
+        0.059252525511481365
+      ],
+      "byteLength": 2112000,
+      "timeline": [
+        {
+          "time": 3.5,
+          "label": "72 km/h・惰行"
+        },
+        {
+          "time": 7,
+          "label": "72 km/h・制動"
+        }
+      ],
+      "triggers": [
+        {
+          "at": 7,
+          "key": "air:apply",
+          "phase": null
+        }
+      ],
+      "events": {
+        "joint1": 14,
+        "joint2": 9,
+        "joint0": 12,
+        "apply": 1
+      },
+      "sourceCount": 29,
+      "activeAfterDispose": 0,
+      "pcmSha256": "0a1a44091e53b858fa3658cc206e41d0b39ea7d088c25d5d428ce028401eeeb0"
+    },
+    "doors": {
+      "kind": "doors",
+      "seconds": 13,
+      "rate": 48000,
+      "modelId": "A4-2",
+      "actualAAnchor": [
+        -6.53,
+        2.947,
+        1.3983496738122736
+      ],
+      "perspective": {
+        "eye": [
+          8.2,
+          1.7,
+          2.4
+        ],
+        "target": [
+          7.77,
+          1.7,
+          1.4
+        ]
+      },
+      "solo": true,
+      "selected": 2,
+      "stepsPerSecond": 120,
+      "spatialUpdatesPerSecond": 60,
+      "peak": [
+        0.28489142656326294,
+        0.2816952168941498
+      ],
+      "rms": [
+        0.02111933095130621,
+        0.01736986430556249
+      ],
+      "byteLength": 2496000,
+      "timeline": [
+        {
+          "time": 0.5,
+          "label": "乗降扉を開く"
+        },
+        {
+          "time": 4.466666666666667,
+          "label": "乗降扉を閉じる"
+        }
+      ],
+      "triggers": [
+        {
+          "at": 0.5,
+          "key": "door:start",
+          "phase": 1
+        },
+        {
+          "at": 2.1666666666666665,
+          "key": "door:end",
+          "phase": 1
+        },
+        {
+          "at": 4.466666666666667,
+          "key": "door:start",
+          "phase": 0
+        },
+        {
+          "at": 6.4,
+          "key": "door:end",
+          "phase": 0
+        }
+      ],
+      "events": {
+        "doorOpen": 1,
+        "latch": 1,
+        "doorClose": 1,
+        "seal": 1
+      },
+      "sourceCount": 29,
+      "activeAfterDispose": 0,
+      "pcmSha256": "69128341b093ba560b15235572291cb4afd02dbbccab92595275292e9432f129"
+    },
+    "reel": {
+      "kind": "reel",
+      "seconds": 10,
+      "rate": 48000,
+      "modelId": "A4-2",
+      "actualAAnchor": [
+        -6.53,
+        2.947,
+        1.3983496738122736
+      ],
+      "perspective": {
+        "eye": [
+          -6.4,
+          2.922,
+          2.448349673812274
+        ],
+        "target": [
+          -6.53,
+          2.947,
+          1.3983496738122736
+        ]
+      },
+      "solo": true,
+      "selected": 2,
+      "stepsPerSecond": 120,
+      "spatialUpdatesPerSecond": 60,
+      "peak": [
+        0.1329563856124878,
+        0.1504450887441635
+      ],
+      "rms": [
+        0.02376641119687062,
+        0.027390816470595814
+      ],
+      "byteLength": 1920000,
+      "timeline": [
+        {
+          "time": 0.43333333333333335,
+          "label": "側面08→12"
+        },
+        {
+          "time": 2.3666666666666667,
+          "label": "上昇中・中間で一時停止"
+        },
+        {
+          "time": 3.45,
+          "label": "同じ目標へ再開"
+        },
+        {
+          "time": 6.116666666666666,
+          "label": "12→08逆送り"
+        }
+      ],
+      "triggers": [
+        {
+          "at": 0.43333333333333335,
+          "key": "blind:start",
+          "phase": 2
+        },
+        {
+          "at": 2.5833333333333335,
+          "key": "blind:end",
+          "phase": 2
+        },
+        {
+          "at": 3.45,
+          "key": "blind:start",
+          "phase": 2
+        },
+        {
+          "at": 4.766666666666667,
+          "key": "blind:end",
+          "phase": 2
+        },
+        {
+          "at": 6.116666666666666,
+          "key": "blind:start",
+          "phase": 2
+        },
+        {
+          "at": 9.383333333333333,
+          "key": "blind:end",
+          "phase": 2
+        }
+      ],
+      "events": {
+        "reelOn": 3,
+        "reelOff": 3
+      },
+      "sourceCount": 29,
+      "activeAfterDispose": 0,
+      "pcmSha256": "1fa54056a738a97f9c412e6f522daec11a08e83e168250dfb98f990be74f0f0f"
+    },
+    "pan": {
+      "kind": "pan",
+      "seconds": 11,
+      "rate": 48000,
+      "modelId": "A4-4",
+      "actualAAnchor": [
+        -8.27,
+        2.947,
+        1.3983496738122736
+      ],
+      "perspective": {
+        "eye": [
+          6.65,
+          4.29,
+          2.77
+        ],
+        "target": [
+          7.41,
+          4.28,
+          0
+        ]
+      },
+      "solo": true,
+      "selected": 4,
+      "stepsPerSecond": 120,
+      "spatialUpdatesPerSecond": 60,
+      "peak": [
+        0.2270193099975586,
+        0.22430095076560974
+      ],
+      "rms": [
+        0.016523494159258675,
+        0.013232961312194572
+      ],
+      "byteLength": 2112000,
+      "timeline": [
+        {
+          "time": 0.5,
+          "label": "集電装置・下降"
+        },
+        {
+          "time": 5.083333333333333,
+          "label": "集電装置・上昇"
+        }
+      ],
+      "triggers": [
+        {
+          "at": 0.5,
+          "key": "panto:start",
+          "phase": 0
+        },
+        {
+          "at": 3.9,
+          "key": "panto:end",
+          "phase": 0
+        },
+        {
+          "at": 5.083333333333333,
+          "key": "panto:start",
+          "phase": 1
+        },
+        {
+          "at": 9.033333333333333,
+          "key": "panto:end",
+          "phase": 1
+        }
+      ],
+      "events": {
+        "pantoDown": 1,
+        "settle": 1,
+        "pantoUp": 1,
+        "contact": 1
+      },
+      "sourceCount": 29,
+      "activeAfterDispose": 0,
+      "pcmSha256": "1ddbf86bb423bb3202a3e3eed7e145088e42f8ff345b04ff9efae51067e85928"
+    },
+    "horn": {
+      "kind": "horn",
+      "seconds": 3,
+      "rate": 48000,
+      "modelId": "A4-1",
+      "actualAAnchor": [
+        -4.21,
+        2.947,
+        1.3983496738122736
+      ],
+      "perspective": {
+        "eye": [
+          12.5,
+          1.61,
+          2.72
+        ],
+        "target": [
+          10.45,
+          1.1,
+          0
+        ]
+      },
+      "solo": true,
+      "selected": 1,
+      "stepsPerSecond": 120,
+      "spatialUpdatesPerSecond": 60,
+      "peak": [
+        0.3502037525177002,
+        0.3313317596912384
+      ],
+      "rms": [
+        0.05931419045665409,
+        0.05484383788689183
+      ],
+      "byteLength": 576000,
+      "timeline": [
+        {
+          "time": 0.7166666666666667,
+          "label": "長野方の警笛"
+        }
+      ],
+      "triggers": [],
+      "events": {
+        "horn": 1
+      },
+      "sourceCount": 29,
+      "activeAfterDispose": 0,
+      "pcmSha256": "c0f13a1576c3fb5d1139b165cc0f562a78de88fccfe97a91aa37b80cd48fb3e5"
+    }
+  },
+  "files": [
+    {
+      "file": "383-A4-SoundLab.m4a",
+      "sha256": "faec04c28dfb949835169c1436c7685a4017f354a406c02f88c2a0aa9157fc1e",
+      "bytes": 1462825,
+      "seconds": 60.88,
+      "decodedPeak": 0.4122278690338135,
+      "decodedRms": 0.05286677481310435,
+      "channels": 2,
+      "rate": 48000,
+      "codec": "AAC-LC",
+      "chapters": [
+        {
+          "start": 0.0,
+          "end": 4.58,
+          "label": "01　停車：ブレーキ緩解",
+          "take": "run",
+          "sourceRangeSec": [
+            0.2,
+            4.5
+          ]
+        },
+        {
+          "start": 4.58,
+          "end": 18.86,
+          "label": "02　2号車：力行・GTO模擬音の変化",
+          "take": "run",
+          "sourceRangeSec": [
+            5.0,
+            19.0
+          ]
+        },
+        {
+          "start": 18.86,
+          "end": 29.69,
+          "label": "03　72 km/h：力行 → 惰行 → 制動",
+          "take": "modes",
+          "sourceRangeSec": [
+            0.1,
+            10.65
+          ]
+        },
+        {
+          "start": 29.69,
+          "end": 39.72,
+          "label": "04　側面幕：巻取り／途中停止／逆送り",
+          "take": "reel",
+          "sourceRangeSec": [
+            0.1,
+            9.85
+          ]
+        },
+        {
+          "start": 39.72,
+          "end": 48.35,
+          "label": "05　乗降扉：開 → 閉",
+          "take": "doors",
+          "sourceRangeSec": [
+            0.1,
+            8.45
+          ]
+        },
+        {
+          "start": 48.35,
+          "end": 58.58,
+          "label": "06　パンタグラフ：下降 → 上昇",
+          "take": "pan",
+          "sourceRangeSec": [
+            0.1,
+            10.05
+          ]
+        },
+        {
+          "start": 58.58,
+          "end": 60.88,
+          "label": "07　長野方：警笛",
+          "take": "horn",
+          "sourceRangeSec": [
+            0.1,
+            2.4
+          ]
+        }
+      ]
+    },
+    {
+      "file": "383-A4-Traction-Cycle.m4a",
+      "sha256": "33451574e12843ab0d391b9072ef2b83e46657393498b3d16e3144a9c10ab249",
+      "bytes": 1992206,
+      "seconds": 82.0,
+      "decodedPeak": 0.44355034828186035,
+      "decodedRms": 0.07185384928684814,
+      "channels": 2,
+      "rate": 48000,
+      "codec": "AAC-LC",
+      "chapters": [
+        {
+          "start": 0,
+          "end": 4.5,
+          "label": "停車／緩解"
+        },
+        {
+          "start": 4.5,
+          "end": 47.5,
+          "label": "力行：0 → 90 km/h"
+        },
+        {
+          "start": 47.5,
+          "end": 51.75,
+          "label": "惰行：90 → 88 km/h"
+        },
+        {
+          "start": 51.75,
+          "end": 79.5,
+          "label": "制動：88 → 0 km/h"
+        },
+        {
+          "start": 79.5,
+          "end": 82.0,
+          "label": "停車"
+        }
+      ]
+    }
+  ],
+  "chromium": "158.0.8127.0",
+  "renderEnvironment": "actual local exhibition / authored model anchors / OfflineAudioContext; deterministic 120 Hz physics / 60 Hz control / stereo 48000 Hz, not real A4 recording, speaker response or real-time performance",
+  "savedJST": "2026-12-24T16:35:51+09:00"
+}

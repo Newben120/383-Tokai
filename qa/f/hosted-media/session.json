@@ -1,0 +1,66 @@
+{
+  "author": "F",
+  "started_jst": "2026-12-24T17:00:28.144446+09:00",
+  "finished_jst": "2026-12-24T17:00:35.202308+09:00",
+  "artifact": "383-site-final-media.tar",
+  "archive_sha256": "3b3e013bbf34f7b0241024fa22e3eb2b0e70fcb6c559a68ec8b462a236e5766e",
+  "checks": [
+    {
+      "test": "Actual HTTP delivery restores car 6, rear, dusk and live CPU 3D.",
+      "pass": true
+    },
+    {
+      "test": "Touching the registered cab opens actual car 1.",
+      "pass": true
+    },
+    {
+      "test": "All 49 original reel stops have pictures.",
+      "pass": true
+    },
+    {
+      "test": "Disclosure separates actual from all 49.",
+      "pass": true
+    },
+    {
+      "test": "Native silent film decodes a real frame at t=8.2s.",
+      "pass": true
+    },
+    {
+      "test": "Comparison plates served from same archive.",
+      "pass": true
+    },
+    {
+      "test": "Native audio reads 60.88s without autoplay.",
+      "pass": true
+    },
+    {
+      "test": "No external fetches, JS errors or 4xx/5xx.",
+      "pass": true
+    }
+  ],
+  "media": {
+    "video": {
+      "duration": 22.791667,
+      "width": 1280,
+      "height": 820,
+      "unique": 172
+    },
+    "audio": {
+      "duration": 60.88,
+      "source": "equipment.m4a",
+      "autoplay": false,
+      "paused": true
+    }
+  },
+  "resource_count": 112,
+  "errors": [],
+  "matches": [
+    6,
+    "rear",
+    "evening",
+    true,
+    456
+  ],
+  "reference_confirmed_rolls": 11,
+  "scope": "Real unmocked loopback HTTP response from files extracted from the exact deployment tar; Chromium 158 touch viewport 393×852. Not an authenticated request to live ChatGPT Sites and not physical iOS."
+}

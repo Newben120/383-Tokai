@@ -1,0 +1,398 @@
+{
+  "kind": "events",
+  "opts": {
+    "volume": 0.85,
+    "muted": false
+  },
+  "rate": 48000,
+  "sec": 18,
+  "scheduled": 145,
+  "elapsed": 1168.0999999998603,
+  "marks": [
+    [
+      "door:start",
+      0.2
+    ],
+    [
+      "door:end",
+      1.8666666666666667
+    ],
+    [
+      "door:start",
+      3.1666666666666665
+    ],
+    [
+      "door:end",
+      5.1
+    ],
+    [
+      "panto:start",
+      5.3
+    ],
+    [
+      "panto:end",
+      8.7
+    ],
+    [
+      "panto:start",
+      8.866666666666667
+    ],
+    [
+      "panto:end",
+      12.816666666666666
+    ],
+    [
+      "wc:start",
+      14.75
+    ],
+    [
+      "wc:end",
+      15.866666666666667
+    ],
+    [
+      "wc:start",
+      16.2
+    ],
+    [
+      "wc:end",
+      17.333333333333332
+    ]
+  ],
+  "cues": [
+    [
+      0.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      1,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      1.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      2,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      2.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      3,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      3.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      4,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      4.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      5.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      6,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      6.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      7,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      7.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      8,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      8.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      9,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      9.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      10,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      10.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      11,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      11.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      12,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      12.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      13,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      13.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      14,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      14.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      15,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      15.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      16,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      16.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      17,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      17.5,
+      0,
+      "coast",
+      8,
+      698
+    ]
+  ],
+  "peak": 0.38736188411712646,
+  "rms": 0.03075204131965149,
+  "bytes": 3456000,
+  "maxJS": 31.399999999906868,
+  "p95JS": 0.10000000009313226,
+  "before": {
+    "voices": 29,
+    "shots": 0,
+    "triggered": 14,
+    "events": {
+      "doorOpen": 1,
+      "latch": 1,
+      "doorClose": 1,
+      "compressor": 1,
+      "seal": 1,
+      "pantoDown": 1,
+      "settle": 1,
+      "pantoUp": 1,
+      "contact": 1,
+      "horn": 1,
+      "wc": 2,
+      "catch": 2
+    },
+    "highWater": 3,
+    "skipped": 0,
+    "sampleBytes": 2141192,
+    "noiseBytes": 224736,
+    "muted": false,
+    "disposed": false,
+    "orders": {
+      "wheel": 0,
+      "gear": 0,
+      "motor": 0,
+      "fe": 1.5,
+      "speed": 0,
+      "load": 0,
+      "brake": false,
+      "carrier": 349,
+      "asyn": 0,
+      "order30": 0,
+      "order18": 0,
+      "order10": 0,
+      "order6": 0,
+      "audible": 698
+    },
+    "spooling": false
+  },
+  "afterShots": 0,
+  "disposed": {
+    "voices": 0,
+    "shots": 0,
+    "triggered": 14,
+    "events": {
+      "doorOpen": 1,
+      "latch": 1,
+      "doorClose": 1,
+      "compressor": 1,
+      "seal": 1,
+      "pantoDown": 1,
+      "settle": 1,
+      "pantoUp": 1,
+      "contact": 1,
+      "horn": 1,
+      "wc": 2,
+      "catch": 2
+    },
+    "highWater": 3,
+    "skipped": 0,
+    "sampleBytes": 0,
+    "noiseBytes": 0,
+    "muted": true,
+    "disposed": true,
+    "orders": {
+      "wheel": 0,
+      "gear": 0,
+      "motor": 0,
+      "fe": 1.5,
+      "speed": 0,
+      "load": 0,
+      "brake": false,
+      "carrier": 349,
+      "asyn": 0,
+      "order30": 0,
+      "order18": 0,
+      "order10": 0,
+      "order6": 0,
+      "audible": 698
+    },
+    "spooling": false
+  }
+}

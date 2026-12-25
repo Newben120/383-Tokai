@@ -1,0 +1,598 @@
+{
+  "initial": {
+    "renderer": "Canvas2D / authored CPU rasterizer",
+    "vendor": "JS",
+    "version": "CPU-1",
+    "revision": "183",
+    "frame": 1,
+    "draw": 1091,
+    "triangles": 325728,
+    "textures": 19,
+    "geometries": 364,
+    "materials": 0,
+    "backend": "Canvas2D CPU",
+    "quality": "low",
+    "scale": 1,
+    "buffer": [
+      473,
+      266
+    ],
+    "lod": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "software",
+      "pmrem": false,
+      "probes": 0,
+      "interiorMaterials": 0,
+      "missing": [],
+      "software": true,
+      "skyModes": 5,
+      "hdrGlassProbe": true,
+      "prelitMetal": {
+        "geometry": 6,
+        "vertices": 6772,
+        "materials": 3
+      },
+      "lampReceivers": 1256,
+      "shadeReceivers": 2960,
+      "shadeForCar": 0,
+      "drawables": 27,
+      "triangles": 10000,
+      "trackGaugeM": 1.067
+    },
+    "timing": {
+      "init": 69.5,
+      "models": [
+        8957.399999999907,
+        1477.3000000002794,
+        295.20000000018626,
+        357,
+        338.89999999990687,
+        592.7999999998137
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 653.3999999999069,
+      "data": 13919.399999999907,
+      "first": 22914.299999999814
+    }
+  },
+  "backend": "Canvas2D / authored CPU rasterizer",
+  "phase": "A4/Phase1",
+  "software": "Chromium 158.0.8127.0",
+  "processor": "",
+  "system": "x86_64",
+  "viewport": [
+    896,
+    504
+  ],
+  "dpr": 1,
+  "time": "day",
+  "sampling": "fixed render calls measured, update + synchronizing readPixels(1x1) for WebGL; no PNG or compositor; other team tests concurrent, not a GPU or iPhone benchmark",
+  "warmups": 2,
+  "trials": 5,
+  "results": [
+    {
+      "view": "hero",
+      "no": 1,
+      "quality": "low",
+      "times": [
+        287.89999999990687,
+        194.8000000002794,
+        290.60000000009313,
+        291.09999999962747,
+        485.70000000018626
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 8,
+        "draw": 1091,
+        "triangles": 325728,
+        "textures": 19,
+        "geometries": 364,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "low",
+        "scale": 1,
+        "buffer": [
+          473,
+          266
+        ],
+        "lod": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "hero",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 5,
+          "hdrGlassProbe": true,
+          "prelitMetal": {
+            "geometry": 6,
+            "vertices": 6772,
+            "materials": 3
+          },
+          "lampReceivers": 1256,
+          "shadeReceivers": 2960,
+          "shadeForCar": 0,
+          "drawables": 27,
+          "triangles": 10000,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "median_ms": 290.60000000009313,
+      "p90_ms": 291.09999999962747,
+      "equivalent_fps": 3.441156228491671
+    },
+    {
+      "view": "hero",
+      "no": 1,
+      "quality": "standard",
+      "times": [
+        659.8999999999069,
+        496.1999999997206,
+        509,
+        357.3000000002794,
+        516.9000000003725
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 15,
+        "draw": 992,
+        "triangles": 318364,
+        "textures": 19,
+        "geometries": 368,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "standard",
+        "scale": 1,
+        "buffer": [
+          661,
+          371
+        ],
+        "lod": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "hero",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 5,
+          "hdrGlassProbe": true,
+          "prelitMetal": {
+            "geometry": 6,
+            "vertices": 6772,
+            "materials": 3
+          },
+          "lampReceivers": 1256,
+          "shadeReceivers": 2960,
+          "shadeForCar": 0,
+          "drawables": 27,
+          "triangles": 10000,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "median_ms": 509,
+      "p90_ms": 516.9000000003725,
+      "equivalent_fps": 1.9646365422396856
+    },
+    {
+      "view": "hero",
+      "no": 1,
+      "quality": "high",
+      "times": [
+        891.4000000003725,
+        507,
+        398.79999999981374,
+        288.29999999981374,
+        694.8000000002794
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 22,
+        "draw": 986,
+        "triangles": 318500,
+        "textures": 19,
+        "geometries": 368,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          832,
+          468
+        ],
+        "lod": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "hero",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 5,
+          "hdrGlassProbe": true,
+          "prelitMetal": {
+            "geometry": 6,
+            "vertices": 6772,
+            "materials": 3
+          },
+          "lampReceivers": 1256,
+          "shadeReceivers": 2960,
+          "shadeForCar": 0,
+          "drawables": 27,
+          "triangles": 10000,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "median_ms": 507,
+      "p90_ms": 694.8000000002794,
+      "equivalent_fps": 1.9723865877712032
+    },
+    {
+      "view": "hero",
+      "no": 1,
+      "quality": "ultra",
+      "times": [
+        988.5,
+        629.7999999998137,
+        520.8999999999069,
+        859.3000000002794,
+        950.8999999999069
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 29,
+        "draw": 1004,
+        "triangles": 321380,
+        "textures": 19,
+        "geometries": 385,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "ultra",
+        "scale": 1,
+        "buffer": [
+          896,
+          504
+        ],
+        "lod": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "hero",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 5,
+          "hdrGlassProbe": true,
+          "prelitMetal": {
+            "geometry": 6,
+            "vertices": 6772,
+            "materials": 3
+          },
+          "lampReceivers": 1256,
+          "shadeReceivers": 2960,
+          "shadeForCar": 0,
+          "drawables": 27,
+          "triangles": 10000,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "median_ms": 859.3000000002794,
+      "p90_ms": 950.8999999999069,
+      "equivalent_fps": 1.1637379262186371
+    },
+    {
+      "view": "all",
+      "no": 1,
+      "quality": "standard",
+      "times": [
+        601.2000000001863,
+        338.90000000037253,
+        852.6000000000931,
+        320.79999999981374,
+        351.60000000009313
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 36,
+        "draw": 1785,
+        "triangles": 355757,
+        "textures": 22,
+        "geometries": 496,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "standard",
+        "scale": 1,
+        "buffer": [
+          661,
+          371
+        ],
+        "lod": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "all",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 5,
+          "hdrGlassProbe": true,
+          "prelitMetal": {
+            "geometry": 6,
+            "vertices": 6772,
+            "materials": 3
+          },
+          "lampReceivers": 1256,
+          "shadeReceivers": 2960,
+          "shadeForCar": 0,
+          "drawables": 27,
+          "triangles": 10000,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "median_ms": 351.60000000009313,
+      "p90_ms": 601.2000000001863,
+      "equivalent_fps": 2.8441410693962887
+    },
+    {
+      "view": "salon",
+      "no": 2,
+      "quality": "standard",
+      "times": [
+        682.8000000002794,
+        985.5,
+        658.4000000003725,
+        522.1999999997206,
+        477.10000000009313
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 43,
+        "draw": 643,
+        "triangles": 254658,
+        "textures": 27,
+        "geometries": 549,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "standard",
+        "scale": 1,
+        "buffer": [
+          661,
+          371
+        ],
+        "lod": [
+          2,
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "salon",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 5,
+          "hdrGlassProbe": true,
+          "prelitMetal": {
+            "geometry": 6,
+            "vertices": 6772,
+            "materials": 3
+          },
+          "lampReceivers": 1256,
+          "shadeReceivers": 2960,
+          "shadeForCar": 0,
+          "drawables": 27,
+          "triangles": 10000,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "median_ms": 658.4000000003725,
+      "p90_ms": 682.8000000002794,
+      "equivalent_fps": 1.518833535843612
+    },
+    {
+      "view": "sideRoll",
+      "no": 2,
+      "quality": "high",
+      "times": [
+        219,
+        344.8000000002794,
+        214.09999999962747,
+        314.39999999990687,
+        1045.8000000002794
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 50,
+        "draw": 93,
+        "triangles": 116887,
+        "textures": 27,
+        "geometries": 554,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          832,
+          468
+        ],
+        "lod": [
+          2,
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 5,
+          "hdrGlassProbe": true,
+          "prelitMetal": {
+            "geometry": 6,
+            "vertices": 6772,
+            "materials": 3
+          },
+          "lampReceivers": 1256,
+          "shadeReceivers": 2960,
+          "shadeForCar": 0,
+          "drawables": 27,
+          "triangles": 10000,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "median_ms": 314.39999999990687,
+      "p90_ms": 344.8000000002794,
+      "equivalent_fps": 3.1806615776090847
+    },
+    {
+      "view": "underR",
+      "no": 2,
+      "quality": "high",
+      "times": [
+        373.3000000002794,
+        1120.7999999998137,
+        618.1000000000931,
+        421.20000000018626,
+        877.6999999997206
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 57,
+        "draw": 307,
+        "triangles": 243647,
+        "textures": 27,
+        "geometries": 557,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          832,
+          468
+        ],
+        "lod": [
+          2,
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "underR",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 5,
+          "hdrGlassProbe": true,
+          "prelitMetal": {
+            "geometry": 6,
+            "vertices": 6772,
+            "materials": 3
+          },
+          "lampReceivers": 1256,
+          "shadeReceivers": 2960,
+          "shadeForCar": 0,
+          "drawables": 27,
+          "triangles": 10000,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "median_ms": 618.1000000000931,
+      "p90_ms": 877.6999999997206,
+      "equivalent_fps": 1.6178611875098678
+    }
+  ],
+  "jst": "2026-12-24T16:35:49.038+09:00"
+}

@@ -1,0 +1,1819 @@
+{
+  "phase": "383 Phase 1",
+  "by": "/root/train383_d_ultra",
+  "authorModelRequested": "GPT-6.3 Astra Persistent → fallback GPT-6.2 Astra Ultra on all six. Runtime acceptance recorded by parent; no independent backend telemetry in D.",
+  "checked": "2026-12-24T16:49:15+09:00",
+  "assets": {
+    "baked-ibl.js": {
+      "bytes": 3053,
+      "sha256": "d6d5036e54d5df68af4161c181968534ac5cb5122a93b463aabda20336bb5e6d"
+    },
+    "ballast-n.webp": {
+      "bytes": 627854,
+      "sha256": "8aec147e6715ee39440ff0fa629dfebccef27f17098ecf00f12809ede4f07cd1",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    "ballast.webp": {
+      "bytes": 310206,
+      "sha256": "600019d81ca90cb8ca756a765393120ae910f7a161af7461375ab748e5e6b868",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    "cabin.webp": {
+      "bytes": 35108,
+      "sha256": "90d3413c317abd96fce828b2d1d1aa2de1a1bb6abed2ebc327541ed5ef5d0d8e",
+      "pixels": [
+        256,
+        576
+      ],
+      "mode": "RGB"
+    },
+    "clouds.webp": {
+      "bytes": 205536,
+      "sha256": "e64cb283509b5615a79a18715b2b68230291a9dddee55f22426f02c7d66fa3ae",
+      "pixels": [
+        768,
+        768
+      ],
+      "mode": "RGB"
+    },
+    "cpu-optics.bin": {
+      "bytes": 655360,
+      "sha256": "5d3e96b3854cacc586acb3b03d1dc4a6d20c229d3e67e57d6d416e4f6ffc0a11"
+    },
+    "grain.webp": {
+      "bytes": 148442,
+      "sha256": "dd64df89a0c85101c78ad9de579eecd5e098791acc79e2732872c570b3d7ad01",
+      "pixels": [
+        512,
+        512
+      ],
+      "mode": "RGB"
+    },
+    "ibl-day.png": {
+      "bytes": 97211,
+      "sha256": "98e4ef59844db34c57f2d7d3dcf22305289cfb587ca59e1e1c3035cf7c59717c",
+      "pixels": [
+        336,
+        512
+      ],
+      "mode": "RGB"
+    },
+    "ibl-evening.png": {
+      "bytes": 104240,
+      "sha256": "9815257dfd411fd32250fbf2e1aa90ce1866f9409db6a4d104e22aba772edca4",
+      "pixels": [
+        336,
+        512
+      ],
+      "mode": "RGB"
+    },
+    "ibl-morning.png": {
+      "bytes": 98948,
+      "sha256": "1b751efc815980845a3900fdc48f957ebf9a3fca0fe14250397574fb96ba058e",
+      "pixels": [
+        336,
+        512
+      ],
+      "mode": "RGB"
+    },
+    "ibl-night.png": {
+      "bytes": 101541,
+      "sha256": "77dcf6fa6e405384526a238af66c792af0d628f5e416fc68b47da3b4d9b9df2c",
+      "pixels": [
+        336,
+        512
+      ],
+      "mode": "RGB"
+    },
+    "ibl-overcast.png": {
+      "bytes": 95739,
+      "sha256": "f6e1b99f89b868489d3f345937822d38542269119a13d687b7eddddd94e8219a",
+      "pixels": [
+        336,
+        512
+      ],
+      "mode": "RGB"
+    },
+    "index.js": {
+      "bytes": 4695,
+      "sha256": "9893f594cd8647a4f230efd242898051d624bcafd4ff2a40dfce4bf23c197213"
+    },
+    "landscape.js": {
+      "bytes": 12591,
+      "sha256": "dcfe676bc7f6e81620634934b49b707f910df32f8834251ba51395c00744ed38"
+    },
+    "materials.js": {
+      "bytes": 18223,
+      "sha256": "48a3e857f15c6d29a80d3566d56aab3a37bb493eb20de991fa5b8c214d9e3a75"
+    },
+    "mesh.js": {
+      "bytes": 3505,
+      "sha256": "8b714810e57db361e20baf37a76ddca08d175da561f643eed46075e19981353d"
+    },
+    "ridges.webp": {
+      "bytes": 423408,
+      "sha256": "3ee765e3126d887439920a15deb558abf07a8d541a8ab7b720fee9c0c66cdf7b",
+      "pixels": [
+        4096,
+        300
+      ],
+      "mode": "RGB"
+    },
+    "sky-day.webp": {
+      "bytes": 30524,
+      "sha256": "2fdd049d3d5d0fe9dcce484d6c40741d8be74e235b17efac2985e11b39681bf9",
+      "pixels": [
+        1536,
+        768
+      ],
+      "mode": "RGB"
+    },
+    "sky-evening.webp": {
+      "bytes": 31274,
+      "sha256": "b3be64d69b7a5caeceb81ce7c59920741da63a9ebc653a87479890a8a1fdf3c9",
+      "pixels": [
+        1536,
+        768
+      ],
+      "mode": "RGB"
+    },
+    "sky-morning.webp": {
+      "bytes": 27026,
+      "sha256": "c8c88dffd4ae114b7b6276bfd068f01ed5ca839595fc4941bcfc61d489aa719d",
+      "pixels": [
+        1536,
+        768
+      ],
+      "mode": "RGB"
+    },
+    "sky-night.webp": {
+      "bytes": 16324,
+      "sha256": "af461c91f66ff7329136ba7d136e0d86f1ddbbcf647d1154a8e43fe620eee7ca",
+      "pixels": [
+        1536,
+        768
+      ],
+      "mode": "RGB"
+    },
+    "sky-overcast.webp": {
+      "bytes": 19884,
+      "sha256": "bd85749e84e620e2e0f59f21c33c36d9a18022276145807302b41453a01c42e0",
+      "pixels": [
+        1536,
+        768
+      ],
+      "mode": "RGB"
+    },
+    "sky.js": {
+      "bytes": 14361,
+      "sha256": "2b9f94b0d6455808c5c6d805fa2b32f48766c2afa6ade6ad0ebaf49ca60de72e"
+    },
+    "soft-finish.js": {
+      "bytes": 4035,
+      "sha256": "407fc822c8b77e8d2829f989db4413f77d30caa5f37f5c722dca358a67287af5"
+    },
+    "soft-optics.js": {
+      "bytes": 6149,
+      "sha256": "bd01eddf13cd921e4d7e9d08ec74f47f8e8f38b02eeb64fe4642ce38079ab86c"
+    },
+    "software.js": {
+      "bytes": 16776,
+      "sha256": "386aa80de87958be085dd39c0aefb4a31237a99759b4b3525b02166f12a2a326"
+    },
+    "soil.webp": {
+      "bytes": 291674,
+      "sha256": "7fb587bac13815c66aa8c0b1b4b9b821c369a4a81c515d471b5279544703a108",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    "track.js": {
+      "bytes": 14001,
+      "sha256": "556d7cd23ae3e81d03bc39272a3ccd15cf6e0620441b8c9d6e22a0ef36cf4f7e"
+    },
+    "trees.webp": {
+      "bytes": 328454,
+      "sha256": "eb66f8bcbc771942950f227dfd5234fefdba0b3d6f58c3768b4b2ff9f4390507",
+      "pixels": [
+        1536,
+        768
+      ],
+      "mode": "RGBA"
+    },
+    "verge.webp": {
+      "bytes": 258108,
+      "sha256": "4e3bf85b0fe2b6ecec43f0e5452b0b6ebbd4e9d3087715baa10c146bf914ed17",
+      "pixels": [
+        768,
+        768
+      ],
+      "mode": "RGB"
+    }
+  },
+  "evidence": {
+    "geometry": {
+      "file": "qa/d/d2/geometry.json",
+      "sha256": "06fa5e59acc6ccad89616c6bd19cc9a12af2da59c963ff57ad4ae07ad8ed6e87"
+    },
+    "soft-geometry": {
+      "file": "qa/d/d2/soft-geometry.json",
+      "sha256": "9a3d850bc3f511e36b392a0d379fc1635001cb6e12ed0441b06a274c07aef391"
+    },
+    "lamp-unit": {
+      "file": "qa/d/d2/lamp-unit.json",
+      "sha256": "cd3eccde6c4d0d31ee90e0b05ea0ca2fd8f09672256b8a92828a47a8a69086c3"
+    },
+    "adaptation": {
+      "file": "qa/d/d2/adaptation.json",
+      "sha256": "7e1e077f95bdd1f774a220dad5a2d471df7bb407bddd88eb1ec3741435037c7b"
+    },
+    "a7-registration": {
+      "file": "qa/d/d2/a7-registration.json",
+      "sha256": "f7f3e064b2c79f191374180cc4f9b38c51c8023b494c68f64cfb792fe4f3eb25"
+    },
+    "cabin-field": {
+      "file": "qa/d/d2/cabin-field.json",
+      "sha256": "81d24e066a634dd2e6ed66b3153275ef72807a45c617b3a3180bfb2b1d02b7ba"
+    },
+    "ibl-bake": {
+      "file": "qa/d/d2/ibl-bake.json",
+      "sha256": "a7aaf1f08587e64a9523c165f8cba3a47c3aa721f68bbc8f6abfd4612115b62b"
+    },
+    "sky-bake": {
+      "file": "qa/d/d2/sky-bake.json",
+      "sha256": "d406ad634bd63256273bfb3a48dc674e377e1d585bfd3dfd08e121aebd90db0e"
+    }
+  },
+  "comparisons": {
+    "environment": {
+      "scene": "D’s display track only, not whole-train FPS. Same 320x180 / Chromium SwiftShader / 5 times x 4 synchronous draws per option. Concurrent jobs uncontrolled. Original and new days/boxes identical.",
+      "medianMs": [
+        617.4499999999534,
+        103.24999999976717
+      ],
+      "trianglesDay": [
+        173046,
+        4764
+      ],
+      "drawCallsDay": [
+        16,
+        17
+      ],
+      "glErrors": [
+        [],
+        []
+      ],
+      "successfulConditionsInclQualityRoundtrip": [
+        7,
+        7
+      ]
+    },
+    "frontPly": {
+      "region": "x:[668,778),y:[260,322) on 960x640. Not a calibrated reflectance measurement. Photo and exhibit differ in date, season, actual formation and lighting.",
+      "referenceRGB": [
+        26.0,
+        38.0,
+        44.0
+      ],
+      "captures": [
+        {
+          "time": "day",
+          "new": false,
+          "rgbMedian": [
+            39.0,
+            63.0,
+            83.0
+          ],
+          "triangles": 779455,
+          "gl": 0
+        },
+        {
+          "time": "day",
+          "new": true,
+          "rgbMedian": [
+            25.0,
+            44.0,
+            58.0
+          ],
+          "triangles": 658954,
+          "gl": 0
+        },
+        {
+          "time": "evening",
+          "new": false,
+          "rgbMedian": [
+            32.0,
+            45.0,
+            59.0
+          ],
+          "triangles": 780518,
+          "gl": 0
+        },
+        {
+          "time": "evening",
+          "new": true,
+          "rgbMedian": [
+            30.0,
+            34.0,
+            43.0
+          ],
+          "triangles": 659398,
+          "gl": 0
+        }
+      ]
+    },
+    "headlight": {
+      "revision": "D2 final receiving surfaces",
+      "source": "qa/d/d2/contact24/",
+      "captures": [
+        "00-rail-day-low-1.png",
+        "01-head-night-low-1.png",
+        "02-head-night-low-0.png",
+        "03-train-day-standard-1.png"
+      ]
+    },
+    "receivers": [
+      {
+        "kind": "cpu",
+        "fullStateSamples": 1256,
+        "occlusionSamples": 2960,
+        "sceneClean": true
+      },
+      {
+        "kind": "webgl geometryOnly",
+        "fullStateSamples": 1256,
+        "occlusionSamples": 2960,
+        "sceneClean": true
+      }
+    ],
+    "wholeTrain": {
+      "comparableNonDModules": true,
+      "conditions": [
+        {
+          "variant": "recovery",
+          "scenes": [
+            {
+              "input": [
+                "train",
+                "day",
+                "low",
+                "envOnly"
+              ],
+              "medianMs": 5042.300000000047,
+              "draw": 16,
+              "triangles": 173046,
+              "gl": 0
+            },
+            {
+              "input": [
+                "train",
+                "day",
+                "low",
+                "all"
+              ],
+              "medianMs": 9701.299999999814,
+              "draw": 631,
+              "triangles": 579854,
+              "gl": 0
+            },
+            {
+              "input": [
+                "train",
+                "evening",
+                "low",
+                "all"
+              ],
+              "medianMs": 10479.5,
+              "draw": 631,
+              "triangles": 579854,
+              "gl": 0
+            },
+            {
+              "input": [
+                "train",
+                "night",
+                "low",
+                "all"
+              ],
+              "medianMs": 10265.100000000093,
+              "draw": 631,
+              "triangles": 579854,
+              "gl": 0
+            },
+            {
+              "input": [
+                "train",
+                "overcast",
+                "low",
+                "all"
+              ],
+              "medianMs": 14283.799999999814,
+              "draw": 631,
+              "triangles": 579854,
+              "gl": 0
+            },
+            {
+              "input": [
+                "train",
+                "morning",
+                "low",
+                "all"
+              ],
+              "medianMs": 14803.299999999814,
+              "draw": 631,
+              "triangles": 579854,
+              "gl": 0
+            },
+            {
+              "input": [
+                "sideRoll1",
+                "day",
+                "low",
+                "all"
+              ],
+              "medianMs": 2704.399999999907,
+              "draw": 70,
+              "triangles": 264124,
+              "gl": 0
+            },
+            {
+              "input": [
+                "train",
+                "day",
+                "standard",
+                "all"
+              ],
+              "medianMs": 19525.09999999986,
+              "draw": 655,
+              "triangles": 931656,
+              "gl": 0
+            },
+            {
+              "input": [
+                "train",
+                "day",
+                "low",
+                "all"
+              ],
+              "medianMs": 13631.30000000028,
+              "draw": 631,
+              "triangles": 579854,
+              "gl": 0
+            }
+          ]
+        },
+        {
+          "variant": "current",
+          "scenes": [
+            {
+              "input": [
+                "train",
+                "day",
+                "low",
+                "envOnly"
+              ],
+              "medianMs": 399.19999999995343,
+              "draw": 23,
+              "triangles": 6732,
+              "gl": 0
+            },
+            {
+              "input": [
+                "train",
+                "day",
+                "low",
+                "all"
+              ],
+              "medianMs": 8566.249999999767,
+              "draw": 638,
+              "triangles": 413540,
+              "gl": 0
+            },
+            {
+              "input": [
+                "train",
+                "evening",
+                "low",
+                "all"
+              ],
+              "medianMs": 8546.600000000093,
+              "draw": 638,
+              "triangles": 413540,
+              "gl": 0
+            },
+            {
+              "input": [
+                "train",
+                "night",
+                "low",
+                "all"
+              ],
+              "medianMs": 12089.899999999907,
+              "draw": 638,
+              "triangles": 413540,
+              "gl": 0
+            },
+            {
+              "input": [
+                "train",
+                "overcast",
+                "low",
+                "all"
+              ],
+              "medianMs": 9323.599999999627,
+              "draw": 638,
+              "triangles": 413540,
+              "gl": 0
+            },
+            {
+              "input": [
+                "train",
+                "morning",
+                "low",
+                "all"
+              ],
+              "medianMs": 9908,
+              "draw": 638,
+              "triangles": 413540,
+              "gl": 0
+            },
+            {
+              "input": [
+                "sideRoll1",
+                "day",
+                "low",
+                "all"
+              ],
+              "medianMs": 931.7000000001863,
+              "draw": 65,
+              "triangles": 93826,
+              "gl": 0
+            },
+            {
+              "input": [
+                "train",
+                "day",
+                "standard",
+                "all"
+              ],
+              "medianMs": 18072.600000000093,
+              "draw": 655,
+              "triangles": 931656,
+              "gl": 0
+            },
+            {
+              "input": [
+                "train",
+                "day",
+                "low",
+                "all"
+              ],
+              "medianMs": 10050.149999999907,
+              "draw": 638,
+              "triangles": 413540,
+              "gl": 0
+            }
+          ]
+        }
+      ],
+      "warning": "Do not equate elapsed software-renderer readback times with physical-GPU or iPhone FPS; exposure, occlusion/quality and car LOD recorded by test harness."
+    }
+  },
+  "captures": [
+    {
+      "raw": "qa/d/d2/CPUCurve3/00-aerial-day-low-1.png",
+      "labelled": "qa/d/d2/annotated/CPUCurve3/00-aerial-day-low-1.jpg",
+      "shot": "2026-12-24T16:32:44+09:00",
+      "saved": "2026-12-24T16:32:45+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/CPUCurve3/01-rail-day-low-1.png",
+      "labelled": "qa/d/d2/annotated/CPUCurve3/01-rail-day-low-1.jpg",
+      "shot": "2026-12-24T16:32:45+09:00",
+      "saved": "2026-12-24T16:32:45+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/CPUCurve3/02-head-night-low-1.png",
+      "labelled": "qa/d/d2/annotated/CPUCurve3/02-head-night-low-1.jpg",
+      "shot": "2026-12-24T16:32:46+09:00",
+      "saved": "2026-12-24T16:32:46+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/CPUCurve3/03-head-night-low-0.png",
+      "labelled": "qa/d/d2/annotated/CPUCurve3/03-head-night-low-0.jpg",
+      "shot": "2026-12-24T16:32:46+09:00",
+      "saved": "2026-12-24T16:32:47+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/CPUCurve3/04-maker-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/CPUCurve3/04-maker-day-standard-1.jpg",
+      "shot": "2026-12-24T16:32:47+09:00",
+      "saved": "2026-12-24T16:32:47+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/CPUCurve3/05-panorama1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/CPUCurve3/05-panorama1-day-standard-1.jpg",
+      "shot": "2026-12-24T16:32:47+09:00",
+      "saved": "2026-12-24T16:32:48+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/baseline/00-train-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/baseline/00-train-day-standard-1.jpg",
+      "shot": "2026-12-24T15:51:11+09:00",
+      "saved": "2026-12-24T15:51:11+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/baseline/01-side-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/baseline/01-side-day-standard-1.jpg",
+      "shot": "2026-12-24T15:51:13+09:00",
+      "saved": "2026-12-24T15:51:13+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/baseline/02-salon1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/baseline/02-salon1-day-standard-1.jpg",
+      "shot": "2026-12-24T15:51:15+09:00",
+      "saved": "2026-12-24T15:51:15+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/baseline/03-salon2-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/baseline/03-salon2-day-standard-1.jpg",
+      "shot": "2026-12-24T15:51:19+09:00",
+      "saved": "2026-12-24T15:51:19+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/baseline/04-frontRoll1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/baseline/04-frontRoll1-day-standard-1.jpg",
+      "shot": "2026-12-24T15:51:20+09:00",
+      "saved": "2026-12-24T15:51:21+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/baseline/05-sideRoll1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/baseline/05-sideRoll1-day-standard-1.jpg",
+      "shot": "2026-12-24T15:51:22+09:00",
+      "saved": "2026-12-24T15:51:22+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/baseline/06-train-evening-standard-1.png",
+      "labelled": "qa/d/d2/annotated/baseline/06-train-evening-standard-1.jpg",
+      "shot": "2026-12-24T15:51:26+09:00",
+      "saved": "2026-12-24T15:51:26+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/baseline/07-train-night-standard-1.png",
+      "labelled": "qa/d/d2/annotated/baseline/07-train-night-standard-1.jpg",
+      "shot": "2026-12-24T15:51:28+09:00",
+      "saved": "2026-12-24T15:51:28+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/baseline/08-side-night-standard-1.png",
+      "labelled": "qa/d/d2/annotated/baseline/08-side-night-standard-1.jpg",
+      "shot": "2026-12-24T15:51:29+09:00",
+      "saved": "2026-12-24T15:51:29+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cabin-pilot/00-salon1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cabin-pilot/00-salon1-day-standard-1.jpg",
+      "shot": "2026-12-24T15:59:07+09:00",
+      "saved": "2026-12-24T15:59:08+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cabin-pilot/01-salon2-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cabin-pilot/01-salon2-day-standard-1.jpg",
+      "shot": "2026-12-24T15:59:12+09:00",
+      "saved": "2026-12-24T15:59:12+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cabin-pilot/02-salon1-night-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cabin-pilot/02-salon1-night-standard-1.jpg",
+      "shot": "2026-12-24T15:59:16+09:00",
+      "saved": "2026-12-24T15:59:16+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cabin-pilot/03-salon2-night-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cabin-pilot/03-salon2-night-standard-1.jpg",
+      "shot": "2026-12-24T15:59:20+09:00",
+      "saved": "2026-12-24T15:59:21+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cabin-pilot/04-salon1-night-standard-0.png",
+      "labelled": "qa/d/d2/annotated/cabin-pilot/04-salon1-night-standard-0.jpg",
+      "shot": "2026-12-24T15:59:23+09:00",
+      "saved": "2026-12-24T15:59:23+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cabin-pilot/05-salon2-night-standard-0.png",
+      "labelled": "qa/d/d2/annotated/cabin-pilot/05-salon2-night-standard-0.jpg",
+      "shot": "2026-12-24T15:59:28+09:00",
+      "saved": "2026-12-24T15:59:28+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cabin-pilot/06-seat1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cabin-pilot/06-seat1-day-standard-1.jpg",
+      "shot": "2026-12-24T15:59:30+09:00",
+      "saved": "2026-12-24T15:59:30+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cabin-pilot/07-toilet3-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cabin-pilot/07-toilet3-day-standard-1.jpg",
+      "shot": "2026-12-24T15:59:32+09:00",
+      "saved": "2026-12-24T15:59:32+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cabin-pilot/08-cab6-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cabin-pilot/08-cab6-day-standard-1.jpg",
+      "shot": "2026-12-24T15:59:33+09:00",
+      "saved": "2026-12-24T15:59:34+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cabin-pilot/09-panorama1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cabin-pilot/09-panorama1-day-standard-1.jpg",
+      "shot": "2026-12-24T15:59:35+09:00",
+      "saved": "2026-12-24T15:59:35+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cabin-pilot/10-side-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cabin-pilot/10-side-day-standard-1.jpg",
+      "shot": "2026-12-24T15:59:39+09:00",
+      "saved": "2026-12-24T15:59:40+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/contact24/00-rail-day-low-1.png",
+      "labelled": "qa/d/d2/annotated/contact24/00-rail-day-low-1.jpg",
+      "shot": "2026-12-24T16:33:55+09:00",
+      "saved": "2026-12-24T16:33:55+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/contact24/01-head-night-low-1.png",
+      "labelled": "qa/d/d2/annotated/contact24/01-head-night-low-1.jpg",
+      "shot": "2026-12-24T16:33:56+09:00",
+      "saved": "2026-12-24T16:33:56+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/contact24/02-head-night-low-0.png",
+      "labelled": "qa/d/d2/annotated/contact24/02-head-night-low-0.jpg",
+      "shot": "2026-12-24T16:33:56+09:00",
+      "saved": "2026-12-24T16:33:56+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/contact24/03-train-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/contact24/03-train-day-standard-1.jpg",
+      "shot": "2026-12-24T16:33:57+09:00",
+      "saved": "2026-12-24T16:33:58+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu-probes/00-train-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu-probes/00-train-day-standard-1.jpg",
+      "shot": "2026-12-24T16:14:54+09:00",
+      "saved": "2026-12-24T16:14:55+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu-probes/01-maker-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu-probes/01-maker-day-standard-1.jpg",
+      "shot": "2026-12-24T16:14:55+09:00",
+      "saved": "2026-12-24T16:14:56+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu-probes/02-gangmaker-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu-probes/02-gangmaker-day-standard-1.jpg",
+      "shot": "2026-12-24T16:14:56+09:00",
+      "saved": "2026-12-24T16:14:57+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu-probes/03-panorama1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu-probes/03-panorama1-day-standard-1.jpg",
+      "shot": "2026-12-24T16:14:57+09:00",
+      "saved": "2026-12-24T16:14:57+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu-probes/04-cab6-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu-probes/04-cab6-day-standard-1.jpg",
+      "shot": "2026-12-24T16:14:58+09:00",
+      "saved": "2026-12-24T16:14:58+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu-probes/05-side-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu-probes/05-side-day-standard-1.jpg",
+      "shot": "2026-12-24T16:14:59+09:00",
+      "saved": "2026-12-24T16:14:59+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu-probes/06-skyDay-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu-probes/06-skyDay-day-standard-1.jpg",
+      "shot": "2026-12-24T16:14:59+09:00",
+      "saved": "2026-12-24T16:15:00+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu-probes/07-skyDay-evening-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu-probes/07-skyDay-evening-standard-1.jpg",
+      "shot": "2026-12-24T16:15:00+09:00",
+      "saved": "2026-12-24T16:15:00+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu-probes/08-skyNight-night-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu-probes/08-skyNight-night-standard-1.jpg",
+      "shot": "2026-12-24T16:15:01+09:00",
+      "saved": "2026-12-24T16:15:01+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu1/00-maker-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu1/00-maker-day-standard-1.jpg",
+      "shot": "2026-12-24T16:01:51+09:00",
+      "saved": "2026-12-24T16:01:51+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu1/01-gangmaker-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu1/01-gangmaker-day-standard-1.jpg",
+      "shot": "2026-12-24T16:01:51+09:00",
+      "saved": "2026-12-24T16:01:51+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu1/02-train-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu1/02-train-day-standard-1.jpg",
+      "shot": "2026-12-24T16:01:51+09:00",
+      "saved": "2026-12-24T16:01:51+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu1/03-side-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu1/03-side-day-standard-1.jpg",
+      "shot": "2026-12-24T16:01:51+09:00",
+      "saved": "2026-12-24T16:01:51+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu1/04-frontRoll1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu1/04-frontRoll1-day-standard-1.jpg",
+      "shot": "2026-12-24T16:01:51+09:00",
+      "saved": "2026-12-24T16:01:52+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu1/05-sideRoll2-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu1/05-sideRoll2-day-standard-1.jpg",
+      "shot": "2026-12-24T16:01:52+09:00",
+      "saved": "2026-12-24T16:01:52+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu1/06-salon1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu1/06-salon1-day-standard-1.jpg",
+      "shot": "2026-12-24T16:01:52+09:00",
+      "saved": "2026-12-24T16:01:52+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu1/07-salon2-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu1/07-salon2-day-standard-1.jpg",
+      "shot": "2026-12-24T16:01:52+09:00",
+      "saved": "2026-12-24T16:01:52+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu1/08-seat1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu1/08-seat1-day-standard-1.jpg",
+      "shot": "2026-12-24T16:01:52+09:00",
+      "saved": "2026-12-24T16:01:52+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu1/09-bogie2-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu1/09-bogie2-day-standard-1.jpg",
+      "shot": "2026-12-24T16:01:53+09:00",
+      "saved": "2026-12-24T16:01:53+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu1/10-panto2-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu1/10-panto2-day-standard-1.jpg",
+      "shot": "2026-12-24T16:01:53+09:00",
+      "saved": "2026-12-24T16:01:53+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu1/11-rail-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu1/11-rail-day-standard-1.jpg",
+      "shot": "2026-12-24T16:01:53+09:00",
+      "saved": "2026-12-24T16:01:53+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu1/12-train-evening-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu1/12-train-evening-standard-1.jpg",
+      "shot": "2026-12-24T16:01:53+09:00",
+      "saved": "2026-12-24T16:01:53+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/cpu1/13-train-night-standard-1.png",
+      "labelled": "qa/d/d2/annotated/cpu1/13-train-night-standard-1.jpg",
+      "shot": "2026-12-24T16:01:54+09:00",
+      "saved": "2026-12-24T16:01:54+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/d2-pilot/00-train-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/d2-pilot/00-train-day-standard-1.jpg",
+      "shot": "2026-12-24T15:54:34+09:00",
+      "saved": "2026-12-24T15:54:34+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/d2-pilot/01-side-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/d2-pilot/01-side-day-standard-1.jpg",
+      "shot": "2026-12-24T15:54:37+09:00",
+      "saved": "2026-12-24T15:54:37+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/d2-pilot/02-frontRoll1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/d2-pilot/02-frontRoll1-day-standard-1.jpg",
+      "shot": "2026-12-24T15:54:40+09:00",
+      "saved": "2026-12-24T15:54:40+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/d2-pilot/03-salon1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/d2-pilot/03-salon1-day-standard-1.jpg",
+      "shot": "2026-12-24T15:54:43+09:00",
+      "saved": "2026-12-24T15:54:43+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/d2-pilot/04-train-night-standard-1.png",
+      "labelled": "qa/d/d2/annotated/d2-pilot/04-train-night-standard-1.jpg",
+      "shot": "2026-12-24T15:54:48+09:00",
+      "saved": "2026-12-24T15:54:48+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/d2-pilot/05-side-night-standard-1.png",
+      "labelled": "qa/d/d2/annotated/d2-pilot/05-side-night-standard-1.jpg",
+      "shot": "2026-12-24T15:54:50+09:00",
+      "saved": "2026-12-24T15:54:50+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/dayfill/00-salon1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/dayfill/00-salon1-day-standard-1.jpg",
+      "shot": "2026-12-24T16:03:17+09:00",
+      "saved": "2026-12-24T16:03:18+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/dayfill/01-salon2-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/dayfill/01-salon2-day-standard-1.jpg",
+      "shot": "2026-12-24T16:03:22+09:00",
+      "saved": "2026-12-24T16:03:23+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/dayfill/02-salon1-night-standard-1.png",
+      "labelled": "qa/d/d2/annotated/dayfill/02-salon1-night-standard-1.jpg",
+      "shot": "2026-12-24T16:03:27+09:00",
+      "saved": "2026-12-24T16:03:27+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/dayfill/03-salon1-day-standard-0.png",
+      "labelled": "qa/d/d2/annotated/dayfill/03-salon1-day-standard-0.jpg",
+      "shot": "2026-12-24T16:03:31+09:00",
+      "saved": "2026-12-24T16:03:31+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/dayfill/04-salon1-night-standard-0.png",
+      "labelled": "qa/d/d2/annotated/dayfill/04-salon1-night-standard-0.jpg",
+      "shot": "2026-12-24T16:03:35+09:00",
+      "saved": "2026-12-24T16:03:35+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/dayfill/05-seat1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/dayfill/05-seat1-day-standard-1.jpg",
+      "shot": "2026-12-24T16:03:38+09:00",
+      "saved": "2026-12-24T16:03:39+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/dayfill/06-toilet3-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/dayfill/06-toilet3-day-standard-1.jpg",
+      "shot": "2026-12-24T16:03:41+09:00",
+      "saved": "2026-12-24T16:03:41+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/dayfill/07-cab6-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/dayfill/07-cab6-day-standard-1.jpg",
+      "shot": "2026-12-24T16:03:43+09:00",
+      "saved": "2026-12-24T16:03:43+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/dayfill/08-panorama1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/dayfill/08-panorama1-day-standard-1.jpg",
+      "shot": "2026-12-24T16:03:45+09:00",
+      "saved": "2026-12-24T16:03:45+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/dayfill/09-maker-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/dayfill/09-maker-day-standard-1.jpg",
+      "shot": "2026-12-24T16:03:54+09:00",
+      "saved": "2026-12-24T16:03:55+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/dayfill/10-gangmaker-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/dayfill/10-gangmaker-day-standard-1.jpg",
+      "shot": "2026-12-24T16:03:59+09:00",
+      "saved": "2026-12-24T16:04:00+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/dayfill/11-side-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/dayfill/11-side-day-standard-1.jpg",
+      "shot": "2026-12-24T16:04:02+09:00",
+      "saved": "2026-12-24T16:04:03+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/glass-pair/a7-day-previous.png",
+      "labelled": "qa/d/d2/annotated/glass-pair/a7-day-previous.jpg",
+      "shot": "2026-12-24T16:35:23+09:00",
+      "saved": "2026-12-24T16:35:22+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/glass-pair/a7-day-new.png",
+      "labelled": "qa/d/d2/annotated/glass-pair/a7-day-new.jpg",
+      "shot": "2026-12-24T16:35:45+09:00",
+      "saved": "2026-12-24T16:35:45+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/glass-pair/panorama1-day-previous.png",
+      "labelled": "qa/d/d2/annotated/glass-pair/panorama1-day-previous.jpg",
+      "shot": "2026-12-24T16:35:51+09:00",
+      "saved": "2026-12-24T16:35:51+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/glass-pair/panorama1-day-new.png",
+      "labelled": "qa/d/d2/annotated/glass-pair/panorama1-day-new.jpg",
+      "shot": "2026-12-24T16:35:57+09:00",
+      "saved": "2026-12-24T16:35:57+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/glass-pair/a7-evening-previous.png",
+      "labelled": "qa/d/d2/annotated/glass-pair/a7-evening-previous.jpg",
+      "shot": "2026-12-24T16:36:22+09:00",
+      "saved": "2026-12-24T16:36:22+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/glass-pair/a7-evening-new.png",
+      "labelled": "qa/d/d2/annotated/glass-pair/a7-evening-new.jpg",
+      "shot": "2026-12-24T16:36:41+09:00",
+      "saved": "2026-12-24T16:36:41+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/glass-through2/00-panorama1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/glass-through2/00-panorama1-day-standard-1.jpg",
+      "shot": "2026-12-24T16:13:18+09:00",
+      "saved": "2026-12-24T16:13:18+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/glass-through2/01-cab1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/glass-through2/01-cab1-day-standard-1.jpg",
+      "shot": "2026-12-24T16:13:22+09:00",
+      "saved": "2026-12-24T16:13:23+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/glass-through2/02-cab6-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/glass-through2/02-cab6-day-standard-1.jpg",
+      "shot": "2026-12-24T16:13:26+09:00",
+      "saved": "2026-12-24T16:13:26+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/glass-through2/03-side-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/glass-through2/03-side-day-standard-1.jpg",
+      "shot": "2026-12-24T16:13:32+09:00",
+      "saved": "2026-12-24T16:13:32+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/glass-through2/04-train-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/glass-through2/04-train-day-standard-1.jpg",
+      "shot": "2026-12-24T16:13:47+09:00",
+      "saved": "2026-12-24T16:13:47+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/glass-through2/05-maker-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/glass-through2/05-maker-day-standard-1.jpg",
+      "shot": "2026-12-24T16:13:58+09:00",
+      "saved": "2026-12-24T16:13:58+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/glass-through2/06-gangmaker-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/glass-through2/06-gangmaker-day-standard-1.jpg",
+      "shot": "2026-12-24T16:14:13+09:00",
+      "saved": "2026-12-24T16:14:14+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/glass-through2/07-panorama1-night-standard-1.png",
+      "labelled": "qa/d/d2/annotated/glass-through2/07-panorama1-night-standard-1.jpg",
+      "shot": "2026-12-24T16:14:22+09:00",
+      "saved": "2026-12-24T16:14:22+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/glass-through2/08-salon1-night-standard-1.png",
+      "labelled": "qa/d/d2/annotated/glass-through2/08-salon1-night-standard-1.jpg",
+      "shot": "2026-12-24T16:14:30+09:00",
+      "saved": "2026-12-24T16:14:30+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/laminated24/00-a7-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/laminated24/00-a7-day-standard-1.jpg",
+      "shot": "2026-12-24T16:33:06+09:00",
+      "saved": "2026-12-24T16:33:07+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/laminated24/01-panorama1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/laminated24/01-panorama1-day-standard-1.jpg",
+      "shot": "2026-12-24T16:33:13+09:00",
+      "saved": "2026-12-24T16:33:13+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/laminated24/02-cab6-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/laminated24/02-cab6-day-standard-1.jpg",
+      "shot": "2026-12-24T16:33:18+09:00",
+      "saved": "2026-12-24T16:33:19+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/laminated24/03-frontRoll1-night-standard-1.png",
+      "labelled": "qa/d/d2/annotated/laminated24/03-frontRoll1-night-standard-1.jpg",
+      "shot": "2026-12-24T16:33:26+09:00",
+      "saved": "2026-12-24T16:33:27+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/light-env-new/0-day-low.png",
+      "labelled": "qa/d/d2/annotated/light-env-new/0-day-low.jpg",
+      "shot": "個別時刻未記録",
+      "saved": "2026-12-24T16:35:18+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "展示線単体",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/light-env-new/1-morning-low.png",
+      "labelled": "qa/d/d2/annotated/light-env-new/1-morning-low.jpg",
+      "shot": "個別時刻未記録",
+      "saved": "2026-12-24T16:35:20+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "展示線単体",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/light-env-new/2-evening-low.png",
+      "labelled": "qa/d/d2/annotated/light-env-new/2-evening-low.jpg",
+      "shot": "個別時刻未記録",
+      "saved": "2026-12-24T16:35:21+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "展示線単体",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/light-env-new/3-night-low.png",
+      "labelled": "qa/d/d2/annotated/light-env-new/3-night-low.jpg",
+      "shot": "個別時刻未記録",
+      "saved": "2026-12-24T16:35:22+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "展示線単体",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/light-env-new/4-overcast-low.png",
+      "labelled": "qa/d/d2/annotated/light-env-new/4-overcast-low.jpg",
+      "shot": "個別時刻未記録",
+      "saved": "2026-12-24T16:35:24+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "展示線単体",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/light-env-new/5-day-standard.png",
+      "labelled": "qa/d/d2/annotated/light-env-new/5-day-standard.jpg",
+      "shot": "個別時刻未記録",
+      "saved": "2026-12-24T16:35:49+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "展示線単体",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/light-env-new/6-day-low.png",
+      "labelled": "qa/d/d2/annotated/light-env-new/6-day-low.jpg",
+      "shot": "個別時刻未記録",
+      "saved": "2026-12-24T16:35:50+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "展示線単体",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/light-env-original/0-day-low.png",
+      "labelled": "qa/d/d2/annotated/light-env-original/0-day-low.jpg",
+      "shot": "個別時刻未記録",
+      "saved": "2026-12-24T16:30:51+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "展示線単体",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/light-env-original/1-morning-low.png",
+      "labelled": "qa/d/d2/annotated/light-env-original/1-morning-low.jpg",
+      "shot": "個別時刻未記録",
+      "saved": "2026-12-24T16:30:55+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "展示線単体",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/light-env-original/2-evening-low.png",
+      "labelled": "qa/d/d2/annotated/light-env-original/2-evening-low.jpg",
+      "shot": "個別時刻未記録",
+      "saved": "2026-12-24T16:30:59+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "展示線単体",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/light-env-original/3-night-low.png",
+      "labelled": "qa/d/d2/annotated/light-env-original/3-night-low.jpg",
+      "shot": "個別時刻未記録",
+      "saved": "2026-12-24T16:31:03+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "展示線単体",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/light-env-original/4-overcast-low.png",
+      "labelled": "qa/d/d2/annotated/light-env-original/4-overcast-low.jpg",
+      "shot": "個別時刻未記録",
+      "saved": "2026-12-24T16:31:07+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "展示線単体",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/light-env-original/5-day-standard.png",
+      "labelled": "qa/d/d2/annotated/light-env-original/5-day-standard.jpg",
+      "shot": "個別時刻未記録",
+      "saved": "2026-12-24T16:31:20+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "展示線単体",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/light-env-original/6-day-low.png",
+      "labelled": "qa/d/d2/annotated/light-env-original/6-day-low.jpg",
+      "shot": "個別時刻未記録",
+      "saved": "2026-12-24T16:31:23+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "展示線単体",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/matched24/00-a7-day-high-1.png",
+      "labelled": "qa/d/d2/annotated/matched24/00-a7-day-high-1.jpg",
+      "shot": "2026-12-24T16:30:29+09:00",
+      "saved": "2026-12-24T16:30:29+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/matched24/01-a7-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/matched24/01-a7-day-standard-1.jpg",
+      "shot": "2026-12-24T16:30:47+09:00",
+      "saved": "2026-12-24T16:30:48+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/matched24/02-a7-morning-standard-1.png",
+      "labelled": "qa/d/d2/annotated/matched24/02-a7-morning-standard-1.jpg",
+      "shot": "2026-12-24T16:31:10+09:00",
+      "saved": "2026-12-24T16:31:11+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/metal2/00-train-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/metal2/00-train-day-standard-1.jpg",
+      "shot": "2026-12-24T16:18:56+09:00",
+      "saved": "2026-12-24T16:18:57+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/metal2/01-side-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/metal2/01-side-day-standard-1.jpg",
+      "shot": "2026-12-24T16:19:00+09:00",
+      "saved": "2026-12-24T16:19:01+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/metal2/02-maker-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/metal2/02-maker-day-standard-1.jpg",
+      "shot": "2026-12-24T16:19:12+09:00",
+      "saved": "2026-12-24T16:19:12+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/metal2/03-gangmaker-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/metal2/03-gangmaker-day-standard-1.jpg",
+      "shot": "2026-12-24T16:19:25+09:00",
+      "saved": "2026-12-24T16:19:26+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/metal2/04-door1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/metal2/04-door1-day-standard-1.jpg",
+      "shot": "2026-12-24T16:19:39+09:00",
+      "saved": "2026-12-24T16:19:39+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/metal2/05-skyDay-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/metal2/05-skyDay-day-standard-1.jpg",
+      "shot": "2026-12-24T16:19:47+09:00",
+      "saved": "2026-12-24T16:19:48+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/metal2/06-salon1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/metal2/06-salon1-day-standard-1.jpg",
+      "shot": "2026-12-24T16:19:52+09:00",
+      "saved": "2026-12-24T16:19:52+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/soft2/00-maker-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/soft2/00-maker-day-standard-1.jpg",
+      "shot": "2026-12-24T16:20:17+09:00",
+      "saved": "2026-12-24T16:20:17+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/soft2/01-train-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/soft2/01-train-day-standard-1.jpg",
+      "shot": "2026-12-24T16:20:17+09:00",
+      "saved": "2026-12-24T16:20:18+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/soft2/02-side-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/soft2/02-side-day-standard-1.jpg",
+      "shot": "2026-12-24T16:20:18+09:00",
+      "saved": "2026-12-24T16:20:18+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/soft2/03-cab1-day-standard-1.png",
+      "labelled": "qa/d/d2/annotated/soft2/03-cab1-day-standard-1.jpg",
+      "shot": "2026-12-24T16:20:19+09:00",
+      "saved": "2026-12-24T16:20:20+09:00",
+      "environment": "Canvas2D・CPU互換",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-final/0-train-day-low.png",
+      "labelled": "qa/d/d2/annotated/train-final/0-train-day-low.jpg",
+      "shot": "2026-12-24T16:36:17+09:00",
+      "saved": "2026-12-24T16:36:18+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "展示線単体",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-final/1-train-day-low.png",
+      "labelled": "qa/d/d2/annotated/train-final/1-train-day-low.jpg",
+      "shot": "2026-12-24T16:36:53+09:00",
+      "saved": "2026-12-24T16:36:53+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-final/2-train-evening-low.png",
+      "labelled": "qa/d/d2/annotated/train-final/2-train-evening-low.jpg",
+      "shot": "2026-12-24T16:39:32+09:00",
+      "saved": "2026-12-24T16:39:32+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-final/3-train-night-low.png",
+      "labelled": "qa/d/d2/annotated/train-final/3-train-night-low.jpg",
+      "shot": "2026-12-24T16:41:11+09:00",
+      "saved": "2026-12-24T16:41:12+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-final/4-train-overcast-low.png",
+      "labelled": "qa/d/d2/annotated/train-final/4-train-overcast-low.jpg",
+      "shot": "2026-12-24T16:41:57+09:00",
+      "saved": "2026-12-24T16:41:58+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-final/5-train-morning-low.png",
+      "labelled": "qa/d/d2/annotated/train-final/5-train-morning-low.jpg",
+      "shot": "2026-12-24T16:42:25+09:00",
+      "saved": "2026-12-24T16:42:26+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-final/6-sideRoll1-day-low.png",
+      "labelled": "qa/d/d2/annotated/train-final/6-sideRoll1-day-low.jpg",
+      "shot": "2026-12-24T16:42:31+09:00",
+      "saved": "2026-12-24T16:42:31+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-final/7-train-day-standard.png",
+      "labelled": "qa/d/d2/annotated/train-final/7-train-day-standard.jpg",
+      "shot": "2026-12-24T16:44:38+09:00",
+      "saved": "2026-12-24T16:44:39+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-final/8-train-day-low.png",
+      "labelled": "qa/d/d2/annotated/train-final/8-train-day-low.jpg",
+      "shot": "2026-12-24T16:45:18+09:00",
+      "saved": "2026-12-24T16:45:18+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-recovery/0-train-day-low.png",
+      "labelled": "qa/d/d2/annotated/train-recovery/0-train-day-low.jpg",
+      "shot": "2026-12-24T16:41:13+09:00",
+      "saved": "2026-12-24T16:41:25+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "展示線単体",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-recovery/1-train-day-low.png",
+      "labelled": "qa/d/d2/annotated/train-recovery/1-train-day-low.jpg",
+      "shot": "2026-12-24T16:42:13+09:00",
+      "saved": "2026-12-24T16:42:13+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-recovery/2-train-evening-low.png",
+      "labelled": "qa/d/d2/annotated/train-recovery/2-train-evening-low.jpg",
+      "shot": "2026-12-24T16:42:54+09:00",
+      "saved": "2026-12-24T16:42:54+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-recovery/3-train-night-low.png",
+      "labelled": "qa/d/d2/annotated/train-recovery/3-train-night-low.jpg",
+      "shot": "2026-12-24T16:43:27+09:00",
+      "saved": "2026-12-24T16:43:28+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-recovery/4-train-overcast-low.png",
+      "labelled": "qa/d/d2/annotated/train-recovery/4-train-overcast-low.jpg",
+      "shot": "2026-12-24T16:44:18+09:00",
+      "saved": "2026-12-24T16:44:19+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-recovery/5-train-morning-low.png",
+      "labelled": "qa/d/d2/annotated/train-recovery/5-train-morning-low.jpg",
+      "shot": "2026-12-24T16:44:56+09:00",
+      "saved": "2026-12-24T16:44:57+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-recovery/6-sideRoll1-day-low.png",
+      "labelled": "qa/d/d2/annotated/train-recovery/6-sideRoll1-day-low.jpg",
+      "shot": "2026-12-24T16:45:06+09:00",
+      "saved": "2026-12-24T16:45:07+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-recovery/7-train-day-standard.png",
+      "labelled": "qa/d/d2/annotated/train-recovery/7-train-day-standard.jpg",
+      "shot": "2026-12-24T16:46:54+09:00",
+      "saved": "2026-12-24T16:46:54+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    },
+    {
+      "raw": "qa/d/d2/train-recovery/8-train-day-low.png",
+      "labelled": "qa/d/d2/annotated/train-recovery/8-train-day-low.jpg",
+      "shot": "2026-12-24T16:47:38+09:00",
+      "saved": "2026-12-24T16:47:39+09:00",
+      "environment": "WebGL2・SwiftShader",
+      "producer": "A4検証モデル",
+      "renderQA": "/root/train383_d_ultra"
+    }
+  ],
+  "totalAssetBytes": 4004250
+}

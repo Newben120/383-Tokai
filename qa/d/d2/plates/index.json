@@ -1,0 +1,17 @@
+{
+  "01-real-reference-and-glass.jpg": {
+    "sha256": "144a125351ee6b072572aa36feb1c94c44bd045a36cbb911ee93bb9b2eb1dca4",
+    "bytes": 517181,
+    "writtenJST": "2026-12-24 16:46:50 JST"
+  },
+  "02-five-skies-lightweight-comparison.jpg": {
+    "sha256": "2075a9404abac45d6ff37519e157c3d588f031d5d5521b9c952233289e2271cf",
+    "bytes": 351442,
+    "writtenJST": "2026-12-24 16:46:50 JST"
+  },
+  "03-headlights-and-cant-cpu.jpg": {
+    "sha256": "fab3f9f8bdcede1ee3e4f3e6a8f1d93d3e2655ec461e1123ec4331489be48a2d",
+    "bytes": 293837,
+    "writtenJST": "2026-12-24 16:46:51 JST"
+  }
+}

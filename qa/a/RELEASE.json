@@ -1,0 +1,93 @@
+{
+  "version": "2026-12-24 383-A4 Phase1 / A-resume-release",
+  "savedJST": "2026-12-24T16:59:48+09:00",
+  "agent": "train383_a_ultra",
+  "assignment": "A 車体外装・両先頭・方向幕",
+  "modelRequestedAtLaunch": "gpt-6.2-astra / ultra（6.3失敗後の利用者指定代替）",
+  "modelBackendTelemetry": "未確認",
+  "recoveryOriginal": "383-Phase1-Recovery.zip v3 (Fが最新確認・展開)。従来の開口・前頭・幕・車体のソースを継承。",
+  "actualSkills": [
+    "383-series-reference",
+    "railway-vehicle-modeling",
+    "railway-vehicle-qa",
+    "img2threejs",
+    "threejs-geometry",
+    "threejs-materials",
+    "threejs-assets",
+    "threejs-performance",
+    "threejs-testing"
+  ],
+  "sourceSHA256": {
+    "site/a/door-laminate.js": "e4130b77498836bd29f01612a029ee8bc8f1fa8994465d4dea12b0a27885cc2d",
+    "site/a/film.js": "15007131ba8be5bb8b7e1a7396dbaf7e88964acb2dd03ebc04e3b1589fee7c8a",
+    "site/a/form.js": "f5f4863b3ed89c250e7835705c19f5be9c248fca55a487a88b6a948f60eddf90",
+    "site/a/glyphs.js": "ad22c96cef07ec5a697c850f9ad38a93a0afce5133ada3e371f12b5d6aa1f1a6",
+    "site/a/head-loft.js": "c28c8ff1d2045ffab1f44faaf8efd10453484a1590c36cb230b9673982f64896",
+    "site/a/heads.js": "67f17107e5b046263576a5ca5e8fad39b80f7f44a0cc0b71949de01370f2fc74",
+    "site/a/index.js": "32d18041a4b3101d37261b39f6be909eade031a8e7b544e491a13083c67748cc",
+    "site/a/lamp-exit.js": "ec188d75d00dfbb36fa84350fabc890b28aa5658d4d0fcf201c9d559405b6577",
+    "site/a/layout.js": "494490f741bfc5fc7e7e514116013dba326efb8f76db2352ecf3d86a2aa2eee6",
+    "site/a/lettering.js": "65000c3431661ae57b1ab4731d95a0ad6edf7717af1880436ed5728eca099c32",
+    "site/a/pressing.js": "c4fbebcedf0610a44e867c8ec06c8059365fabb41f342df40d218fc97b12c227",
+    "site/a/print.js": "371832673b7daf3fa9b8957922b0a8d7418bc7466f2f31e851bb046d0b83082e",
+    "site/a/profile.js": "67f18d81bf61ab4c7a9c312a82143a135788b7e6aa0d19def3bd1225428219ad",
+    "site/a/receiver.js": "b45ca9d76fb2e905ccbb8949bdb3af9675fd5eb51d2e7e4c83fe75e8078eb3c6",
+    "site/a/register.js": "eb9a8d76757a9c966cd42045fca44c22f24c93657fcba6fe5fb4dae60d6328a4",
+    "site/a/shell.js": "13b9175b687b50e6e4c5b2bbaa4181fbef2c25342e12a7b46b07b8381fefe6e9"
+  },
+  "captures": {
+    "qa/a/physical-release": {
+      "shaManifest": "b43b2e443ce7d882274751e380a5843a285bea991294734f838fb2c7bcb0d917",
+      "contentValidation": {
+        "test": "全49停止の原本ファイル・写真のSHA256・実測停止位置・台帳の個別根拠ステータスを相互照合",
+        "removedSourceOrPhotos": false,
+        "createdBy": "train383_a_ultra",
+        "total": 49,
+        "confidence": {
+          "複数資料による推定": 24,
+          "実物資料確認済み": 11,
+          "収録内容未確認": 13,
+          "資料不足": 1
+        },
+        "failed": [],
+        "allPassed": true
+      }
+    },
+    "qa/a/heads-final": {
+      "shaManifest": "746b5df93b2ecb4ea588d07bf49e45220052bdcbd3e81462f81d008f09d642fa"
+    },
+    "qa/a/signal-aspects": {
+      "shaManifest": "547d745441637b799528aa11bde2de9cd5a99cc03014e6f0275271ac95d7b24c"
+    },
+    "independentGLB": {
+      "testedSHA256": "194b36811974af7dcebc482e12bf252dd009f879096316247cd002550e229c62",
+      "genericScreenshots": 6,
+      "14RealReceiverTransforms": 14,
+      "files": "qa/a/glb-release/"
+    },
+    "print2K": {
+      "name": "qa/a/383-A4-Rollsigns-2K.zip",
+      "bytes": 4204253,
+      "sha256": "90746a5e10c9cb61a69fa34d3df22a887762855e5e63af1752eae1fa5b539713",
+      "count": 49,
+      "credit": "A独自の無照明Canvas原画。車体写真ではない。"
+    }
+  },
+  "creditedPlates": {
+    "qa/a/comparison-final/front09.jpg": "672b847939c847e10de74d796872f99f3480e89e906a05ff1c21fa9c6db395c6",
+    "qa/a/comparison-final/glb-optics.jpg": "8f63e9864d9724a4f686ade6ed3037be944da89305f295584b8a57124b66a4f3",
+    "qa/a/comparison-final/lamps.jpg": "1c31a471279a1933bd97fd6b71643fb6d23ab45adf200000359446871cf4d1fd",
+    "qa/a/comparison-final/night-reverse.jpg": "60d3459d07feaefb1c9160acbbe9e05730bdfb6577fff82678dffdec007d67ae",
+    "qa/a/comparison-final/panorama-profile.jpg": "a88f941fbcc48cf6bd93aeff134953196b5ea39a9c4bf9f630a02bb7ca622a88",
+    "qa/a/comparison-final/roll-index-front.jpg": "6badbb83b2e1e5cc07a086fde2db9adf24f0143696aa91eece775db7e38ff582",
+    "qa/a/comparison-final/roll-index-side.jpg": "3c51114843d68e2015f741fbef8b3b0dcc01e9233e2808a397c7efdac424e864",
+    "qa/a/comparison-final/side07.jpg": "a545ac83812a034ee2c02c7e3058eef9c4a8649de9b47b05d66508e313094930"
+  },
+  "knownIssues": "docs/A-validation.md / docs/A-film.md / docs/A-roll-evidence.json",
+  "next": [
+    "外装データ読込・QAは上記3文書を先に確認",
+    "新しい実車写真／寸法は個体・日付を対応付け、無記載13コマは実物未確認のまま保持",
+    "新規に3D部品または幕を変更する場合は qa/a/final-shots.py、qa/a/final-geometry-test.py を再実行",
+    "汎用GLB書出し後にはGlass4材の透過および通常現示を qa/a/check-glb.py と qa/a/glb-show.py で再確認"
+  ]
+}

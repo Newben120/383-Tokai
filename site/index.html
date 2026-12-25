@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<meta name="description" content="JR東海383系 特急しなの A4編成。パノラマ型先頭車、客室、台車、振子、方向幕まで、6両をひとつの3D空間で観察する非公式展示。">
+<title>383系 特急しなの ｜ A4編成</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="./splash.webp">
+<link rel="stylesheet" href="./viewer.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<main id="stage" aria-label="383系 3D車両鑑賞">
+<canvas id="viewport" tabindex="0" aria-label="3D展示。ドラッグで回転、ピンチかホイールでズーム。視点ボタンから車内も選べます。"></canvas>
+<div id="veil" aria-hidden="true"></div>
+<div id="hud" hidden>
+<header>
+<button id="brand" aria-label="383系 特急しなの・編成について" title="この編成について">
+<img src="./mark.svg" alt="" width="42" height="42">
+<span class="brandtype"><strong>383<span>系</span></strong><span class="brandtext"><b>特急しなの</b><small>A4 編成</small></span></span>
+</button>
+<nav id="modes" class="glass" aria-label="モード">
+<button data-mode="view" aria-pressed="true"><i data-i="cube"></i>鑑賞</button>
+<button data-mode="lab" aria-pressed="false"><i data-i="lab"></i>実験</button>
+<button data-mode="photo" aria-pressed="false"><i data-i="camera"></i>撮影</button>
+</nav>
+<div class="actions">
+<button class="glass" id="sky" data-open="sky" aria-label="時間と天候" title="時間と天候"><i id="skyIcon" data-i="sun"></i><span id="skyName">昼</span><i data-i="down"></i></button>
+<button class="glass icon" id="audio" aria-label="音をオン" title="音をオン"><i data-i="muted"></i></button>
+<button class="glass icon" data-open="settings" aria-label="設定" title="設定"><i data-i="settings"></i></button>
+<button class="glass icon" id="fullscreen" aria-label="全画面" title="全画面"><i data-i="expand"></i></button>
+</div>
+</header>
+<span id="backendTag" hidden title="WebGL 2非対応環境：車両形状と実験は共通、光・影・反射は簡略化">CPU互換 3D</span>
+<div id="assist">
+<button class="glass icon" id="reset" title="視点を戻す（R）" aria-label="視点を戻す"><i data-i="reset"></i></button>
+<div class="glass tools"><button class="icon" id="zin" aria-label="拡大" title="拡大"><i data-i="plus"></i></button><button class="icon" id="zout" aria-label="縮小" title="縮小"><i data-i="minus"></i></button></div>
+</div>
+<div id="foot">
+<section id="carInfo">
+<div class="tagline"><b id="carNumber">1号車</b><span id="seatTag">グリーン車</span></div>
+<h1><button id="carTitle" data-open="info"><span id="carName">クロ383-4</span><i data-i="info"></i></button></h1>
+</section>
+<nav id="formation" aria-label="車両を選ぶ"></nav>
+<div id="vblock"><button id="views" class="glass" data-open="views" aria-expanded="false"><i data-i="view"></i><span id="viewName">視点を選ぶ</span><i data-i="up"></i></button></div>
+</div>
+<div id="photoTools" hidden>
+<button class="glass icon" id="leavePhoto" aria-label="撮影モードを終了" title="撮影モードを終了"><i data-i="close"></i></button>
+<div id="photoLens" class="glass"><i data-i="aperture"></i><span id="lensNum">40°</span><input type="range" min="8" max="106" step="1" aria-label="縦画角" id="lens" value="40"><button id="grid" class="icon" title="構図グリッド" aria-label="構図グリッド" aria-pressed="false"><i data-i="grid"></i></button></div>
+<button id="shutter" aria-label="写真を撮る" title="写真を撮る（Enter）"></button>
+<button class="glass icon" id="hide" aria-label="操作表示を隠す" title="操作表示を隠す"><i data-i="eyeOff"></i></button>
+</div>
+<div id="walkTools" hidden>
+<button class="glass" id="leaveWalk"><i data-i="close"></i><span>歩行終了</span></button>
+<div id="stick" aria-label="移動スティック"><span></span></div>
+<div id="flight" class="glass tools"><button id="ascend" class="icon" aria-label="上昇"><i data-i="up"></i></button><button id="descend" class="icon" aria-label="下降"><i data-i="down"></i></button></div>
+</div>
+</div>
+<div id="guides" aria-hidden="true" hidden></div>
+<div id="flash"></div>
+<aside id="panel" class="glass" hidden aria-label="操作パネル"></aside>
+<output id="toast" role="status" aria-live="polite"></output>
+<section id="loading" aria-live="polite"><div class="loadStamp" aria-hidden="true">SHINANO　/　A4 <small>実際の3D展示から撮影</small></div><div class="loadVisual"><img src="./mark.svg" width="88" height="88" alt=""><div><strong>383<span>系</span></strong><b>特急しなの</b></div></div><div class="track"><div id="meter"></div></div><p id="loadText">A4編成を読み込んでいます</p><p hidden id="slowGL">この端末はGPUではなくソフトウェアでWebGLを描画します。待ち時間が長い場合は「CPU互換で開く」を選んでください。</p><button hidden id="retry" class="glass">再読み込み</button><div class="loadLinks"><a id="softStart" href="?render=cpu">CPU互換で開く</a><span>／</span><a href="./album.html">撮影アルバム</a><span>／</span><a href="./rolls.html">方向幕全49コマ</a></div></section>
+<noscript>この3D展示にはJavaScriptが必要です。<a href="./album.html">撮影アルバムを開く</a></noscript>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

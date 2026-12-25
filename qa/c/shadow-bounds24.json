@@ -1,0 +1,59 @@
+{
+  "verified": "2026-12-24T07:55:03.038Z",
+  "previousCar2AccessibleMaxZ": 1.572,
+  "result": "PASS",
+  "unit": "metres in car-local coordinates",
+  "shellHalfWidth": 1.426,
+  "singleSeatLocalHalf": 0.285,
+  "details": [
+    {
+      "car": 1,
+      "name": "C.pair_hi.C.seat-pedestal.ao",
+      "instances": 22,
+      "minZ": -1.327,
+      "maxZ": 1.327
+    },
+    {
+      "car": 2,
+      "name": "C.pair_hi.C.seat-pedestal.ao",
+      "instances": 29,
+      "minZ": -1.327,
+      "maxZ": 1.327
+    },
+    {
+      "car": 2,
+      "name": "C.accessible_hi.C.seat-pedestal.ao",
+      "instances": 1,
+      "minZ": 0.737,
+      "maxZ": 1.307
+    },
+    {
+      "car": 3,
+      "name": "C.pair_hi.C.seat-pedestal.ao",
+      "instances": 32,
+      "minZ": -1.327,
+      "maxZ": 1.327
+    },
+    {
+      "car": 4,
+      "name": "C.pair_hi.C.seat-pedestal.ao",
+      "instances": 34,
+      "minZ": -1.327,
+      "maxZ": 1.327
+    },
+    {
+      "car": 5,
+      "name": "C.pair_hi.C.seat-pedestal.ao",
+      "instances": 30,
+      "minZ": -1.327,
+      "maxZ": 1.327
+    },
+    {
+      "car": 6,
+      "name": "C.pair_hi.C.seat-pedestal.ao",
+      "instances": 30,
+      "minZ": -1.327,
+      "maxZ": 1.327
+    }
+  ]
+}

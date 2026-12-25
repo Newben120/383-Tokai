@@ -1,0 +1,568 @@
+{
+  "initial": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "revision": "183",
+    "frame": 1,
+    "draw": 515,
+    "triangles": 719409,
+    "textures": 35,
+    "geometries": 526,
+    "materials": 38,
+    "backend": "WebGL 2",
+    "quality": "high",
+    "scale": 1,
+    "buffer": [
+      896,
+      504
+    ],
+    "lod": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "high",
+      "probes": 1,
+      "pmrem": true,
+      "probeScene": "terrain/woodlands/trackbed/sky",
+      "probeBase": [
+        0,
+        2.35,
+        0
+      ],
+      "adaptedCabin": 0,
+      "exposure": 1.04,
+      "interiorMaterials": 21,
+      "missing": []
+    },
+    "timing": {
+      "init": 91.60000000009313,
+      "models": [
+        2673,
+        743.0999999998603,
+        203.10000000009313,
+        102.79999999981374,
+        116.4000000001397,
+        329.9000000001397
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 463.80000000004657,
+      "data": 6640.100000000093,
+      "first": 17592.199999999953
+    }
+  },
+  "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "phase": "A4/Phase1",
+  "software": "Chromium 158.0.8127.0",
+  "processor": "",
+  "system": "x86_64",
+  "viewport": [
+    896,
+    504
+  ],
+  "dpr": 1,
+  "time": "day",
+  "sampling": "fixed render calls measured, update + synchronizing readPixels(1x1) for WebGL; no PNG or compositor; other team tests concurrent, not a GPU or iPhone benchmark",
+  "warmups": 3,
+  "trials": 8,
+  "results": [
+    {
+      "view": "hero",
+      "no": 1,
+      "quality": "low",
+      "times": [
+        3837.6999999999534,
+        3946,
+        5071,
+        5092.899999999907,
+        4146,
+        6192.399999999907,
+        5265.800000000047,
+        6410.899999999907
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 12,
+        "draw": 492,
+        "triangles": 543502,
+        "textures": 36,
+        "geometries": 528,
+        "materials": 65,
+        "backend": "WebGL 2",
+        "quality": "low",
+        "scale": 1,
+        "buffer": [
+          698,
+          393
+        ],
+        "lod": [
+          0,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "hero",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "low",
+          "probes": 2,
+          "pmrem": true,
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 21,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "median_ms": 5081.949999999953,
+      "p90_ms": 6192.399999999907,
+      "equivalent_fps": 0.1967748600438826
+    },
+    {
+      "view": "hero",
+      "no": 1,
+      "quality": "standard",
+      "times": [
+        6445.899999999907,
+        6887,
+        7060.5,
+        8412.399999999907,
+        6586.899999999907,
+        8774.199999999953,
+        9523.100000000093,
+        8888.300000000047
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 23,
+        "draw": 494,
+        "triangles": 579698,
+        "textures": 36,
+        "geometries": 528,
+        "materials": 66,
+        "backend": "WebGL 2",
+        "quality": "standard",
+        "scale": 1,
+        "buffer": [
+          896,
+          504
+        ],
+        "lod": [
+          0,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "hero",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 2,
+          "pmrem": true,
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 21,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "median_ms": 7736.449999999953,
+      "p90_ms": 8888.300000000047,
+      "equivalent_fps": 0.1292582515236324
+    },
+    {
+      "view": "hero",
+      "no": 1,
+      "quality": "high",
+      "times": [
+        9115.199999999953,
+        9700.600000000093,
+        10995.399999999907,
+        7961.90000000014,
+        9865.299999999814,
+        5550.399999999907,
+        7875.699999999953,
+        9033.100000000093
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 34,
+        "draw": 513,
+        "triangles": 710277,
+        "textures": 36,
+        "geometries": 528,
+        "materials": 67,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          896,
+          504
+        ],
+        "lod": [
+          0,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "hero",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 2,
+          "pmrem": true,
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 21,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "median_ms": 9074.150000000023,
+      "p90_ms": 9865.299999999814,
+      "equivalent_fps": 0.11020315952458329
+    },
+    {
+      "view": "hero",
+      "no": 1,
+      "quality": "ultra",
+      "times": [
+        12165.19999999972,
+        22720.799999999814,
+        13665.299999999814,
+        14656.400000000373,
+        13245.100000000093,
+        10903.299999999814,
+        8379,
+        8173.299999999814
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 45,
+        "draw": 511,
+        "triangles": 884985,
+        "textures": 36,
+        "geometries": 533,
+        "materials": 96,
+        "backend": "WebGL 2",
+        "quality": "ultra",
+        "scale": 1,
+        "buffer": [
+          896,
+          504
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "hero",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "ultra",
+          "probes": 2,
+          "pmrem": true,
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 21,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "median_ms": 12705.149999999907,
+      "p90_ms": 14656.400000000373,
+      "equivalent_fps": 0.07870824035922498
+    },
+    {
+      "view": "all",
+      "no": 1,
+      "quality": "standard",
+      "times": [
+        3996,
+        5114.600000000093,
+        7345.700000000186,
+        11299.700000000186,
+        8418,
+        6207.699999999721,
+        6377.800000000279,
+        6510
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 56,
+        "draw": 549,
+        "triangles": 479735,
+        "textures": 39,
+        "geometries": 561,
+        "materials": 96,
+        "backend": "WebGL 2",
+        "quality": "standard",
+        "scale": 1,
+        "buffer": [
+          896,
+          504
+        ],
+        "lod": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "all",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 2,
+          "pmrem": true,
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 21,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "median_ms": 6443.90000000014,
+      "p90_ms": 8418,
+      "equivalent_fps": 0.15518552429429047
+    },
+    {
+      "view": "salon",
+      "no": 2,
+      "quality": "standard",
+      "times": [
+        6955.399999999907,
+        6845,
+        6957.5,
+        8226.600000000093,
+        6250.399999999907,
+        6493.300000000279,
+        6086.5,
+        5579
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 67,
+        "draw": 219,
+        "triangles": 369516,
+        "textures": 40,
+        "geometries": 617,
+        "materials": 96,
+        "backend": "WebGL 2",
+        "quality": "standard",
+        "scale": 1,
+        "buffer": [
+          896,
+          504
+        ],
+        "lod": [
+          2,
+          0,
+          0,
+          2,
+          2,
+          2
+        ],
+        "view": "salon",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 2,
+          "pmrem": true,
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.3259999999999998,
+          "interiorMaterials": 21,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "median_ms": 6669.15000000014,
+      "p90_ms": 6957.5,
+      "equivalent_fps": 0.14994414580568424
+    },
+    {
+      "view": "sideRoll",
+      "no": 2,
+      "quality": "high",
+      "times": [
+        4720.700000000186,
+        3030.399999999907,
+        3788.7999999998137,
+        3475.2000000001863,
+        2087.600000000093,
+        2795.100000000093,
+        2975.7999999998137,
+        2409.6999999997206
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 78,
+        "draw": 84,
+        "triangles": 502995,
+        "textures": 40,
+        "geometries": 638,
+        "materials": 96,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          896,
+          504
+        ],
+        "lod": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 2,
+          "pmrem": true,
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 21,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "median_ms": 3003.0999999998603,
+      "p90_ms": 3788.7999999998137,
+      "equivalent_fps": 0.33298924444741984
+    },
+    {
+      "view": "underR",
+      "no": 2,
+      "quality": "high",
+      "times": [
+        6370,
+        5827.100000000093,
+        7214.5,
+        6399.600000000093,
+        7884.799999999814,
+        7036.899999999907,
+        6020.5,
+        6541.399999999907
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 89,
+        "draw": 120,
+        "triangles": 544831,
+        "textures": 40,
+        "geometries": 640,
+        "materials": 96,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          896,
+          504
+        ],
+        "lod": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "view": "underR",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 2,
+          "pmrem": true,
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 21,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "median_ms": 6470.5,
+      "p90_ms": 7214.5,
+      "equivalent_fps": 0.15454756201220926
+    }
+  ],
+  "jst": "2026-12-24T16:23:06.051+09:00"
+}

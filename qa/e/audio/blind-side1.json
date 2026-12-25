@@ -1,0 +1,336 @@
+{
+  "kind": "blind-side1",
+  "opts": {
+    "volume": 0.85,
+    "muted": false,
+    "solo": true,
+    "selected": 2
+  },
+  "rate": 48000,
+  "sec": 17,
+  "scheduled": 27.899999999906868,
+  "elapsed": 929.6000000000931,
+  "marks": [
+    [
+      "blind:start",
+      0.23333333333333334
+    ],
+    [
+      "blind:end",
+      1.2166666666666666
+    ],
+    [
+      "blind:start",
+      2
+    ],
+    [
+      "blind:end",
+      3.683333333333333
+    ],
+    [
+      "blind:start",
+      5.083333333333333
+    ],
+    [
+      "blind:end",
+      15.266666666666667
+    ]
+  ],
+  "cues": [
+    [
+      0.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      1,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      1.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      2,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      2.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      3,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      3.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      4,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      4.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      5.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      6,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      6.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      7,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      7.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      8,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      8.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      9,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      9.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      10,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      10.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      11,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      11.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      12,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      12.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      13,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      13.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      14,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      14.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      15,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      15.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      16,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      16.5,
+      0,
+      "coast",
+      8,
+      698
+    ]
+  ],
+  "peak": 0.061686158180236816,
+  "rms": 0.009976467098276265,
+  "bytes": 3264000,
+  "maxJS": 1.5,
+  "p95JS": 0.10000000009313226,
+  "before": {
+    "voices": 29,
+    "shots": 0,
+    "triggered": 0,
+    "events": {},
+    "highWater": 0,
+    "skipped": 0,
+    "sampleBytes": 0,
+    "noiseBytes": 224736,
+    "muted": false,
+    "disposed": false,
+    "orders": {
+      "wheel": 0,
+      "gear": 0,
+      "motor": 0,
+      "fe": 1.5,
+      "speed": 0,
+      "load": 0,
+      "brake": false,
+      "carrier": 349,
+      "asyn": 0,
+      "order30": 0,
+      "order18": 0,
+      "order10": 0,
+      "order6": 0,
+      "audible": 698
+    },
+    "spooling": false
+  },
+  "afterShots": 0,
+  "disposed": {
+    "voices": 0,
+    "shots": 0,
+    "triggered": 0,
+    "events": {},
+    "highWater": 0,
+    "skipped": 0,
+    "sampleBytes": 0,
+    "noiseBytes": 0,
+    "muted": true,
+    "disposed": true,
+    "orders": {
+      "wheel": 0,
+      "gear": 0,
+      "motor": 0,
+      "fe": 1.5,
+      "speed": 0,
+      "load": 0,
+      "brake": false,
+      "carrier": 349,
+      "asyn": 0,
+      "order30": 0,
+      "order18": 0,
+      "order10": 0,
+      "order6": 0,
+      "audible": 698
+    },
+    "spooling": false
+  }
+}

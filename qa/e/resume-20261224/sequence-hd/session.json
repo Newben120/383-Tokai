@@ -1,0 +1,136 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "A external & rolls, B mechanical, C interior, D light & landscape, E dynamics & sound, F viewer and assembly",
+  "render": "/root/train383_e_ultra",
+  "qa": "/root/train383_e_ultra",
+  "jst": "2026-12-24T16:08:17.110+09:00",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "dpr": 1,
+  "mobile_emulation": false,
+  "live": false,
+  "fixture": false,
+  "webgl": true,
+  "captures": [],
+  "checks": [
+    {
+      "test": "all side frames 07..22 physically traversed",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:52:23.588+09:00"
+    },
+    {
+      "test": "pause on fractional centre, no teleport",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:52:23.593+09:00"
+    },
+    {
+      "test": "stops at side 20 after reversal",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:52:23.609+09:00"
+    },
+    {
+      "test": "front 05..09 inclusive",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:52:23.611+09:00"
+    },
+    {
+      "test": "no JS, GL, or missing resources",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:52:23.612+09:00"
+    }
+  ],
+  "console": [],
+  "errors": [],
+  "missing": [],
+  "failed": [],
+  "chromium": "158.0.8127.0",
+  "initial": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "revision": "183",
+    "frame": 1,
+    "draw": 503,
+    "triangles": 787579,
+    "textures": 35,
+    "geometries": 518,
+    "materials": 38,
+    "backend": "WebGL 2",
+    "quality": "high",
+    "scale": 1,
+    "buffer": [
+      1280,
+      720
+    ],
+    "lod": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "high",
+      "probes": 1,
+      "pmrem": true,
+      "probeScene": "terrain/woodlands/trackbed/sky",
+      "probeBase": [
+        0,
+        2.35,
+        0
+      ],
+      "adaptedCabin": 0,
+      "exposure": 1.04,
+      "interiorMaterials": 21,
+      "missing": []
+    },
+    "timing": {
+      "init": 22.899999999906868,
+      "models": [
+        2513.8000000000466,
+        373.19999999995343,
+        43.10000000009313,
+        44.799999999813735,
+        47.5999999998603,
+        151.20000000018626
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 156.69999999995343,
+      "data": 6038.59999999986,
+      "first": 10219.399999999907
+    }
+  },
+  "filmAt": "2026-12-24T16:08:17+09:00",
+  "scope": "Original authored 383 A4 exhibit, no outside footage, no scenic retouch. 1280x720 WebGL frames, Chromium 158 SwiftShader. One frame for every 5 integration ticks. 24 fps encode; NOT measured GPU FPS. Screenshots are lossless PNGs; MP4 is lossy, with a separate label-free version.",
+  "film": {
+    "original": "383-A4-Roll-Original-720p.mp4",
+    "withCredits": "383-A4-Roll-Inspection.mp4",
+    "wallStartJST": "2026-12-24T16:08:17+09:00",
+    "wallEndJST": "2026-12-24T16:52:23+09:00",
+    "wallElapsedSeconds": 2646.476,
+    "frames": 547,
+    "fps": 24,
+    "playbackSeconds": 22.791666666666668,
+    "simulationStepSeconds": 0.008333333333333333,
+    "muted": true,
+    "frameManifest": "frames.ndjson",
+    "sequence": [
+      "side 07–22, stop/restart between 10 and 11",
+      "side 22 night reverse through 21 to 20",
+      "front 05,06,07,08,09 (同文コマも維持)"
+    ]
+  },
+  "end": "2026-12-24T16:52:23.613+09:00"
+}

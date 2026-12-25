@@ -1,0 +1,267 @@
+{
+  "author": "B / train383_b_ultra",
+  "sealedJST": "2026-12-24T16:56:04+09:00",
+  "description": "Source and evidence integrity hashes. Old v3 stays in the separate recovery archive. Detailed raw local visual samples remain in qa/b/visual-* as listed in qa/b/proof/comparisons.json.",
+  "files": [
+    {
+      "file": "site/b/bogie.js",
+      "bytes": 21902,
+      "sha256": "022a1b18ad7af2505210a19b58d2fe5b349a524f54f77070c33a1dd127ec4e88"
+    },
+    {
+      "file": "site/b/castframe.js",
+      "bytes": 3599,
+      "sha256": "bea033bf002d070a0227388e7281d871250b99e075458641c38d9559fcb0e1bc"
+    },
+    {
+      "file": "site/b/collector.js",
+      "bytes": 8098,
+      "sha256": "1c61345a8a96086179fb43e5f615a7039a1d0106b255a87cc87c1590afd256b0"
+    },
+    {
+      "file": "site/b/gangway.js",
+      "bytes": 11180,
+      "sha256": "eeedd96f32ae1ee0034c79caccc04bdfcf57012d6a9e5baba776ed211ca6b952"
+    },
+    {
+      "file": "site/b/index.js",
+      "bytes": 2461,
+      "sha256": "44edd028ecc4122757b6c75e5e5312417e01a2f52f27ca819b2a954cfdaf944d"
+    },
+    {
+      "file": "site/b/leads.js",
+      "bytes": 3801,
+      "sha256": "e0e52a2c3562c6a86c671ce01bc650117ce366f594a55de70f542a261000ab8d"
+    },
+    {
+      "file": "site/b/observations.js",
+      "bytes": 1570,
+      "sha256": "9e603e901d75ba0e409900833e12e626ae99953a9b36f1782b3de0a88d66ec55"
+    },
+    {
+      "file": "site/b/roof.js",
+      "bytes": 12620,
+      "sha256": "ae3a75484e786278a99e554f35fa90474f3802363de762a90e41c7c8396c3e24"
+    },
+    {
+      "file": "site/b/screens.js",
+      "bytes": 5620,
+      "sha256": "c7e9a69587b1d47318aa18c2be9648ceac25825bc9adc382792d531c4c039eac"
+    },
+    {
+      "file": "site/b/shop.js",
+      "bytes": 12029,
+      "sha256": "b306c892f95a139061ae5c0584b9a99c66084f2d42aee5a475b9b7e02809e672"
+    },
+    {
+      "file": "site/b/under.js",
+      "bytes": 18398,
+      "sha256": "6ea4843adb5a8bf6e3f48d24956658beae472baa53456fe756eeb1ba224541c9"
+    },
+    {
+      "file": "docs/B-20261224.md",
+      "bytes": 20401,
+      "sha256": "3c548cab4b07626a60a3908e6179a768f92ce36f07f7a0ce1d4ad4b888b0a10f"
+    },
+    {
+      "file": "docs/B-evidence.json",
+      "bytes": 25143,
+      "sha256": "04e7abd0f4c8c70eabf392afd7f05fa15ef87fb692a792315550066ac74fcfb1"
+    },
+    {
+      "file": "docs/B-scores.json",
+      "bytes": 3464,
+      "sha256": "1382bc32f163d6b0909ca6f80659fe081f25392d066898a9b0637a062637d637"
+    },
+    {
+      "file": "docs/B.md",
+      "bytes": 5996,
+      "sha256": "8ee8cce7c9aefeaac2411fc59e9ab9611fdcc5f7be02ff06d391986b67e1366a"
+    },
+    {
+      "file": "qa/b/mechanics.mjs",
+      "bytes": 7533,
+      "sha256": "7670889d0d8f8b5ba7fc216906ca97e0fe58b2fac5fa10d7a0d3aa8e60127d79"
+    },
+    {
+      "file": "qa/b/surface-audit.mjs",
+      "bytes": 2377,
+      "sha256": "392f68fab0508056adcff0d9ddc9880106eaa0a17a81792918089205d2282a36"
+    },
+    {
+      "file": "qa/b/bench.py",
+      "bytes": 2954,
+      "sha256": "d6680a36284b0ff3bbaa89dd22ba811cf52c80f1ad43191392e3d84e6c38186b"
+    },
+    {
+      "file": "qa/b/equipment-atlas.py",
+      "bytes": 4294,
+      "sha256": "c5f8959584a797fa7548ebdbe91a32fd7cc3e069afb0a3756ca67e27ff889e4f"
+    },
+    {
+      "file": "qa/b/glb-independence.py",
+      "bytes": 7678,
+      "sha256": "93cb863dbec5625aa29c23b914a2732d7fdee5a974408219694d54d23dfef3e3"
+    },
+    {
+      "file": "qa/b/glb-seat-envelope.py",
+      "bytes": 2794,
+      "sha256": "a8d190b837583fe4229426f5e80e894268eef511132e10a393e69d8ea656c627"
+    },
+    {
+      "file": "qa/b/junctions.py",
+      "bytes": 2218,
+      "sha256": "423528f1ae6b86071cf14d0620a226623f5b1b58832d127af2af197133be4191"
+    },
+    {
+      "file": "qa/b/ledger.py",
+      "bytes": 14073,
+      "sha256": "f3c962f253546e42b5ded2f1b185ed73999f3e066225a7f89c165e4ac884ad54"
+    },
+    {
+      "file": "qa/b/motion.py",
+      "bytes": 3948,
+      "sha256": "e3e067f100d323059227966c348d4dee360ac8ae8cb88e0cdd58ed7de5b8040a"
+    },
+    {
+      "file": "qa/b/portfolio.py",
+      "bytes": 3920,
+      "sha256": "0d0be8a6ffb895c0544845eb2edcfbc6f5c356abdae47bb03f851a3a646ccd4d"
+    },
+    {
+      "file": "qa/b/reference_measure.py",
+      "bytes": 2013,
+      "sha256": "8023c3d9870fedba6e8a0caea92abf2d60325e1d3fb8e749939a7da309657c80"
+    },
+    {
+      "file": "qa/b/registered.py",
+      "bytes": 5479,
+      "sha256": "34da22efefa66475115af90668ec50e59cbd48b7ce41a722daf0736449d57c8b"
+    },
+    {
+      "file": "qa/b/seal.py",
+      "bytes": 1275,
+      "sha256": "118067992cc0c07b48f0e56de0d3277f9bb5b6439a25569d2e99a1b3967fc928"
+    },
+    {
+      "file": "qa/b/bench.html",
+      "bytes": 3361,
+      "sha256": "591588051e1a340e3f8d0717603f3789c3a24ff8c45ca2f489708c1958196c56"
+    },
+    {
+      "file": "qa/b/mechanical-qa.json",
+      "bytes": 4495,
+      "sha256": "fe836fe615f555b5435f498076ce55fb3d7f98aed74cf209762e58b23760a08e"
+    },
+    {
+      "file": "qa/b/surface-audit.json",
+      "bytes": 24446,
+      "sha256": "fb1f13ffb5aeacc241d3ed1c35fb1a1a8d0e1ce4b16359401be37146266ba071"
+    },
+    {
+      "file": "qa/b/glb-independent.json",
+      "bytes": 10055,
+      "sha256": "01d5360e3b6f4be1a563704bf8d73bc3a9a1693df69441ed39447b3ae33cfcf3"
+    },
+    {
+      "file": "qa/b/glb-seat-shadow-checkpoint.json",
+      "bytes": 621,
+      "sha256": "77665b5e09d293db7aaa4e1eeece07822caa0e01230ad9c12d9ac094d20dc931"
+    },
+    {
+      "file": "qa/b/glb-seat-shadow-final.json",
+      "bytes": 604,
+      "sha256": "8330a743865d49dc75a14288ba939d080f3a9869d074e50bfbe5e528634b973d"
+    },
+    {
+      "file": "qa/b/roof-junctions/session.json",
+      "bytes": 42217,
+      "sha256": "71c6b32fff278c7b6d261d77742d82c682b8c1952182f06f5e9f5f21a7398b13"
+    },
+    {
+      "file": "qa/b/registered-release/TG-006-comparison.jpg",
+      "bytes": 359028,
+      "sha256": "50cf0ace5e4d76e98365c76c929e5cb5eae242714bca256b3eb6e102e5bb5ec6"
+    },
+    {
+      "file": "qa/b/registered-release/TG-006-model.png",
+      "bytes": 529981,
+      "sha256": "11cfda87eb97835d51f40af0d6311ecee0a6e1f547eac57206dc40c3be669827"
+    },
+    {
+      "file": "qa/b/registered-release/TG-007-comparison.jpg",
+      "bytes": 361388,
+      "sha256": "ecc4386e718303bf7c1c4bdeadd17013dae1416fc96f3d2aae2f2bfbebae6681"
+    },
+    {
+      "file": "qa/b/registered-release/TG-007-model.png",
+      "bytes": 530735,
+      "sha256": "8bfa5094e3ce7fb22a12a4e9e7324757ea3e2c02e61e76842f7f47c7a06c71b2"
+    },
+    {
+      "file": "qa/b/registered-release/independent-checks.json",
+      "bytes": 2298,
+      "sha256": "5d900865f1a9ecdf6919c31ae27d87020bcec1a1c8171dad3f6b50d03a5ccc49"
+    },
+    {
+      "file": "qa/b/registered-release/session.json",
+      "bytes": 5357,
+      "sha256": "b1c0cf92f33d23aadb5e383f5fe63b5b45d6891ce9c066e8a6f656aaabeeae53"
+    },
+    {
+      "file": "qa/b/proof/02-east-LOD0-comparison.jpg",
+      "bytes": 65990,
+      "sha256": "6343a83d2a2f64191354437f99ad72fceca2e45afebabd551ea68a0a73d2acd4"
+    },
+    {
+      "file": "qa/b/proof/02-motor-LOD0-comparison.jpg",
+      "bytes": 71056,
+      "sha256": "e073bdcd8e3042b1e45ad2e917db6f88fb355a5f230b086417674b855cd4f3d8"
+    },
+    {
+      "file": "qa/b/proof/02-roofPlan-LOD0-comparison.jpg",
+      "bytes": 101419,
+      "sha256": "dd8cc995d50fcf7080d4901a10428e26a65ae0f6a718efb6370e6273524a71c5"
+    },
+    {
+      "file": "qa/b/proof/02-trucks-LOD0-comparison.jpg",
+      "bytes": 97811,
+      "sha256": "1864b7aae7a39931b11850ae0179a0fc9f279ae742aca85effe9d2c773721156"
+    },
+    {
+      "file": "qa/b/proof/03-roof-LOD0-comparison.jpg",
+      "bytes": 79369,
+      "sha256": "f955ebc47c90ae92c1256145bf83d1a810295df23a0fd4e2f62309a64d648e7d"
+    },
+    {
+      "file": "qa/b/proof/B-mechanical-changes.jpg",
+      "bytes": 231773,
+      "sha256": "3c8a10a52c9d8e95320ca58b4892c4ea3b41bb72ee320170d736e213ef2fd0a0"
+    },
+    {
+      "file": "qa/b/proof/B-underframe-side-atlas.json",
+      "bytes": 12648,
+      "sha256": "5ae7b1ebbd02ec2e16cadc6cde9a421de4521900683525025614be0008c538c4"
+    },
+    {
+      "file": "qa/b/proof/B-underframe-side-atlas.png",
+      "bytes": 162216,
+      "sha256": "46aaa656201e412fcb66b27c4cef2961597dd7e61ad1c83cf8c59d24ee7eed91"
+    },
+    {
+      "file": "qa/b/proof/comparisons.json",
+      "bytes": 7059,
+      "sha256": "fe600265c131563ea57a9eb5668c3c82f7d207c8e0f9efdb9fd010bf92fbe950"
+    },
+    {
+      "file": "qa/b/motion/B-motion-probe.jpg",
+      "bytes": 191185,
+      "sha256": "a909382d55e0d88f2bf9d87515a45fb00df9da33e146bf76f8eac31747184ae2"
+    },
+    {
+      "file": "qa/b/motion/session.json",
+      "bytes": 35659,
+      "sha256": "7372e872babd9f9d37d51ff20dabe466f4ff8362f505541c88d3b271eb5f325a"
+    }
+  ]
+}

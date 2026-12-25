@@ -1,0 +1,83 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "A external & rolls, B mechanical, C interior, D light & landscape, E dynamics & sound, F viewer and assembly",
+  "render": "train383_f_ultra",
+  "qa": "train383_f_ultra",
+  "jst": "2026-12-24T16:14:11.843+09:00",
+  "viewport": {
+    "width": 896,
+    "height": 504
+  },
+  "dpr": 1,
+  "mobile_emulation": false,
+  "live": false,
+  "fixture": false,
+  "webgl": false,
+  "captures": [],
+  "checks": [],
+  "console": [],
+  "errors": [],
+  "missing": [],
+  "failed": [],
+  "chromium": "158.0.8127.0",
+  "initial": {
+    "renderer": "Canvas2D / authored CPU rasterizer",
+    "vendor": "JS",
+    "version": "CPU-1",
+    "revision": "183",
+    "frame": 1,
+    "draw": 1244,
+    "triangles": 317214,
+    "textures": 16,
+    "geometries": 386,
+    "materials": 0,
+    "backend": "Canvas2D CPU",
+    "quality": "low",
+    "scale": 1,
+    "buffer": [
+      473,
+      266
+    ],
+    "lod": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "software",
+      "pmrem": false,
+      "probes": 0,
+      "interiorMaterials": 0,
+      "missing": [],
+      "software": true,
+      "skyModes": 5,
+      "hdrGlassProbe": true,
+      "drawables": 33,
+      "triangles": 10060,
+      "trackGaugeM": 1.067
+    },
+    "timing": {
+      "init": 69,
+      "models": [
+        6739.5,
+        1527,
+        274.30000000004657,
+        374.5,
+        362.19999999995343,
+        781.5
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 437.69999999995343,
+      "data": 11176.90000000014,
+      "first": 22528.90000000014
+    }
+  },
+  "end": "2026-12-24T16:14:41.598+09:00"
+}

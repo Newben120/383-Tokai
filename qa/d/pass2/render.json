@@ -1,0 +1,343 @@
+{
+  "agent": "train383_phase1_d",
+  "phase": "383/1 D lighting & test track fixture, not the train",
+  "viewport": [
+    960,
+    540
+  ],
+  "dpr": 1,
+  "jst": "2026-12-17T20:33:45.895+09:00",
+  "tests": [
+    {
+      "shot": "2026-12-17T20:33:52.012+09:00",
+      "saved": "2026-12-17T20:33:52.236+09:00",
+      "file": "00-train-day-high.png",
+      "input": {
+        "view": "train",
+        "q": "high"
+      },
+      "result": {
+        "time": 929.1999999999534,
+        "frames": [],
+        "calls": 274,
+        "triangles": 239020,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 13
+        },
+        "programs": 22,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:33:53.008+09:00",
+      "saved": "2026-12-17T20:33:53.139+09:00",
+      "file": "01-side-day-high.png",
+      "input": {
+        "view": "side",
+        "q": "high"
+      },
+      "result": {
+        "time": 767.5999999999767,
+        "frames": [],
+        "calls": 57,
+        "triangles": 247424,
+        "gl": 0,
+        "memory": {
+          "geometries": 29,
+          "textures": 13
+        },
+        "programs": 23,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:33:53.771+09:00",
+      "saved": "2026-12-17T20:33:53.909+09:00",
+      "file": "02-cab-day-high.png",
+      "input": {
+        "view": "cab",
+        "q": "high"
+      },
+      "result": {
+        "time": 625.5,
+        "frames": [],
+        "calls": 44,
+        "triangles": 146420,
+        "gl": 0,
+        "memory": {
+          "geometries": 29,
+          "textures": 13
+        },
+        "programs": 23,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:33:54.481+09:00",
+      "saved": "2026-12-17T20:33:54.695+09:00",
+      "file": "03-aerial-day-high.png",
+      "input": {
+        "view": "aerial",
+        "q": "high"
+      },
+      "result": {
+        "time": 566.9000000000233,
+        "frames": [],
+        "calls": 271,
+        "triangles": 149144,
+        "gl": 0,
+        "memory": {
+          "geometries": 29,
+          "textures": 13
+        },
+        "programs": 23,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:33:55.274+09:00",
+      "saved": "2026-12-17T20:33:55.461+09:00",
+      "file": "04-glass-day-high.png",
+      "input": {
+        "view": "glass",
+        "q": "high"
+      },
+      "result": {
+        "time": 574.0999999999767,
+        "frames": [],
+        "calls": 30,
+        "triangles": 257948,
+        "gl": 0,
+        "memory": {
+          "geometries": 29,
+          "textures": 13
+        },
+        "programs": 24,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:33:55.966+09:00",
+      "saved": "2026-12-17T20:33:56.165+09:00",
+      "file": "05-hardware-day-high.png",
+      "input": {
+        "view": "hardware",
+        "q": "high"
+      },
+      "result": {
+        "time": 500.20000000006985,
+        "frames": [],
+        "calls": 17,
+        "triangles": 246944,
+        "gl": 0,
+        "memory": {
+          "geometries": 29,
+          "textures": 13
+        },
+        "programs": 24,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:33:56.661+09:00",
+      "saved": "2026-12-17T20:33:56.850+09:00",
+      "file": "06-field-day-high.png",
+      "input": {
+        "view": "field",
+        "q": "high"
+      },
+      "result": {
+        "time": 491.9000000000233,
+        "frames": [],
+        "calls": 17,
+        "triangles": 246944,
+        "gl": 0,
+        "memory": {
+          "geometries": 29,
+          "textures": 13
+        },
+        "programs": 24,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:33:57.370+09:00",
+      "saved": "2026-12-17T20:33:57.581+09:00",
+      "file": "07-long-day-high.png",
+      "input": {
+        "view": "long",
+        "q": "high"
+      },
+      "result": {
+        "time": 515.8000000000466,
+        "frames": [],
+        "calls": 17,
+        "triangles": 246944,
+        "gl": 0,
+        "memory": {
+          "geometries": 29,
+          "textures": 13
+        },
+        "programs": 24,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:33:58.234+09:00",
+      "saved": "2026-12-17T20:33:58.423+09:00",
+      "file": "08-rail-day-high.png",
+      "input": {
+        "view": "rail",
+        "q": "high"
+      },
+      "result": {
+        "time": 647,
+        "frames": [],
+        "calls": 17,
+        "triangles": 246944,
+        "gl": 0,
+        "memory": {
+          "geometries": 29,
+          "textures": 13
+        },
+        "programs": 24,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:33:58.928+09:00",
+      "saved": "2026-12-17T20:33:59.121+09:00",
+      "file": "09-neutral-day-high.png",
+      "input": {
+        "view": "neutral",
+        "q": "high"
+      },
+      "result": {
+        "time": 500.4000000000233,
+        "frames": [],
+        "calls": 30,
+        "triangles": 257948,
+        "gl": 0,
+        "memory": {
+          "geometries": 29,
+          "textures": 13
+        },
+        "programs": 24,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    }
+  ],
+  "console": [
+    "[.WebGL-0x252c003b2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x252c003b2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x252c003b2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x252c003b2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "errors": [],
+  "failed": [],
+  "boot": {
+    "init": {
+      "make": 330.0999999999767,
+      "maps": 711.7999999999302,
+      "first": 3281.5,
+      "vendor": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "rev": "183",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "boot": {
+      "time": 3280.79999999993,
+      "frames": [],
+      "calls": 29,
+      "triangles": 210430,
+      "gl": 0,
+      "memory": {
+        "geometries": 28,
+        "textures": 13
+      },
+      "programs": 20,
+      "env": {
+        "time": "day",
+        "quality": "standard",
+        "probes": 1,
+        "pmrem": true,
+        "interiorMaterials": 1,
+        "missing": []
+      }
+    },
+    "ready": {
+      "missing": []
+    }
+  }
+}

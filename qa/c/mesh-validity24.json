@@ -1,0 +1,118 @@
+{
+  "time": "2026-12-24T07:56:53.560Z",
+  "roundingMetres": 0.00001,
+  "scope": "C single-geometry index buffers / both LODs. No cross-mesh, texture, camera or raster inference.",
+  "cars": [
+    {
+      "car": 1,
+      "uniqueGeometries": 68,
+      "triangles": 47646,
+      "zeroArea": 114,
+      "nan": 0,
+      "invalidIndices": 0,
+      "coincidentSameWinding": 0,
+      "coincidentSameWindingDifferentColor": 0,
+      "coincidentOpposed": 18,
+      "unlitOrOddNormals": 4,
+      "examples": [
+        {
+          "mesh": "C.outfit.bright",
+          "same": 0,
+          "diff": 0,
+          "opp": 18,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "car": 2,
+      "uniqueGeometries": 73,
+      "triangles": 38710,
+      "zeroArea": 196,
+      "nan": 0,
+      "invalidIndices": 0,
+      "coincidentSameWinding": 0,
+      "coincidentSameWindingDifferentColor": 0,
+      "coincidentOpposed": 15,
+      "unlitOrOddNormals": 8,
+      "examples": [
+        {
+          "mesh": "C.shell.base",
+          "same": 0,
+          "diff": 0,
+          "opp": 15,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "car": 3,
+      "uniqueGeometries": 63,
+      "triangles": 38224,
+      "zeroArea": 32,
+      "nan": 0,
+      "invalidIndices": 0,
+      "coincidentSameWinding": 0,
+      "coincidentSameWindingDifferentColor": 0,
+      "coincidentOpposed": 18,
+      "unlitOrOddNormals": 8,
+      "examples": [
+        {
+          "mesh": "C.outfit.bright",
+          "same": 0,
+          "diff": 0,
+          "opp": 18,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "car": 4,
+      "uniqueGeometries": 48,
+      "triangles": 32462,
+      "zeroArea": 8,
+      "nan": 0,
+      "invalidIndices": 0,
+      "coincidentSameWinding": 0,
+      "coincidentSameWindingDifferentColor": 0,
+      "coincidentOpposed": 0,
+      "unlitOrOddNormals": 8,
+      "examples": []
+    },
+    {
+      "car": 5,
+      "uniqueGeometries": 62,
+      "triangles": 39312,
+      "zeroArea": 34,
+      "nan": 0,
+      "invalidIndices": 0,
+      "coincidentSameWinding": 0,
+      "coincidentSameWindingDifferentColor": 0,
+      "coincidentOpposed": 18,
+      "unlitOrOddNormals": 8,
+      "examples": [
+        {
+          "mesh": "C.outfit.bright",
+          "same": 0,
+          "diff": 0,
+          "opp": 18,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "car": 6,
+      "uniqueGeometries": 50,
+      "triangles": 30956,
+      "zeroArea": 40,
+      "nan": 0,
+      "invalidIndices": 0,
+      "coincidentSameWinding": 0,
+      "coincidentSameWindingDifferentColor": 0,
+      "coincidentOpposed": 0,
+      "unlitOrOddNormals": 4,
+      "examples": []
+    }
+  ],
+  "issues": []
+}

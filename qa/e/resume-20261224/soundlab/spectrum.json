@@ -1,0 +1,29 @@
+{
+  "author": "/root/train383_e_ultra",
+  "at": "2026-12-24T16:36:41+09:00",
+  "source": "383-A4-Traction-Cycle.m4a",
+  "sourceSHA256": "33451574e12843ab0d391b9072ef2b83e46657393498b3d16e3144a9c10ab249",
+  "decodedSamples": 3936256,
+  "fft": 4096,
+  "hopSamples": 1200,
+  "channels": 2,
+  "fBoundsHz": [
+    65,
+    8000
+  ],
+  "colorRangeDbRelative": [
+    -53,
+    0
+  ],
+  "columns": 3277,
+  "modelTelemetryPoints": 1640,
+  "originalDimensions": [
+    1416,
+    858
+  ],
+  "creditedDimensions": [
+    1416,
+    936
+  ],
+  "notRealVehicleAudio": true
+}

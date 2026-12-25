@@ -1,0 +1,120 @@
+{
+  "environment": "Three r183 / Chromium 158 / ANGLE SwiftShader Vulkan CPU / WebGL2 / 800×450 / standard / headless instrumented with synchronous GPU readback; shared virtual CPU. These are NOT real-WebGL GPU FPS, phone results or dedicated hardware benchmarks.",
+  "captured": {
+    "lod24": "2026-12-24T16:08:32+09:00",
+    "perfFinal24": "2026-12-24T16:33:28+09:00"
+  },
+  "pairs": [
+    {
+      "dataset": "lod24",
+      "bogies": false,
+      "car": 1,
+      "all_detailed_rows": {
+        "calls": 91,
+        "triangles": 406578,
+        "readback_ms": [
+          3975.8,
+          2958.5,
+          3785.7
+        ],
+        "median_ms": 3785.7,
+        "nearRows": 11,
+        "farRows": 0,
+        "GL": 0
+      },
+      "near_detailed_far_simplified": {
+        "calls": 97,
+        "triangles": 328118,
+        "readback_ms": [
+          3438.3,
+          4443.7,
+          3753.4
+        ],
+        "median_ms": 3753.4,
+        "nearRows": 6,
+        "farRows": 5,
+        "GL": 0
+      },
+      "triangle_change": -78460,
+      "triangle_percent_change": -19.3,
+      "call_change": 6,
+      "readback_median_percent_change": -0.85
+    },
+    {
+      "dataset": "lod24",
+      "bogies": false,
+      "car": 2,
+      "all_detailed_rows": {
+        "calls": 184,
+        "triangles": 435830,
+        "readback_ms": [
+          3788.6,
+          4221.1,
+          3975.1
+        ],
+        "median_ms": 3975.1,
+        "nearRows": 15,
+        "farRows": 0,
+        "GL": 0
+      },
+      "near_detailed_far_simplified": {
+        "calls": 182,
+        "triangles": 347076,
+        "readback_ms": [
+          2997.8,
+          3290.8,
+          2655.7
+        ],
+        "median_ms": 2997.8,
+        "nearRows": 7,
+        "farRows": 8,
+        "GL": 0
+      },
+      "triangle_change": -88754,
+      "triangle_percent_change": -20.36,
+      "call_change": -2,
+      "readback_median_percent_change": -24.59
+    },
+    {
+      "dataset": "perfFinal24",
+      "bogies": true,
+      "car": 1,
+      "all_detailed_rows": {
+        "calls": 118,
+        "triangles": 469797,
+        "readback_ms": [
+          9715,
+          8592.2,
+          9195.8,
+          11606.4,
+          9609.3,
+          13198
+        ],
+        "median_ms": 9662.2,
+        "nearRows": 11,
+        "farRows": 0,
+        "GL": 0
+      },
+      "near_detailed_far_simplified": {
+        "calls": 126,
+        "triangles": 379217,
+        "readback_ms": [
+          8935.6,
+          8193.3,
+          6727,
+          7107,
+          6976.8,
+          5950.1
+        ],
+        "median_ms": 7041.9,
+        "nearRows": 6,
+        "farRows": 5,
+        "GL": 0
+      },
+      "triangle_change": -90580,
+      "triangle_percent_change": -19.28,
+      "call_change": 8,
+      "readback_median_percent_change": -27.12
+    }
+  ]
+}

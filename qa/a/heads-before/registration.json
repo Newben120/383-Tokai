@@ -1,0 +1,11 @@
+{
+  "jst": "2026-12-24T16:15:09.371+09:00",
+  "registration": "approximate via mid-height cab door, no photogrammetric pose claim",
+  "credit": "A render; A–F model",
+  "ref": "../../../qa/f/real-photos/nose.json",
+  "projection": {
+    "cx": 8.88416149068323,
+    "cy": 1.8526086956521737,
+    "rate": 161
+  }
+}

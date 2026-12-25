@@ -1,0 +1,6 @@
+qa/browser/
+__pycache__/
+*.pyc
+qa/phase21/E/captures/
+qa/phase21/A/refs/
+.DS_Store

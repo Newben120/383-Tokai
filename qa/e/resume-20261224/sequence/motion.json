@@ -1,0 +1,4412 @@
+[
+ {
+  "encodedFrame": 0,
+  "second": 0.0,
+  "capturedJST": "2026-12-24T16:03:17+09:00",
+  "position": 7,
+  "number": 7,
+  "target": 7,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 1,
+  "second": 0.06666666666666667,
+  "capturedJST": "2026-12-24T16:03:18+09:00",
+  "position": 7,
+  "number": 7,
+  "target": 7,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 2,
+  "second": 0.13333333333333333,
+  "capturedJST": "2026-12-24T16:03:19+09:00",
+  "position": 7,
+  "number": 7,
+  "target": 7,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 3,
+  "second": 0.2,
+  "capturedJST": "2026-12-24T16:03:20+09:00",
+  "position": 7,
+  "number": 7,
+  "target": 7,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 4,
+  "second": 0.26666666666666666,
+  "capturedJST": "2026-12-24T16:03:21+09:00",
+  "position": 7,
+  "number": 7,
+  "target": 7,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 5,
+  "second": 0.3333333333333333,
+  "capturedJST": "2026-12-24T16:03:23+09:00",
+  "position": 7,
+  "number": 7,
+  "target": 7,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 6,
+  "second": 0.4,
+  "capturedJST": "2026-12-24T16:03:24+09:00",
+  "position": 7,
+  "number": 7,
+  "target": 7,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 7,
+  "second": 0.4666666666666667,
+  "capturedJST": "2026-12-24T16:03:25+09:00",
+  "position": 7,
+  "number": 7,
+  "target": 7,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 8,
+  "second": 0.5333333333333333,
+  "capturedJST": "2026-12-24T16:03:26+09:00",
+  "position": 7,
+  "number": 7,
+  "target": 7,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 9,
+  "second": 0.6,
+  "capturedJST": "2026-12-24T16:03:28+09:00",
+  "position": 7,
+  "number": 7,
+  "target": 7,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 10,
+  "second": 0.6666666666666666,
+  "capturedJST": "2026-12-24T16:03:29+09:00",
+  "position": 7,
+  "number": 7,
+  "target": 7,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 11,
+  "second": 0.7333333333333333,
+  "capturedJST": "2026-12-24T16:03:30+09:00",
+  "position": 7,
+  "number": 7,
+  "target": 7,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 12,
+  "second": 0.8,
+  "capturedJST": "2026-12-24T16:03:31+09:00",
+  "position": 7,
+  "number": 7,
+  "target": 7,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 13,
+  "second": 0.8666666666666667,
+  "capturedJST": "2026-12-24T16:03:33+09:00",
+  "position": 7,
+  "number": 7,
+  "target": 7,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 14,
+  "second": 0.9333333333333333,
+  "capturedJST": "2026-12-24T16:03:34+09:00",
+  "position": 7.014063338701021,
+  "number": 7,
+  "target": 22,
+  "phase": "starting",
+  "moving": true,
+  "velocity": 0.42190016103059585,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 15,
+  "second": 1.0,
+  "capturedJST": "2026-12-24T16:03:35+09:00",
+  "position": 7.05625335480408,
+  "number": 7,
+  "target": 22,
+  "phase": "starting",
+  "moving": true,
+  "velocity": 0.8438003220611917,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 16,
+  "second": 1.0666666666666667,
+  "capturedJST": "2026-12-24T16:03:37+09:00",
+  "position": 7.126570048309179,
+  "number": 7,
+  "target": 22,
+  "phase": "starting",
+  "moving": true,
+  "velocity": 1.2657004830917875,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 17,
+  "second": 1.1333333333333333,
+  "capturedJST": "2026-12-24T16:03:38+09:00",
+  "position": 7.213718800322061,
+  "number": 7,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 18,
+  "second": 1.2,
+  "capturedJST": "2026-12-24T16:03:40+09:00",
+  "position": 7.301052133655395,
+  "number": 7,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 19,
+  "second": 1.2666666666666666,
+  "capturedJST": "2026-12-24T16:03:41+09:00",
+  "position": 7.388385466988728,
+  "number": 7,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 20,
+  "second": 1.3333333333333333,
+  "capturedJST": "2026-12-24T16:03:43+09:00",
+  "position": 7.475718800322062,
+  "number": 7,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 21,
+  "second": 1.4,
+  "capturedJST": "2026-12-24T16:03:44+09:00",
+  "position": 7.563052133655395,
+  "number": 8,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 22,
+  "second": 1.4666666666666666,
+  "capturedJST": "2026-12-24T16:03:46+09:00",
+  "position": 7.650385466988729,
+  "number": 8,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 23,
+  "second": 1.5333333333333334,
+  "capturedJST": "2026-12-24T16:03:47+09:00",
+  "position": 7.737718800322062,
+  "number": 8,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 24,
+  "second": 1.6,
+  "capturedJST": "2026-12-24T16:03:49+09:00",
+  "position": 7.8250521336553955,
+  "number": 8,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 25,
+  "second": 1.6666666666666667,
+  "capturedJST": "2026-12-24T16:03:51+09:00",
+  "position": 7.912385466988729,
+  "number": 8,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 26,
+  "second": 1.7333333333333334,
+  "capturedJST": "2026-12-24T16:03:53+09:00",
+  "position": 7.9997188003220625,
+  "number": 8,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 27,
+  "second": 1.8,
+  "capturedJST": "2026-12-24T16:03:54+09:00",
+  "position": 8.087052133655396,
+  "number": 8,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 28,
+  "second": 1.8666666666666667,
+  "capturedJST": "2026-12-24T16:03:55+09:00",
+  "position": 8.17438546698873,
+  "number": 8,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 29,
+  "second": 1.9333333333333333,
+  "capturedJST": "2026-12-24T16:03:56+09:00",
+  "position": 8.261718800322063,
+  "number": 8,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 30,
+  "second": 2.0,
+  "capturedJST": "2026-12-24T16:03:57+09:00",
+  "position": 8.349052133655396,
+  "number": 8,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 31,
+  "second": 2.066666666666667,
+  "capturedJST": "2026-12-24T16:03:58+09:00",
+  "position": 8.43638546698873,
+  "number": 8,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 32,
+  "second": 2.1333333333333333,
+  "capturedJST": "2026-12-24T16:03:59+09:00",
+  "position": 8.523718800322063,
+  "number": 9,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 33,
+  "second": 2.2,
+  "capturedJST": "2026-12-24T16:03:59+09:00",
+  "position": 8.611052133655397,
+  "number": 9,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 34,
+  "second": 2.2666666666666666,
+  "capturedJST": "2026-12-24T16:04:00+09:00",
+  "position": 8.69838546698873,
+  "number": 9,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 35,
+  "second": 2.3333333333333335,
+  "capturedJST": "2026-12-24T16:04:01+09:00",
+  "position": 8.785718800322064,
+  "number": 9,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 36,
+  "second": 2.4,
+  "capturedJST": "2026-12-24T16:04:02+09:00",
+  "position": 8.873052133655397,
+  "number": 9,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 37,
+  "second": 2.466666666666667,
+  "capturedJST": "2026-12-24T16:04:03+09:00",
+  "position": 8.96038546698873,
+  "number": 9,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 38,
+  "second": 2.533333333333333,
+  "capturedJST": "2026-12-24T16:04:04+09:00",
+  "position": 9.047718800322064,
+  "number": 9,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 39,
+  "second": 2.6,
+  "capturedJST": "2026-12-24T16:04:05+09:00",
+  "position": 9.135052133655398,
+  "number": 9,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 40,
+  "second": 2.6666666666666665,
+  "capturedJST": "2026-12-24T16:04:06+09:00",
+  "position": 9.222385466988731,
+  "number": 9,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 41,
+  "second": 2.7333333333333334,
+  "capturedJST": "2026-12-24T16:04:06+09:00",
+  "position": 9.309718800322065,
+  "number": 9,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 42,
+  "second": 2.8,
+  "capturedJST": "2026-12-24T16:04:07+09:00",
+  "position": 9.397052133655398,
+  "number": 9,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 43,
+  "second": 2.8666666666666667,
+  "capturedJST": "2026-12-24T16:04:08+09:00",
+  "position": 9.484385466988732,
+  "number": 9,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 44,
+  "second": 2.933333333333333,
+  "capturedJST": "2026-12-24T16:04:08+09:00",
+  "position": 9.571718800322065,
+  "number": 10,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 45,
+  "second": 3.0,
+  "capturedJST": "2026-12-24T16:04:09+09:00",
+  "position": 9.659052133655399,
+  "number": 10,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 46,
+  "second": 3.066666666666667,
+  "capturedJST": "2026-12-24T16:04:10+09:00",
+  "position": 9.746385466988732,
+  "number": 10,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 47,
+  "second": 3.1333333333333333,
+  "capturedJST": "2026-12-24T16:04:11+09:00",
+  "position": 9.833718800322066,
+  "number": 10,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 48,
+  "second": 3.2,
+  "capturedJST": "2026-12-24T16:04:12+09:00",
+  "position": 9.9210521336554,
+  "number": 10,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 49,
+  "second": 3.2666666666666666,
+  "capturedJST": "2026-12-24T16:04:13+09:00",
+  "position": 10.008385466988733,
+  "number": 10,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 50,
+  "second": 3.3333333333333335,
+  "capturedJST": "2026-12-24T16:04:14+09:00",
+  "position": 10.095718800322066,
+  "number": 10,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 51,
+  "second": 3.4,
+  "capturedJST": "2026-12-24T16:04:15+09:00",
+  "position": 10.1830521336554,
+  "number": 10,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 52,
+  "second": 3.466666666666667,
+  "capturedJST": "2026-12-24T16:04:15+09:00",
+  "position": 10.270385466988733,
+  "number": 10,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 53,
+  "second": 3.533333333333333,
+  "capturedJST": "2026-12-24T16:04:16+09:00",
+  "position": 10.357718800322067,
+  "number": 10,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 54,
+  "second": 3.6,
+  "capturedJST": "2026-12-24T16:04:17+09:00",
+  "position": 10.432558094551919,
+  "number": 10,
+  "target": 22,
+  "phase": "stopping",
+  "moving": true,
+  "velocity": 0.9351788268955654,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 55,
+  "second": 3.6666666666666665,
+  "capturedJST": "2026-12-24T16:04:17+09:00",
+  "position": 10.482409310574809,
+  "number": 10,
+  "target": 22,
+  "phase": "stopping",
+  "moving": true,
+  "velocity": 0.5603576537911308,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 56,
+  "second": 3.7333333333333334,
+  "capturedJST": "2026-12-24T16:04:18+09:00",
+  "position": 10.507272448390736,
+  "number": 11,
+  "target": 22,
+  "phase": "stopping",
+  "moving": true,
+  "velocity": 0.18553648068669581,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 57,
+  "second": 3.8,
+  "capturedJST": "2026-12-24T16:04:19+09:00",
+  "position": 10.510333800322066,
+  "number": 11,
+  "target": 22,
+  "phase": "paused",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 58,
+  "second": 3.8666666666666667,
+  "capturedJST": "2026-12-24T16:04:20+09:00",
+  "position": 10.510333800322066,
+  "number": 11,
+  "target": 22,
+  "phase": "paused",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 59,
+  "second": 3.933333333333333,
+  "capturedJST": "2026-12-24T16:04:20+09:00",
+  "position": 10.510333800322066,
+  "number": 11,
+  "target": 22,
+  "phase": "paused",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 60,
+  "second": 4.0,
+  "capturedJST": "2026-12-24T16:04:21+09:00",
+  "position": 10.510333800322066,
+  "number": 11,
+  "target": 22,
+  "phase": "paused",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 61,
+  "second": 4.066666666666666,
+  "capturedJST": "2026-12-24T16:04:22+09:00",
+  "position": 10.510333800322066,
+  "number": 11,
+  "target": 22,
+  "phase": "paused",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 62,
+  "second": 4.133333333333334,
+  "capturedJST": "2026-12-24T16:04:22+09:00",
+  "position": 10.510333800322066,
+  "number": 11,
+  "target": 22,
+  "phase": "paused",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 63,
+  "second": 4.2,
+  "capturedJST": "2026-12-24T16:04:23+09:00",
+  "position": 10.510333800322066,
+  "number": 11,
+  "target": 22,
+  "phase": "paused",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 64,
+  "second": 4.266666666666667,
+  "capturedJST": "2026-12-24T16:04:24+09:00",
+  "position": 10.510333800322066,
+  "number": 11,
+  "target": 22,
+  "phase": "paused",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 65,
+  "second": 4.333333333333333,
+  "capturedJST": "2026-12-24T16:04:25+09:00",
+  "position": 10.510333800322066,
+  "number": 11,
+  "target": 22,
+  "phase": "paused",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 66,
+  "second": 4.4,
+  "capturedJST": "2026-12-24T16:04:25+09:00",
+  "position": 10.510333800322066,
+  "number": 11,
+  "target": 22,
+  "phase": "paused",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 67,
+  "second": 4.466666666666667,
+  "capturedJST": "2026-12-24T16:04:26+09:00",
+  "position": 10.510333800322066,
+  "number": 11,
+  "target": 22,
+  "phase": "paused",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 68,
+  "second": 4.533333333333333,
+  "capturedJST": "2026-12-24T16:04:28+09:00",
+  "position": 10.524397139023087,
+  "number": 11,
+  "target": 22,
+  "phase": "starting",
+  "moving": true,
+  "velocity": 0.42190016103059585,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 69,
+  "second": 4.6,
+  "capturedJST": "2026-12-24T16:04:29+09:00",
+  "position": 10.56658715512615,
+  "number": 11,
+  "target": 22,
+  "phase": "starting",
+  "moving": true,
+  "velocity": 0.8438003220611917,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 70,
+  "second": 4.666666666666667,
+  "capturedJST": "2026-12-24T16:04:30+09:00",
+  "position": 10.636903848631253,
+  "number": 11,
+  "target": 22,
+  "phase": "starting",
+  "moving": true,
+  "velocity": 1.2657004830917875,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 71,
+  "second": 4.733333333333333,
+  "capturedJST": "2026-12-24T16:04:31+09:00",
+  "position": 10.724052600644136,
+  "number": 11,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 72,
+  "second": 4.8,
+  "capturedJST": "2026-12-24T16:04:33+09:00",
+  "position": 10.81138593397747,
+  "number": 11,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 73,
+  "second": 4.866666666666666,
+  "capturedJST": "2026-12-24T16:04:35+09:00",
+  "position": 10.898719267310803,
+  "number": 11,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 74,
+  "second": 4.933333333333334,
+  "capturedJST": "2026-12-24T16:04:37+09:00",
+  "position": 10.986052600644136,
+  "number": 11,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 75,
+  "second": 5.0,
+  "capturedJST": "2026-12-24T16:04:39+09:00",
+  "position": 11.07338593397747,
+  "number": 11,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 76,
+  "second": 5.066666666666666,
+  "capturedJST": "2026-12-24T16:04:40+09:00",
+  "position": 11.160719267310803,
+  "number": 11,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 77,
+  "second": 5.133333333333334,
+  "capturedJST": "2026-12-24T16:04:41+09:00",
+  "position": 11.248052600644137,
+  "number": 11,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 78,
+  "second": 5.2,
+  "capturedJST": "2026-12-24T16:04:42+09:00",
+  "position": 11.33538593397747,
+  "number": 11,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 79,
+  "second": 5.266666666666667,
+  "capturedJST": "2026-12-24T16:04:43+09:00",
+  "position": 11.422719267310804,
+  "number": 11,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 80,
+  "second": 5.333333333333333,
+  "capturedJST": "2026-12-24T16:04:44+09:00",
+  "position": 11.510052600644137,
+  "number": 12,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 81,
+  "second": 5.4,
+  "capturedJST": "2026-12-24T16:04:45+09:00",
+  "position": 11.59738593397747,
+  "number": 12,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 82,
+  "second": 5.466666666666667,
+  "capturedJST": "2026-12-24T16:04:46+09:00",
+  "position": 11.684719267310804,
+  "number": 12,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 83,
+  "second": 5.533333333333333,
+  "capturedJST": "2026-12-24T16:04:47+09:00",
+  "position": 11.772052600644137,
+  "number": 12,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 84,
+  "second": 5.6,
+  "capturedJST": "2026-12-24T16:04:47+09:00",
+  "position": 11.859385933977471,
+  "number": 12,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 85,
+  "second": 5.666666666666667,
+  "capturedJST": "2026-12-24T16:04:48+09:00",
+  "position": 11.946719267310804,
+  "number": 12,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 86,
+  "second": 5.733333333333333,
+  "capturedJST": "2026-12-24T16:04:50+09:00",
+  "position": 12.034052600644138,
+  "number": 12,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 87,
+  "second": 5.8,
+  "capturedJST": "2026-12-24T16:04:51+09:00",
+  "position": 12.121385933977471,
+  "number": 12,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 88,
+  "second": 5.866666666666666,
+  "capturedJST": "2026-12-24T16:04:52+09:00",
+  "position": 12.208719267310805,
+  "number": 12,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 89,
+  "second": 5.933333333333334,
+  "capturedJST": "2026-12-24T16:04:54+09:00",
+  "position": 12.296052600644138,
+  "number": 12,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 90,
+  "second": 6.0,
+  "capturedJST": "2026-12-24T16:04:54+09:00",
+  "position": 12.383385933977472,
+  "number": 12,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 91,
+  "second": 6.066666666666666,
+  "capturedJST": "2026-12-24T16:04:55+09:00",
+  "position": 12.470719267310805,
+  "number": 12,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 92,
+  "second": 6.133333333333334,
+  "capturedJST": "2026-12-24T16:04:56+09:00",
+  "position": 12.558052600644139,
+  "number": 13,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 93,
+  "second": 6.2,
+  "capturedJST": "2026-12-24T16:04:58+09:00",
+  "position": 12.645385933977472,
+  "number": 13,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 94,
+  "second": 6.266666666666667,
+  "capturedJST": "2026-12-24T16:04:59+09:00",
+  "position": 12.732719267310806,
+  "number": 13,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 95,
+  "second": 6.333333333333333,
+  "capturedJST": "2026-12-24T16:05:01+09:00",
+  "position": 12.82005260064414,
+  "number": 13,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 96,
+  "second": 6.4,
+  "capturedJST": "2026-12-24T16:05:03+09:00",
+  "position": 12.907385933977473,
+  "number": 13,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 97,
+  "second": 6.466666666666667,
+  "capturedJST": "2026-12-24T16:05:04+09:00",
+  "position": 12.994719267310806,
+  "number": 13,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 98,
+  "second": 6.533333333333333,
+  "capturedJST": "2026-12-24T16:05:05+09:00",
+  "position": 13.08205260064414,
+  "number": 13,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 99,
+  "second": 6.6,
+  "capturedJST": "2026-12-24T16:05:06+09:00",
+  "position": 13.169385933977473,
+  "number": 13,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 100,
+  "second": 6.666666666666667,
+  "capturedJST": "2026-12-24T16:05:07+09:00",
+  "position": 13.256719267310807,
+  "number": 13,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 101,
+  "second": 6.733333333333333,
+  "capturedJST": "2026-12-24T16:05:07+09:00",
+  "position": 13.34405260064414,
+  "number": 13,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 102,
+  "second": 6.8,
+  "capturedJST": "2026-12-24T16:05:09+09:00",
+  "position": 13.431385933977474,
+  "number": 13,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 103,
+  "second": 6.866666666666666,
+  "capturedJST": "2026-12-24T16:05:09+09:00",
+  "position": 13.518719267310807,
+  "number": 14,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 104,
+  "second": 6.933333333333334,
+  "capturedJST": "2026-12-24T16:05:10+09:00",
+  "position": 13.60605260064414,
+  "number": 14,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 105,
+  "second": 7.0,
+  "capturedJST": "2026-12-24T16:05:11+09:00",
+  "position": 13.693385933977474,
+  "number": 14,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 106,
+  "second": 7.066666666666666,
+  "capturedJST": "2026-12-24T16:05:12+09:00",
+  "position": 13.780719267310808,
+  "number": 14,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 107,
+  "second": 7.133333333333334,
+  "capturedJST": "2026-12-24T16:05:13+09:00",
+  "position": 13.868052600644141,
+  "number": 14,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 108,
+  "second": 7.2,
+  "capturedJST": "2026-12-24T16:05:13+09:00",
+  "position": 13.955385933977475,
+  "number": 14,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 109,
+  "second": 7.266666666666667,
+  "capturedJST": "2026-12-24T16:05:14+09:00",
+  "position": 14.042719267310808,
+  "number": 14,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 110,
+  "second": 7.333333333333333,
+  "capturedJST": "2026-12-24T16:05:15+09:00",
+  "position": 14.130052600644142,
+  "number": 14,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 111,
+  "second": 7.4,
+  "capturedJST": "2026-12-24T16:05:16+09:00",
+  "position": 14.217385933977475,
+  "number": 14,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 112,
+  "second": 7.466666666666667,
+  "capturedJST": "2026-12-24T16:05:17+09:00",
+  "position": 14.304719267310809,
+  "number": 14,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 113,
+  "second": 7.533333333333333,
+  "capturedJST": "2026-12-24T16:05:18+09:00",
+  "position": 14.392052600644142,
+  "number": 14,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 114,
+  "second": 7.6,
+  "capturedJST": "2026-12-24T16:05:19+09:00",
+  "position": 14.479385933977476,
+  "number": 14,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 115,
+  "second": 7.666666666666667,
+  "capturedJST": "2026-12-24T16:05:20+09:00",
+  "position": 14.566719267310809,
+  "number": 15,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 116,
+  "second": 7.733333333333333,
+  "capturedJST": "2026-12-24T16:05:21+09:00",
+  "position": 14.654052600644143,
+  "number": 15,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 117,
+  "second": 7.8,
+  "capturedJST": "2026-12-24T16:05:22+09:00",
+  "position": 14.741385933977476,
+  "number": 15,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 118,
+  "second": 7.866666666666666,
+  "capturedJST": "2026-12-24T16:05:23+09:00",
+  "position": 14.82871926731081,
+  "number": 15,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 119,
+  "second": 7.933333333333334,
+  "capturedJST": "2026-12-24T16:05:24+09:00",
+  "position": 14.916052600644143,
+  "number": 15,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 120,
+  "second": 8.0,
+  "capturedJST": "2026-12-24T16:05:25+09:00",
+  "position": 15.003385933977476,
+  "number": 15,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 121,
+  "second": 8.066666666666666,
+  "capturedJST": "2026-12-24T16:05:26+09:00",
+  "position": 15.09071926731081,
+  "number": 15,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 122,
+  "second": 8.133333333333333,
+  "capturedJST": "2026-12-24T16:05:27+09:00",
+  "position": 15.178052600644143,
+  "number": 15,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 123,
+  "second": 8.2,
+  "capturedJST": "2026-12-24T16:05:27+09:00",
+  "position": 15.265385933977477,
+  "number": 15,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 124,
+  "second": 8.266666666666667,
+  "capturedJST": "2026-12-24T16:05:28+09:00",
+  "position": 15.35271926731081,
+  "number": 15,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 125,
+  "second": 8.333333333333334,
+  "capturedJST": "2026-12-24T16:05:29+09:00",
+  "position": 15.440052600644144,
+  "number": 15,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 126,
+  "second": 8.4,
+  "capturedJST": "2026-12-24T16:05:29+09:00",
+  "position": 15.527385933977477,
+  "number": 16,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 127,
+  "second": 8.466666666666667,
+  "capturedJST": "2026-12-24T16:05:30+09:00",
+  "position": 15.61471926731081,
+  "number": 16,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 128,
+  "second": 8.533333333333333,
+  "capturedJST": "2026-12-24T16:05:31+09:00",
+  "position": 15.702052600644144,
+  "number": 16,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 129,
+  "second": 8.6,
+  "capturedJST": "2026-12-24T16:05:32+09:00",
+  "position": 15.789385933977478,
+  "number": 16,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 130,
+  "second": 8.666666666666666,
+  "capturedJST": "2026-12-24T16:05:32+09:00",
+  "position": 15.876719267310811,
+  "number": 16,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 131,
+  "second": 8.733333333333333,
+  "capturedJST": "2026-12-24T16:05:34+09:00",
+  "position": 15.964052600644145,
+  "number": 16,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 132,
+  "second": 8.8,
+  "capturedJST": "2026-12-24T16:05:35+09:00",
+  "position": 16.05138593397748,
+  "number": 16,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 133,
+  "second": 8.866666666666667,
+  "capturedJST": "2026-12-24T16:05:36+09:00",
+  "position": 16.13871926731081,
+  "number": 16,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 134,
+  "second": 8.933333333333334,
+  "capturedJST": "2026-12-24T16:05:36+09:00",
+  "position": 16.226052600644145,
+  "number": 16,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 135,
+  "second": 9.0,
+  "capturedJST": "2026-12-24T16:05:37+09:00",
+  "position": 16.31338593397748,
+  "number": 16,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 136,
+  "second": 9.066666666666666,
+  "capturedJST": "2026-12-24T16:05:38+09:00",
+  "position": 16.400719267310812,
+  "number": 16,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 137,
+  "second": 9.133333333333333,
+  "capturedJST": "2026-12-24T16:05:39+09:00",
+  "position": 16.488052600644146,
+  "number": 16,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 138,
+  "second": 9.2,
+  "capturedJST": "2026-12-24T16:05:40+09:00",
+  "position": 16.57538593397748,
+  "number": 17,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 139,
+  "second": 9.266666666666667,
+  "capturedJST": "2026-12-24T16:05:41+09:00",
+  "position": 16.662719267310813,
+  "number": 17,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 140,
+  "second": 9.333333333333334,
+  "capturedJST": "2026-12-24T16:05:42+09:00",
+  "position": 16.750052600644146,
+  "number": 17,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 141,
+  "second": 9.4,
+  "capturedJST": "2026-12-24T16:05:43+09:00",
+  "position": 16.83738593397748,
+  "number": 17,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 142,
+  "second": 9.466666666666667,
+  "capturedJST": "2026-12-24T16:05:44+09:00",
+  "position": 16.924719267310813,
+  "number": 17,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 143,
+  "second": 9.533333333333333,
+  "capturedJST": "2026-12-24T16:05:45+09:00",
+  "position": 17.012052600644147,
+  "number": 17,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 144,
+  "second": 9.6,
+  "capturedJST": "2026-12-24T16:05:46+09:00",
+  "position": 17.09938593397748,
+  "number": 17,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 145,
+  "second": 9.666666666666666,
+  "capturedJST": "2026-12-24T16:05:47+09:00",
+  "position": 17.186719267310814,
+  "number": 17,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 146,
+  "second": 9.733333333333333,
+  "capturedJST": "2026-12-24T16:05:48+09:00",
+  "position": 17.274052600644147,
+  "number": 17,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 147,
+  "second": 9.8,
+  "capturedJST": "2026-12-24T16:05:49+09:00",
+  "position": 17.36138593397748,
+  "number": 17,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 148,
+  "second": 9.866666666666667,
+  "capturedJST": "2026-12-24T16:05:49+09:00",
+  "position": 17.448719267310814,
+  "number": 17,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 149,
+  "second": 9.933333333333334,
+  "capturedJST": "2026-12-24T16:05:50+09:00",
+  "position": 17.536052600644148,
+  "number": 18,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 150,
+  "second": 10.0,
+  "capturedJST": "2026-12-24T16:05:51+09:00",
+  "position": 17.62338593397748,
+  "number": 18,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 151,
+  "second": 10.066666666666666,
+  "capturedJST": "2026-12-24T16:05:53+09:00",
+  "position": 17.710719267310814,
+  "number": 18,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 152,
+  "second": 10.133333333333333,
+  "capturedJST": "2026-12-24T16:05:54+09:00",
+  "position": 17.798052600644148,
+  "number": 18,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 153,
+  "second": 10.2,
+  "capturedJST": "2026-12-24T16:05:56+09:00",
+  "position": 17.88538593397748,
+  "number": 18,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 154,
+  "second": 10.266666666666667,
+  "capturedJST": "2026-12-24T16:05:58+09:00",
+  "position": 17.972719267310815,
+  "number": 18,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 155,
+  "second": 10.333333333333334,
+  "capturedJST": "2026-12-24T16:05:59+09:00",
+  "position": 18.06005260064415,
+  "number": 18,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 156,
+  "second": 10.4,
+  "capturedJST": "2026-12-24T16:06:01+09:00",
+  "position": 18.147385933977482,
+  "number": 18,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 157,
+  "second": 10.466666666666667,
+  "capturedJST": "2026-12-24T16:06:03+09:00",
+  "position": 18.234719267310815,
+  "number": 18,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 158,
+  "second": 10.533333333333333,
+  "capturedJST": "2026-12-24T16:06:04+09:00",
+  "position": 18.32205260064415,
+  "number": 18,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 159,
+  "second": 10.6,
+  "capturedJST": "2026-12-24T16:06:06+09:00",
+  "position": 18.409385933977482,
+  "number": 18,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 160,
+  "second": 10.666666666666666,
+  "capturedJST": "2026-12-24T16:06:08+09:00",
+  "position": 18.496719267310816,
+  "number": 18,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 161,
+  "second": 10.733333333333333,
+  "capturedJST": "2026-12-24T16:06:10+09:00",
+  "position": 18.58405260064415,
+  "number": 19,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 162,
+  "second": 10.8,
+  "capturedJST": "2026-12-24T16:06:13+09:00",
+  "position": 18.671385933977483,
+  "number": 19,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 163,
+  "second": 10.866666666666667,
+  "capturedJST": "2026-12-24T16:06:15+09:00",
+  "position": 18.758719267310816,
+  "number": 19,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 164,
+  "second": 10.933333333333334,
+  "capturedJST": "2026-12-24T16:06:18+09:00",
+  "position": 18.84605260064415,
+  "number": 19,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 165,
+  "second": 11.0,
+  "capturedJST": "2026-12-24T16:06:20+09:00",
+  "position": 18.933385933977483,
+  "number": 19,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 166,
+  "second": 11.066666666666666,
+  "capturedJST": "2026-12-24T16:06:22+09:00",
+  "position": 19.020719267310817,
+  "number": 19,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 167,
+  "second": 11.133333333333333,
+  "capturedJST": "2026-12-24T16:06:23+09:00",
+  "position": 19.10805260064415,
+  "number": 19,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 168,
+  "second": 11.2,
+  "capturedJST": "2026-12-24T16:06:25+09:00",
+  "position": 19.195385933977484,
+  "number": 19,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 169,
+  "second": 11.266666666666667,
+  "capturedJST": "2026-12-24T16:06:27+09:00",
+  "position": 19.282719267310817,
+  "number": 19,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 170,
+  "second": 11.333333333333334,
+  "capturedJST": "2026-12-24T16:06:30+09:00",
+  "position": 19.37005260064415,
+  "number": 19,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 171,
+  "second": 11.4,
+  "capturedJST": "2026-12-24T16:06:32+09:00",
+  "position": 19.457385933977484,
+  "number": 19,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 172,
+  "second": 11.466666666666667,
+  "capturedJST": "2026-12-24T16:06:33+09:00",
+  "position": 19.544719267310818,
+  "number": 20,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 173,
+  "second": 11.533333333333333,
+  "capturedJST": "2026-12-24T16:06:35+09:00",
+  "position": 19.63205260064415,
+  "number": 20,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 174,
+  "second": 11.6,
+  "capturedJST": "2026-12-24T16:06:37+09:00",
+  "position": 19.719385933977485,
+  "number": 20,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 175,
+  "second": 11.666666666666666,
+  "capturedJST": "2026-12-24T16:06:39+09:00",
+  "position": 19.806719267310818,
+  "number": 20,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 176,
+  "second": 11.733333333333333,
+  "capturedJST": "2026-12-24T16:06:41+09:00",
+  "position": 19.89405260064415,
+  "number": 20,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 177,
+  "second": 11.8,
+  "capturedJST": "2026-12-24T16:06:43+09:00",
+  "position": 19.981385933977485,
+  "number": 20,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 178,
+  "second": 11.866666666666667,
+  "capturedJST": "2026-12-24T16:06:44+09:00",
+  "position": 20.06871926731082,
+  "number": 20,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 179,
+  "second": 11.933333333333334,
+  "capturedJST": "2026-12-24T16:06:46+09:00",
+  "position": 20.156052600644152,
+  "number": 20,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 180,
+  "second": 12.0,
+  "capturedJST": "2026-12-24T16:06:47+09:00",
+  "position": 20.243385933977486,
+  "number": 20,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 181,
+  "second": 12.066666666666666,
+  "capturedJST": "2026-12-24T16:06:49+09:00",
+  "position": 20.33071926731082,
+  "number": 20,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 182,
+  "second": 12.133333333333333,
+  "capturedJST": "2026-12-24T16:06:51+09:00",
+  "position": 20.418052600644153,
+  "number": 20,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 183,
+  "second": 12.2,
+  "capturedJST": "2026-12-24T16:06:52+09:00",
+  "position": 20.505385933977486,
+  "number": 21,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 184,
+  "second": 12.266666666666667,
+  "capturedJST": "2026-12-24T16:06:54+09:00",
+  "position": 20.59271926731082,
+  "number": 21,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 185,
+  "second": 12.333333333333334,
+  "capturedJST": "2026-12-24T16:06:55+09:00",
+  "position": 20.680052600644153,
+  "number": 21,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 186,
+  "second": 12.4,
+  "capturedJST": "2026-12-24T16:06:56+09:00",
+  "position": 20.767385933977486,
+  "number": 21,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 187,
+  "second": 12.466666666666667,
+  "capturedJST": "2026-12-24T16:06:57+09:00",
+  "position": 20.85471926731082,
+  "number": 21,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 188,
+  "second": 12.533333333333333,
+  "capturedJST": "2026-12-24T16:06:58+09:00",
+  "position": 20.942052600644153,
+  "number": 21,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 189,
+  "second": 12.6,
+  "capturedJST": "2026-12-24T16:06:59+09:00",
+  "position": 21.029385933977487,
+  "number": 21,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 190,
+  "second": 12.666666666666666,
+  "capturedJST": "2026-12-24T16:07:01+09:00",
+  "position": 21.11671926731082,
+  "number": 21,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 191,
+  "second": 12.733333333333333,
+  "capturedJST": "2026-12-24T16:07:03+09:00",
+  "position": 21.204052600644154,
+  "number": 21,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 192,
+  "second": 12.8,
+  "capturedJST": "2026-12-24T16:07:04+09:00",
+  "position": 21.291385933977487,
+  "number": 21,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 193,
+  "second": 12.866666666666667,
+  "capturedJST": "2026-12-24T16:07:06+09:00",
+  "position": 21.37871926731082,
+  "number": 21,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 194,
+  "second": 12.933333333333334,
+  "capturedJST": "2026-12-24T16:07:07+09:00",
+  "position": 21.466052600644154,
+  "number": 21,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 195,
+  "second": 13.0,
+  "capturedJST": "2026-12-24T16:07:09+09:00",
+  "position": 21.553385933977488,
+  "number": 22,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 196,
+  "second": 13.066666666666666,
+  "capturedJST": "2026-12-24T16:07:11+09:00",
+  "position": 21.64071926731082,
+  "number": 22,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 197,
+  "second": 13.133333333333333,
+  "capturedJST": "2026-12-24T16:07:13+09:00",
+  "position": 21.728052600644155,
+  "number": 22,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 198,
+  "second": 13.2,
+  "capturedJST": "2026-12-24T16:07:15+09:00",
+  "position": 21.81538593397749,
+  "number": 22,
+  "target": 22,
+  "phase": "running",
+  "moving": true,
+  "velocity": 1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 199,
+  "second": 13.266666666666667,
+  "capturedJST": "2026-12-24T16:07:17+09:00",
+  "position": 21.897693489816675,
+  "number": 22,
+  "target": 22,
+  "phase": "braking",
+  "moving": true,
+  "velocity": 1.072566727478548,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 200,
+  "second": 13.333333333333334,
+  "capturedJST": "2026-12-24T16:07:18+09:00",
+  "position": 21.956703899211764,
+  "number": 22,
+  "target": 22,
+  "phase": "braking",
+  "moving": true,
+  "velocity": 0.6977455543741303,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 201,
+  "second": 13.4,
+  "capturedJST": "2026-12-24T16:07:20+09:00",
+  "position": 21.990726230399893,
+  "number": 22,
+  "target": 22,
+  "phase": "braking",
+  "moving": true,
+  "velocity": 0.32292438126969547,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 202,
+  "second": 13.466666666666667,
+  "capturedJST": "2026-12-24T16:07:23+09:00",
+  "position": 22,
+  "number": 22,
+  "target": 22,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 203,
+  "second": 13.533333333333333,
+  "capturedJST": "2026-12-24T16:07:25+09:00",
+  "position": 22,
+  "number": 22,
+  "target": 22,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 204,
+  "second": 13.6,
+  "capturedJST": "2026-12-24T16:07:26+09:00",
+  "position": 22,
+  "number": 22,
+  "target": 22,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 205,
+  "second": 13.666666666666666,
+  "capturedJST": "2026-12-24T16:07:28+09:00",
+  "position": 22,
+  "number": 22,
+  "target": 22,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 206,
+  "second": 13.733333333333333,
+  "capturedJST": "2026-12-24T16:07:29+09:00",
+  "position": 22,
+  "number": 22,
+  "target": 22,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "day",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 207,
+  "second": 13.8,
+  "capturedJST": "2026-12-24T16:07:32+09:00",
+  "position": 22,
+  "number": 22,
+  "target": 22,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 208,
+  "second": 13.866666666666667,
+  "capturedJST": "2026-12-24T16:07:34+09:00",
+  "position": 22,
+  "number": 22,
+  "target": 22,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 209,
+  "second": 13.933333333333334,
+  "capturedJST": "2026-12-24T16:07:35+09:00",
+  "position": 22,
+  "number": 22,
+  "target": 22,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 210,
+  "second": 14.0,
+  "capturedJST": "2026-12-24T16:07:37+09:00",
+  "position": 22,
+  "number": 22,
+  "target": 22,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 211,
+  "second": 14.066666666666666,
+  "capturedJST": "2026-12-24T16:07:38+09:00",
+  "position": 22,
+  "number": 22,
+  "target": 22,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 212,
+  "second": 14.133333333333333,
+  "capturedJST": "2026-12-24T16:07:40+09:00",
+  "position": 22,
+  "number": 22,
+  "target": 22,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 213,
+  "second": 14.2,
+  "capturedJST": "2026-12-24T16:07:41+09:00",
+  "position": 22,
+  "number": 22,
+  "target": 22,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 214,
+  "second": 14.266666666666667,
+  "capturedJST": "2026-12-24T16:07:42+09:00",
+  "position": 22,
+  "number": 22,
+  "target": 22,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 215,
+  "second": 14.333333333333334,
+  "capturedJST": "2026-12-24T16:07:43+09:00",
+  "position": 22,
+  "number": 22,
+  "target": 22,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 216,
+  "second": 14.4,
+  "capturedJST": "2026-12-24T16:07:45+09:00",
+  "position": 21.985936661298993,
+  "number": 22,
+  "target": 21,
+  "phase": "starting",
+  "moving": true,
+  "velocity": -0.42190016103059585,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 217,
+  "second": 14.466666666666667,
+  "capturedJST": "2026-12-24T16:07:46+09:00",
+  "position": 21.943746645195944,
+  "number": 22,
+  "target": 21,
+  "phase": "starting",
+  "moving": true,
+  "velocity": -0.8438003220611917,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 218,
+  "second": 14.533333333333333,
+  "capturedJST": "2026-12-24T16:07:48+09:00",
+  "position": 21.873429951690852,
+  "number": 22,
+  "target": 21,
+  "phase": "starting",
+  "moving": true,
+  "velocity": -1.2657004830917875,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 219,
+  "second": 14.6,
+  "capturedJST": "2026-12-24T16:07:49+09:00",
+  "position": 21.78628119967797,
+  "number": 22,
+  "target": 21,
+  "phase": "running",
+  "moving": true,
+  "velocity": -1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 220,
+  "second": 14.666666666666666,
+  "capturedJST": "2026-12-24T16:07:50+09:00",
+  "position": 21.698947866344636,
+  "number": 22,
+  "target": 21,
+  "phase": "running",
+  "moving": true,
+  "velocity": -1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 221,
+  "second": 14.733333333333333,
+  "capturedJST": "2026-12-24T16:07:52+09:00",
+  "position": 21.611614533011302,
+  "number": 22,
+  "target": 21,
+  "phase": "running",
+  "moving": true,
+  "velocity": -1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 222,
+  "second": 14.8,
+  "capturedJST": "2026-12-24T16:07:53+09:00",
+  "position": 21.52428119967797,
+  "number": 22,
+  "target": 21,
+  "phase": "running",
+  "moving": true,
+  "velocity": -1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 223,
+  "second": 14.866666666666667,
+  "capturedJST": "2026-12-24T16:07:54+09:00",
+  "position": 21.436947866344635,
+  "number": 21,
+  "target": 21,
+  "phase": "running",
+  "moving": true,
+  "velocity": -1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 224,
+  "second": 14.933333333333334,
+  "capturedJST": "2026-12-24T16:07:55+09:00",
+  "position": 21.3496145330113,
+  "number": 21,
+  "target": 21,
+  "phase": "running",
+  "moving": true,
+  "velocity": -1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 225,
+  "second": 15.0,
+  "capturedJST": "2026-12-24T16:07:55+09:00",
+  "position": 21.262281199677968,
+  "number": 21,
+  "target": 21,
+  "phase": "running",
+  "moving": true,
+  "velocity": -1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 226,
+  "second": 15.066666666666666,
+  "capturedJST": "2026-12-24T16:07:56+09:00",
+  "position": 21.174947866344635,
+  "number": 21,
+  "target": 21,
+  "phase": "running",
+  "moving": true,
+  "velocity": -1.31,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 227,
+  "second": 15.133333333333333,
+  "capturedJST": "2026-12-24T16:07:57+09:00",
+  "position": 21.0945424626109,
+  "number": 21,
+  "target": 21,
+  "phase": "braking",
+  "moving": true,
+  "velocity": -1.0310652269958525,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 228,
+  "second": 15.2,
+  "capturedJST": "2026-12-24T16:07:58+09:00",
+  "position": 21.038298819914655,
+  "number": 21,
+  "target": 21,
+  "phase": "braking",
+  "moving": true,
+  "velocity": -0.6562440538914178,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 229,
+  "second": 15.266666666666667,
+  "capturedJST": "2026-12-24T16:08:00+09:00",
+  "position": 21.007043255425373,
+  "number": 21,
+  "target": 21,
+  "phase": "braking",
+  "moving": true,
+  "velocity": -0.2814228807869829,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 230,
+  "second": 15.333333333333334,
+  "capturedJST": "2026-12-24T16:08:01+09:00",
+  "position": 21,
+  "number": 21,
+  "target": 21,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 231,
+  "second": 15.4,
+  "capturedJST": "2026-12-24T16:08:03+09:00",
+  "position": 21,
+  "number": 21,
+  "target": 21,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 232,
+  "second": 15.466666666666667,
+  "capturedJST": "2026-12-24T16:08:04+09:00",
+  "position": 21,
+  "number": 21,
+  "target": 21,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 233,
+  "second": 15.533333333333333,
+  "capturedJST": "2026-12-24T16:08:04+09:00",
+  "position": 21,
+  "number": 21,
+  "target": 21,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 234,
+  "second": 15.6,
+  "capturedJST": "2026-12-24T16:08:05+09:00",
+  "position": 21,
+  "number": 21,
+  "target": 21,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 235,
+  "second": 15.666666666666666,
+  "capturedJST": "2026-12-24T16:08:06+09:00",
+  "position": 21,
+  "number": 21,
+  "target": 21,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 236,
+  "second": 15.733333333333333,
+  "capturedJST": "2026-12-24T16:08:07+09:00",
+  "position": 21,
+  "number": 21,
+  "target": 21,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 237,
+  "second": 15.8,
+  "capturedJST": "2026-12-24T16:08:08+09:00",
+  "position": 21,
+  "number": 21,
+  "target": 21,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 238,
+  "second": 15.866666666666667,
+  "capturedJST": "2026-12-24T16:08:09+09:00",
+  "position": 21,
+  "number": 21,
+  "target": 21,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 239,
+  "second": 15.933333333333334,
+  "capturedJST": "2026-12-24T16:08:10+09:00",
+  "position": 21,
+  "number": 21,
+  "target": 21,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 240,
+  "second": 16.0,
+  "capturedJST": "2026-12-24T16:08:11+09:00",
+  "position": 21,
+  "number": 21,
+  "target": 21,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 241,
+  "second": 16.066666666666666,
+  "capturedJST": "2026-12-24T16:08:12+09:00",
+  "position": 21,
+  "number": 21,
+  "target": 21,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 242,
+  "second": 16.133333333333333,
+  "capturedJST": "2026-12-24T16:08:12+09:00",
+  "position": 21,
+  "number": 21,
+  "target": 21,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 243,
+  "second": 16.2,
+  "capturedJST": "2026-12-24T16:08:13+09:00",
+  "position": 21,
+  "number": 21,
+  "target": 21,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ },
+ {
+  "encodedFrame": 244,
+  "second": 16.266666666666666,
+  "capturedJST": "2026-12-24T16:08:15+09:00",
+  "position": 21,
+  "number": 21,
+  "target": 21,
+  "phase": "still",
+  "moving": false,
+  "velocity": 0,
+  "light": 1,
+  "gl": 0,
+  "time": "night",
+  "buffer": [
+   704,
+   396
+  ]
+ }
+]

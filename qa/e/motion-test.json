@@ -1,0 +1,856 @@
+{
+  "author": "train383_phase1_e",
+  "timestamp": "2026-12-17T11:36:45.831Z",
+  "platform": "linux",
+  "node": "v24.24.0",
+  "three": "183",
+  "step": 0.008333333333333333,
+  "sha256": {
+    "motion": "05532dee4dc97978899ea7cf4f1418c3cfe2df2c66df1f852c4f3833d00d3f19",
+    "field": "de1e8171df1d923fcb7c91aa74391bfd2771b414d44d7e8f33333cf5efa68951",
+    "traction": "d6bfccd34c31167ed922c4535a9ff75a86c4e51d0706604cdb712c9487400f95",
+    "track": "766f7cc4cab073b9cfa9118c7e284a178f9bca8944e6ce8f9059e7b86054807b",
+    "blinds": "20717b2e56606989411df10f3fcb8c86c7f63917ac1653018a962bddbc32dcc5",
+    "index": "d039adeabbb8e86945b537dc4be7b752ae4487ae2edb7bdc2dfef49a535e93c4",
+    "sound": "6c448a6e5997815b146c6c7ca85d157aec1ad1209a7d263001d2e79cb5aaa852",
+    "foley": "60d27043db4318ec3fc93c8a363292e2c6c9d11130831e19fbc887e2baed4094"
+  },
+  "rolls": {
+    "fullSweeps": 1261,
+    "ticks": 1125334,
+    "bulkTransitions": [
+      {
+        "kind": "front",
+        "i": 1,
+        "j": 19,
+        "sample": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "seconds": 17.8916667
+      },
+      {
+        "kind": "front",
+        "i": 5,
+        "j": 7,
+        "sample": [
+          5,
+          6,
+          7
+        ],
+        "seconds": 2.2083333
+      },
+      {
+        "kind": "side",
+        "i": 1,
+        "j": 30,
+        "sample": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "seconds": 22.3583333
+      },
+      {
+        "kind": "side",
+        "i": 5,
+        "j": 7,
+        "sample": [
+          5,
+          6,
+          7
+        ],
+        "seconds": 1.75
+      },
+      {
+        "kind": "side",
+        "i": 7,
+        "j": 22,
+        "sample": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "seconds": 11.675
+      },
+      {
+        "kind": "side",
+        "i": 22,
+        "j": 7,
+        "sample": [
+          22,
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12,
+          11,
+          10,
+          9,
+          8,
+          7
+        ],
+        "seconds": 11.675
+      }
+    ],
+    "stopTests": 9232,
+    "frontMissing": [
+      14,
+      16,
+      17,
+      18,
+      19
+    ],
+    "sideMissing": [
+      5,
+      21,
+      23,
+      24,
+      27,
+      28,
+      29,
+      30
+    ],
+    "maxFrameDeltaPerTick": 0.010916666666666686,
+    "maxAccelerationFramesPerSec2": 6.328502415458939
+  },
+  "geometry": {
+    "cases": 192,
+    "poses": 1152,
+    "trucks": 2304,
+    "maxPivotShiftM": 2.220446049250313e-16,
+    "maxCentreErrorM": 1.084687895058778e-13,
+    "maxTangentError": 1.3878871967638603e-16,
+    "maxBankError": 1.1449174941446927e-16,
+    "maxCouplerPlaneOriginGapM": 0.0028126523833118798
+  },
+  "dynamics": {
+    "15": {
+      "aligned": true,
+      "seconds": 34,
+      "dropped": 0,
+      "events": 45,
+      "distance": 903.6323302469715
+    },
+    "24": {
+      "aligned": true,
+      "seconds": 34,
+      "dropped": 0,
+      "events": 45,
+      "distance": 903.6323302469715
+    },
+    "30": {
+      "aligned": true,
+      "seconds": 34,
+      "dropped": 0,
+      "events": 45,
+      "distance": 903.6323302469715
+    },
+    "60": {
+      "aligned": true,
+      "seconds": 34,
+      "dropped": 0,
+      "events": 45,
+      "distance": 903.6323302469715
+    },
+    "90": {
+      "aligned": true,
+      "seconds": 34,
+      "dropped": 0,
+      "events": 45,
+      "distance": 903.6323302469715
+    },
+    "120": {
+      "aligned": true,
+      "seconds": 34,
+      "dropped": 0,
+      "events": 45,
+      "distance": 903.6323302469715
+    },
+    "144": {
+      "aligned": true,
+      "seconds": 34,
+      "dropped": 0,
+      "events": 45,
+      "distance": 903.6323302469715
+    },
+    "angleSeriesDeg": [
+      {
+        "sec": 1,
+        "kmhAxis": "manual",
+        "bank": 4.2878184,
+        "lead": 4.2245837,
+        "end": 0
+      },
+      {
+        "sec": 2,
+        "kmhAxis": "manual",
+        "bank": 4.2878184,
+        "lead": 4.9930673,
+        "end": 0
+      },
+      {
+        "sec": 3,
+        "kmhAxis": "manual",
+        "bank": 4.2878184,
+        "lead": 4.9999593,
+        "end": 0
+      },
+      {
+        "sec": 4,
+        "kmhAxis": "manual",
+        "bank": 4.2878184,
+        "lead": 5,
+        "end": 0.024976
+      },
+      {
+        "sec": 5,
+        "kmhAxis": "manual",
+        "bank": 4.2878184,
+        "lead": 5,
+        "end": 4.594054
+      },
+      {
+        "sec": 6,
+        "kmhAxis": "manual",
+        "bank": 4.2878184,
+        "lead": 5,
+        "end": 4.9967438
+      },
+      {
+        "sec": 7,
+        "kmhAxis": "manual",
+        "bank": 4.2878184,
+        "lead": 5,
+        "end": 4.9999815
+      },
+      {
+        "sec": 8,
+        "kmhAxis": "manual",
+        "bank": 4.2878184,
+        "lead": 5,
+        "end": 5
+      },
+      {
+        "sec": 9,
+        "kmhAxis": "manual",
+        "bank": -4.2878184,
+        "lead": -3.0814406,
+        "end": 0.813511
+      },
+      {
+        "sec": 10,
+        "kmhAxis": "manual",
+        "bank": -4.2878184,
+        "lead": -4.9820402,
+        "end": 0.0069566
+      },
+      {
+        "sec": 11,
+        "kmhAxis": "manual",
+        "bank": -4.2878184,
+        "lead": -4.9998934,
+        "end": 0.0000403
+      },
+      {
+        "sec": 12,
+        "kmhAxis": "manual",
+        "bank": -4.2878184,
+        "lead": -5,
+        "end": 0
+      },
+      {
+        "sec": 13,
+        "kmhAxis": "manual",
+        "bank": -4.2878184,
+        "lead": -5,
+        "end": -4.2316325
+      },
+      {
+        "sec": 14,
+        "kmhAxis": "manual",
+        "bank": -4.2878184,
+        "lead": -5,
+        "end": -4.9933866
+      },
+      {
+        "sec": 15,
+        "kmhAxis": "manual",
+        "bank": -4.2878184,
+        "lead": -5,
+        "end": -4.9999616
+      },
+      {
+        "sec": 16,
+        "kmhAxis": "manual",
+        "bank": 0,
+        "lead": -1.2082658,
+        "end": -3.801327
+      },
+      {
+        "sec": 17,
+        "kmhAxis": "manual",
+        "bank": 0,
+        "lead": -0.0121663,
+        "end": -0.054773
+      },
+      {
+        "sec": 18,
+        "kmhAxis": "manual",
+        "bank": 5.6201962,
+        "lead": 4.6343085,
+        "end": -0.0003531
+      },
+      {
+        "sec": 19,
+        "kmhAxis": "manual",
+        "bank": 5.6201962,
+        "lead": 4.9971876,
+        "end": -0.0000019
+      },
+      {
+        "sec": 20,
+        "kmhAxis": "manual",
+        "bank": 5.6201962,
+        "lead": 4.9999842,
+        "end": 0.000345
+      },
+      {
+        "sec": 21,
+        "kmhAxis": "manual",
+        "bank": 5.6201962,
+        "lead": 5,
+        "end": 4.732825
+      },
+      {
+        "sec": 22,
+        "kmhAxis": "manual",
+        "bank": 5.6201962,
+        "lead": 5,
+        "end": 4.9980197
+      },
+      {
+        "sec": 23,
+        "kmhAxis": "manual",
+        "bank": 5.6201962,
+        "lead": 5,
+        "end": 4.999989
+      },
+      {
+        "sec": 24,
+        "kmhAxis": "manual",
+        "bank": 5.6201962,
+        "lead": 5,
+        "end": 5
+      },
+      {
+        "sec": 25,
+        "kmhAxis": "manual",
+        "bank": 5.6201962,
+        "lead": 0.1220295,
+        "end": 0.1220295
+      },
+      {
+        "sec": 26,
+        "kmhAxis": "manual",
+        "bank": 5.6201962,
+        "lead": 0.0008341,
+        "end": 0.0008341
+      },
+      {
+        "sec": 27,
+        "kmhAxis": "manual",
+        "bank": 5.6201962,
+        "lead": 0.0000045,
+        "end": 0.0000045
+      },
+      {
+        "sec": 28,
+        "kmhAxis": "manual",
+        "bank": 5.6201962,
+        "lead": 0,
+        "end": 0
+      },
+      {
+        "sec": 29,
+        "kmhAxis": "manual",
+        "bank": 5.6201962,
+        "lead": 3.6178951,
+        "end": 3.6178951
+      },
+      {
+        "sec": 30,
+        "kmhAxis": "manual",
+        "bank": 5.6201962,
+        "lead": 0.0646418,
+        "end": 0.0646418
+      },
+      {
+        "sec": 31,
+        "kmhAxis": "manual",
+        "bank": 5.6201962,
+        "lead": 0.0004287,
+        "end": 0.0004287
+      },
+      {
+        "sec": 32,
+        "kmhAxis": "manual",
+        "bank": 5.6201962,
+        "lead": 0.0000023,
+        "end": 0.0000023
+      },
+      {
+        "sec": 33,
+        "kmhAxis": "manual",
+        "bank": 5.6201962,
+        "lead": 0,
+        "end": 0
+      },
+      {
+        "sec": 34,
+        "kmhAxis": "manual",
+        "bank": 5.6201962,
+        "lead": 0,
+        "end": 0
+      }
+    ],
+    "demo": [
+      [
+        1,
+        0,
+        "coast",
+        true
+      ],
+      [
+        4,
+        0,
+        "power",
+        true
+      ],
+      [
+        15,
+        23.0232558,
+        "power",
+        true
+      ],
+      [
+        47,
+        90,
+        "coast",
+        true
+      ],
+      [
+        50,
+        88.5882353,
+        "coast",
+        true
+      ],
+      [
+        52,
+        85.6216216,
+        "brake",
+        true
+      ],
+      [
+        78,
+        3.1711712,
+        "brake",
+        true
+      ],
+      [
+        79,
+        0,
+        "coast",
+        true
+      ],
+      [
+        80,
+        0,
+        "coast",
+        false
+      ]
+    ],
+    "demoEvents": [
+      "air:release",
+      "air:apply",
+      "air:blend",
+      "wheel:stop",
+      "air:release"
+    ]
+  },
+  "acoustics": {
+    "truckRight": 0.97331087788906,
+    "nearPan": -0.10260183904867892,
+    "truckFar": 0.24472947619872978,
+    "left": -0.7739600508610553,
+    "right": 0.7739600508610555,
+    "orders": [
+      {
+        "speed": 0,
+        "drive": "power",
+        "load": 0,
+        "fWheel": 0,
+        "fGear": 0,
+        "fElectrical": 2.96,
+        "peak": null
+      },
+      {
+        "speed": 0,
+        "drive": "coast",
+        "load": 0,
+        "fWheel": 0,
+        "fGear": 0,
+        "fElectrical": 1.5,
+        "peak": null
+      },
+      {
+        "speed": 0,
+        "drive": "brake",
+        "load": 0,
+        "fWheel": 0,
+        "fGear": 0,
+        "fElectrical": 1.5,
+        "peak": null
+      },
+      {
+        "speed": 2,
+        "drive": "power",
+        "load": 1,
+        "fWheel": 0.2183195,
+        "fGear": 17.028924,
+        "fElectrical": 5.3927034,
+        "peak": 724
+      },
+      {
+        "speed": 2,
+        "drive": "coast",
+        "load": 0,
+        "fWheel": 0.2183195,
+        "fGear": 17.028924,
+        "fElectrical": 2.4327034,
+        "peak": null
+      },
+      {
+        "speed": 2,
+        "drive": "brake",
+        "load": 0,
+        "fWheel": 0.2183195,
+        "fGear": 17.028924,
+        "fElectrical": 1.5,
+        "peak": null
+      },
+      {
+        "speed": 10,
+        "drive": "power",
+        "load": 1,
+        "fWheel": 1.0915977,
+        "fGear": 85.1446198,
+        "fElectrical": 15.1235171,
+        "peak": 453.7055133
+      },
+      {
+        "speed": 10,
+        "drive": "coast",
+        "load": 0,
+        "fWheel": 1.0915977,
+        "fGear": 85.1446198,
+        "fElectrical": 12.1635171,
+        "peak": null
+      },
+      {
+        "speed": 10,
+        "drive": "brake",
+        "load": 0.86,
+        "fWheel": 1.0915977,
+        "fGear": 85.1446198,
+        "fElectrical": 10.4835171,
+        "peak": 719.4293632
+      },
+      {
+        "speed": 22,
+        "drive": "power",
+        "load": 1,
+        "fWheel": 2.4015149,
+        "fGear": 187.3181635,
+        "fElectrical": 29.7197376,
+        "peak": 891.5921292
+      },
+      {
+        "speed": 22,
+        "drive": "coast",
+        "load": 0,
+        "fWheel": 2.4015149,
+        "fGear": 187.3181635,
+        "fElectrical": 26.7597376,
+        "peak": null
+      },
+      {
+        "speed": 22,
+        "drive": "brake",
+        "load": 0.86,
+        "fWheel": 2.4015149,
+        "fGear": 187.3181635,
+        "fElectrical": 25.0797376,
+        "peak": 752.3921292
+      },
+      {
+        "speed": 34,
+        "drive": "power",
+        "load": 1,
+        "fWheel": 3.7114321,
+        "fGear": 289.4917072,
+        "fElectrical": 44.3159582,
+        "peak": 797.6872471
+      },
+      {
+        "speed": 34,
+        "drive": "coast",
+        "load": 0,
+        "fWheel": 3.7114321,
+        "fGear": 289.4917072,
+        "fElectrical": 41.3559582,
+        "peak": null
+      },
+      {
+        "speed": 34,
+        "drive": "brake",
+        "load": 0.86,
+        "fWheel": 3.7114321,
+        "fGear": 289.4917072,
+        "fElectrical": 39.6759582,
+        "peak": 714.1672471
+      },
+      {
+        "speed": 50,
+        "drive": "power",
+        "load": 1,
+        "fWheel": 5.4579884,
+        "fGear": 425.7230988,
+        "fElectrical": 63.6492551,
+        "peak": 636.4925511
+      },
+      {
+        "speed": 50,
+        "drive": "coast",
+        "load": 0,
+        "fWheel": 5.4579884,
+        "fGear": 425.7230988,
+        "fElectrical": 60.8175855,
+        "peak": null
+      },
+      {
+        "speed": 50,
+        "drive": "brake",
+        "load": 0.86,
+        "fWheel": 5.4579884,
+        "fGear": 425.7230988,
+        "fElectrical": 59.1375855,
+        "peak": 354.8255133
+      },
+      {
+        "speed": 65,
+        "drive": "power",
+        "load": 1,
+        "fWheel": 7.095385,
+        "fGear": 553.4400284,
+        "fElectrical": 81.5618148,
+        "peak": 489.370889
+      },
+      {
+        "speed": 65,
+        "drive": "coast",
+        "load": 0,
+        "fWheel": 7.095385,
+        "fGear": 553.4400284,
+        "fElectrical": 79.0628612,
+        "peak": null
+      },
+      {
+        "speed": 65,
+        "drive": "brake",
+        "load": 0.86,
+        "fWheel": 7.095385,
+        "fGear": 553.4400284,
+        "fElectrical": 77.3828612,
+        "peak": 464.2971672
+      },
+      {
+        "speed": 80,
+        "drive": "power",
+        "load": 1,
+        "fWheel": 8.7327815,
+        "fGear": 681.1569581,
+        "fElectrical": 99.4974977,
+        "peak": 596.9849861
+      },
+      {
+        "speed": 80,
+        "drive": "coast",
+        "load": 0,
+        "fWheel": 8.7327815,
+        "fGear": 681.1569581,
+        "fElectrical": 97.3081369,
+        "peak": null
+      },
+      {
+        "speed": 80,
+        "drive": "brake",
+        "load": 0.86,
+        "fWheel": 8.7327815,
+        "fGear": 681.1569581,
+        "fElectrical": 95.6281369,
+        "peak": 573.7688212
+      },
+      {
+        "speed": 100,
+        "drive": "power",
+        "load": 1,
+        "fWheel": 10.9159769,
+        "fGear": 851.4461976,
+        "fElectrical": 123.7451711,
+        "peak": 742.4710265
+      },
+      {
+        "speed": 100,
+        "drive": "coast",
+        "load": 0,
+        "fWheel": 10.9159769,
+        "fGear": 851.4461976,
+        "fElectrical": 121.6351711,
+        "peak": null
+      },
+      {
+        "speed": 100,
+        "drive": "brake",
+        "load": 0.86,
+        "fWheel": 10.9159769,
+        "fGear": 851.4461976,
+        "fElectrical": 119.9551711,
+        "peak": 719.7310265
+      },
+      {
+        "speed": 120,
+        "drive": "power",
+        "load": 1,
+        "fWheel": 13.0991723,
+        "fGear": 1021.7354371,
+        "fElectrical": 148.0722053,
+        "peak": 888.4332318
+      },
+      {
+        "speed": 120,
+        "drive": "coast",
+        "load": 0,
+        "fWheel": 13.0991723,
+        "fGear": 1021.7354371,
+        "fElectrical": 145.9622053,
+        "peak": null
+      },
+      {
+        "speed": 120,
+        "drive": "brake",
+        "load": 0.86,
+        "fWheel": 13.0991723,
+        "fGear": 1021.7354371,
+        "fElectrical": 144.2822053,
+        "peak": 865.6932318
+      },
+      {
+        "speed": 130,
+        "drive": "power",
+        "load": 1,
+        "fWheel": 14.19077,
+        "fGear": 1106.8800569,
+        "fElectrical": 160.2357224,
+        "peak": 961.4143345
+      },
+      {
+        "speed": 130,
+        "drive": "coast",
+        "load": 0,
+        "fWheel": 14.19077,
+        "fGear": 1106.8800569,
+        "fElectrical": 158.1257224,
+        "peak": null
+      },
+      {
+        "speed": 130,
+        "drive": "brake",
+        "load": 0.86,
+        "fWheel": 14.19077,
+        "fGear": 1106.8800569,
+        "fElectrical": 156.4457224,
+        "peak": 938.6743345
+      }
+    ]
+  },
+  "nodeMicroseconds": {
+    "n": 10000,
+    "median": 3.324999999904321,
+    "p95": 5.1680000001397275,
+    "p99": 6.650000000036016,
+    "note": "fixed rig, no drawing or real-time audio"
+  }
+}

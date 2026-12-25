@@ -1,0 +1,14 @@
+{
+  "test": "全49停止の原本ファイル・写真のSHA256・実測停止位置・台帳の個別根拠ステータスを相互照合",
+  "removedSourceOrPhotos": false,
+  "createdBy": "train383_a_ultra",
+  "total": 49,
+  "confidence": {
+    "複数資料による推定": 24,
+    "実物資料確認済み": 11,
+    "収録内容未確認": 13,
+    "資料不足": 1
+  },
+  "failed": [],
+  "allPassed": true
+}

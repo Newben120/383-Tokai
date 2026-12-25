@@ -1,0 +1,11 @@
+{
+  "checked": "2026-12-24T17:33:08.531327+09:00",
+  "source": "383-Verification.zip + SHA-pinned sources from the package",
+  "total": 667,
+  "matched": 665,
+  "notes": "SOURCE.md is inventory metadata only. No upstream script executed.",
+  "differences": [
+    ".agents/skills/game-playtest/SKILL.md",
+    ".agents/skills/game-playtest/SOURCE.md"
+  ]
+}

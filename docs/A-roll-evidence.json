@@ -1,0 +1,478 @@
+{
+  "front-01": {
+    "name": "回送",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www.jr-plus.co.jp/news/2025/08/000506/"
+    ],
+    "note": "依頼者のコマ表 / 公式復刻幕2025年でコマ内容と関連する図案を参照。個別A4の実装品の原寸印刷資料ではない。",
+    "limits": "A4のコマ番号・個体差、印刷原版・光源色を読み取ったものではない。",
+    "url": "https://www.jr-plus.co.jp/news/2025/08/000506/"
+  },
+  "front-02": {
+    "name": "試運転",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www.jr-plus.co.jp/news/2025/08/000506/"
+    ],
+    "note": "依頼者のコマ表 / 公式復刻幕2025年でコマ内容と関連する図案を参照。個別A4の実装品の原寸印刷資料ではない。",
+    "limits": "A4のコマ番号・個体差、印刷原版・光源色を読み取ったものではない。",
+    "url": "https://www.jr-plus.co.jp/news/2025/08/000506/"
+  },
+  "front-03": {
+    "name": "臨時",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www.jr-plus.co.jp/news/2025/08/000506/"
+    ],
+    "note": "依頼者のコマ表 / 公式復刻幕2025年でコマ内容と関連する図案を参照。個別A4の実装品の原寸印刷資料ではない。",
+    "limits": "A4のコマ番号・個体差、印刷原版・光源色を読み取ったものではない。",
+    "url": "https://www.jr-plus.co.jp/news/2025/08/000506/"
+  },
+  "front-04": {
+    "name": "団体",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www.jr-plus.co.jp/news/2025/08/000506/"
+    ],
+    "note": "依頼者のコマ表 / 公式復刻幕2025年でコマ内容と関連する図案を参照。個別A4の実装品の原寸印刷資料ではない。",
+    "limits": "A4のコマ番号・個体差、印刷原版・光源色を読み取ったものではない。",
+    "url": "https://www.jr-plus.co.jp/news/2025/08/000506/"
+  },
+  "front-05": {
+    "name": "しなの",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www.jr-plus.co.jp/news/2025/08/000506/",
+      "https://commons.wikimedia.org/wiki/File:CentralJapanRailwayCompanyType383-02.jpg",
+      "https://nukezo.sakura.ne.jp/2026/05/15/383/"
+    ],
+    "note": "実車で「しなの」の意匠と公式復刻品の3連続同柄が確認できる。A4個体のこの番号の一コマとしては未特定。",
+    "limits": "A4のコマ番号・個体差、印刷原版・光源色を読み取ったものではない。",
+    "url": "https://www.jr-plus.co.jp/news/2025/08/000506/"
+  },
+  "front-06": {
+    "name": "しなの",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www.jr-plus.co.jp/news/2025/08/000506/",
+      "https://commons.wikimedia.org/wiki/File:CentralJapanRailwayCompanyType383-02.jpg",
+      "https://nukezo.sakura.ne.jp/2026/05/15/383/"
+    ],
+    "note": "実車で「しなの」の意匠と公式復刻品の3連続同柄が確認できる。A4個体のこの番号の一コマとしては未特定。",
+    "limits": "A4のコマ番号・個体差、印刷原版・光源色を読み取ったものではない。",
+    "url": "https://www.jr-plus.co.jp/news/2025/08/000506/"
+  },
+  "front-07": {
+    "name": "しなの",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www.jr-plus.co.jp/news/2025/08/000506/",
+      "https://commons.wikimedia.org/wiki/File:CentralJapanRailwayCompanyType383-02.jpg",
+      "https://nukezo.sakura.ne.jp/2026/05/15/383/"
+    ],
+    "note": "実車で「しなの」の意匠と公式復刻品の3連続同柄が確認できる。A4個体のこの番号の一コマとしては未特定。",
+    "limits": "A4のコマ番号・個体差、印刷原版・光源色を読み取ったものではない。",
+    "url": "https://www.jr-plus.co.jp/news/2025/08/000506/"
+  },
+  "front-08": {
+    "name": "ホームライナー",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www.jr-plus.co.jp/news/2025/08/000506/"
+    ],
+    "note": "依頼者のコマ表 / 公式復刻幕2025年でコマ内容と関連する図案を参照。個別A4の実装品の原寸印刷資料ではない。",
+    "limits": "A4のコマ番号・個体差、印刷原版・光源色を読み取ったものではない。",
+    "url": "https://www.jr-plus.co.jp/news/2025/08/000506/"
+  },
+  "front-09": {
+    "name": "ちくま",
+    "status": "実物資料確認済み",
+    "urls": [
+      "https://commons.wikimedia.org/wiki/File:Chikuma_383_Nagoya.jpg",
+      "https://www.jr-plus.co.jp/news/2025/08/000506/",
+      "https://www.tetsudo.com/event/46696/picture/47171/"
+    ],
+    "note": "1998-09-07、Eadeamが名古屋で撮影したA5の実使用時の前面「ちくま」。濃い青文字、前景／背景の緑の山と水平線の構成を確認。",
+    "limits": "90年代の写真色・空間解像度には限界。2026年A4の09番を直接撮影したものではない。",
+    "url": "https://commons.wikimedia.org/wiki/File:Chikuma_383_Nagoya.jpg"
+  },
+  "front-10": {
+    "name": "シュプール",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www.jr-plus.co.jp/news/2025/08/000506/"
+    ],
+    "note": "依頼者のコマ表 / 公式復刻幕2025年でコマ内容と関連する図案を参照。個別A4の実装品の原寸印刷資料ではない。",
+    "limits": "A4のコマ番号・個体差、印刷原版・光源色を読み取ったものではない。",
+    "url": "https://www.jr-plus.co.jp/news/2025/08/000506/"
+  },
+  "front-11": {
+    "name": "シュプールつがいけ",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www.jr-plus.co.jp/news/2025/08/000506/"
+    ],
+    "note": "依頼者のコマ表 / 公式復刻幕2025年でコマ内容と関連する図案を参照。個別A4の実装品の原寸印刷資料ではない。",
+    "limits": "A4のコマ番号・個体差、印刷原版・光源色を読み取ったものではない。",
+    "url": "https://www.jr-plus.co.jp/news/2025/08/000506/"
+  },
+  "front-12": {
+    "name": "シュプール栂池八方",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www.jr-plus.co.jp/news/2025/08/000506/"
+    ],
+    "note": "依頼者のコマ表 / 公式復刻幕2025年でコマ内容と関連する図案を参照。個別A4の実装品の原寸印刷資料ではない。",
+    "limits": "A4のコマ番号・個体差、印刷原版・光源色を読み取ったものではない。",
+    "url": "https://www.jr-plus.co.jp/news/2025/08/000506/"
+  },
+  "front-13": {
+    "name": "つがいけ",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www.jr-plus.co.jp/news/2025/08/000506/"
+    ],
+    "note": "依頼者のコマ表 / 公式復刻幕2025年でコマ内容と関連する図案を参照。個別A4の実装品の原寸印刷資料ではない。",
+    "limits": "A4のコマ番号・個体差、印刷原版・光源色を読み取ったものではない。",
+    "url": "https://www.jr-plus.co.jp/news/2025/08/000506/"
+  },
+  "front-14": {
+    "name": "記載なし",
+    "status": "収録内容未確認",
+    "urls": [],
+    "note": "依頼者提供のコマ表に記載なし。実物の白幕・未使用・色・文字の有無は未確定。",
+    "limits": "無印の地は空間の暫定表示であり白幕の実物復元ではない。"
+  },
+  "front-15": {
+    "name": "セントラルライナー",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www.jr-plus.co.jp/news/2025/08/000506/"
+    ],
+    "note": "依頼者のコマ表 / 公式復刻幕2025年でコマ内容と関連する図案を参照。個別A4の実装品の原寸印刷資料ではない。",
+    "limits": "A4のコマ番号・個体差、印刷原版・光源色を読み取ったものではない。",
+    "url": "https://www.jr-plus.co.jp/news/2025/08/000506/"
+  },
+  "front-16": {
+    "name": "記載なし",
+    "status": "収録内容未確認",
+    "urls": [],
+    "note": "依頼者提供のコマ表に記載なし。実物の白幕・未使用・色・文字の有無は未確定。",
+    "limits": "無印の地は空間の暫定表示であり白幕の実物復元ではない。"
+  },
+  "front-17": {
+    "name": "記載なし",
+    "status": "収録内容未確認",
+    "urls": [],
+    "note": "依頼者提供のコマ表に記載なし。実物の白幕・未使用・色・文字の有無は未確定。",
+    "limits": "無印の地は空間の暫定表示であり白幕の実物復元ではない。"
+  },
+  "front-18": {
+    "name": "記載なし",
+    "status": "収録内容未確認",
+    "urls": [],
+    "note": "依頼者提供のコマ表に記載なし。実物の白幕・未使用・色・文字の有無は未確定。",
+    "limits": "無印の地は空間の暫定表示であり白幕の実物復元ではない。"
+  },
+  "front-19": {
+    "name": "記載なし",
+    "status": "収録内容未確認",
+    "urls": [],
+    "note": "依頼者提供のコマ表に記載なし。実物の白幕・未使用・色・文字の有無は未確定。",
+    "limits": "無印の地は空間の暫定表示であり白幕の実物復元ではない。"
+  },
+  "side-01": {
+    "name": "回送",
+    "status": "実物資料確認済み",
+    "urls": [
+      "https://st02.hatenablog.com/entry/2022/09/08/125925",
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "撮影者の側面「回送」撮影・2022-09-08掲載。幕窓と大きな和文を照合。",
+    "limits": "正規字母、余白の実測、A4の個別コマ番号未確認。",
+    "url": "https://st02.hatenablog.com/entry/2022/09/08/125925"
+  },
+  "side-02": {
+    "name": "試運転",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://blog.livedoor.jp/mkmk_30mio700/archives/1052939771.html",
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "A6側面に「試運転」を出した撮影者の記述がある。写真の全字形と色を確認するまで現物意匠の検証済みにはしない。",
+    "limits": "A4のコマ番号、基準日の装置に全歴史幕が入っていることを読み取ったものではない。",
+    "url": "https://blog.livedoor.jp/mkmk_30mio700/archives/1052939771.html"
+  },
+  "side-03": {
+    "name": "臨時",
+    "status": "実物資料確認済み",
+    "urls": [
+      "https://railf.jp/news/2019/09/22/203500.html",
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "383系A4「臨時」掲出と掲載写真・2019-09-22。復旧元の照合記録も継承。",
+    "limits": "側面文字全体のピクセル単位の再現・A4現況の番号は未確認。",
+    "url": "https://railf.jp/news/2019/09/22/203500.html"
+  },
+  "side-04": {
+    "name": "団体",
+    "status": "実物資料確認済み",
+    "urls": [
+      "https://www.youtube.com/watch?v=EzI2VEpv1vw",
+      "https://www.tetsudo.com/movie/category/10003/1528.html"
+    ],
+    "note": "あさまチャンネルの383系全幕記録・2023-06-11掲載。作者による映像プレビューの団体幕。",
+    "limits": "静止画で、全面の実測・実機の番号と動画の全コマ視認は未実施。",
+    "url": "https://www.youtube.com/watch?v=EzI2VEpv1vw"
+  },
+  "side-05": {
+    "name": "記載なし",
+    "status": "収録内容未確認",
+    "urls": [],
+    "note": "依頼者提供のコマ表に記載なし。実物の白幕・未使用・色・文字の有無は未確定。",
+    "limits": "無印の地は空間の暫定表示であり白幕の実物復元ではない。"
+  },
+  "side-06": {
+    "name": "しなの 大阪",
+    "status": "実物資料確認済み",
+    "urls": [
+      "https://spotty205.blog121.fc2.com/blog-entry-4271.html",
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "しなの大阪の実運用中の側面写真と実物側面幕カタログを比較。",
+    "limits": "撮影年月とA4の実物番号、当時の厳密な色は未確認。",
+    "url": "https://spotty205.blog121.fc2.com/blog-entry-4271.html"
+  },
+  "side-07": {
+    "name": "しなの 名古屋",
+    "status": "実物資料確認済み",
+    "urls": [
+      "https://commons.wikimedia.org/wiki/File:Series_383_main_sign.jpg",
+      "https://nukezo.sakura.ne.jp/2026/05/15/383_1/",
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "快速踊り子・2023-06-27の実物側幕、2026年4月の内外観撮影。列車名と行先の並び、名古屋の英字、ガスケットを確認。",
+    "limits": "A4の全窓の印刷／交換歴と地色は未確認。",
+    "url": "https://commons.wikimedia.org/wiki/File:Series_383_main_sign.jpg"
+  },
+  "side-08": {
+    "name": "しなの 長野",
+    "status": "実物資料確認済み",
+    "urls": [
+      "https://www.mikanmike.com/13074",
+      "https://www.mikanmike.com/12588",
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "A4編成・明科で2025-09-13および同年5月の両側記録。長野の方向幕と窓の取付位置を比較。",
+    "limits": "各車の幕を同時に近接した色差／全光学特性は未測定。",
+    "url": "https://www.mikanmike.com/13074"
+  },
+  "side-09": {
+    "name": "しなの 松本",
+    "status": "実物資料確認済み",
+    "urls": [
+      "https://kansai-jruser.com/archives/nagoya-shinano-for-matsumoto.html",
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "2022年1月の「しなの 松本」側幕を撮影した記録。",
+    "limits": "2026年A4の個体番号・正規書体は未確認。",
+    "url": "https://kansai-jruser.com/archives/nagoya-shinano-for-matsumoto.html"
+  },
+  "side-10": {
+    "name": "ちくま 大阪",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://huahua034.blog.fc2.com/blog-entry-369.html",
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "神領公開での撮影者記事と実物目録にちくまの記録があるが、該当行先の幕面を個別に特定できていない。",
+    "limits": "A4のコマ番号、基準日の装置に全歴史幕が入っていることを読み取ったものではない。",
+    "url": "https://huahua034.blog.fc2.com/blog-entry-369.html"
+  },
+  "side-11": {
+    "name": "しなの 白馬",
+    "status": "実物資料確認済み",
+    "urls": [
+      "https://kansai-jruser.com/archives/nagoya-shinano-for-hakuba.html",
+      "https://www.jr-plus.co.jp/news/2025/04/000414/",
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "2023年8月、しなの白馬の側幕現示。JR東海リテイリング・プラスも白馬幕を公式グッズで再現。",
+    "limits": "復刻商品は実際の全ピクセル・色やA4の番号の証拠ではない。",
+    "url": "https://kansai-jruser.com/archives/nagoya-shinano-for-hakuba.html"
+  },
+  "side-12": {
+    "name": "しなの 妙高高原",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://huahua034.blog.fc2.com/blog-entry-369.html",
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "実物カタログに収録。神領公開時の撮影記録も妙高高原に言及しているが、幕の全字形・色・余白は未照合。",
+    "limits": "A4のコマ番号、基準日の装置に全歴史幕が入っていることを読み取ったものではない。",
+    "url": "https://huahua034.blog.fc2.com/blog-entry-369.html"
+  },
+  "side-13": {
+    "name": "しなの 南小谷",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "依頼者のコマ表 / 側幕カタログE188等でコマ内容と関連する図案を参照。個別A4の実装品の原寸印刷資料ではない。",
+    "limits": "A4のコマ番号、基準日の装置に全歴史幕が入っていることを読み取ったものではない。",
+    "url": "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+  },
+  "side-14": {
+    "name": "ホームライナー",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "依頼者のコマ表 / 側幕カタログE188等でコマ内容と関連する図案を参照。個別A4の実装品の原寸印刷資料ではない。",
+    "limits": "A4のコマ番号、基準日の装置に全歴史幕が入っていることを読み取ったものではない。",
+    "url": "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+  },
+  "side-15": {
+    "name": "ちくま 長野",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "依頼者のコマ表 / 側幕カタログE188等でコマ内容と関連する図案を参照。個別A4の実装品の原寸印刷資料ではない。",
+    "limits": "A4のコマ番号、基準日の装置に全歴史幕が入っていることを読み取ったものではない。",
+    "url": "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+  },
+  "side-16": {
+    "name": "シュプール",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "依頼者のコマ表 / 側幕カタログE188等でコマ内容と関連する図案を参照。個別A4の実装品の原寸印刷資料ではない。",
+    "limits": "A4のコマ番号、基準日の装置に全歴史幕が入っていることを読み取ったものではない。",
+    "url": "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+  },
+  "side-17": {
+    "name": "シュプールつがいけ",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "依頼者のコマ表 / 側幕カタログE188等でコマ内容と関連する図案を参照。個別A4の実装品の原寸印刷資料ではない。",
+    "limits": "A4のコマ番号、基準日の装置に全歴史幕が入っていることを読み取ったものではない。",
+    "url": "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+  },
+  "side-18": {
+    "name": "シュプール栂池八方",
+    "status": "実物資料確認済み",
+    "urls": [
+      "https://www.tetsudo.com/event/46696/picture/47170/",
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "つよP撮影・2024-01-21名古屋工場公開。水色の背景、紺色の字、スキーヤー、実際の「栂池・八方」の中黒。",
+    "limits": "展示現示。通常営業の運用実績等を証明しない。原色見本なし。",
+    "url": "https://www.tetsudo.com/event/46696/picture/47170/"
+  },
+  "side-19": {
+    "name": "つがいけ 名古屋",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://ef5861.stores.jp/items/66161270ab0a120362963398",
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "つがいけ名古屋の実物目録と原寸レプリカを区別。レプリカだけを実車幕の確証にしない。",
+    "limits": "A4のコマ番号、基準日の装置に全歴史幕が入っていることを読み取ったものではない。",
+    "url": "https://ef5861.stores.jp/items/66161270ab0a120362963398"
+  },
+  "side-20": {
+    "name": "つがいけ 信濃森上",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "依頼者のコマ表 / 側幕カタログE188等でコマ内容と関連する図案を参照。個別A4の実装品の原寸印刷資料ではない。",
+    "limits": "A4のコマ番号、基準日の装置に全歴史幕が入っていることを読み取ったものではない。",
+    "url": "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+  },
+  "side-21": {
+    "name": "記載なし",
+    "status": "収録内容未確認",
+    "urls": [],
+    "note": "依頼者提供のコマ表に記載なし。実物の白幕・未使用・色・文字の有無は未確定。",
+    "limits": "無印の地は空間の暫定表示であり白幕の実物復元ではない。"
+  },
+  "side-22": {
+    "name": "しなの 木曽福島",
+    "status": "複数資料による推定",
+    "urls": [
+      "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+    ],
+    "note": "依頼者のコマ表 / 側幕カタログE188等でコマ内容と関連する図案を参照。個別A4の実装品の原寸印刷資料ではない。",
+    "limits": "A4のコマ番号、基準日の装置に全歴史幕が入っていることを読み取ったものではない。",
+    "url": "https://www2u.biglobe.ne.jp/~tec-zero/catalog/003-0-2301.html"
+  },
+  "side-23": {
+    "name": "記載なし",
+    "status": "収録内容未確認",
+    "urls": [],
+    "note": "依頼者提供のコマ表に記載なし。実物の白幕・未使用・色・文字の有無は未確定。",
+    "limits": "無印の地は空間の暫定表示であり白幕の実物復元ではない。"
+  },
+  "side-24": {
+    "name": "記載なし",
+    "status": "収録内容未確認",
+    "urls": [],
+    "note": "依頼者提供のコマ表に記載なし。実物の白幕・未使用・色・文字の有無は未確定。",
+    "limits": "無印の地は空間の暫定表示であり白幕の実物復元ではない。"
+  },
+  "side-25": {
+    "name": "セントラルライナー 名古屋",
+    "status": "資料不足",
+    "urls": [
+      "https://www.youtube.com/watch?v=EzI2VEpv1vw"
+    ],
+    "note": "提供表に名古屋とある。中津川用の同系列デザインを参考にした展示近似。直接の名古屋幕の意匠が未確認。",
+    "limits": "A4のコマ番号、基準日の装置に全歴史幕が入っていることを読み取ったものではない。",
+    "url": "https://www.youtube.com/watch?v=EzI2VEpv1vw"
+  },
+  "side-26": {
+    "name": "セントラルライナー 中津川",
+    "status": "実物資料確認済み",
+    "urls": [
+      "https://www.youtube.com/watch?v=EzI2VEpv1vw",
+      "https://www.tetsudo.com/movie/category/10003/1528.html"
+    ],
+    "note": "あさまチャンネルによる全幕映像の作者プレビュー。車体の実際の幕で緑のセントラルライナーと中津川が確認できる。",
+    "limits": "巻取り途中のため英字等の詳細は未確認。25番名古屋にこの証拠を流用しない。",
+    "url": "https://www.youtube.com/watch?v=EzI2VEpv1vw"
+  },
+  "side-27": {
+    "name": "記載なし",
+    "status": "収録内容未確認",
+    "urls": [],
+    "note": "依頼者提供のコマ表に記載なし。実物の白幕・未使用・色・文字の有無は未確定。",
+    "limits": "無印の地は空間の暫定表示であり白幕の実物復元ではない。"
+  },
+  "side-28": {
+    "name": "記載なし",
+    "status": "収録内容未確認",
+    "urls": [],
+    "note": "依頼者提供のコマ表に記載なし。実物の白幕・未使用・色・文字の有無は未確定。",
+    "limits": "無印の地は空間の暫定表示であり白幕の実物復元ではない。"
+  },
+  "side-29": {
+    "name": "記載なし",
+    "status": "収録内容未確認",
+    "urls": [],
+    "note": "依頼者提供のコマ表に記載なし。実物の白幕・未使用・色・文字の有無は未確定。",
+    "limits": "無印の地は空間の暫定表示であり白幕の実物復元ではない。"
+  },
+  "side-30": {
+    "name": "記載なし",
+    "status": "収録内容未確認",
+    "urls": [],
+    "note": "依頼者提供のコマ表に記載なし。実物の白幕・未使用・色・文字の有無は未確定。",
+    "limits": "無印の地は空間の暫定表示であり白幕の実物復元ではない。"
+  }
+}

@@ -1,0 +1,158 @@
+[
+  {
+    "no": 1,
+    "vertices": 79524,
+    "faces": 57710,
+    "badCoordinates": 0,
+    "nearZeroNormals": 0,
+    "trianglesOpposingNormals": 23,
+    "degenerateTriangles": 48,
+    "rates": {},
+    "major": [
+      {
+        "name": "A/shell_D/gasket",
+        "mat": "D/gasket",
+        "deg": 2,
+        "opp": 19,
+        "total": 6826
+      },
+      {
+        "name": "A/shell_D/black",
+        "mat": "D/black",
+        "deg": 0,
+        "opp": 4,
+        "total": 8868
+      },
+      {
+        "name": "A/shell_D/white",
+        "mat": "D/white",
+        "deg": 44,
+        "opp": 0,
+        "total": 5660
+      },
+      {
+        "name": "A/shell_D/roof",
+        "mat": "D/roof",
+        "deg": 2,
+        "opp": 0,
+        "total": 620
+      }
+    ]
+  },
+  {
+    "no": 2,
+    "vertices": 45749,
+    "faces": 26820,
+    "badCoordinates": 0,
+    "nearZeroNormals": 0,
+    "trianglesOpposingNormals": 0,
+    "degenerateTriangles": 4,
+    "rates": {},
+    "major": [
+      {
+        "name": "A/shell_D/roof",
+        "mat": "D/roof",
+        "deg": 4,
+        "opp": 0,
+        "total": 280
+      }
+    ]
+  },
+  {
+    "no": 3,
+    "vertices": 35530,
+    "faces": 20888,
+    "badCoordinates": 0,
+    "nearZeroNormals": 0,
+    "trianglesOpposingNormals": 0,
+    "degenerateTriangles": 4,
+    "rates": {},
+    "major": [
+      {
+        "name": "A/shell_D/roof",
+        "mat": "D/roof",
+        "deg": 4,
+        "opp": 0,
+        "total": 280
+      }
+    ]
+  },
+  {
+    "no": 4,
+    "vertices": 38848,
+    "faces": 22664,
+    "badCoordinates": 0,
+    "nearZeroNormals": 0,
+    "trianglesOpposingNormals": 0,
+    "degenerateTriangles": 4,
+    "rates": {},
+    "major": [
+      {
+        "name": "A/shell_D/roof",
+        "mat": "D/roof",
+        "deg": 4,
+        "opp": 0,
+        "total": 280
+      }
+    ]
+  },
+  {
+    "no": 5,
+    "vertices": 43732,
+    "faces": 25748,
+    "badCoordinates": 0,
+    "nearZeroNormals": 0,
+    "trianglesOpposingNormals": 0,
+    "degenerateTriangles": 4,
+    "rates": {},
+    "major": [
+      {
+        "name": "A/shell_D/roof",
+        "mat": "D/roof",
+        "deg": 4,
+        "opp": 0,
+        "total": 280
+      }
+    ]
+  },
+  {
+    "no": 6,
+    "vertices": 96912,
+    "faces": 75430,
+    "badCoordinates": 0,
+    "nearZeroNormals": 0,
+    "trianglesOpposingNormals": 286,
+    "degenerateTriangles": 2,
+    "rates": {},
+    "major": [
+      {
+        "name": "A/shell_D/gasket",
+        "mat": "D/gasket",
+        "deg": 0,
+        "opp": 212,
+        "total": 12324
+      },
+      {
+        "name": "A/shell_D/dark",
+        "mat": "D/dark",
+        "deg": 0,
+        "opp": 70,
+        "total": 6570
+      },
+      {
+        "name": "A/shell_D/black",
+        "mat": "D/black",
+        "deg": 0,
+        "opp": 4,
+        "total": 10344
+      },
+      {
+        "name": "A/shell_D/roof",
+        "mat": "D/roof",
+        "deg": 2,
+        "opp": 0,
+        "total": 1268
+      }
+    ]
+  }
+]

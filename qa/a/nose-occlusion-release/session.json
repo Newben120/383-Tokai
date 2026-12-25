@@ -1,0 +1,103 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "A external & rolls, B mechanical, C interior, D light & landscape, E dynamics & sound, F viewer and assembly",
+  "render": "train383_a_ultra",
+  "qa": "train383_a_ultra",
+  "jst": "2026-12-24T16:51:13.722+09:00",
+  "viewport": {
+    "width": 500,
+    "height": 380
+  },
+  "dpr": 1,
+  "mobile_emulation": false,
+  "live": false,
+  "fixture": false,
+  "webgl": true,
+  "captures": [],
+  "checks": [],
+  "console": [
+    [
+      "warning",
+      "[.WebGL-0x1fdc003c1a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+      {
+        "url": "https://bench383.invalid/",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    ]
+  ],
+  "errors": [],
+  "missing": [],
+  "failed": [],
+  "window_material": "train383_a_ultra / train383_d_ultra",
+  "actuator": "train383_e_ultra",
+  "original": "raw original files without metadata margin; timestamps and checksums retained in session.json",
+  "chromium": "158.0.8127.0",
+  "initial": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "revision": "183",
+    "frame": 1,
+    "draw": 324,
+    "triangles": 628201,
+    "textures": 39,
+    "geometries": 517,
+    "materials": 43,
+    "backend": "WebGL 2",
+    "quality": "high",
+    "scale": 1,
+    "buffer": [
+      500,
+      380
+    ],
+    "lod": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "high",
+      "probes": 1,
+      "pmrem": true,
+      "bakedLow": false,
+      "bakedFailures": [],
+      "probeScene": "terrain/woodlands/trackbed/sky",
+      "probeBase": [
+        0,
+        2.35,
+        0
+      ],
+      "adaptedCabin": 0,
+      "exposure": 1.04,
+      "interiorMaterials": 25,
+      "liteEnvironment": null,
+      "missing": []
+    },
+    "timing": {
+      "init": 45.89999999944121,
+      "models": [
+        3093.7000000001863,
+        682,
+        237,
+        126.29999999981374,
+        161,
+        549.2000000001863
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 697.5999999996275,
+      "data": 7340.799999999814,
+      "first": 16355.200000000186
+    }
+  },
+  "end": "2026-12-24T16:51:49.838+09:00"
+}

@@ -1,0 +1,1098 @@
+{
+  "method": "Within individual uploaded BufferGeometries; micron-quantized. Opposite facing touching caps require inspection.",
+  "generated": "2026-12-24T07:48:18.658Z",
+  "results": [
+    {
+      "lod": 0,
+      "same": 0,
+      "opposing": 0,
+      "items": [
+        {
+          "name": "B/rocking-guide-A-0",
+          "triangles": 2316,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/rocking-guide-B-0",
+          "triangles": 2316,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/chassis-Tc-0",
+          "triangles": 1596,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-0-1-0",
+          "triangles": 8448,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-1-0",
+          "triangles": 9984,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/cooler-0",
+          "triangles": 4136,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/roof-A-0",
+          "triangles": 1034,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coupler-1-0",
+          "triangles": 1032,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/bellows-1-0",
+          "triangles": 4468,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-TR245A-frame-A-0",
+          "triangles": 20033,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/track-guard-0",
+          "triangles": 276,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-TR245A-wheels-0",
+          "triangles": 5756,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/yaw-damper-barrel-0",
+          "triangles": 1836,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/yaw-damper-piston-0",
+          "triangles": 520,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-1-0-0",
+          "triangles": 1695,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-TR245A-frame-B-0",
+          "triangles": 20033,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-1-1-0",
+          "triangles": 1695,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/chassis-M-0",
+          "triangles": 1596,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-0-2-0",
+          "triangles": 7990,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-2-0",
+          "triangles": 9355,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "",
+          "triangles": 16,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/roof-M-0",
+          "triangles": 3332,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-base-0",
+          "triangles": 5929,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-lower-0",
+          "triangles": 492,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-upper-0",
+          "triangles": 804,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-tie-0",
+          "triangles": 132,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-crank-0",
+          "triangles": 88,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-shoe-0",
+          "triangles": 2032,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/bellows-2-0",
+          "triangles": 4468,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-DT61A-frame-A-0",
+          "triangles": 23798,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-DT61A-wheels-0",
+          "triangles": 4892,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-2-0-0",
+          "triangles": 1130,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-DT61A-frame-B-0",
+          "triangles": 23798,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-2-1-0",
+          "triangles": 1130,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-0-3-0",
+          "triangles": 7028,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-3-0",
+          "triangles": 7231,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/bellows-3-0",
+          "triangles": 4468,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-3-0-0",
+          "triangles": 1695,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-3-1-0",
+          "triangles": 1695,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-4-0",
+          "triangles": 7455,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "",
+          "triangles": 16,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/bellows-4-0",
+          "triangles": 4468,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-4-0-0",
+          "triangles": 1130,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-4-1-0",
+          "triangles": 1130,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-0-5-0",
+          "triangles": 9252,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-5-0",
+          "triangles": 10300,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/bellows-5-0",
+          "triangles": 4468,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-5-0-0",
+          "triangles": 1695,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-5-1-0",
+          "triangles": 1695,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/chassis-Mc-0",
+          "triangles": 1596,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-0-6-0",
+          "triangles": 7382,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-6-0",
+          "triangles": 9311,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "",
+          "triangles": 16,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/roof-B-0",
+          "triangles": 4366,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coupler-6-0",
+          "triangles": 2754,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-6-0-0",
+          "triangles": 1130,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-6-1-0",
+          "triangles": 1130,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "lod": 1,
+      "same": 0,
+      "opposing": 0,
+      "items": [
+        {
+          "name": "B/rocking-guide-A-1",
+          "triangles": 1044,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/rocking-guide-B-1",
+          "triangles": 1044,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/chassis-Tc-1",
+          "triangles": 292,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-0-1-1",
+          "triangles": 1352,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-1-1",
+          "triangles": 1532,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/cooler-1",
+          "triangles": 2080,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/roof-A-1",
+          "triangles": 484,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coupler-1-1",
+          "triangles": 352,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/bellows-1-1",
+          "triangles": 1816,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-TR245A-frame-A-1",
+          "triangles": 6219,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/track-guard-1",
+          "triangles": 212,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-TR245A-wheels-1",
+          "triangles": 2840,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/yaw-damper-1",
+          "triangles": 622,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-1-0-1",
+          "triangles": 594,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-TR245A-frame-B-1",
+          "triangles": 6219,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-1-1-1",
+          "triangles": 594,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/chassis-M-1",
+          "triangles": 292,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-0-2-1",
+          "triangles": 1184,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-2-1",
+          "triangles": 1439,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "",
+          "triangles": 16,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/roof-M-1",
+          "triangles": 2320,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-base-1",
+          "triangles": 2277,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-lower-1",
+          "triangles": 294,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-upper-1",
+          "triangles": 344,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-tie-1",
+          "triangles": 80,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-crank-1",
+          "triangles": 40,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-shoe-1",
+          "triangles": 864,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/bellows-2-1",
+          "triangles": 1816,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-DT61A-frame-A-1",
+          "triangles": 7394,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-DT61A-wheels-1",
+          "triangles": 2672,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-2-0-1",
+          "triangles": 396,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-DT61A-frame-B-1",
+          "triangles": 7394,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-2-1-1",
+          "triangles": 396,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-0-3-1",
+          "triangles": 1120,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-3-1",
+          "triangles": 673,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/bellows-3-1",
+          "triangles": 1816,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-3-0-1",
+          "triangles": 594,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-3-1-1",
+          "triangles": 594,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-4-1",
+          "triangles": 1331,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "",
+          "triangles": 16,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/bellows-4-1",
+          "triangles": 1816,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-4-0-1",
+          "triangles": 396,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-4-1-1",
+          "triangles": 396,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-0-5-1",
+          "triangles": 1412,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-5-1",
+          "triangles": 1580,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/bellows-5-1",
+          "triangles": 1816,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-5-0-1",
+          "triangles": 594,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-5-1-1",
+          "triangles": 594,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/chassis-Mc-1",
+          "triangles": 292,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-0-6-1",
+          "triangles": 1124,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-6-1",
+          "triangles": 1451,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "",
+          "triangles": 16,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/roof-B-1",
+          "triangles": 2804,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coupler-6-1",
+          "triangles": 1514,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-6-0-1",
+          "triangles": 396,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coord-leads-6-1-1",
+          "triangles": 396,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "lod": 2,
+      "same": 0,
+      "opposing": 0,
+      "items": [
+        {
+          "name": "B/rocking-guide-A-2",
+          "triangles": 88,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/rocking-guide-B-2",
+          "triangles": 88,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/chassis-Tc-2",
+          "triangles": 60,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-0-1-2",
+          "triangles": 120,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-1-2",
+          "triangles": 360,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/cooler-2",
+          "triangles": 432,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/roof-A-2",
+          "triangles": 386,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coupler-1-2",
+          "triangles": 352,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/bellows-1-2",
+          "triangles": 1132,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-TR245A-frame-A-2",
+          "triangles": 872,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/track-guard-2",
+          "triangles": 212,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-TR245A-wheels-2",
+          "triangles": 144,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-TR245A-frame-B-2",
+          "triangles": 872,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/chassis-M-2",
+          "triangles": 60,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-0-2-2",
+          "triangles": 228,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-2-2",
+          "triangles": 552,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/roof-M-2",
+          "triangles": 864,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-base-2",
+          "triangles": 589,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-lower-2",
+          "triangles": 214,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-upper-2",
+          "triangles": 176,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-tie-2",
+          "triangles": 80,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-crank-2",
+          "triangles": 40,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/pan-shoe-2",
+          "triangles": 640,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/bellows-2-2",
+          "triangles": 1132,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-DT61A-frame-A-2",
+          "triangles": 872,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-DT61A-wheels-2",
+          "triangles": 144,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/C-DT61A-frame-B-2",
+          "triangles": 872,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-0-3-2",
+          "triangles": 236,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-3-2",
+          "triangles": 188,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/bellows-3-2",
+          "triangles": 1132,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-4-2",
+          "triangles": 528,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/bellows-4-2",
+          "triangles": 1132,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-0-5-2",
+          "triangles": 132,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-5-2",
+          "triangles": 372,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/bellows-5-2",
+          "triangles": 1132,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/chassis-Mc-2",
+          "triangles": 60,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-0-6-2",
+          "triangles": 216,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/floor-1-6-2",
+          "triangles": 552,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/roof-B-2",
+          "triangles": 1250,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        },
+        {
+          "name": "B/coupler-6-2",
+          "triangles": 1098,
+          "same": 0,
+          "opposing": 0,
+          "examples": []
+        }
+      ]
+    }
+  ]
+}

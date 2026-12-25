@@ -1,0 +1,64 @@
+/** 383 A4 exterior • 2026‑12‑24 recovery. Agent A.
+ * Dependency injection shares D's render materials and E's continuous actuator state.
+ * Original inventoried shell, window stations, head loft and lettering retained.
+ */
+import * as T from 'three';
+import {Form,node,label,mk,frame,unit,sub,scale,add} from './form.js';
+import {shell} from './shell.js';
+import {faces} from './heads.js';
+import {markings} from './lettering.js';
+import {doorLaminate} from './door-laminate.js';
+import {S} from './profile.js';
+import {appliance} from './receiver.js';
+import {DEST_X,PORT_SIDE,PORT_FRONT} from './register.js';
+const cache=new WeakMap();
+function finishes(materials,car){
+ if(!cache.has(materials)){
+  const x={...materials};
+  // Coloured stripes on stainless steel: the black glazing joints are deliberately
+  // darker than the weathered warm-grey printed window band.
+  for(const [k,c,r,v] of [
+   ['warm',0x66625d,.46,.16],['hair',0x8a8883,.37,.61],['inner',0xc6b79e,.62,.05],
+   ['apron',0xa3a4a1,.56,.06],['apronEdge',0xa4a5a2,.52,.07],['fasciaJoint',0x4b4e50,.42,.18],
+   ['bowl',0xd5d2bf,.20,.84],['redBowl',0x602729,.35,.57],['ember',0x36191b,.29,.41],
+   ['doorReveal',0xc5c6c0,.34,.45],['prism',0xb7b0a3,.25,.56],['redPrism',0x68222a,.28,.32]
+  ])x[k]=mk(k,c,r,v);
+  x.entryInner=doorLaminate();
+  cache.set(materials,x);
+ }
+ const m={...cache.get(materials)};
+ return m;
+}
+export function build({car,body,materials,state}){
+ const outer=node(body,label(car,'exterior')),small=node(outer,label(car,'hardware')),form=new Form(outer,'A/shell'),detail=new Form(small,'A/fittings');
+ const m=finishes(materials,car),marks=markings(m),leaves=[],ctx={car,body:outer,m,form,detail,marks,leaves};
+ shell(ctx);
+ const face=car.no===1||car.no===6?faces(ctx):null;
+ const views={},reels=[],sideReel=appliance('side',car.no);
+ for(const side of [-1,1]){
+  let x=DEST_X[car.no],y=PORT_SIDE.y;const p=S(side);
+  const center=p(x,y,.007),u=[side,0,0],v=unit(sub(p(x,y+.001),p(x,y-.001)));
+  const vname=side>0?'sideRoll':'sideRollR';
+  views[vname]=sideReel.install(ctx,frame(center,u,v),PORT_SIDE.w,PORT_SIDE.h,vname);
+ }
+ reels.push(sideReel);
+ if(face){
+  const {u,q,w,h}=PORT_FRONT[car.no];
+  const center=face(u,q,.004),right=unit(sub(face(u+.001,q),face(u-.001,q)));
+  const vertical=unit(sub(face(u,q+.001),face(u,q-.001)));
+  const frontReel=appliance('front',car.no);
+  views.frontRoll=frontReel.install(ctx,frame(center,right,vertical),w,h,'frontRoll');
+  reels.push(frontReel);
+ }
+ form.flush();detail.flush();
+ function update(st){
+   const motion=st.motion??{},n=car.no;
+   for(const {leaf,w,slide} of leaves)leaf.position.x=slide*(w+.008)*(motion.door??Number(!!st.door));
+   for(const step of ctx.noseUpdates||[])step(st);
+   for(const b of reels)b.update(st);
+   small.visible=!!st.forceDetail||!!st.exportAll||(st.lodByCar?.[n-1]??0)===0;
+   marks.update(st);
+ }
+ update(state||{});
+ return {views,update,reels,leaves,outer};
+}

@@ -1,0 +1,488 @@
+[
+  {
+    "tag": "1-front",
+    "no": 1,
+    "view": "front",
+    "time": "day",
+    "quality": "standard",
+    "eye": [
+      22.16,
+      1.78,
+      0.0
+    ],
+    "target": [
+      9.96,
+      1.82,
+      0
+    ],
+    "fov": 19.7,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": false
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  },
+  {
+    "tag": "1-left",
+    "no": 1,
+    "view": "front",
+    "time": "day",
+    "quality": "standard",
+    "eye": [
+      16.46,
+      2.85,
+      5.6
+    ],
+    "target": [
+      9.16,
+      1.76,
+      0
+    ],
+    "fov": 29,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": false
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  },
+  {
+    "tag": "1-right",
+    "no": 1,
+    "view": "front",
+    "time": "day",
+    "quality": "standard",
+    "eye": [
+      16.46,
+      2.85,
+      -5.6
+    ],
+    "target": [
+      9.16,
+      1.76,
+      0
+    ],
+    "fov": 29,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": false
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  },
+  {
+    "tag": "1-side",
+    "no": 1,
+    "view": "front",
+    "time": "day",
+    "quality": "standard",
+    "eye": [
+      9.16,
+      1.91,
+      -7.5
+    ],
+    "target": [
+      9.16,
+      1.91,
+      0
+    ],
+    "fov": 32,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": false
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  },
+  {
+    "tag": "1-window",
+    "no": 1,
+    "view": "front",
+    "time": "day",
+    "quality": "standard",
+    "eye": [
+      14.06,
+      3.65,
+      -2.45
+    ],
+    "target": [
+      10.21,
+      2.58,
+      0
+    ],
+    "fov": 29,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": false
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  },
+  {
+    "tag": "1-lights",
+    "no": 1,
+    "view": "front",
+    "time": "day",
+    "quality": "standard",
+    "eye": [
+      13.31,
+      2.05,
+      1.5
+    ],
+    "target": [
+      10.96,
+      1.75,
+      1.06
+    ],
+    "fov": 22,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": false
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  },
+  {
+    "tag": "1-skirt",
+    "no": 1,
+    "view": "front",
+    "time": "day",
+    "quality": "standard",
+    "eye": [
+      13.96,
+      0.93,
+      -1.62
+    ],
+    "target": [
+      10.91,
+      0.63,
+      0
+    ],
+    "fov": 28,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": false
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  },
+  {
+    "tag": "1-night-head",
+    "no": 1,
+    "view": "front",
+    "time": "night",
+    "quality": "standard",
+    "eye": [
+      17.060000000000002,
+      2.45,
+      3.4
+    ],
+    "target": [
+      9.96,
+      1.74,
+      0
+    ],
+    "fov": 30,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": false
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  },
+  {
+    "tag": "1-night-tail",
+    "no": 1,
+    "view": "front",
+    "time": "night",
+    "quality": "standard",
+    "eye": [
+      17.060000000000002,
+      2.45,
+      3.4
+    ],
+    "target": [
+      9.96,
+      1.74,
+      0
+    ],
+    "fov": 30,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": true
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  },
+  {
+    "tag": "6-front",
+    "no": 6,
+    "view": "front",
+    "time": "day",
+    "quality": "standard",
+    "eye": [
+      -21.63,
+      1.78,
+      -0.0
+    ],
+    "target": [
+      -9.43,
+      1.82,
+      0
+    ],
+    "fov": 19.7,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": true
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  },
+  {
+    "tag": "6-left",
+    "no": 6,
+    "view": "front",
+    "time": "day",
+    "quality": "standard",
+    "eye": [
+      -15.93,
+      2.85,
+      -5.6
+    ],
+    "target": [
+      -8.629999999999999,
+      1.76,
+      0
+    ],
+    "fov": 29,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": true
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  },
+  {
+    "tag": "6-right",
+    "no": 6,
+    "view": "front",
+    "time": "day",
+    "quality": "standard",
+    "eye": [
+      -15.93,
+      2.85,
+      5.6
+    ],
+    "target": [
+      -8.629999999999999,
+      1.76,
+      0
+    ],
+    "fov": 29,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": true
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  },
+  {
+    "tag": "6-side",
+    "no": 6,
+    "view": "front",
+    "time": "day",
+    "quality": "standard",
+    "eye": [
+      -8.629999999999999,
+      1.91,
+      7.5
+    ],
+    "target": [
+      -8.629999999999999,
+      1.91,
+      0
+    ],
+    "fov": 32,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": true
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  },
+  {
+    "tag": "6-window",
+    "no": 6,
+    "view": "front",
+    "time": "day",
+    "quality": "standard",
+    "eye": [
+      -13.53,
+      3.65,
+      2.45
+    ],
+    "target": [
+      -9.68,
+      2.58,
+      0
+    ],
+    "fov": 29,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": true
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  },
+  {
+    "tag": "6-lights",
+    "no": 6,
+    "view": "front",
+    "time": "day",
+    "quality": "standard",
+    "eye": [
+      -12.78,
+      2.05,
+      -1.5
+    ],
+    "target": [
+      -10.43,
+      1.9,
+      -1.06
+    ],
+    "fov": 22,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": true
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  },
+  {
+    "tag": "6-skirt",
+    "no": 6,
+    "view": "front",
+    "time": "day",
+    "quality": "standard",
+    "eye": [
+      -13.43,
+      0.93,
+      1.62
+    ],
+    "target": [
+      -10.379999999999999,
+      0.63,
+      0
+    ],
+    "fov": 28,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": true
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  },
+  {
+    "tag": "6-night-head",
+    "no": 6,
+    "view": "front",
+    "time": "night",
+    "quality": "standard",
+    "eye": [
+      -16.53,
+      2.45,
+      -3.4
+    ],
+    "target": [
+      -9.43,
+      1.74,
+      0
+    ],
+    "fov": 30,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": true
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  },
+  {
+    "tag": "6-night-tail",
+    "no": 6,
+    "view": "front",
+    "time": "night",
+    "quality": "standard",
+    "eye": [
+      -16.53,
+      2.45,
+      -3.4
+    ],
+    "target": [
+      -9.43,
+      1.74,
+      0
+    ],
+    "fov": 30,
+    "opt": {
+      "solo": true,
+      "forceDetail": true,
+      "head": true,
+      "tail": true,
+      "reverse": false
+    },
+    "ticks": 1,
+    "dt": 0.016666666666666666
+  }
+]

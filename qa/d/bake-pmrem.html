@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><script type=importmap>{"imports":{"three":"/site/vendor/three.module.js"}}</script><script type=module>
+import * as T from 'three';
+const re=new T.WebGLRenderer({antialias:false}),pm=new T.PMREMGenerator(re),bin=new Uint8Array(await (await fetch('/site/d/cpu-optics.bin')).arrayBuffer()),W=256,H=128;
+window.bake=(index)=>{
+ const data=new Uint16Array(4*W*H);for(let j=0;j<data.length;j+=4){const pos=index*W*H*4+j, mul=8*bin[pos+3]/(255*255);
+   data[j]=T.DataUtils.toHalfFloat(bin[pos]*mul);data[j+1]=T.DataUtils.toHalfFloat(bin[pos+1]*mul);data[j+2]=T.DataUtils.toHalfFloat(bin[pos+2]*mul);data[j+3]=15360;}
+ const src=new T.DataTexture(data,W,H,T.RGBAFormat,T.HalfFloatType);src.mapping=T.EquirectangularReflectionMapping;src.minFilter=src.magFilter=T.LinearFilter;src.colorSpace=T.LinearSRGBColorSpace;src.needsUpdate=true;
+ const q=pm.fromEquirectangular(src),w=q.width,h=q.height,arr=new Uint16Array(w*h*4);re.readRenderTargetPixels(q,0,0,w,h,arr);
+ const b=new Uint8Array(arr.buffer);let text='';for(let i=0;i<b.length;i+=16384)text+=String.fromCharCode(...b.subarray(i,i+16384));const gl=re.getContext().getError();
+ q.dispose();src.dispose();return {w,h,s:btoa(text),gl,rev:T.REVISION};
+};
+</script>

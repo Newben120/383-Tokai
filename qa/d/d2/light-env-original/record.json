@@ -1,0 +1,218 @@
+{
+  "script": "qa/d/low-env.html",
+  "author": "/root/train383_d_ultra",
+  "mode": "environment only, no vehicles, headless Chromium WebGL2 SwiftShader, 320x180 DPR1, 4 post-warm-up synchronous draws / still camera; no physical GPU or iPhone",
+  "dateJST": "2026-12-24T16:30:32.781609+09:00",
+  "errors": [],
+  "log": [
+    "[.WebGL-0x31cc003a2a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x31cc003a2a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x31cc003a2a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x31cc003a2a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "conditions": [
+    {
+      "id": 1,
+      "time": "day",
+      "quality": "low",
+      "frames": [
+        8679.69999999972,
+        682.5,
+        691.6000000000931,
+        1538,
+        567
+      ],
+      "gl": 0,
+      "pixel": [
+        72,
+        99,
+        86,
+        255
+      ],
+      "draw": 16,
+      "tri": 173046,
+      "stats": {
+        "time": "day",
+        "quality": "low",
+        "probes": 1,
+        "pmrem": true,
+        "interiorMaterials": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": 2,
+      "time": "morning",
+      "quality": "low",
+      "frames": [
+        1869.1999999997206,
+        447.60000000009313,
+        867.5,
+        436.89999999990687,
+        581.8000000002794
+      ],
+      "gl": 0,
+      "pixel": [
+        111,
+        119,
+        104,
+        255
+      ],
+      "draw": 16,
+      "tri": 173046,
+      "stats": {
+        "time": "morning",
+        "quality": "low",
+        "probes": 2,
+        "pmrem": true,
+        "interiorMaterials": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": 3,
+      "time": "evening",
+      "quality": "low",
+      "frames": [
+        1085.1000000000931,
+        404.29999999981374,
+        604.5,
+        809,
+        1029
+      ],
+      "gl": 0,
+      "pixel": [
+        112,
+        102,
+        89,
+        255
+      ],
+      "draw": 16,
+      "tri": 173046,
+      "stats": {
+        "time": "evening",
+        "quality": "low",
+        "probes": 3,
+        "pmrem": true,
+        "interiorMaterials": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": 4,
+      "time": "night",
+      "quality": "low",
+      "frames": [
+        1521.5,
+        555,
+        414.29999999981374,
+        403,
+        659
+      ],
+      "gl": 0,
+      "pixel": [
+        23,
+        36,
+        53,
+        255
+      ],
+      "draw": 16,
+      "tri": 173046,
+      "stats": {
+        "time": "night",
+        "quality": "low",
+        "probes": 3,
+        "pmrem": true,
+        "interiorMaterials": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": 5,
+      "time": "overcast",
+      "quality": "low",
+      "frames": [
+        1214.1000000000931,
+        520.2999999998137,
+        680.5,
+        801.6000000000931,
+        630.3999999999069
+      ],
+      "gl": 0,
+      "pixel": [
+        128,
+        143,
+        136,
+        255
+      ],
+      "draw": 16,
+      "tri": 173046,
+      "stats": {
+        "time": "overcast",
+        "quality": "low",
+        "probes": 3,
+        "pmrem": true,
+        "interiorMaterials": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": 6,
+      "time": "day",
+      "quality": "standard",
+      "frames": [
+        8682.900000000373,
+        1566.3999999999069,
+        647.5,
+        629.1999999997206,
+        1283.7999999998137
+      ],
+      "gl": 0,
+      "pixel": [
+        72,
+        99,
+        86,
+        255
+      ],
+      "draw": 16,
+      "tri": 199426,
+      "stats": {
+        "time": "day",
+        "quality": "standard",
+        "probes": 3,
+        "pmrem": true,
+        "interiorMaterials": 0,
+        "missing": []
+      }
+    },
+    {
+      "id": 7,
+      "time": "day",
+      "quality": "low",
+      "frames": [
+        1828.1000000000931,
+        395.89999999990687,
+        594.7999999998137,
+        436.3000000002794,
+        263.6999999997206
+      ],
+      "gl": 0,
+      "pixel": [
+        72,
+        99,
+        86,
+        255
+      ],
+      "draw": 16,
+      "tri": 173046,
+      "stats": {
+        "time": "day",
+        "quality": "low",
+        "probes": 3,
+        "pmrem": true,
+        "interiorMaterials": 0,
+        "missing": []
+      }
+    }
+  ]
+}

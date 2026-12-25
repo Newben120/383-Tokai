@@ -1,0 +1,460 @@
+{
+  "file": "383-A4-integration-checkpoint.glb",
+  "size": 52499984,
+  "sha256": "c8b766c332ea0e50250ef9403710467d1ff54596aa18010fd57b0e6dd10e0374",
+  "author": "B / train383_b_ultra",
+  "measuredJST": "2026-12-24T16:49:20+09:00",
+  "method": "GLB2 JSON + binary geometry, index and instance accessor check independent of Three/Blender. Static parked export, no animation playback test. Names checked with mesh/nonempty numeric evidence; fine mechanical identification, physical precision and material rendering cannot be certified from the GLB alone.",
+  "extRequired": [
+    "EXT_mesh_gpu_instancing"
+  ],
+  "extNodes": 130,
+  "extInstances": 2698,
+  "BuniqueMeshes": 24,
+  "BsecondUVs": [
+    {
+      "type": 5126,
+      "normalized": false,
+      "count": 24
+    }
+  ],
+  "counts": {
+    "cars": 6,
+    "bogies": 12,
+    "wheelsets": 24,
+    "pantographs": 3,
+    "underframes": 12,
+    "flexibleLeads": 0,
+    "ACpacks": 6
+  },
+  "cars": [
+    {
+      "bodyNode": 2,
+      "underframeNodes": [
+        73,
+        74
+      ],
+      "ACmeshNode": 75,
+      "bogies": [
+        {
+          "id": 152,
+          "type": "C-TR245A",
+          "frame": 153,
+          "x": 6.7425,
+          "wheelsets": [
+            {
+              "node": 156,
+              "pivot": 155,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            },
+            {
+              "node": 159,
+              "pivot": 158,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            }
+          ],
+          "flexLeads": []
+        },
+        {
+          "id": 163,
+          "type": "C-TR245A",
+          "frame": 164,
+          "x": -7.6575,
+          "wheelsets": [
+            {
+              "node": 166,
+              "pivot": 165,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            },
+            {
+              "node": 169,
+              "pivot": 168,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            }
+          ],
+          "flexLeads": []
+        }
+      ],
+      "pantographs": [],
+      "no": 1,
+      "root": 0,
+      "tilt": 1,
+      "carInstances": 464
+    },
+    {
+      "bodyNode": 175,
+      "underframeNodes": [
+        257,
+        258
+      ],
+      "ACmeshNode": 260,
+      "bogies": [
+        {
+          "id": 338,
+          "type": "C-DT61A",
+          "frame": 339,
+          "x": 7.2,
+          "wheelsets": [
+            {
+              "node": 341,
+              "pivot": 340,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            },
+            {
+              "node": 344,
+              "pivot": 343,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            }
+          ],
+          "flexLeads": []
+        },
+        {
+          "id": 348,
+          "type": "C-DT61A",
+          "frame": 349,
+          "x": -7.2,
+          "wheelsets": [
+            {
+              "node": 351,
+              "pivot": 350,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            },
+            {
+              "node": 354,
+              "pivot": 353,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            }
+          ],
+          "flexLeads": []
+        }
+      ],
+      "pantographs": [
+        {
+          "root": 262,
+          "parts": {
+            "base": 263,
+            "lower": 264,
+            "upper": 265,
+            "tie": 266,
+            "crank": 267,
+            "shoe": 268
+          }
+        }
+      ],
+      "no": 2,
+      "root": 173,
+      "tilt": 174,
+      "carInstances": 430
+    },
+    {
+      "bodyNode": 360,
+      "underframeNodes": [
+        414,
+        415
+      ],
+      "ACmeshNode": 416,
+      "bogies": [
+        {
+          "id": 487,
+          "type": "C-TR245A",
+          "frame": 488,
+          "x": 7.2,
+          "wheelsets": [
+            {
+              "node": 490,
+              "pivot": 489,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            },
+            {
+              "node": 493,
+              "pivot": 492,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            }
+          ],
+          "flexLeads": []
+        },
+        {
+          "id": 497,
+          "type": "C-TR245A",
+          "frame": 498,
+          "x": -7.2,
+          "wheelsets": [
+            {
+              "node": 500,
+              "pivot": 499,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            },
+            {
+              "node": 503,
+              "pivot": 502,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            }
+          ],
+          "flexLeads": []
+        }
+      ],
+      "pantographs": [],
+      "no": 3,
+      "root": 358,
+      "tilt": 359,
+      "carInstances": 456
+    },
+    {
+      "bodyNode": 509,
+      "underframeNodes": [
+        565,
+        566
+      ],
+      "ACmeshNode": 568,
+      "bogies": [
+        {
+          "id": 630,
+          "type": "C-DT61A",
+          "frame": 631,
+          "x": 7.2,
+          "wheelsets": [
+            {
+              "node": 633,
+              "pivot": 632,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            },
+            {
+              "node": 636,
+              "pivot": 635,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            }
+          ],
+          "flexLeads": []
+        },
+        {
+          "id": 640,
+          "type": "C-DT61A",
+          "frame": 641,
+          "x": -7.2,
+          "wheelsets": [
+            {
+              "node": 643,
+              "pivot": 642,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            },
+            {
+              "node": 646,
+              "pivot": 645,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            }
+          ],
+          "flexLeads": []
+        }
+      ],
+      "pantographs": [
+        {
+          "root": 570,
+          "parts": {
+            "base": 571,
+            "lower": 572,
+            "upper": 573,
+            "tie": 574,
+            "crank": 575,
+            "shoe": 576
+          }
+        }
+      ],
+      "no": 4,
+      "root": 507,
+      "tilt": 508,
+      "carInstances": 484
+    },
+    {
+      "bodyNode": 652,
+      "underframeNodes": [
+        732,
+        733
+      ],
+      "ACmeshNode": 734,
+      "bogies": [
+        {
+          "id": 804,
+          "type": "C-TR245A",
+          "frame": 805,
+          "x": 7.2,
+          "wheelsets": [
+            {
+              "node": 807,
+              "pivot": 806,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            },
+            {
+              "node": 810,
+              "pivot": 809,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            }
+          ],
+          "flexLeads": []
+        },
+        {
+          "id": 814,
+          "type": "C-TR245A",
+          "frame": 815,
+          "x": -7.2,
+          "wheelsets": [
+            {
+              "node": 817,
+              "pivot": 816,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            },
+            {
+              "node": 820,
+              "pivot": 819,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            }
+          ],
+          "flexLeads": []
+        }
+      ],
+      "pantographs": [],
+      "no": 5,
+      "root": 650,
+      "tilt": 651,
+      "carInstances": 428
+    },
+    {
+      "bodyNode": 826,
+      "underframeNodes": [
+        924,
+        925
+      ],
+      "ACmeshNode": 927,
+      "bogies": [
+        {
+          "id": 989,
+          "type": "C-DT61A",
+          "frame": 990,
+          "x": 7.275,
+          "wheelsets": [
+            {
+              "node": 992,
+              "pivot": 991,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            },
+            {
+              "node": 995,
+              "pivot": 994,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            }
+          ],
+          "flexLeads": []
+        },
+        {
+          "id": 999,
+          "type": "C-DT61A",
+          "frame": 1000,
+          "x": -7.125,
+          "wheelsets": [
+            {
+              "node": 1003,
+              "pivot": 1002,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            },
+            {
+              "node": 1006,
+              "pivot": 1005,
+              "localTreadVerticesL_R": [
+                144,
+                144
+              ]
+            }
+          ],
+          "flexLeads": []
+        }
+      ],
+      "pantographs": [
+        {
+          "root": 929,
+          "parts": {
+            "base": 930,
+            "lower": 931,
+            "upper": 932,
+            "tie": 933,
+            "crank": 934,
+            "shoe": 935
+          }
+        }
+      ],
+      "no": 6,
+      "root": 824,
+      "tilt": 825,
+      "carInstances": 436
+    }
+  ],
+  "numericAndStructuralChecks": 1541,
+  "issues": []
+}

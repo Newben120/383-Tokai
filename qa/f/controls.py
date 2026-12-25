@@ -1,0 +1,120 @@
+"""End-to-end controls, interaction, brake/roll/touch/motion and framing QA.
+--stage invokes interface-only mode using missing modules as explicitly marked stubs.
+"""
+from rig import *
+def run(name,stage,mob,width,height,live=False,brief=False):
+ with Bench(name,width,height,mobile=mob,staging=stage,live=live) as b:
+  p=b.page
+  e=p.evaluate
+  def click(q):
+    g=p.locator(q).first
+    if mob:g.tap(timeout=18000)
+    else:g.click(timeout=18000)
+    if not live:b.spin(1,1/60,False)
+  def btn(dataset,value):click('[data-'+dataset+'="'+str(value)+'"]')
+  def shot(name,render=False):
+    if render:b.spin(1)
+    b.shoot(name,hud=True)
+  def accessible():
+    z=e("""()=>[...document.querySelectorAll('#panel button,#panel select,#panel input:not([type=range]),#modes button,#formation button,header button')].filter(x=>{
+     const b=x.getBoundingClientRect();return b.width>1&&(b.left<-.2||b.right>innerWidth+.25||x.scrollWidth>x.clientWidth+2)
+     }).map(x=>[x.outerHTML.slice(0,80),Math.round(x.getBoundingClientRect().left),Math.round(x.getBoundingClientRect().right),x.clientWidth,x.scrollWidth])""")
+    if z:print('overflow',z[:6],flush=True)
+    return not z
+  def choose(k,v): click('[data-choose="'+k+'"][data-value="'+str(v)+'"]')
+  b.check('Load, title and active vehicle',"()=>unit.state.selected===1&&unit.state.view==='hero'&&document.querySelector('#carName').textContent==='クロ383-4'")
+  shot('01-ui')
+  b.check('Initial control width',accessible(),required=False)
+  click('#views');shot('02-presets')
+  b.check('View width',accessible(),required=False)
+  btn('preset','salon');shot('03-salon',True)
+  b.check('Salon inside',"()=>unit.state.inside&&unit.ui.rig.id==='salon'")
+  btn('car',2);b.check('Normal seat car switching',"()=>unit.state.inside&&unit.state.selected===2&&unit.state.view==='salon'")
+  click('#views');btn('preset','walk')
+  b.check('Walk activation',"()=>unit.ui.rig.mode==='walk'&&unit.state.saloon")
+  if not mob:
+    p.keyboard.down('w');b.spin(3,.09,False);p.keyboard.up('w')
+  else:
+    pos=p.locator('#stick').bounding_box()
+    x,y=pos['x']+pos['width']/2,pos['y']+pos['height']/2
+    d=b.context.new_cdp_session(p)
+    def touch(kind,pts):d.send('Input.dispatchTouchEvent',{'type':kind,'touchPoints':[{'x':x,'y':y,'id':i} for i,(x,y) in enumerate(pts)]})
+    touch('touchStart',[(x,y)]);touch('touchMove',[(x,y-pos['height']*.32)]);b.spin(3,.08,False);touch('touchEnd',[])
+  b.check('Walk displacement',"()=>unit.ui.rig.eye.x>.18")
+  shot('04-walk',True)
+  click('#leaveWalk');click('#views');btn('preset','free')
+  b.check('Flight mode',"()=>unit.ui.rig.mode==='free'")
+  click('#leaveWalk');btn('car',1);click('#views');btn('preset','hero')
+  d0=e('unit.ui.rig.radius')
+  if mob:
+    touch('touchStart',[(95,325),(185,325)]);touch('touchMove',[(82,325),(217,325)]);touch('touchEnd',[])
+  else:p.mouse.move(275,204);p.mouse.wheel(0,-160);p.wait_for_timeout(70)
+  b.check('Pinch or wheel zoom',e('unit.ui.rig.radius')<d0)
+  click('#reset');b.check('Camera reset',abs(e('unit.ui.rig.radius')-d0)<.0001)
+  click('#sky');btn('weather','evening');b.check('Sky selection',"()=>unit.state.time==='evening'")
+  click('#sky');btn('weather','day')
+  btn('open','settings');shot('05-settings');b.check('Settings width',accessible(),required=False)
+  choose('quality','low');b.check('Low quality apply',"()=>unit.state.quality==='low'")
+  btn('toggle','solo');b.spin(1,0,False);b.check('Isolated car view',"()=>unit.cars.filter(c=>c.root.visible).length===1")
+  btn('toggle','solo');choose('quality','auto');click('[data-close]')
+  btn('mode','lab');shot('06-ride',True);b.check('Experiment width',accessible(),required=False)
+  choose('direction','1');choose('drive','power');p.locator('#r-speed').fill('90')
+  b.spin(29,.22,False)
+  b.check('90km/h, curved orientation and positive roll',"()=>unit.state.motion.speed===90&&unit.cars[0].motion.roll>0&&unit.cars[0].root.rotation.y<0")
+  btn('toggle','tilt');b.spin(16,.2,False);b.check('Tilting disabled',"()=>Math.abs(unit.cars[0].motion.roll)<.00001")
+  choose('direction','0');choose('drive','coast');p.locator('#r-speed').fill('0')
+  b.spin(12,.2,False);btn('toggle','tilt')
+  click('#demo');b.check('Demo start',"()=>unit.state.motion.demo")
+  p.wait_for_timeout(300)
+  b.check('Audio context',"()=>unit.lab.diagnostics().context==='running'",required=False)
+  click('#demo');b.check('Demo stop',"()=>!unit.state.motion.demo")
+  click('[data-act=horn]')
+  choose('tab','shell');btn('toggle','panto');btn('toggle','door');b.spin(24,.2,False)
+  b.check('Pantograph and door treatments',"()=>unit.state.motion.panto===0&&unit.state.motion.door===1")
+  btn('toggle','panto');btn('toggle','door');choose('tab','salon')
+  btn('toggle','table');p.locator('#r-recline').fill('0.7');b.spin(10,.2,False)
+  b.check('Tables and recline',"()=>unit.state.motion.table===1&&unit.state.motion.recline===.7")
+  btn('toggle','rotate');b.spin(32,.2,False)
+  b.check('Seat turn protection, final posture restored',"()=>unit.state.motion.table===1&&unit.state.motion.recline===.7&&unit.state.motion.rotate===1")
+  choose('tab','blind');shot('07-blind',True)
+  b.check('Roll controls width',accessible(),required=False)
+  b.check('Exhaustive side frames',"()=>document.querySelector('#reelList').options.length===30")
+  p.locator('#reelList').select_option('7');click('#reelGo');b.spin(10,.2,False)
+  b.check('All 6 to #07',"()=>unit.state.motion.blinds.side.every(q=>q.position===7)")
+  p.locator('#reelNo').fill('22');click('#reelGo');b.spin(7,.2,False)
+  click('#reelStop');b.spin(5,.2,False)
+  b.check('Midway brake',"()=>unit.state.motion.blinds.side.every(q=>q.paused&&q.position>7&&q.position<22)")
+  click('#reelGo');b.spin(70,.2,False)
+  b.check('Resume to #22',"()=>unit.state.motion.blinds.side.every(q=>q.position===22&&!q.moving)")
+  choose('scope','0');click('#prev');b.spin(10,.2,False)
+  b.check('Per car command',"()=>unit.state.motion.blinds.side[0].position===21&&unit.state.motion.blinds.side.slice(1).every(q=>q.position===22)")
+  click('#next');b.spin(10,.2,False)
+  choose('roll','front');b.check('19 independent front entries',"()=>document.querySelector('#reelList').options.length===19")
+  choose('nose','6');click('#next');b.spin(10,.2,False)
+  b.check('Roll independence',"()=>unit.state.selected===6&&unit.state.motion.blinds.front.position===6&&unit.state.motion.blinds.side.every(q=>q.position===22)")
+  btn('toggle','rollLight');btn('toggle','rollSound');b.spin(3,.2,False)
+  b.check('Lamp and roll sound disable',"()=>unit.state.motion.blinds.front.light===0&&unit.state.rollSound===false")
+  btn('toggle','rollLight');click('[data-act=rewind]');b.spin(70,.2,False)
+  b.check('Return to independent homes',"()=>unit.state.motion.blinds.front.position===5&&unit.state.motion.blinds.side.every(q=>q.position===8)")
+  click('[data-close]');click('#views');btn('preset','rear');btn('mode','photo')
+  click('#grid');b.check('Thirds grid',"()=>!document.querySelector('#guides').hidden")
+  p.locator('#lens').fill('37');b.check('Vertical FOV control',"()=>unit.ui.rig.fov===37")
+  click('#hide');p.wait_for_timeout(210);click('#viewport')
+  b.check('Restore hidden controls',"()=>!document.querySelector('#hud').hidden")
+  if mob:
+    click('#shutter');p.locator('#panel img').wait_for(state='visible')
+    b.check('Mobile save image',"()=>document.querySelector('#panel img').naturalWidth>100")
+    click('[data-close]')
+  else:
+    with p.expect_download() as dl:click('#shutter')
+    out=b.out/'snapshot.png';dl.value.save_as(out)
+    b.check('Saved PNG',Image.open(out).format=='PNG')
+  click('#leavePhoto')
+  b.check('Exit shooting mode',"()=>document.body.dataset.mode==='view'")
+  b.check('GL status',"()=>unit.renderer.getContext().getError()===0")
+  b.check('No missing files or failed requests',not b.meta['missing'] and not b.meta['failed'])
+  b.check('No exceptions',not b.meta['errors'])
+if __name__=='__main__':
+ m='--mobile' in sys.argv
+ run(sys.argv[1],'--stage' in sys.argv,m,int(os.getenv('W','393' if m else '1232')),int(os.getenv('H','852' if m else '760')),'--live' in sys.argv)
+

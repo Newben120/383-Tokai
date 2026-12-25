@@ -1,0 +1,39 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "A external & rolls, B mechanical, C interior, D light & landscape, E dynamics & sound, F viewer and assembly",
+  "render": "train383_f_ultra",
+  "qa": "train383_f_ultra",
+  "jst": "2026-12-24T16:04:26.991+09:00",
+  "viewport": {
+    "width": 393,
+    "height": 852
+  },
+  "dpr": 1,
+  "mobile_emulation": true,
+  "live": false,
+  "fixture": false,
+  "webgl": true,
+  "captures": [],
+  "checks": [],
+  "console": [
+    [
+      "error",
+      "383 / exhibit startup: ReferenceError: Cannot access 'h' before initialization\n    at railings (https://bench383.invalid/c/salon.js:88:88)\n    at salon (https://bench383.invalid/c/salon.js:171:40)\n    at build (https://bench383.invalid/c/index.js:12:2)\n    at launch (https://bench383.invalid/main.js:83:35)\n    at async eval (eval at evaluate (:311:30), <anonymous>:1:31)\n    at async <anonymous>:337:30",
+      {
+        "url": "https://bench383.invalid/main.js",
+        "line": 13,
+        "column": 9,
+        "lineNumber": 13,
+        "columnNumber": 9
+      }
+    ]
+  ],
+  "errors": [
+    "3D initialization failed"
+  ],
+  "missing": [],
+  "failed": [],
+  "chromium": "158.0.8127.0",
+  "initial": null,
+  "end": "2026-12-24T16:04:41.550+09:00"
+}

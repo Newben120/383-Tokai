@@ -1,0 +1,1203 @@
+{
+  "date": "2026-12-24T07:55:21.613Z",
+  "designer": "train383_c_ultra",
+  "viewport": null,
+  "environment": "Node, Three r183 CPU math; not a WebGL render or a hardware fps measurement",
+  "convention": "metres, railhead Y=0; interior in car local floor coordinates",
+  "cars": [
+    {
+      "car": 1,
+      "seats": 44,
+      "rows": 11,
+      "portals": [
+        {
+          "at": -6.51,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -6.51,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.8025,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.8025,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -6.51,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -6.51,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.8025,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.8025,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        }
+      ],
+      "wc": [
+        {
+          "radius": 0.14,
+          "closedBlocked": true,
+          "closedBackBlocked": true,
+          "enter": true,
+          "exit": true
+        },
+        {
+          "radius": 0.19,
+          "closedBlocked": true,
+          "closedBackBlocked": true,
+          "enter": true,
+          "exit": true
+        }
+      ],
+      "radii": [
+        0.14,
+        0.19
+      ],
+      "coupling": [
+        {
+          "radius": 0.14,
+          "dir": 1,
+          "steps": 412,
+          "endReached": true
+        },
+        {
+          "radius": 0.14,
+          "dir": -1,
+          "steps": 412,
+          "endReached": true
+        },
+        {
+          "radius": 0.19,
+          "dir": 1,
+          "steps": 412,
+          "endReached": true
+        },
+        {
+          "radius": 0.19,
+          "dir": -1,
+          "steps": 412,
+          "endReached": true
+        }
+      ],
+      "poses": [
+        {
+          "footrest": 0,
+          "minY": 0.09588532703576724,
+          "detMin": 1,
+          "detMax": 1.0000000409267982,
+          "meshes": 24
+        },
+        {
+          "footrest": 0.5,
+          "minY": 0.017031440749151833,
+          "detMin": 1,
+          "detMax": 1.0000000409267982,
+          "meshes": 24
+        },
+        {
+          "footrest": 1,
+          "minY": 0.09701469342749314,
+          "detMin": 1,
+          "detMax": 1.0000000409267982,
+          "meshes": 24
+        }
+      ],
+      "adaptiveMasks": [
+        {
+          "cameraX": -5.96,
+          "near": 8,
+          "far": 3
+        },
+        {
+          "cameraX": 0.2599999999999998,
+          "near": 11,
+          "far": 0
+        },
+        {
+          "cameraX": 6.85,
+          "near": 8,
+          "far": 3
+        }
+      ],
+      "minFootboardFloorClearance": 0.017031440749151833
+    },
+    {
+      "car": 2,
+      "seats": 59,
+      "rows": 15,
+      "portals": [
+        {
+          "at": -8.875,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -8.875,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 7.03,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 7.03,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.345,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.345,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.345,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.345,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -8.875,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -8.875,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 7.03,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 7.03,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.345,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.345,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.345,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.345,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        }
+      ],
+      "wc": [],
+      "radii": [
+        0.14,
+        0.19
+      ],
+      "coupling": [
+        {
+          "radius": 0.14,
+          "dir": 1,
+          "steps": 486,
+          "endReached": true
+        },
+        {
+          "radius": 0.14,
+          "dir": -1,
+          "steps": 486,
+          "endReached": true
+        },
+        {
+          "radius": 0.19,
+          "dir": 1,
+          "steps": 486,
+          "endReached": true
+        },
+        {
+          "radius": 0.19,
+          "dir": -1,
+          "steps": 486,
+          "endReached": true
+        }
+      ],
+      "poses": [
+        {
+          "footrest": 0,
+          "minY": 0.17414038488909067,
+          "detMin": 0.9999999885621449,
+          "detMax": 1.0000000486592109,
+          "meshes": 34
+        },
+        {
+          "footrest": 0.5,
+          "minY": 0.15846930465258657,
+          "detMin": 0.9999999695538444,
+          "detMax": 1.0000000486592109,
+          "meshes": 34
+        },
+        {
+          "footrest": 1,
+          "minY": 0.12416271159644687,
+          "detMin": 0.9999999676769677,
+          "detMax": 1.0000000486592109,
+          "meshes": 34
+        }
+      ],
+      "adaptiveMasks": [
+        {
+          "cameraX": -8.325,
+          "near": 9,
+          "far": 6
+        },
+        {
+          "cameraX": 1.17,
+          "near": 15,
+          "far": 0
+        },
+        {
+          "cameraX": 6.71,
+          "near": 10,
+          "far": 5
+        }
+      ],
+      "minFootboardFloorClearance": 0.12416271159644687
+    },
+    {
+      "car": 3,
+      "seats": 64,
+      "rows": 16,
+      "portals": [
+        {
+          "at": -8.05,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -8.05,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 8.9,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 8.9,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.345,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.345,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.345,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.345,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -8.05,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -8.05,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 8.9,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 8.9,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.345,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.345,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.345,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.345,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        }
+      ],
+      "wc": [
+        {
+          "radius": 0.14,
+          "closedBlocked": true,
+          "closedBackBlocked": true,
+          "enter": true,
+          "exit": true
+        },
+        {
+          "radius": 0.19,
+          "closedBlocked": true,
+          "closedBackBlocked": true,
+          "enter": true,
+          "exit": true
+        }
+      ],
+      "radii": [
+        0.14,
+        0.19
+      ],
+      "coupling": [
+        {
+          "radius": 0.14,
+          "dir": 1,
+          "steps": 486,
+          "endReached": true
+        },
+        {
+          "radius": 0.14,
+          "dir": -1,
+          "steps": 486,
+          "endReached": true
+        },
+        {
+          "radius": 0.19,
+          "dir": 1,
+          "steps": 486,
+          "endReached": true
+        },
+        {
+          "radius": 0.19,
+          "dir": -1,
+          "steps": 486,
+          "endReached": true
+        }
+      ],
+      "poses": [
+        {
+          "footrest": 0,
+          "minY": 0.17414038488909067,
+          "detMin": 0.9999999885621449,
+          "detMax": 1.0000000486592109,
+          "meshes": 18
+        },
+        {
+          "footrest": 0.5,
+          "minY": 0.15846930465258657,
+          "detMin": 0.9999999695538444,
+          "detMax": 1.0000000486592109,
+          "meshes": 18
+        },
+        {
+          "footrest": 1,
+          "minY": 0.12416271159644687,
+          "detMin": 0.9999999676769677,
+          "detMax": 1.0000000486592109,
+          "meshes": 18
+        }
+      ],
+      "adaptiveMasks": [
+        {
+          "cameraX": -7.500000000000001,
+          "near": 10,
+          "far": 6
+        },
+        {
+          "cameraX": 2.45,
+          "near": 15,
+          "far": 1
+        },
+        {
+          "cameraX": 8.58,
+          "near": 9,
+          "far": 7
+        }
+      ],
+      "minFootboardFloorClearance": 0.12416271159644687
+    },
+    {
+      "car": 4,
+      "seats": 68,
+      "rows": 17,
+      "portals": [
+        {
+          "at": -9,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -9,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 8.91,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 8.91,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.345,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.345,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.345,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.345,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -9,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -9,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 8.91,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 8.91,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.345,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.345,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.345,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.345,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        }
+      ],
+      "wc": [],
+      "radii": [
+        0.14,
+        0.19
+      ],
+      "coupling": [
+        {
+          "radius": 0.14,
+          "dir": 1,
+          "steps": 486,
+          "endReached": true
+        },
+        {
+          "radius": 0.14,
+          "dir": -1,
+          "steps": 486,
+          "endReached": true
+        },
+        {
+          "radius": 0.19,
+          "dir": 1,
+          "steps": 486,
+          "endReached": true
+        },
+        {
+          "radius": 0.19,
+          "dir": -1,
+          "steps": 486,
+          "endReached": true
+        }
+      ],
+      "poses": [
+        {
+          "footrest": 0,
+          "minY": 0.17414038488909067,
+          "detMin": 0.9999999885621449,
+          "detMax": 1.0000000486592109,
+          "meshes": 18
+        },
+        {
+          "footrest": 0.5,
+          "minY": 0.15846930465258657,
+          "detMin": 0.9999999695538444,
+          "detMax": 1.0000000486592109,
+          "meshes": 18
+        },
+        {
+          "footrest": 1,
+          "minY": 0.12416271159644687,
+          "detMin": 0.9999999676769677,
+          "detMax": 1.0000000486592109,
+          "meshes": 18
+        }
+      ],
+      "adaptiveMasks": [
+        {
+          "cameraX": -8.45,
+          "near": 10,
+          "far": 7
+        },
+        {
+          "cameraX": 2.55,
+          "near": 15,
+          "far": 2
+        },
+        {
+          "cameraX": 8.59,
+          "near": 9,
+          "far": 8
+        }
+      ],
+      "minFootboardFloorClearance": 0.12416271159644687
+    },
+    {
+      "car": 5,
+      "seats": 60,
+      "rows": 15,
+      "portals": [
+        {
+          "at": -6.938,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -6.938,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 8.915,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 8.915,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.345,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.345,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.345,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.345,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -6.938,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -6.938,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 8.915,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 8.915,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.345,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -10.345,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.345,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.345,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        }
+      ],
+      "wc": [
+        {
+          "radius": 0.14,
+          "closedBlocked": true,
+          "closedBackBlocked": true,
+          "enter": true,
+          "exit": true
+        },
+        {
+          "radius": 0.19,
+          "closedBlocked": true,
+          "closedBackBlocked": true,
+          "enter": true,
+          "exit": true
+        }
+      ],
+      "radii": [
+        0.14,
+        0.19
+      ],
+      "coupling": [
+        {
+          "radius": 0.14,
+          "dir": 1,
+          "steps": 486,
+          "endReached": true
+        },
+        {
+          "radius": 0.14,
+          "dir": -1,
+          "steps": 486,
+          "endReached": true
+        },
+        {
+          "radius": 0.19,
+          "dir": 1,
+          "steps": 486,
+          "endReached": true
+        },
+        {
+          "radius": 0.19,
+          "dir": -1,
+          "steps": 486,
+          "endReached": true
+        }
+      ],
+      "poses": [
+        {
+          "footrest": 0,
+          "minY": 0.17414038488909067,
+          "detMin": 0.9999999885621449,
+          "detMax": 1.0000000486592109,
+          "meshes": 18
+        },
+        {
+          "footrest": 0.5,
+          "minY": 0.15846930465258657,
+          "detMin": 0.9999999695538444,
+          "detMax": 1.0000000486592109,
+          "meshes": 18
+        },
+        {
+          "footrest": 1,
+          "minY": 0.12416271159644687,
+          "detMin": 0.9999999676769677,
+          "detMax": 1.0000000486592109,
+          "meshes": 18
+        }
+      ],
+      "adaptiveMasks": [
+        {
+          "cameraX": -6.388,
+          "near": 10,
+          "far": 5
+        },
+        {
+          "cameraX": 2.55,
+          "near": 15,
+          "far": 0
+        },
+        {
+          "cameraX": 8.594999999999999,
+          "near": 9,
+          "far": 6
+        }
+      ],
+      "minFootboardFloorClearance": 0.12416271159644687
+    },
+    {
+      "car": 6,
+      "seats": 60,
+      "rows": 15,
+      "portals": [
+        {
+          "at": -6.895,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -6.895,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 8.92,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 8.92,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.42,
+          "radius": 0.14,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.42,
+          "radius": 0.14,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -6.895,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": -6.895,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 8.92,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 8.92,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.42,
+          "radius": 0.19,
+          "d": 1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        },
+        {
+          "at": 10.42,
+          "radius": 0.19,
+          "d": -1,
+          "blocked": true,
+          "open": true,
+          "ejected": true
+        }
+      ],
+      "wc": [],
+      "radii": [
+        0.14,
+        0.19
+      ],
+      "coupling": [
+        {
+          "radius": 0.14,
+          "dir": 1,
+          "steps": 434,
+          "endReached": true
+        },
+        {
+          "radius": 0.14,
+          "dir": -1,
+          "steps": 434,
+          "endReached": true
+        },
+        {
+          "radius": 0.19,
+          "dir": 1,
+          "steps": 434,
+          "endReached": true
+        },
+        {
+          "radius": 0.19,
+          "dir": -1,
+          "steps": 434,
+          "endReached": true
+        }
+      ],
+      "poses": [
+        {
+          "footrest": 0,
+          "minY": 0.17414038488909067,
+          "detMin": 0.9999999885621449,
+          "detMax": 1.0000000486592109,
+          "meshes": 18
+        },
+        {
+          "footrest": 0.5,
+          "minY": 0.15846930465258657,
+          "detMin": 0.9999999695538444,
+          "detMax": 1.0000000486592109,
+          "meshes": 18
+        },
+        {
+          "footrest": 1,
+          "minY": 0.12416271159644687,
+          "detMin": 0.9999999676769677,
+          "detMax": 1.0000000486592109,
+          "meshes": 18
+        }
+      ],
+      "adaptiveMasks": [
+        {
+          "cameraX": -6.345,
+          "near": 10,
+          "far": 5
+        },
+        {
+          "cameraX": 2.55,
+          "near": 15,
+          "far": 0
+        },
+        {
+          "cameraX": 8.6,
+          "near": 9,
+          "far": 6
+        }
+      ],
+      "minFootboardFloorClearance": 0.12416271159644687
+    }
+  ],
+  "checks": 11810,
+  "failures": [],
+  "totalSeats": 355
+}

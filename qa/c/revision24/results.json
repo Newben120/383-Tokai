@@ -1,0 +1,334 @@
+{
+  "agent": "train383_phase1_c",
+  "role": "C separate interior test with D environment; not the Sites release",
+  "viewport": [
+    800,
+    450
+  ],
+  "quality": "standard",
+  "exteriorIncluded": true,
+  "jst": "2026-12-24T15:58:07+09:00",
+  "tests": [
+    {
+      "no": 1,
+      "id": "aisles",
+      "time": "day",
+      "override": {},
+      "q": {
+        "position": [
+          6.929,
+          2.552,
+          -0.017
+        ],
+        "target": [
+          -6.2,
+          2.274,
+          0.018
+        ],
+        "fov": 68
+      },
+      "elapsed": 19078.900000000023,
+      "repeat": [],
+      "render": {
+        "frame": 31,
+        "calls": 472,
+        "triangles": 598634,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 471,
+        "textures": 31
+      },
+      "gl": 0,
+      "name": "1_aisles",
+      "captured": "2026-12-24T15:58:14+09:00",
+      "saved": "2026-12-24T15:58:33+09:00",
+      "sha": "073a9c7a644e12aa0c95333a04aaf4bd8e91e7d40dc700d7dd75a97e9cec69d0"
+    },
+    {
+      "no": 1,
+      "id": "seat",
+      "time": "day",
+      "override": {},
+      "q": {
+        "position": [
+          2.192,
+          2.471,
+          0.037
+        ],
+        "target": [
+          1.6340000000000001,
+          1.83,
+          0.772
+        ],
+        "fov": 69
+      },
+      "elapsed": 3098.899999999907,
+      "repeat": [],
+      "render": {
+        "frame": 32,
+        "calls": 190,
+        "triangles": 495308,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 471,
+        "textures": 31
+      },
+      "gl": 0,
+      "name": "1_seat",
+      "captured": "2026-12-24T15:58:33+09:00",
+      "saved": "2026-12-24T15:58:37+09:00",
+      "sha": "352dbc4f1b0532d04ef7cc07064e227633ae998564edafbbbe76ea8a079c9cfa"
+    },
+    {
+      "no": 1,
+      "id": "panorama",
+      "time": "day",
+      "override": {},
+      "q": {
+        "position": [
+          6.493,
+          2.305,
+          0.855
+        ],
+        "target": [
+          11.08,
+          2.383,
+          0.201
+        ],
+        "fov": 67
+      },
+      "elapsed": 1919.8000000000466,
+      "repeat": [],
+      "render": {
+        "frame": 33,
+        "calls": 80,
+        "triangles": 405002,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 476,
+        "textures": 32
+      },
+      "gl": 0,
+      "name": "1_panorama",
+      "captured": "2026-12-24T15:58:37+09:00",
+      "saved": "2026-12-24T15:58:39+09:00",
+      "sha": "ab421eeab78890cac60d134d59c7e07fc61d19d83e74132bf2b3b2b328cee433"
+    },
+    {
+      "no": 1,
+      "id": "salon",
+      "time": "day",
+      "override": {},
+      "q": {
+        "position": [
+          -6.186,
+          2.5540000000000003,
+          0.018
+        ],
+        "target": [
+          6.45,
+          2.172,
+          -0.013
+        ],
+        "fov": 66
+      },
+      "elapsed": 3013.5,
+      "repeat": [],
+      "render": {
+        "frame": 34,
+        "calls": 89,
+        "triangles": 408766,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 476,
+        "textures": 32
+      },
+      "gl": 0,
+      "name": "1_salon",
+      "captured": "2026-12-24T15:58:39+09:00",
+      "saved": "2026-12-24T15:58:42+09:00",
+      "sha": "4edd9f0793597dd84deb22beafb013e33d0304b45f01a0bdf7394aa842984308"
+    },
+    {
+      "no": 2,
+      "id": "aisles",
+      "time": "day",
+      "override": {},
+      "q": {
+        "position": [
+          6.789000000000001,
+          2.552,
+          -0.017
+        ],
+        "target": [
+          -8.565,
+          2.274,
+          0.018
+        ],
+        "fov": 68
+      },
+      "elapsed": 5959.59999999986,
+      "repeat": [],
+      "render": {
+        "frame": 35,
+        "calls": 390,
+        "triangles": 556412,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 534,
+        "textures": 32
+      },
+      "gl": 0,
+      "name": "2_aisles",
+      "captured": "2026-12-24T15:58:42+09:00",
+      "saved": "2026-12-24T15:58:49+09:00",
+      "sha": "777fbc159c609d4c3079044396f9c3aa16ca311596f3d767e743297fb4762a52"
+    },
+    {
+      "no": 2,
+      "id": "seat",
+      "time": "day",
+      "override": {},
+      "q": {
+        "position": [
+          1.862,
+          2.471,
+          0.037
+        ],
+        "target": [
+          1.304,
+          1.83,
+          0.772
+        ],
+        "fov": 69
+      },
+      "elapsed": 2875.9000000001397,
+      "repeat": [],
+      "render": {
+        "frame": 36,
+        "calls": 187,
+        "triangles": 506822,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 534,
+        "textures": 32
+      },
+      "gl": 0,
+      "name": "2_seat",
+      "captured": "2026-12-24T15:58:49+09:00",
+      "saved": "2026-12-24T15:58:52+09:00",
+      "sha": "6e72df319685ab6b8e1fa7fb19a2c67adb571cf9971bc2278d1f0bc02d69fbbd"
+    },
+    {
+      "no": 2,
+      "id": "salon",
+      "time": "day",
+      "override": {},
+      "q": {
+        "position": [
+          -8.551,
+          2.5540000000000003,
+          0.018
+        ],
+        "target": [
+          6.3100000000000005,
+          2.172,
+          -0.013
+        ],
+        "fov": 66
+      },
+      "elapsed": 3330,
+      "repeat": [],
+      "render": {
+        "frame": 37,
+        "calls": 180,
+        "triangles": 452086,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 542,
+        "textures": 32
+      },
+      "gl": 0,
+      "name": "2_salon",
+      "captured": "2026-12-24T15:58:52+09:00",
+      "saved": "2026-12-24T15:58:56+09:00",
+      "sha": "2205ec3f61503bb4efd5a4e1e2bc68149985fb54f381a577e214398ca5bc7d00"
+    },
+    {
+      "no": 4,
+      "id": "deck",
+      "time": "day",
+      "override": {},
+      "q": {
+        "position": [
+          9.338,
+          2.577,
+          -0.253
+        ],
+        "target": [
+          9.702,
+          2.128,
+          1.295
+        ],
+        "fov": 78
+      },
+      "elapsed": 1999.7000000001863,
+      "repeat": [],
+      "render": {
+        "frame": 38,
+        "calls": 103,
+        "triangles": 447234,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 563,
+        "textures": 32
+      },
+      "gl": 0,
+      "name": "4_deck",
+      "captured": "2026-12-24T15:58:56+09:00",
+      "saved": "2026-12-24T15:58:58+09:00",
+      "sha": "53d8caced646af888765bfbf939e262a2afb678b3ab5a6ec6580824fd9037113"
+    }
+  ],
+  "errors": [],
+  "console": [
+    "[.WebGL-0x3fd4003b2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "source": {
+    "site/c/layout.js": "113bb6a7d2ef59a3cbb0786c4b2f62a087eeca778dcb7533f4c23f6f9dfad763",
+    "site/c/seats.js": "d8670ad62013c54a6bc9059d3ab9c7badf4aee119a2f8c5d5cd50483c819f794",
+    "site/c/salon.js": "097f88563f3fae68e2cbaa61378174c0ae8fbfb699f962a116f3993ebfd09686",
+    "site/c/index.js": "66683c4b38393d1b07c005cef071348e5e800626355571f10db4258345647004",
+    "site/c/deck.js": "85492e46f59a8677e96076ef0eecdcc151061da545d7152be2d863362fbf8453",
+    "site/c/wc.js": "6f07afbfaeadeeb0bfa4cbcd1fc85885a14236a6a6700bc202b584aa79164c3b",
+    "site/c/mesh.js": "0730fe83823f4a113f5fb7168338cc9f37041b15351e063eeeb10981f19da554",
+    "site/c/cab.js": "f47bf931f7deebac02a9991c9b3edac8e463e93c309fc1e278eccef9ce99c3e1",
+    "site/c/finish.js": "04d626c6c8c5a00961fa41906fca25d1aab8ea6ecc142b03a8a4bafe770f46de"
+  },
+  "init": {
+    "buildMs": 4633.20000000007,
+    "ready": {
+      "missing": []
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "three": "183",
+    "EXT": true
+  }
+}

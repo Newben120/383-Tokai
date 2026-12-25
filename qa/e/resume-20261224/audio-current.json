@@ -1,0 +1,603 @@
+{
+  "author": "/root/train383_e_ultra",
+  "phase": "383 Phase 1",
+  "started": "2026-12-24T16:35:57+09:00",
+  "browser": "158.0.8127.0",
+  "method": "OfflineAudioContext numerical rendering plus user-action component fixture; not physical speaker verification or verified train sound",
+  "live": [
+    {
+      "mobileEmulation": false,
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "blank": {
+        "gesture": 0,
+        "horns": 0,
+        "rests": 0,
+        "started": 0,
+        "roll": {
+          "kind": "side",
+          "no": 2,
+          "position": 8,
+          "current": 8,
+          "target": 8,
+          "moving": false,
+          "speed": 0,
+          "light": 1,
+          "fullSpeed": 1.31,
+          "phase": "still",
+          "paused": false,
+          "stopping": false,
+          "lightState": 1,
+          "passed": 0,
+          "distance": 0
+        },
+        "available": true,
+        "context": "none",
+        "rate": 0,
+        "error": "",
+        "audio": null,
+        "disposed": false,
+        "pendingSound": false,
+        "dropped": 0
+      },
+      "denied": {
+        "ok": false,
+        "diag": {
+          "available": true,
+          "context": "none",
+          "rate": 0,
+          "error": "mocked deny",
+          "audio": null,
+          "disposed": false,
+          "pendingSound": false,
+          "dropped": 0
+        },
+        "position": 8.126570048309187
+      },
+      "rounds": [
+        {
+          "triggerMs": 149.1999999997206,
+          "triggerRate": 44100,
+          "voices": 29,
+          "events": {
+            "horn": 1,
+            "release": 1,
+            "doorOpen": 1,
+            "pantoDown": 1,
+            "table": 1,
+            "reelOn": 1
+          },
+          "angle": 8.126570048309187,
+          "muted": true,
+          "paused": "suspended",
+          "resumed": "running",
+          "disposed": true
+        },
+        {
+          "triggerMs": 133.89999999990687,
+          "triggerRate": 44100,
+          "voices": 29,
+          "events": {
+            "horn": 1,
+            "release": 1,
+            "doorOpen": 1,
+            "pantoDown": 1,
+            "table": 1,
+            "reelOn": 1
+          },
+          "angle": 8.126570048309187,
+          "muted": true,
+          "paused": "suspended",
+          "resumed": "running",
+          "disposed": true
+        }
+      ]
+    },
+    {
+      "mobileEmulation": true,
+      "size": {
+        "width": 393,
+        "height": 852
+      },
+      "blank": {
+        "gesture": 0,
+        "horns": 0,
+        "rests": 0,
+        "started": 0,
+        "roll": {
+          "kind": "side",
+          "no": 2,
+          "position": 8,
+          "current": 8,
+          "target": 8,
+          "moving": false,
+          "speed": 0,
+          "light": 1,
+          "fullSpeed": 1.31,
+          "phase": "still",
+          "paused": false,
+          "stopping": false,
+          "lightState": 1,
+          "passed": 0,
+          "distance": 0
+        },
+        "available": true,
+        "context": "none",
+        "rate": 0,
+        "error": "",
+        "audio": null,
+        "disposed": false,
+        "pendingSound": false,
+        "dropped": 0
+      },
+      "denied": {
+        "ok": false,
+        "diag": {
+          "available": true,
+          "context": "none",
+          "rate": 0,
+          "error": "mocked deny",
+          "audio": null,
+          "disposed": false,
+          "pendingSound": false,
+          "dropped": 0
+        },
+        "position": 8.126570048309187
+      },
+      "rounds": [
+        {
+          "triggerMs": 187.40000000037253,
+          "triggerRate": 44100,
+          "voices": 29,
+          "events": {
+            "horn": 1,
+            "release": 1,
+            "doorOpen": 1,
+            "pantoDown": 1,
+            "table": 1,
+            "reelOn": 1
+          },
+          "angle": 8.126570048309187,
+          "muted": true,
+          "paused": "suspended",
+          "resumed": "running",
+          "disposed": true
+        },
+        {
+          "triggerMs": 255.1999999997206,
+          "triggerRate": 44100,
+          "voices": 29,
+          "events": {
+            "horn": 1,
+            "release": 1,
+            "doorOpen": 1,
+            "pantoDown": 1,
+            "table": 1,
+            "reelOn": 1
+          },
+          "angle": 8.126570048309187,
+          "muted": true,
+          "paused": "suspended",
+          "resumed": "running",
+          "disposed": true
+        }
+      ]
+    }
+  ],
+  "offline": {
+    "speed-65": {
+      "kind": "speed-65",
+      "rate": 48000,
+      "sec": 3.25,
+      "peak": 0.3665942847728729,
+      "rms": 0.07237059354482225,
+      "p95JS": 0.7000000001862645,
+      "maxJS": 18.09999999962747,
+      "voices": 29,
+      "highWater": 6,
+      "triggered": 34,
+      "events": {
+        "joint1": 13,
+        "joint2": 9,
+        "joint0": 12
+      },
+      "sampleBytes": 89280
+    },
+    "speed-80": {
+      "kind": "speed-80",
+      "rate": 48000,
+      "sec": 3.25,
+      "peak": 0.3977753520011902,
+      "rms": 0.07809228566010573,
+      "p95JS": 0.20000000018626451,
+      "maxJS": 12.300000000279397,
+      "voices": 29,
+      "highWater": 7,
+      "triggered": 40,
+      "events": {
+        "joint1": 15,
+        "joint2": 12,
+        "joint0": 13
+      },
+      "sampleBytes": 89280
+    },
+    "speed-100": {
+      "kind": "speed-100",
+      "rate": 48000,
+      "sec": 3.25,
+      "peak": 0.4303185045719147,
+      "rms": 0.08704180165093695,
+      "p95JS": 0.3000000002793968,
+      "maxJS": 19.899999999906868,
+      "voices": 29,
+      "highWater": 8,
+      "triggered": 52,
+      "events": {
+        "joint1": 20,
+        "joint2": 15,
+        "joint0": 17
+      },
+      "sampleBytes": 89280
+    },
+    "speed-120": {
+      "kind": "speed-120",
+      "rate": 48000,
+      "sec": 3.25,
+      "peak": 0.4748794436454773,
+      "rms": 0.0951962552561626,
+      "p95JS": 0.20000000018626451,
+      "maxJS": 13.200000000186265,
+      "voices": 29,
+      "highWater": 9,
+      "triggered": 62,
+      "events": {
+        "joint1": 24,
+        "joint2": 18,
+        "joint0": 20
+      },
+      "sampleBytes": 89280
+    },
+    "accel": {
+      "kind": "accel",
+      "rate": 48000,
+      "sec": 22,
+      "peak": 0.4587658643722534,
+      "rms": 0.0779013479368545,
+      "p95JS": 0.19999999972060323,
+      "maxJS": 96,
+      "voices": 29,
+      "highWater": 4,
+      "triggered": 55,
+      "events": {
+        "release": 1,
+        "compressor": 1,
+        "joint1": 20,
+        "joint2": 16,
+        "joint0": 17
+      },
+      "sampleBytes": 1063684
+    },
+    "brakes": {
+      "kind": "brakes",
+      "rate": 48000,
+      "sec": 11,
+      "peak": 0.3020062744617462,
+      "rms": 0.041214977148447234,
+      "p95JS": 0.10000000009313226,
+      "maxJS": 113.89999999990687,
+      "voices": 29,
+      "highWater": 2,
+      "triggered": 5,
+      "events": {
+        "release": 1,
+        "compressor": 1,
+        "releaseShort": 1,
+        "apply": 1,
+        "blend": 1
+      },
+      "sampleBytes": 1535044
+    },
+    "blind": {
+      "kind": "blind",
+      "rate": 48000,
+      "sec": 17,
+      "peak": 0.1667429655790329,
+      "rms": 0.028259623958017933,
+      "p95JS": 0.10000000009313226,
+      "maxJS": 25.200000000186265,
+      "voices": 29,
+      "highWater": 1,
+      "triggered": 6,
+      "events": {
+        "reelOn": 3,
+        "reelOff": 3
+      },
+      "sampleBytes": 50880
+    },
+    "blind-muted": {
+      "kind": "blind-muted",
+      "rate": 48000,
+      "sec": 17,
+      "peak": 0.04833414405584335,
+      "rms": 0.008705945101704513,
+      "p95JS": 0.10000000009313226,
+      "maxJS": 16.100000000093132,
+      "voices": 29,
+      "highWater": 0,
+      "triggered": 0,
+      "events": {},
+      "sampleBytes": 0
+    },
+    "blind-side1": {
+      "kind": "blind-side1",
+      "rate": 48000,
+      "sec": 17,
+      "peak": 0.05636938288807869,
+      "rms": 0.008676191188763206,
+      "p95JS": 0.10000000009313226,
+      "maxJS": 11.299999999813735,
+      "voices": 29,
+      "highWater": 0,
+      "triggered": 0,
+      "events": {},
+      "sampleBytes": 0
+    },
+    "events": {
+      "kind": "events",
+      "rate": 48000,
+      "sec": 18,
+      "peak": 0.3909441828727722,
+      "rms": 0.030372847240626426,
+      "p95JS": 0.10000000009313226,
+      "maxJS": 92.20000000018626,
+      "voices": 29,
+      "highWater": 3,
+      "triggered": 14,
+      "events": {
+        "doorOpen": 1,
+        "latch": 1,
+        "doorClose": 1,
+        "compressor": 1,
+        "seal": 1,
+        "pantoDown": 1,
+        "settle": 1,
+        "pantoUp": 1,
+        "contact": 1,
+        "horn": 1,
+        "wc": 2,
+        "catch": 2
+      },
+      "sampleBytes": 2141192
+    },
+    "events-inside": {
+      "kind": "events-inside",
+      "rate": 48000,
+      "sec": 18,
+      "peak": 0.33450666069984436,
+      "rms": 0.03536885089739068,
+      "p95JS": 0.20000000018626451,
+      "maxJS": 113.6999999997206,
+      "voices": 29,
+      "highWater": 5,
+      "triggered": 29,
+      "events": {
+        "doorOpen": 1,
+        "pocket": 2,
+        "latch": 2,
+        "catch": 7,
+        "doorClose": 1,
+        "compressor": 1,
+        "seal": 1,
+        "pantoDown": 1,
+        "table": 3,
+        "recline": 3,
+        "swivel": 1,
+        "settle": 1,
+        "pantoUp": 1,
+        "contact": 1,
+        "horn": 1,
+        "wc": 2
+      },
+      "sampleBytes": 2618120
+    },
+    "switch": {
+      "kind": "switch",
+      "rate": 48000,
+      "sec": 11,
+      "peak": 0.3884288966655731,
+      "rms": 0.0616193713691156,
+      "p95JS": 0.39999999990686774,
+      "maxJS": 138.89999999990687,
+      "voices": 29,
+      "highWater": 7,
+      "triggered": 107,
+      "events": {
+        "joint1": 43,
+        "joint2": 29,
+        "joint0": 33,
+        "apply": 1,
+        "release": 1
+      },
+      "sampleBytes": 647040
+    },
+    "static": {
+      "kind": "static",
+      "rate": 48000,
+      "sec": 6,
+      "peak": 0.03980720415711403,
+      "rms": 0.008862521058552819,
+      "p95JS": 0.10000000009313226,
+      "maxJS": 2.599999999627471,
+      "voices": 29,
+      "highWater": 0,
+      "triggered": 0,
+      "events": {},
+      "sampleBytes": 0
+    },
+    "pan": {
+      "kind": "pan",
+      "rate": 48000,
+      "sec": 6,
+      "peak": 0.3974047303199768,
+      "rms": 0.07065531270969316,
+      "p95JS": 0.20000000018626451,
+      "maxJS": 6.899999999906868,
+      "voices": 29,
+      "highWater": 6,
+      "triggered": 41,
+      "events": {
+        "joint1": 15,
+        "joint2": 13,
+        "joint0": 13
+      },
+      "sampleBytes": 89280
+    },
+    "lowrate": {
+      "kind": "lowrate",
+      "rate": 22050,
+      "sec": 3.25,
+      "peak": 0.675304114818573,
+      "rms": 0.1365578576925722,
+      "p95JS": 3,
+      "maxJS": 217.89999999990687,
+      "voices": 29,
+      "highWater": 19,
+      "triggered": 172,
+      "events": {
+        "horn": 7,
+        "apply": 11,
+        "doorOpen": 11,
+        "pocket": 21,
+        "wc": 21,
+        "pantoDown": 11,
+        "swivel": 21,
+        "reelOn": 1,
+        "release": 5,
+        "doorClose": 10,
+        "pantoUp": 10,
+        "catch": 10,
+        "latch": 10,
+        "releaseShort": 5,
+        "joint2": 8,
+        "joint0": 7,
+        "joint1": 3
+      },
+      "sampleBytes": 2506396
+    },
+    "loadtest": {
+      "kind": "loadtest",
+      "rate": 48000,
+      "sec": 6,
+      "peak": 0.6709403395652771,
+      "rms": 0.13664559067675514,
+      "p95JS": 2.3999999999068677,
+      "maxJS": 271,
+      "voices": 29,
+      "highWater": 19,
+      "triggered": 327,
+      "events": {
+        "joint1": 16,
+        "horn": 13,
+        "apply": 20,
+        "doorOpen": 20,
+        "pocket": 39,
+        "wc": 39,
+        "pantoDown": 20,
+        "swivel": 39,
+        "reelOn": 1,
+        "joint2": 15,
+        "release": 10,
+        "doorClose": 19,
+        "pantoUp": 19,
+        "catch": 19,
+        "latch": 19,
+        "releaseShort": 9,
+        "joint0": 10
+      },
+      "sampleBytes": 2728036
+    },
+    "speed-80-power-inside": {
+      "kind": "speed-80-power-inside",
+      "rate": 48000,
+      "sec": 3.25,
+      "peak": 0.2790648639202118,
+      "rms": 0.061215637338881385,
+      "p95JS": 0.20000000018626451,
+      "maxJS": 49.39999999990687,
+      "voices": 29,
+      "highWater": 7,
+      "triggered": 40,
+      "events": {
+        "joint1": 15,
+        "joint2": 12,
+        "joint0": 13
+      },
+      "sampleBytes": 89280
+    },
+    "speed-80-coast": {
+      "kind": "speed-80-coast",
+      "rate": 48000,
+      "sec": 3.25,
+      "peak": 0.33685407042503357,
+      "rms": 0.06435996485463133,
+      "p95JS": 0.2999999998137355,
+      "maxJS": 23.200000000186265,
+      "voices": 29,
+      "highWater": 7,
+      "triggered": 40,
+      "events": {
+        "joint1": 15,
+        "joint2": 12,
+        "joint0": 13
+      },
+      "sampleBytes": 89280
+    },
+    "speed-80-brake": {
+      "kind": "speed-80-brake",
+      "rate": 48000,
+      "sec": 3.25,
+      "peak": 0.36333510279655457,
+      "rms": 0.07472157451229318,
+      "p95JS": 0.20000000018626451,
+      "maxJS": 66.60000000009313,
+      "voices": 29,
+      "highWater": 7,
+      "triggered": 40,
+      "events": {
+        "joint1": 15,
+        "joint2": 12,
+        "joint0": 13
+      },
+      "sampleBytes": 89280
+    },
+    "demo": {
+      "kind": "demo",
+      "rate": 48000,
+      "sec": 81,
+      "peak": 0.5561695694923401,
+      "rms": 0.07870744722113421,
+      "p95JS": 0.39999999990686774,
+      "maxJS": 3937.0999999996275,
+      "voices": 29,
+      "highWater": 8,
+      "triggered": 557,
+      "events": {
+        "release": 1,
+        "compressor": 1,
+        "joint1": 176,
+        "joint2": 184,
+        "joint0": 192,
+        "apply": 1,
+        "blend": 1,
+        "stop": 1
+      },
+      "sampleBytes": 1373768
+    }
+  },
+  "errors": [],
+  "console": [],
+  "failed": [],
+  "finished": "2026-12-24T16:42:37+09:00"
+}

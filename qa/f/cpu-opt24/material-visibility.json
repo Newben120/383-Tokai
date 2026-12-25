@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-24T16:46:35.757+09:00",
+  "operator": "F",
+  "proof": {
+    "disabled": {
+      "px": [
+        26,
+        40,
+        52,
+        255
+      ],
+      "calls": 0
+    },
+    "zero": {
+      "px": [
+        26,
+        40,
+        52,
+        255
+      ],
+      "calls": 0
+    },
+    "almost": {
+      "px": [
+        26,
+        40,
+        52,
+        255
+      ],
+      "calls": 0
+    },
+    "half": {
+      "px": [
+        140,
+        105,
+        43,
+        255
+      ],
+      "calls": 1
+    },
+    "on": {
+      "px": [
+        232,
+        157,
+        35,
+        255
+      ],
+      "calls": 1
+    }
+  },
+  "scope": "real Canvas2D rasterizer; controlled transparent lamp surface, not photo-based exterior calibration"
+}

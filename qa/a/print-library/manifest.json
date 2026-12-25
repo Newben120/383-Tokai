@@ -1,0 +1,549 @@
+{
+  "work": "383系 A4展示用・正面19コマ／側面30コマ　原案の正規図案・幕製造データ配布ではありません。",
+  "author": "train383_a_ultra",
+  "phase": "Phase 1",
+  "renderEngine": "Chromium Canvas2D at 2048px; original procedural artwork from site/a/film.js, not a 3D or real-car capture.",
+  "dateJST": "2026-12-24T16:54:04.841+09:00",
+  "notes": "暫定表示は印刷原版・実装寸法・実車の使用時期を保証しません。空欄=未確認。実物画像や添付表の転用なし。個別根拠はA-roll-evidence.json、ライセンスは同梱資料。",
+  "frames": [
+    {
+      "key": "front-01",
+      "file": "front-01.png",
+      "sha256": "0e9c19ca125d14d4af13d5e2f685bf6556025a91c0bd9691065b321ef48931a6",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "複数資料による推定",
+      "name": "回送"
+    },
+    {
+      "key": "front-02",
+      "file": "front-02.png",
+      "sha256": "5a92794a99e7edd2f12d41454d2a9cf38d7d2669c82073374d75824573aa3a46",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "複数資料による推定",
+      "name": "試運転"
+    },
+    {
+      "key": "front-03",
+      "file": "front-03.png",
+      "sha256": "964601cbd5c41ea85918fa513d2d91a3d402455ba0079006f37fb5d90cd260e4",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "複数資料による推定",
+      "name": "臨時"
+    },
+    {
+      "key": "front-04",
+      "file": "front-04.png",
+      "sha256": "7fd8212dac567aada639257d52978899de9ccc7d033cb79fe62418bdde4d635e",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "複数資料による推定",
+      "name": "団体"
+    },
+    {
+      "key": "front-05",
+      "file": "front-05.png",
+      "sha256": "6e37a551863f4f972d97418e566a724a1bf31967768ada69ae3a3f77d82e8eec",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "複数資料による推定",
+      "name": "しなの"
+    },
+    {
+      "key": "front-06",
+      "file": "front-06.png",
+      "sha256": "6e37a551863f4f972d97418e566a724a1bf31967768ada69ae3a3f77d82e8eec",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "複数資料による推定",
+      "name": "しなの"
+    },
+    {
+      "key": "front-07",
+      "file": "front-07.png",
+      "sha256": "6e37a551863f4f972d97418e566a724a1bf31967768ada69ae3a3f77d82e8eec",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "複数資料による推定",
+      "name": "しなの"
+    },
+    {
+      "key": "front-08",
+      "file": "front-08.png",
+      "sha256": "b8ff2d6b6cbbc692b33580ba6af6d1d308950363a2d3bdf03fc2f98b85cd657b",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "複数資料による推定",
+      "name": "ホームライナー"
+    },
+    {
+      "key": "front-09",
+      "file": "front-09.png",
+      "sha256": "053d2e0ebe4010b315253b69f96b2b67f7cd74245ce4b946a4735ec132ccdf01",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "実物資料確認済み",
+      "name": "ちくま"
+    },
+    {
+      "key": "front-10",
+      "file": "front-10.png",
+      "sha256": "cda25d8aae21cf44265d655122cb213ff6576629a69dd826503e124407e855a8",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "複数資料による推定",
+      "name": "シュプール"
+    },
+    {
+      "key": "front-11",
+      "file": "front-11.png",
+      "sha256": "99e56a2ceb9da8b1fe49b0a952a860af3c878b56e8ab32745c2602e186ebf412",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "複数資料による推定",
+      "name": "シュプールつがいけ"
+    },
+    {
+      "key": "front-12",
+      "file": "front-12.png",
+      "sha256": "dd44ae4b24f62ff0439a4a74ec17867b583640cac6bbef1ed5d5ddfdb7adb5ce",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "複数資料による推定",
+      "name": "シュプール栂池八方"
+    },
+    {
+      "key": "front-13",
+      "file": "front-13.png",
+      "sha256": "5082389866e61fe71d58ac9ebb800e6d590b2b3f0dd60e10845ad0e8c34127ee",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "複数資料による推定",
+      "name": "つがいけ"
+    },
+    {
+      "key": "front-14",
+      "file": "front-14.png",
+      "sha256": "9319d2084c2bf76f4794085ce9bb5d4cc74ab7c75199e3d85b9af7afdedd5639",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "収録内容未確認",
+      "name": "記載なし"
+    },
+    {
+      "key": "front-15",
+      "file": "front-15.png",
+      "sha256": "1b697eb4f2e693c63c66e08b30f241e7eece0d7d58e7f3081dc9591057674bdd",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "複数資料による推定",
+      "name": "セントラルライナー"
+    },
+    {
+      "key": "front-16",
+      "file": "front-16.png",
+      "sha256": "9319d2084c2bf76f4794085ce9bb5d4cc74ab7c75199e3d85b9af7afdedd5639",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "収録内容未確認",
+      "name": "記載なし"
+    },
+    {
+      "key": "front-17",
+      "file": "front-17.png",
+      "sha256": "9319d2084c2bf76f4794085ce9bb5d4cc74ab7c75199e3d85b9af7afdedd5639",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "収録内容未確認",
+      "name": "記載なし"
+    },
+    {
+      "key": "front-18",
+      "file": "front-18.png",
+      "sha256": "9319d2084c2bf76f4794085ce9bb5d4cc74ab7c75199e3d85b9af7afdedd5639",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "収録内容未確認",
+      "name": "記載なし"
+    },
+    {
+      "key": "front-19",
+      "file": "front-19.png",
+      "sha256": "9319d2084c2bf76f4794085ce9bb5d4cc74ab7c75199e3d85b9af7afdedd5639",
+      "size": [
+        2048,
+        819
+      ],
+      "status": "収録内容未確認",
+      "name": "記載なし"
+    },
+    {
+      "key": "side-01",
+      "file": "side-01.png",
+      "sha256": "1ddb6e9ed5d53bbf4e62d3466bbf11067f2532606dfbb729148494124ea73a8d",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "実物資料確認済み",
+      "name": "回送"
+    },
+    {
+      "key": "side-02",
+      "file": "side-02.png",
+      "sha256": "fd8489fa997b3af407fee9782ffaa1b0849e984e220d1dec7814ca93f49541f8",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "複数資料による推定",
+      "name": "試運転"
+    },
+    {
+      "key": "side-03",
+      "file": "side-03.png",
+      "sha256": "3db282f6afbe8beddf3df1dbbe21a3738172a0f9d857d3898f9d2175198f7e2c",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "実物資料確認済み",
+      "name": "臨時"
+    },
+    {
+      "key": "side-04",
+      "file": "side-04.png",
+      "sha256": "2c7f85d01f0262e8e70a15b84f3533017b47da08b394d0393f2b27ec57cea194",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "実物資料確認済み",
+      "name": "団体"
+    },
+    {
+      "key": "side-05",
+      "file": "side-05.png",
+      "sha256": "c74a0fc5ec2b1ad4ede9bbadca5f5798ac1497da53b746963cc73503eae46c0f",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "収録内容未確認",
+      "name": "記載なし"
+    },
+    {
+      "key": "side-06",
+      "file": "side-06.png",
+      "sha256": "cbbee58d3a8133065d4404d79c53c07af45b25a312cb0983b269e4cfaa4307af",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "実物資料確認済み",
+      "name": "しなの　大阪"
+    },
+    {
+      "key": "side-07",
+      "file": "side-07.png",
+      "sha256": "35851c4ccb15bb93e76cace7f3c1f41d3d52452989a88921e3a579d6619bc3e7",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "実物資料確認済み",
+      "name": "しなの　名古屋"
+    },
+    {
+      "key": "side-08",
+      "file": "side-08.png",
+      "sha256": "e7130df4f19032a9b40cf6a43daf5f3693c9b45bec3d1bfd4b77bdc0b52015d7",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "実物資料確認済み",
+      "name": "しなの　長野"
+    },
+    {
+      "key": "side-09",
+      "file": "side-09.png",
+      "sha256": "86590917cecae80b8cfcb02fce6ff60488170fed51c8b4848afa455f617b059a",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "実物資料確認済み",
+      "name": "しなの　松本"
+    },
+    {
+      "key": "side-10",
+      "file": "side-10.png",
+      "sha256": "dd2a8ac3b98c7121028ddf96d94b18c7f9886454ebcf2ae36e65cc03971648b5",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "複数資料による推定",
+      "name": "ちくま　大阪"
+    },
+    {
+      "key": "side-11",
+      "file": "side-11.png",
+      "sha256": "6a5da30d3d90120e78ae5bd180ac06702ec014ec2ca346c6e7b79a5333bda2a1",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "実物資料確認済み",
+      "name": "しなの　白馬"
+    },
+    {
+      "key": "side-12",
+      "file": "side-12.png",
+      "sha256": "2a8a67c57f32564ca871db1779c0dfaf8d0f728dd26458af2a89bbf174d50c83",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "複数資料による推定",
+      "name": "しなの　妙高高原"
+    },
+    {
+      "key": "side-13",
+      "file": "side-13.png",
+      "sha256": "77e69f449a2cbb3600868c1de73a06cee64619e102143d1931eba898c2022d88",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "複数資料による推定",
+      "name": "しなの　南小谷"
+    },
+    {
+      "key": "side-14",
+      "file": "side-14.png",
+      "sha256": "515695ae6222291e37353a1f30b631c1b3d442fe76826aa4b765de71fabf1a77",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "複数資料による推定",
+      "name": "ホームライナー"
+    },
+    {
+      "key": "side-15",
+      "file": "side-15.png",
+      "sha256": "91b349b1ec36d80116d505bf85c2278703b580bef55225b2223b67dc3c0b0f7c",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "複数資料による推定",
+      "name": "ちくま　長野"
+    },
+    {
+      "key": "side-16",
+      "file": "side-16.png",
+      "sha256": "233e7badeef6e588bea876171ace67153d7291a8eeae434264334f2b78a573fa",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "複数資料による推定",
+      "name": "シュプール"
+    },
+    {
+      "key": "side-17",
+      "file": "side-17.png",
+      "sha256": "f5b8c21c880c5d9058bea4f65cfbf5e6fba9d9e1348ff9ed32ab66e15700f9aa",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "複数資料による推定",
+      "name": "シュプールつがいけ"
+    },
+    {
+      "key": "side-18",
+      "file": "side-18.png",
+      "sha256": "64c2fe0ae689ae6d82675c587e47a01740359b113cc144ddd31aa40a45c31cfd",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "実物資料確認済み",
+      "name": "シュプール栂池八方"
+    },
+    {
+      "key": "side-19",
+      "file": "side-19.png",
+      "sha256": "d63c2ddb2641f8a3c883b54b9eed96a856b31dc993e51c1a6241e412aaefef8e",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "複数資料による推定",
+      "name": "つがいけ　名古屋"
+    },
+    {
+      "key": "side-20",
+      "file": "side-20.png",
+      "sha256": "88c710f7d221b3c75a2a4e1402f0e613f07cad6595bbd360270b1ab43fd0695e",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "複数資料による推定",
+      "name": "つがいけ　信濃森上"
+    },
+    {
+      "key": "side-21",
+      "file": "side-21.png",
+      "sha256": "c74a0fc5ec2b1ad4ede9bbadca5f5798ac1497da53b746963cc73503eae46c0f",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "収録内容未確認",
+      "name": "記載なし"
+    },
+    {
+      "key": "side-22",
+      "file": "side-22.png",
+      "sha256": "dc918998d95375a2ae0c392bb5e033febacc2b7e5fce41c4ac4bc84166d91bdc",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "複数資料による推定",
+      "name": "しなの　木曽福島"
+    },
+    {
+      "key": "side-23",
+      "file": "side-23.png",
+      "sha256": "c74a0fc5ec2b1ad4ede9bbadca5f5798ac1497da53b746963cc73503eae46c0f",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "収録内容未確認",
+      "name": "記載なし"
+    },
+    {
+      "key": "side-24",
+      "file": "side-24.png",
+      "sha256": "c74a0fc5ec2b1ad4ede9bbadca5f5798ac1497da53b746963cc73503eae46c0f",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "収録内容未確認",
+      "name": "記載なし"
+    },
+    {
+      "key": "side-25",
+      "file": "side-25.png",
+      "sha256": "967aeb6909c13032b2a7d509151f7f54726f86ccfe04567b0190f9aebea7e5e2",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "資料不足",
+      "name": "セントラルライナー　名古屋"
+    },
+    {
+      "key": "side-26",
+      "file": "side-26.png",
+      "sha256": "12b727e6b35e236958f2d7b4184d5c02659f0cc3739a4f0abe5f67892ebbf795",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "実物資料確認済み",
+      "name": "セントラルライナー　中津川"
+    },
+    {
+      "key": "side-27",
+      "file": "side-27.png",
+      "sha256": "c74a0fc5ec2b1ad4ede9bbadca5f5798ac1497da53b746963cc73503eae46c0f",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "収録内容未確認",
+      "name": "記載なし"
+    },
+    {
+      "key": "side-28",
+      "file": "side-28.png",
+      "sha256": "c74a0fc5ec2b1ad4ede9bbadca5f5798ac1497da53b746963cc73503eae46c0f",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "収録内容未確認",
+      "name": "記載なし"
+    },
+    {
+      "key": "side-29",
+      "file": "side-29.png",
+      "sha256": "c74a0fc5ec2b1ad4ede9bbadca5f5798ac1497da53b746963cc73503eae46c0f",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "収録内容未確認",
+      "name": "記載なし"
+    },
+    {
+      "key": "side-30",
+      "file": "side-30.png",
+      "sha256": "c74a0fc5ec2b1ad4ede9bbadca5f5798ac1497da53b746963cc73503eae46c0f",
+      "size": [
+        2048,
+        717
+      ],
+      "status": "収録内容未確認",
+      "name": "記載なし"
+    }
+  ]
+}

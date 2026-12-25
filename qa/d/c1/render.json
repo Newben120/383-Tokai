@@ -1,0 +1,484 @@
+{
+  "agent": "train383_phase1_d",
+  "phase": "383/1 D lighting & test track fixture, not the train",
+  "viewport": [
+    784,
+    438
+  ],
+  "dpr": 1,
+  "jst": "2026-12-17T20:39:49.523+09:00",
+  "tests": [
+    {
+      "shot": "2026-12-17T20:39:57.225+09:00",
+      "saved": "2026-12-17T20:39:57.328+09:00",
+      "file": "00-salon1-day-high.png",
+      "input": {
+        "view": "salon1",
+        "time": "day",
+        "q": "high",
+        "lights": 1
+      },
+      "result": {
+        "time": 1079.7000000001863,
+        "frames": [],
+        "calls": 46,
+        "triangles": 314450,
+        "gl": 0,
+        "memory": {
+          "geometries": 54,
+          "textures": 20
+        },
+        "programs": 23,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:39:58.325+09:00",
+      "saved": "2026-12-17T20:39:58.428+09:00",
+      "file": "01-salon2-day-high.png",
+      "input": {
+        "view": "salon2",
+        "time": "day",
+        "q": "high",
+        "lights": 1
+      },
+      "result": {
+        "time": 989.2999999998137,
+        "frames": [],
+        "calls": 77,
+        "triangles": 338974,
+        "gl": 0,
+        "memory": {
+          "geometries": 104,
+          "textures": 21
+        },
+        "programs": 23,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:39:59.085+09:00",
+      "saved": "2026-12-17T20:39:59.195+09:00",
+      "file": "02-seat1-day-high.png",
+      "input": {
+        "view": "seat1",
+        "time": "day",
+        "q": "high",
+        "lights": 1
+      },
+      "result": {
+        "time": 652.8999999999069,
+        "frames": [],
+        "calls": 66,
+        "triangles": 326768,
+        "gl": 0,
+        "memory": {
+          "geometries": 122,
+          "textures": 21
+        },
+        "programs": 23,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:39:59.918+09:00",
+      "saved": "2026-12-17T20:40:00.046+09:00",
+      "file": "03-seat2-day-high.png",
+      "input": {
+        "view": "seat2",
+        "time": "day",
+        "q": "high",
+        "lights": 1
+      },
+      "result": {
+        "time": 715,
+        "frames": [],
+        "calls": 67,
+        "triangles": 338132,
+        "gl": 0,
+        "memory": {
+          "geometries": 130,
+          "textures": 21
+        },
+        "programs": 23,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:40:00.479+09:00",
+      "saved": "2026-12-17T20:40:00.547+09:00",
+      "file": "04-deck3-day-high.png",
+      "input": {
+        "view": "deck3",
+        "time": "day",
+        "q": "high",
+        "lights": 1
+      },
+      "result": {
+        "time": 429.4000000001397,
+        "frames": [],
+        "calls": 59,
+        "triangles": 352092,
+        "gl": 0,
+        "memory": {
+          "geometries": 142,
+          "textures": 21
+        },
+        "programs": 23,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:40:01.147+09:00",
+      "saved": "2026-12-17T20:40:01.215+09:00",
+      "file": "05-panorama1-day-high.png",
+      "input": {
+        "view": "panorama1",
+        "time": "day",
+        "q": "high",
+        "lights": 1
+      },
+      "result": {
+        "time": 590.5999999998603,
+        "frames": [],
+        "calls": 40,
+        "triangles": 313328,
+        "gl": 0,
+        "memory": {
+          "geometries": 142,
+          "textures": 21
+        },
+        "programs": 23,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:40:01.772+09:00",
+      "saved": "2026-12-17T20:40:01.897+09:00",
+      "file": "06-cab1-day-high.png",
+      "input": {
+        "view": "cab1",
+        "time": "day",
+        "q": "high",
+        "lights": 1
+      },
+      "result": {
+        "time": 551.5,
+        "frames": [],
+        "calls": 34,
+        "triangles": 309438,
+        "gl": 0,
+        "memory": {
+          "geometries": 142,
+          "textures": 21
+        },
+        "programs": 23,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:40:02.434+09:00",
+      "saved": "2026-12-17T20:40:02.525+09:00",
+      "file": "07-cab6-day-high.png",
+      "input": {
+        "view": "cab6",
+        "time": "day",
+        "q": "high",
+        "lights": 1
+      },
+      "result": {
+        "time": 531,
+        "frames": [],
+        "calls": 34,
+        "triangles": 331032,
+        "gl": 0,
+        "memory": {
+          "geometries": 152,
+          "textures": 21
+        },
+        "programs": 23,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:40:02.962+09:00",
+      "saved": "2026-12-17T20:40:03.061+09:00",
+      "file": "08-toilet5-day-high.png",
+      "input": {
+        "view": "toilet5",
+        "time": "day",
+        "q": "high",
+        "lights": 1
+      },
+      "result": {
+        "time": 428.70000000018626,
+        "frames": [],
+        "calls": 65,
+        "triangles": 345572,
+        "gl": 0,
+        "memory": {
+          "geometries": 181,
+          "textures": 21
+        },
+        "programs": 23,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:40:04.600+09:00",
+      "saved": "2026-12-17T20:40:04.697+09:00",
+      "file": "09-salon1-night-high.png",
+      "input": {
+        "view": "salon1",
+        "time": "night",
+        "q": "high",
+        "lights": 1
+      },
+      "result": {
+        "time": 1535.3999999999069,
+        "frames": [],
+        "calls": 46,
+        "triangles": 314450,
+        "gl": 0,
+        "memory": {
+          "geometries": 181,
+          "textures": 22
+        },
+        "programs": 23,
+        "env": {
+          "time": "night",
+          "quality": "high",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:40:05.805+09:00",
+      "saved": "2026-12-17T20:40:05.926+09:00",
+      "file": "10-salon2-night-high.png",
+      "input": {
+        "view": "salon2",
+        "time": "night",
+        "q": "high",
+        "lights": 1
+      },
+      "result": {
+        "time": 1102.9000000001397,
+        "frames": [],
+        "calls": 77,
+        "triangles": 338974,
+        "gl": 0,
+        "memory": {
+          "geometries": 181,
+          "textures": 22
+        },
+        "programs": 23,
+        "env": {
+          "time": "night",
+          "quality": "high",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:40:06.859+09:00",
+      "saved": "2026-12-17T20:40:07.046+09:00",
+      "file": "11-seat2-night-high.png",
+      "input": {
+        "view": "seat2",
+        "time": "night",
+        "q": "high",
+        "lights": 1
+      },
+      "result": {
+        "time": 928.8000000000466,
+        "frames": [],
+        "calls": 67,
+        "triangles": 338132,
+        "gl": 0,
+        "memory": {
+          "geometries": 181,
+          "textures": 22
+        },
+        "programs": 23,
+        "env": {
+          "time": "night",
+          "quality": "high",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:40:07.882+09:00",
+      "saved": "2026-12-17T20:40:08.022+09:00",
+      "file": "12-seat2-night-high.png",
+      "input": {
+        "view": "seat2",
+        "time": "night",
+        "q": "high",
+        "lights": 0
+      },
+      "result": {
+        "time": 831.6000000000931,
+        "frames": [],
+        "calls": 67,
+        "triangles": 338132,
+        "gl": 0,
+        "memory": {
+          "geometries": 181,
+          "textures": 22
+        },
+        "programs": 23,
+        "env": {
+          "time": "night",
+          "quality": "high",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:40:09.147+09:00",
+      "saved": "2026-12-17T20:40:09.221+09:00",
+      "file": "13-salon1-night-high.png",
+      "input": {
+        "view": "salon1",
+        "time": "night",
+        "q": "high",
+        "lights": 0
+      },
+      "result": {
+        "time": 1118.3000000000466,
+        "frames": [],
+        "calls": 46,
+        "triangles": 314450,
+        "gl": 0,
+        "memory": {
+          "geometries": 181,
+          "textures": 22
+        },
+        "programs": 23,
+        "env": {
+          "time": "night",
+          "quality": "high",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      }
+    }
+  ],
+  "console": [
+    "[.WebGL-0x2cfc003b2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "errors": [],
+  "failed": [],
+  "boot": {
+    "init": {
+      "make": 258.10000000009313,
+      "maps": 1485.3000000000466,
+      "first": 4015.100000000093,
+      "vendor": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "rev": "183",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "boot": {
+      "time": 4014.399999999907,
+      "frames": [],
+      "calls": 46,
+      "triangles": 314450,
+      "gl": 0,
+      "memory": {
+        "geometries": 54,
+        "textures": 20
+      },
+      "programs": 22,
+      "env": {
+        "time": "day",
+        "quality": "standard",
+        "probes": 1,
+        "pmrem": true,
+        "interiorMaterials": 16,
+        "missing": []
+      }
+    },
+    "ready": {
+      "missing": []
+    }
+  }
+}

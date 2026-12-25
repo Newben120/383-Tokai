@@ -1,0 +1,192 @@
+{
+  "test": "B analytic + mesh audit",
+  "author": "B / train383_b_ultra",
+  "date": "2026-12-24T07:48:11.175Z",
+  "poseCombinations": 252,
+  "comparisons": 50148,
+  "meas": {
+    "damper_body_eye_m": {
+      "maxAbs": 2.9439547617137774e-14,
+      "limit": 1e-8,
+      "observations": 6048
+    },
+    "damper_truck_eye_m": {
+      "maxAbs": 7.670186907578314e-15,
+      "limit": 1e-8,
+      "observations": 6048
+    },
+    "wheel_rotation_rad": {
+      "maxAbs": 0,
+      "limit": 1e-12,
+      "observations": 6048
+    },
+    "running_band_to_nearest_rail_station_m": {
+      "maxAbs": 0.000004043669632564055,
+      "limit": 0.000008,
+      "observations": 12096
+    },
+    "stiff_axle_yaw_rad": {
+      "maxAbs": 0,
+      "limit": 1e-8,
+      "observations": 6048
+    },
+    "soft_wheel_radial_contact_m": {
+      "maxAbs": 1.4648220329210975e-14,
+      "limit": 1e-7,
+      "observations": 6048
+    },
+    "jumper_journal_port_m": {
+      "maxAbs": 0,
+      "limit": 5e-7,
+      "observations": 2016
+    },
+    "jumper_body_anchor_m": {
+      "maxAbs": 8.219714419262532e-8,
+      "limit": 5e-7,
+      "observations": 2016
+    },
+    "lower_arm_to_elbow_m": {
+      "maxAbs": 2.1334795820079966e-14,
+      "limit": 1e-8,
+      "observations": 756
+    },
+    "upper_arm_to_head_m": {
+      "maxAbs": 2.1317438523750435e-14,
+      "limit": 1e-8,
+      "observations": 756
+    },
+    "parallelogram_tie_to_crank_m": {
+      "maxAbs": 2.1316300142831554e-14,
+      "limit": 1e-8,
+      "observations": 756
+    },
+    "crank_end_m": {
+      "maxAbs": 1.7771741398186568e-14,
+      "limit": 1e-8,
+      "observations": 756
+    },
+    "raised_strip_to_wire_vertical_m": {
+      "maxAbs": 1.0409451078885468e-12,
+      "limit": 0.00001,
+      "observations": 378
+    },
+    "wire_lateral_outside_flat_strip_m": {
+      "maxAbs": 0,
+      "limit": 0,
+      "observations": 378
+    }
+  },
+  "stats": {
+    "inventory": [
+      {
+        "no": 1,
+        "side": "L",
+        "count": 8,
+        "minSilhouetteGapM": 0.07850000000000029
+      },
+      {
+        "no": 1,
+        "side": "R",
+        "count": 12,
+        "minSilhouetteGapM": 0.02981879194630932
+      },
+      {
+        "no": 2,
+        "side": "L",
+        "count": 11,
+        "minSilhouetteGapM": 0.05500000000000027
+      },
+      {
+        "no": 2,
+        "side": "R",
+        "count": 10,
+        "minSilhouetteGapM": 0.028590604026848265
+      },
+      {
+        "no": 3,
+        "side": "L",
+        "count": 10,
+        "minSilhouetteGapM": 0.04599999999999993
+      },
+      {
+        "no": 3,
+        "side": "R",
+        "count": 10,
+        "minSilhouetteGapM": 0.10006711409395905
+      },
+      {
+        "no": 4,
+        "side": "L",
+        "count": 11,
+        "minSilhouetteGapM": 0.05500000000000027
+      },
+      {
+        "no": 4,
+        "side": "R",
+        "count": 8,
+        "minSilhouetteGapM": 0.1286577181208044
+      },
+      {
+        "no": 5,
+        "side": "L",
+        "count": 9,
+        "minSilhouetteGapM": 0.09300000000000053
+      },
+      {
+        "no": 5,
+        "side": "R",
+        "count": 13,
+        "minSilhouetteGapM": 0.07147651006711264
+      },
+      {
+        "no": 6,
+        "side": "L",
+        "count": 10,
+        "minSilhouetteGapM": 0.05500000000000027
+      },
+      {
+        "no": 6,
+        "side": "R",
+        "count": 10,
+        "minSilhouetteGapM": 0.04318791946308809
+      }
+    ],
+    "lod": [
+      {
+        "lod": 0,
+        "draw": 166,
+        "triangles": 695387,
+        "uniqueMeshGeometries": 57,
+        "uniqueTriangles": 269567,
+        "geometryBytes": 18013816,
+        "invertedNormalTriangles": 0,
+        "degenerateTriangles": 0,
+        "byGeo": []
+      },
+      {
+        "lod": 1,
+        "draw": 142,
+        "triangles": 241875,
+        "uniqueMeshGeometries": 56,
+        "uniqueTriangles": 79255,
+        "geometryBytes": 5073312,
+        "invertedNormalTriangles": 0,
+        "degenerateTriangles": 0,
+        "byGeo": []
+      },
+      {
+        "lod": 2,
+        "draw": 103,
+        "triangles": 37755,
+        "uniqueMeshGeometries": 40,
+        "uniqueTriangles": 19609,
+        "geometryBytes": 1355284,
+        "invertedNormalTriangles": 0,
+        "degenerateTriangles": 0,
+        "byGeo": []
+      }
+    ]
+  },
+  "bugs": [],
+  "note": "Stress combinations include non-service bank/roll signs. Spatial rig, not a real vehicle test. Mesh orientation counts use summed vertex normals, not all-model scene visual approval."
+}

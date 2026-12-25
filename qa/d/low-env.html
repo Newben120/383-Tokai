@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><script type="importmap">{"imports":{"three":"/site/vendor/three.module.js"}}</script></head><body style="margin:0"><script type="module">
+import * as T from 'three';
+import {build} from '/site/d/index.js';
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(55,16/9,.03,600),renderer=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});
+renderer.setSize(320,180);document.body.appendChild(renderer.domElement);
+const state={time:'day',quality:'low',motion:{k:0,bank:0}},cars=[];
+const world=build({scene,camera,renderer,state,cars});await world.ready;const gl=renderer.getContext();
+camera.position.set(8,1.65,-2.8);camera.lookAt(50,1.45,.2);world.update(state,0);
+const px=new Uint8Array(4);let key=0;
+async function run({time,quality}){state.time=time;state.quality=quality;world.update(state,0);await world.pending;
+ const frames=[];for(let i=0;i<5;i++){const t=performance.now();renderer.render(scene,camera);gl.readPixels(160,90,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);frames.push(performance.now()-t);}
+ return {id:++key,time,quality,frames,gl:gl.getError(),pixel:[...px],draw:renderer.info.render.calls,tri:renderer.info.render.triangles,stats:world.stats()};}
+window.worldtest={run};
+</script></body></html>

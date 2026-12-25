@@ -1,0 +1,212 @@
+/**
+ * Agent D, Phase2.1. Lamp modules and wiper geometry conform to B/C's new
+ * face chart; all shape dimensions in metres. An opening MUST be cut into
+ * both the exterior/inside skins by its producer before installation.
+ * No duplication of the old Phase1 light/wiper meshes.
+ */
+import {lin,mix,clamp,ringXY,oval,add,sub,scale,dot,unit,surfNormal} from './form.js';
+import {noseFinishes,updateNoseLights} from '../d/nose-materials.js';
+export {noseFinishes,updateNoseLights};
+function column(f,u,q){
+ const a=scale(sub(f(u+.0001,q,0),f(u-.0001,q,0)),5000);
+ const b=scale(sub(f(u,q+.0001,0),f(u,q-.0001,0)),5000);
+ const X=unit(a),Y=unit(sub(b,scale(X,dot(X,b))));
+ const aa=dot(X,a),ab=dot(X,b),bb=dot(Y,b);
+ if(aa<.04||bb<.04)throw Error('P21 nose fitting chart singular at '+u+'/'+q);
+ return {aa,ab,bb,X,Y};
+}
+/** Metric local frame: x,y in metres tangent to the surface, z follows an
+ * actual surface normal (not body X). Uses projected first derivatives to
+ * place nominal lamp apertures on curved faces without mirror transforms.
+ */
+export function metricFace(f,u,q) {
+ const {aa,ab,bb}=column(f,u,q);
+ const chart=(x,y)=>{
+   const dq=y/bb;return [u+(x-ab*dq)/aa,q+dq];
+ };
+ const map=(x,y,z=0)=>{const [a,b]=chart(x,y);return f(a,b,z)};
+ map.chart=chart;return map;
+}
+function roundRing(s,pad=0,n=8) {
+ const w=s.w+2*pad,h=s.h+2*pad,r=Math.max(.001,(s.corner??.018)+pad);
+ let a=s.shape==='ellipse'?oval(0,0,w,h,Math.max(48,n*8)):ringXY(0,0,w,h,r,n);
+ if(s.bottomWidth&&s.bottomWidth!==s.w){
+  const b=(s.bottomWidth+2*pad)/w;
+  // `rake`: only the outboard edge slopes (A101 housings), otherwise both.
+  a=a.map(([x,y])=>[s.rake&&x*s.rake<0?x:x*mix(s.rake?2*b-1:b,1,clamp(.5+y/h)),y]);
+ }
+ return a;
+}
+/** Shared exact outline for body cutters. The clear unit's base coincides
+ * with this loop; the bevel extends only <=2 mm beyond the cut line.
+ * Returned array is ordered CCW on the face, [u,q] pairs.
+ */
+export function opening(f,s){
+ const at=metricFace(f,s.u,s.q);
+ return roundRing(s,s.pad||0).map(([x,y])=>at.chart(x,y));
+}
+export function lowerHole(l){
+ const r=l.r;
+ return {...l,shape:'ellipse',w:2*(r+.009),h:2*((l.ry??r)+.009),pad:0};
+}
+const ringAt=(at,s,z,pad=0)=>roundRing(s,pad).map(([x,y])=>at(x,y,z));
+function ellipseAt(at,r,ry,k,z,n=48,twist=0){
+ const p=[];
+ for(let i=0;i<n;i++){
+ const t=i*2*Math.PI/n,c=Math.cos(t),s=Math.sin(t);
+ // The segmented optical reflector is rotational but with a gentle molded
+ // relief. This is not the exact internal lens prescription (not available).
+ const d=z+twist*(.48*Math.cos(4*t)+.28*Math.cos(8*t+.2)+.24*Math.cos(12*t+.1));
+ p.push(at(r*k*c,ry*k*s,d));
+ }return p;
+}
+function fillEllipse(form,mat,at,r,ry,z,k=1,n=48){
+ const loop=ellipseAt(at,r,ry,k,z,n);
+ return form.fill(mat,loop,1,loop.map((_,i)=>{const t=i*2*Math.PI/n;return [.5+.5*Math.cos(t),.5+.5*Math.sin(t)]}));
+}
+/** A tessellated round-corner sheet, not a fan across a compound nose. */
+export function roundSheet(form,mat,at,s,z,uv=true,n=24){
+ if(s.shape==='ellipse')return fillEllipse(form,mat,at,s.w/2,s.h/2,z);
+ const h=s.h/2,w=s.w/2,rad=Math.min(h-.0001,w-.0001,s.corner??.018);
+ const ys=[...new Set([...lin(-h,h,Math.max(10,n/2)),...lin(-h,-h+rad,8),...lin(h-rad,h,8)])].sort((a,b)=>a-b);
+ const width=(x,y)=>{
+   const p=Math.max(0,Math.abs(y)-h+rad),b=s.bottomWidth?s.bottomWidth/s.w:1;
+   const k=s.rake?(x*s.rake<0?1:2*b-1):b;
+   return x*(w-rad+Math.sqrt(Math.max(0,rad*rad-p*p)))*mix(k,1,.5+y/s.h);
+ };
+ form.grid(mat,lin(-1,1,n),ys,(x,y)=>at(width(x,y),y,z),1,
+   uv?(x,y)=>[clamp(.5+width(x,y)/s.w),clamp(.5+y/s.h)]:null);
+}
+function rectangularCavity(form,m,at,s,{depth=.045,bezel=true,base=0}={}){
+ const outer=ringAt(at,s,base-.001),lips=ringAt(at,s,base+.0016,.0018),
+  ledge=ringAt(at,s,base-.0045,-.003),inward=ringAt(at,s,base-depth,-.0065);
+ form.link(bezel?m.rim:m.graphite,outer,lips);
+ form.link(m.gasket,lips,ledge);
+ form.link(m.inner,ledge,inward,1,true);
+ const back={...s,w:s.w-.013,h:s.h-.013,corner:Math.max(.002,(s.corner??.018)-.0065),
+ bottomWidth:s.bottomWidth?s.bottomWidth-.013:undefined};
+ roundSheet(form,m.inner,at,back,base-depth-.002,false,16);
+}
+function bulb(ctx,at,r,ry,kind,z,depth,clear=false){
+ const {form,detail}=ctx, m=noseFinishes(ctx),tail=kind==='tail',upper=kind==='upper';
+ // Gasket, machined edge, reflector dish, separate filament volume, and
+ // transparent lens. The shell/chamber behind this loop must have real depth.
+ const g=tail?(clear?m.clearTail:m.redMirror):upper?m.upperMirror:m.mirror;
+ let prev=ellipseAt(at,r+.009,ry+.009,1,z-.002);
+ for(const [a,b,d,mt] of [
+  [r+.008,ry+.008,z+.0018,m.graphite],
+  [r+.0035,ry+.0035,z+.0022,m.rim],
+  [r+.0012,ry+.0012,z-.0018,tail?m.gasket:m.rimMetal],
+  [r*.967,ry*.967,z-.004,tail?m.rim:m.rimMetal]
+ ]){const p=ellipseAt(at,a,b,1,d);form.link(mt,prev,p,1,true);prev=p;}
+ for(let i=0;i<9;i++){
+   const k=1-(i+1)*.0965, dr=depth*(1-k*k)*.85;
+   const p=ellipseAt(at,r*.967,ry*.967,k,z-.004-dr,48,(.00025+.0010*(1-k))*Math.sin(Math.PI*k));
+   form.link(g,prev,p,1,true);prev=p;
+ }
+ form.fill(g,prev);
+ const pin=tail?g:upper?m.upperFilament:m.filament;
+ if(!tail){
+  // Short centred bulb neck. Disc diameter is much smaller than the lamp.
+  let c=at(0,0,z-depth*.81),end=at(0,0,z-depth*.52);
+  detail.pipe(m.screw,[c,end],r*.077,12);
+  detail.pipe(pin,[end,at(0,0,z-depth*.30)],r*.102,16,true);
+  // Metallic supports reflected in the bowl: bounded dark wires rather than
+  // arbitrary bright decorations on the exterior glass.
+  for(const s of [-1,1])detail.pipe(m.rimMetal,[at(s*r*.075,-r*.13,z-depth*.48),at(s*r*.049,r*.020,z-depth*.31)],.0012,5);
+ }
+ // Refracting curved surface, independent of the reflector. Tail lens
+ // has absorption in the deep red family instead of a neutral mirror.
+ let lens=tail&&!clear?m.redLens:m.lampGlass,first=ellipseAt(at,r*.946,ry*.946,1,z-.0005);
+ for(const k of [.86,.68,.47,.24]){
+   const next=ellipseAt(at,r*.946,ry*.946,k,z+.0026*(1-k*k));
+   form.link(lens,first,next,1,true);first=next;
+ }
+ form.fill(lens,first);
+ // Tiny optical flutes are actual tilted strips at a radius of >5 mm,
+ // not a printed photograph or opaque flat disk superimposed on the lens.
+ for(let i=-4;i<=4;i++){
+   const x=r*i*.19,span=ry*Math.sqrt(Math.max(.0,.835-(i*.19)**2));
+   if(span<.006)continue;
+   const atline=t=>at(x,t*span,z+.0013-.0012*t*t);
+   // Shallow ridges catch the real environment. Their thickness is estimated.
+   detail.pipe(lens,lin(-1,1,8).map(atline),r*.0062,4,false);
+ }
+ const exit=tail?m.tailExit:upper?m.upperExit:m.headExit;
+ fillEllipse(form,exit,at,r*.94,ry*.94,z+.0032);
+}
+/** Gently articulate the two support arms of the pantograph wiper. All spans
+ * follow the window manifold and maintain the blade against the glass.
+ */
+function wiper(ctx,f,s){
+ const m=noseFinishes(ctx),{form,detail}=ctx;
+ const {pivot,blade,hand=1}=s,[u0,q0]=pivot,[[u1,q1],[u2,q2]]=blade;
+ const centre=[(u1+u2)*.5,(q1+q2)*.5],du=centre[0]-u0,dq=centre[1]-q0;
+ const len=Math.hypot(du,dq)||1,px=-dq/len,py=du/len;
+ const at=(u,q,d=0)=>f(u,q,d);
+ const pivotF=metricFace(f,u0,q0);
+ const p0=pivotF(0,0,-.003),p1=pivotF(0,0,.009),p2=pivotF(0,0,.020);
+ form.pipe(m.gasket,[p0,p1,p2],[.031,.032,.026],18,true);
+ form.pipe(m.wiperPaint,[p2,pivotF(0,0,.036)],.018,12,true);
+ detail.pipe(m.screw,[pivotF(0,0,.036),pivotF(0,0,.041)],.0075,10,true);
+ // Distinct U-channel main arm and narrower link offset transverse to it.
+ for(let k=0;k<2;k++){
+  const offset=hand*(k?.034:0),w=k?.012:.024;
+  const a=(t,j,h)=>at(u0+du*t+px*(offset+j*w/2),
+     q0+dq*t+py*(offset+j*w/2),.028+(k?.003:0)+.011*Math.sin(Math.PI*t)+h);
+  const seg=lin(.036,.987,22),A=seg.map(t=>a(t,-1,.006)),B=seg.map(t=>a(t,1,.006)),
+    C=seg.map(t=>a(t,1,-.004)),D=seg.map(t=>a(t,-1,-.004));
+  // Indexed strip bodies, including thickness; contour follows small glass curvature.
+  form.grid(m.wiperPaint,seg,[-1,1],(t,j)=>a(t,j,.006),1);
+  form.grid(m.wiperPaint,seg,[-1,1],(t,j)=>a(t,j,-.004),-1);
+  form.grid(m.wiperPaint,seg,[-.004,.006],(t,h)=>a(t,1,h),1);
+  form.grid(m.wiperPaint,seg,[-.004,.006],(t,h)=>a(t,-1,h),-1);
+  detail.pipe(m.screw,[pivotF(px*offset,py*offset,.021),a(.053,0,-.005)],.0075,8);
+ }
+ const q=(t,dep=0)=>at(mix(u1,u2,t),mix(q1,q2,t),dep);
+ // Physical blade: compressed rubber line at 4 mm; separate metal carriage
+ // above it, small lower arms and hinged center connector.
+ form.pipe(m.blade,lin(0,1,21).map(t=>q(t,.0048)),.0054,8,true);
+ form.pipe(m.wiperPaint,lin(.028,.972,24).map(t=>q(t,.015+.004*Math.sin(Math.PI*t))),.0067,8,true);
+ for(const t of [.19,.50,.81]){
+  detail.pipe(m.wiperPaint,[q(t-.105,.013),q(t,.023),q(t+.105,.013)],.0043,7,true);
+ }
+ form.pipe(m.rim,[q(.5,.015),q(.5,.037),at(centre[0]+hand*.018*px,centre[1]+hand*.018*py,.036)],.011,9);
+ detail.pipe(m.screw,[q(.5,.033),q(.5,.041)],.0038,10);
+}
+export function noseOptics(ctx,f,opts={}){
+ const {form}=ctx,m=noseFinishes(ctx),pan=ctx.car.no===1;
+ // Lower pair housing needed on the gangway nose only. Panoramic lower lamps
+ // sit independently behind the broad dark glazed fascia supplied by B.
+ const panels=opts.panels||opts.panel||[];
+ for(const p of panels){
+   const at=metricFace(f,p.u,p.q);rectangularCavity(form,m,at,p,{depth:p.depth??.055});
+   // Dark-grey reflector carrier that fills the housing behind both lamps.
+   roundSheet(form,m.carrier,at,{...p,w:p.w-.010,h:p.h-.010,corner:Math.max(.004,(p.corner??.018)-.005),bottomWidth:p.bottomWidth?p.bottomWidth-.010:undefined},-.0215,false,16);
+   // Cover nests flush within the black gasket. Its slight curve shares
+   // identical parameterization with body-edge cut, so does not cut paint.
+   const plate={...p,w:p.w-.012,h:p.h-.012,corner:Math.max(.006,(p.corner??.02)-.006),
+      bottomWidth:p.bottomWidth?p.bottomWidth-.012:undefined};
+   if(p.cover!==false)roundSheet(form,m.lampGlass,at,plate,.0012,true,24);
+ }
+ for(const p of opts.lowers||[]){
+    bulb(ctx,metricFace(f,p.u,p.q),p.r,p.ry??p.r,p.kind,
+     p.base??(pan?0:-.006),p.depth??.042,p.clear);
+ }
+ for(const p of opts.uppers||[]){
+    const at=metricFace(f,p.u,p.q);
+    rectangularCavity(form,m,at,p,{depth:p.depth??.042,base:0});
+    const r=p.r??Math.min(p.w*.35,p.h*.408),ry=p.ry??r;
+    bulb(ctx,at,r,ry,'upper',-.013,p.depth??.038);
+    const top={...p,w:p.w-.010,h:p.h-.010,corner:Math.max(.005,(p.corner??.018)-.005)};
+    roundSheet(form,m.lampGlass,at,top,.0014,true,22);
+    // The rectangular outer secondary lens has a low-amplitude luminous
+    // field; physical round reflector visible with lamp off.
+    const glow={...top,w:top.w*.91,h:top.h*.86,corner:Math.max(.005,top.corner*.85)};
+    roundSheet(form,m.upperExit,at,glow,.0021,true,18);
+ }
+ for(const w of opts.wipers||[])wiper(ctx,f,w);
+ const update=s=>updateNoseLights(ctx,s);
+ (ctx.noseUpdates??=[]).push(update);
+ return {update,m};
+}

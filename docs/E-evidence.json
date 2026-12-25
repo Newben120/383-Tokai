@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "sources": {
+    "NS": {
+      "title": "JR東海殿向け383系",
+      "publisher": "日本車輌製造",
+      "url": "https://www.n-sharyo.co.jp/business/tetsudo/pages/jrc383.htm",
+      "published": null,
+      "checked": "2026-12-24",
+      "locator": "本文及び貫通式先頭車の写真に関する説明",
+      "rights": "資料参照のみ。画像転載可否は未確認。",
+      "shot_date": null,
+      "car_no": null,
+      "side": null,
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    },
+    "RT": {
+      "title": "振子車両・車体傾斜車両（上）",
+      "publisher": "鉄道総合技術研究所",
+      "url": "https://www.rtri.or.jp/rd/news/vehicle/vehicle_201901.html",
+      "published": "2019-01",
+      "checked": "2026-12-24",
+      "locator": "車両ニュースレター、ベアリングガイド式振子装置の採用例",
+      "rights": "内容参照。図表・写真の再配布なし。"
+    },
+    "JR23": {
+      "title": "新型特急車両「385系」量産先行車の新製について",
+      "publisher": "東海旅客鉄道",
+      "url": "https://jr-central.co.jp/news/release/_pdf/000042834.pdf",
+      "published": "2023-07-20",
+      "checked": "2026-12-24",
+      "locator": "参考：現行車両と振子制御比較。383系に明示された事項のみ",
+      "rights": "事実の参照のみ。図表の転載なし。"
+    },
+    "JR26": {
+      "title": "信州デスティネーションキャンペーン プレキャンペーンの開催について",
+      "publisher": "東海旅客鉄道",
+      "url": "https://jr-central.co.jp/news/release/_pdf/000045597.pdf",
+      "published": "2026-05-22",
+      "checked": "2026-12-17",
+      "locator": "2頁 383系貫通側の特別装飾計画",
+      "rights": "発表内容の参照のみ。図版は含めない。"
+    },
+    "MEL95": {
+      "title": "三菱電機技報 1995 Vol.69 No.1 鉄道車両用主電動機",
+      "publisher": "三菱電機",
+      "url": "https://www.giho.mitsubishielectric.co.jp/giho/pdf/1995/9501.pdf#page=72",
+      "published": "1995-01",
+      "checked": "2026-12-24",
+      "locator": "PDF p.72、383系用155kW誘導電動機の記述・写真。A4個々の電動機銘板の根拠とはしない。",
+      "rights": "公開本文・所在・事実の参照のみ。画像・録音・動画の配布、利用可否の推定を行わない。"
+    },
+    "REEL_MOVIE": {
+      "title": "383系の側面方向幕を巻く撮影動画",
+      "publisher": "あさまチャンネル",
+      "url": "https://www.youtube.com/watch?v=EzI2VEpv1vw",
+      "published": "2023-06-11",
+      "checked": "2026-12-24",
+      "locator": "26→01とされる実物動画の所在／A担当による調査。Eは既知の動画総時間から幕ピッチや速度を逆算しない。",
+      "rights": "公開本文・所在・事実の参照のみ。画像・録音・動画の配布、利用可否の推定を行わない。"
+    },
+    "DRIVE_MOVIE": {
+      "title": "383系（東芝GTO-VVVF）到着・発車・通過シーン集＋乗車動画",
+      "publisher": "撮影者による実車資料（公開動画説明）",
+      "url": "https://www.youtube.com/watch?v=m109zUzLdo0",
+      "published": null,
+      "checked": "2026-12-24",
+      "locator": "2026年5月の撮影と記載、量産先行車を区別。公開説明の調査のみ。A4のキャリア実測資料や採音素材ではない。",
+      "rights": "公開本文・所在・事実の参照のみ。画像・録音・動画の配布、利用可否の推定を行わない。"
+    },
+    "MO4PHOTO": {
+      "title": "JR東海383系 VVVF・SIV",
+      "publisher": "でんたく（撮影者・Made of 紙）",
+      "url": "https://madeofpaper.blog.jp/archives/36545160.html",
+      "published": "2014-01-24",
+      "checked": "2026-12-24",
+      "shot_date": null,
+      "car_no": "モハ383-4",
+      "locator": "2枚目。現車に「モハ383-4」とあり、その下にあるVVVF装置を撮影者が矢印で示す。東芝製GTOと記載、当該写真では個別銘板までは読めない。",
+      "rights": "観察・参照のみ。サイトと配布物への画像・音源の転載なし。"
+    },
+    "VTI595": {
+      "title": "Tilting trains: Description and analysis of the present situation, VTI Report 595A",
+      "publisher": "Rickard Persson／Swedish National Road and Transport Research Institute (VTI)",
+      "url": "https://www.diva-portal.org/smash/get/diva2%3A675330/FULLTEXT02.pdf",
+      "published": null,
+      "checked": "2026-12-24",
+      "locator": "2007。§2 式(2-3)、表2–1、Appendix C 383の車両表。基本式・上限資料として使用。編成欄1M2TはA4編成に一致せず転用しない。",
+      "rights": "本文・数値で比較。PDF、図版、写真、表の全体は配布しない。"
+    },
+    "JCSTORE5": {
+      "title": "傾斜角度最大5度383系箸置き（組み立て式）",
+      "publisher": "硬券ショップ／JR東海MARKET",
+      "url": "https://market.jr-central.co.jp/shop/g/gXB0144-001jrappd/",
+      "published": null,
+      "checked": "2026-12-24",
+      "locator": "模型商品名だけではなく、本文中で383系の実車に関連づけて最大5度と説明。車両の作動試験成績・メーカー設計図ではない。",
+      "rights": "本文の事実のみ参照し図版の転載なし。"
+    }
+  },
+  "claims": [
+    {
+      "id": "construction",
+      "key": "production_years",
+      "scope": "383系・製造時",
+      "status": "verified",
+      "value": [
+        1994,
+        1996
+      ],
+      "unit": "year",
+      "sources": [
+        "NS"
+      ],
+      "note": "製造年の範囲。営業投入年とは別。"
+    },
+    {
+      "id": "service",
+      "key": "intro_year",
+      "scope": "383系・投入年",
+      "status": "verified",
+      "value": 1995,
+      "unit": "year",
+      "sources": [
+        "JR23"
+      ],
+      "note": "初製造年ではない。"
+    },
+    {
+      "id": "units",
+      "key": "formation_sizes",
+      "scope": "383系・メーカー記載の編成単位",
+      "status": "verified",
+      "value": [
+        2,
+        4,
+        6
+      ],
+      "unit": "cars",
+      "sources": [
+        "NS"
+      ],
+      "note": "最大併結両数や個別編成の方向は示さない。"
+    },
+    {
+      "id": "tilt",
+      "key": "tilting_system",
+      "scope": "383系・方式",
+      "status": "verified",
+      "value": "制御付き自然振子、ベアリングガイド式",
+      "unit": null,
+      "sources": [
+        "NS",
+        "RT"
+      ],
+      "note": "制御係数と最大傾斜角は対象外。385系用次世代制御を既存全車の仕様とはしない。"
+    },
+    {
+      "id": "gear",
+      "key": "features",
+      "scope": "383系・メーカー説明",
+      "status": "verified",
+      "value": [
+        "シングルアームパンタグラフ",
+        "操舵台車"
+      ],
+      "unit": null,
+      "sources": [
+        "NS"
+      ],
+      "note": "搭載車の特定・台数・個別配置は別途必要。"
+    },
+    {
+      "id": "gangway",
+      "key": "gangway_cab",
+      "scope": "383系・貫通式先頭車",
+      "status": "verified",
+      "value": "貫通式の先頭車あり",
+      "unit": null,
+      "sources": [
+        "NS",
+        "JR26"
+      ],
+      "note": "2026年の個別装飾計画を標準外観として扱わない。"
+    },
+    {
+      "id": "cab-A",
+      "key": "length_over_couplers",
+      "scope": "383系・非貫通型先頭車（対象車番要特定）",
+      "status": "unknown",
+      "value": null,
+      "unit": "mm",
+      "sources": [],
+      "note": "要調査。全長と車体長を区別。"
+    },
+    {
+      "id": "cab-B",
+      "key": "length_over_couplers",
+      "scope": "383系・貫通型先頭車（対象車番要特定）",
+      "status": "unknown",
+      "value": null,
+      "unit": "mm",
+      "sources": [],
+      "note": "要調査。非貫通型から転写しない。"
+    },
+    {
+      "id": "tilt-limit",
+      "key": "max_body_roll",
+      "scope": "383系・軌道面に対する車体傾斜",
+      "status": "unknown",
+      "value": null,
+      "unit": "deg",
+      "sources": [],
+      "note": "381系の数値を流用しない。"
+    },
+    {
+      "id": "motor",
+      "key": "inverter_vendor_and_modes",
+      "scope": "383系・機器型式と更新歴ごと",
+      "status": "unknown",
+      "value": null,
+      "unit": null,
+      "sources": [],
+      "note": "東芝GTOは調査候補。素子、変調・遷移条件は要出典。"
+    },
+    {
+      "id": "motor-95",
+      "key": "rated_power",
+      "scope": "383系として1995年に紹介された三相誘導電動機。A4個体の銘板未確認",
+      "status": "verified",
+      "value": 155,
+      "unit": "kW",
+      "sources": [
+        "MEL95"
+      ],
+      "note": "端子箱の記述・駆動側吸気／反駆動側排気をBへ申し送り。主電動機のメーカー資料を主制御器製造者の証明へ転用しない。"
+    },
+    {
+      "id": "odometry",
+      "key": "present_tilting_location",
+      "scope": "383系として385系と比較されている現行方式",
+      "status": "verified",
+      "value": "地上子からの位置を車輪回転数等で積算",
+      "unit": null,
+      "sources": [
+        "JR23",
+        "RT"
+      ],
+      "note": "実車の先読み・滑走・地上子の稼働をアプリが再現したという意味ではない。"
+    },
+    {
+      "id": "roll-pivot-actual",
+      "key": "pivot_height_real_A4",
+      "scope": "量産383系A4／軌条面基準",
+      "status": "unknown",
+      "value": null,
+      "unit": "m",
+      "sources": [
+        "RT"
+      ],
+      "note": "RT記事はガイド曲率で高さを設定できる旨を説明するが、A4固有の寸法は採用できなかった。"
+    },
+    {
+      "id": "roll-pivot-rig",
+      "key": "pivot_height_exhibit",
+      "scope": "A4展示モデル／軌条面からの車体の相対ロール中心",
+      "status": "provisional",
+      "value": 2,
+      "unit": "m",
+      "sources": [],
+      "note": "現地計測値ではない。対象台車の曲率・軌条面基準の寸法入り資料の入手時に更新する。"
+    },
+    {
+      "id": "magnetic-order-calibration",
+      "key": "traction_control_orders_A4",
+      "scope": "A4の個々の主回路・速度・力行／制動・測定時期を固定",
+      "status": "unknown",
+      "value": null,
+      "unit": null,
+      "sources": [
+        "DRIVE_MOVIE"
+      ],
+      "note": "聴感と紹介文から、極対数、変調の次数、切替速度、録音時の負荷・絶対音圧を確定しない。"
+    },
+    {
+      "id": "film-platform-rating",
+      "key": "front_back_measured_wind_rate",
+      "scope": "A4の正面/側面別に実測すべき連続した幕回し速度",
+      "status": "unknown",
+      "value": null,
+      "unit": "frame/s",
+      "sources": [
+        "REEL_MOVIE"
+      ],
+      "note": "実車のオリジナル時刻付き複数区間で確認するまで、動画全編尺をコマ数で割らない。"
+    },
+    {
+      "id": "inverter-mo4-photo",
+      "key": "inverter_identification",
+      "scope": "少なくとも2014年記事のモハ383-4撮影時。量産各車の現在の更新履歴は不明。",
+      "status": "estimated",
+      "value": "東芝製GTOインバータと撮影者が判読・記述",
+      "unit": null,
+      "sources": [
+        "MO4PHOTO",
+        "DRIVE_MOVIE"
+      ],
+      "method": "車番と装置が同時に写った撮影者の原資料と、別撮影者の現役走行動画の説明を対照。",
+      "uncertainty": "写真から個体銘板のメーカー文字・製番は実読できず、全車・2026年の現況までは保証しない。",
+      "note": "三菱電機の155kW主電動機とは別機器。実際の変調表・音色・各キャリアは別途未同定。"
+    },
+    {
+      "id": "tilt-family-limit",
+      "key": "type_383_reported_tilt_limit",
+      "scope": "383系ファミリーに関する公開値。A4の各台車で実測した上限とは別。",
+      "status": "verified",
+      "value": 5,
+      "unit": "degree",
+      "sources": [
+        "VTI595",
+        "JCSTORE5"
+      ],
+      "note": "資料の双方が383系について5度を挙げる点を確認したもの。本文の過渡応答・中心高・車別の測定値を立証しない。"
+    }
+  ],
+  "about": "383系Phase 1 E 2026-12-24 working copy. Base ledger findings (including dates and unknowns) retained, not all independently reverified. E-specific claims from motor-95 onward; source images and recordings excluded."
+}

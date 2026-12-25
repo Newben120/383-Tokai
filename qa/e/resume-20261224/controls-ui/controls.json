@@ -1,0 +1,653 @@
+{
+  "author": "/root/train383_e_ultra",
+  "phase": "383 A4 Phase 1",
+  "method": "Production app / origin-local files / Chromium 158 SwiftShader WebGL2; true UI clicks/taps; time advanced with production .update() at 1/120 for reproducible gear endpoints and exact captures, not hardware or FPS.",
+  "startJST": "2026-12-24T16:24:38.014+09:00",
+  "env": {
+    "desktop": {
+      "viewport": [
+        1000,
+        625
+      ],
+      "dpr": 1,
+      "mobileEmulation": false,
+      "errors": [],
+      "console": [],
+      "failed": [],
+      "sourceWorkers": [
+        "/e/foley-worker.js"
+      ],
+      "seats": [
+        {
+          "car": 1,
+          "type": "green reversible",
+          "initial": {
+            "name": "C.bulkhead.C.footrest-footboard.base",
+            "count": 4,
+            "y": [
+              -0.08888255059719086,
+              0.9960421323776245,
+              -1.088497307816186e-17
+            ],
+            "pos": [
+              -5.701000213623047,
+              0.12600000202655792,
+              -0.7770000100135803
+            ],
+            "state": 0
+          },
+          "middle": {
+            "name": "C.bulkhead.C.footrest-footboard.base",
+            "count": 4,
+            "y": [
+              0.805080235004425,
+              0.593165934085846,
+              9.859389390657171e-17
+            ],
+            "pos": [
+              -5.701000213623047,
+              0.12600000202655792,
+              -0.7770000100135803
+            ],
+            "state": 0.3262073741855281
+          },
+          "end": {
+            "name": "C.bulkhead.C.footrest-footboard.base",
+            "count": 4,
+            "y": [
+              0.08888255059719086,
+              -0.9960421323776245,
+              1.088497307816186e-17
+            ],
+            "pos": [
+              -5.701000213623047,
+              0.12600000202655792,
+              -0.7770000100135803
+            ],
+            "state": 1
+          },
+          "restored": {
+            "name": "C.bulkhead.C.footrest-footboard.base",
+            "count": 4,
+            "y": [
+              -0.08888255059719086,
+              0.9960421323776245,
+              -1.088497307816186e-17
+            ],
+            "pos": [
+              -5.701000213623047,
+              0.12600000202655792,
+              -0.7770000100135803
+            ],
+            "state": 0
+          },
+          "before": {
+            "file": "desktop-car1-rest.png",
+            "size": [
+              1000,
+              625
+            ],
+            "captureUTC": "2026-12-24T07:26:06.581Z",
+            "savedJST": "2026-12-24T16:26:07.062+09:00",
+            "sha256": "71074e7cef0fc4eee6e26dcc282386c8f7d06efa1782ae134f33fa3ac2fa9ef7"
+          },
+          "after": {
+            "file": "desktop-car1-pressed.png",
+            "size": [
+              1000,
+              625
+            ],
+            "captureUTC": "2026-12-24T07:26:15.136Z",
+            "savedJST": "2026-12-24T16:26:15.352+09:00",
+            "sha256": "a3a2649a089a7c024c57cf6ed465b85ecc5ca9f9ac3ac4d1e189d2e755e9848b"
+          },
+          "changedPixelsBoundingBox": [
+            104,
+            186,
+            646,
+            469
+          ],
+          "goniometer": 180.0,
+          "angleMeaning": "model plate orientation change, not measured on actual car"
+        },
+        {
+          "car": 2,
+          "type": "ordinary spring-loaded press",
+          "initial": {
+            "name": "C.bulkhead.C.footrest-footboard.base",
+            "count": 2,
+            "y": [
+              -0.5413147807121277,
+              0.8408200144767761,
+              -6.629194173844925e-17
+            ],
+            "pos": [
+              -7.964486598968506,
+              0.2251327931880951,
+              -0.7770000100135803
+            ],
+            "state": 0
+          },
+          "middle": {
+            "name": "C.bulkhead.C.footrest-footboard.base",
+            "count": 2,
+            "y": [
+              -0.3184390962123871,
+              0.9479433298110962,
+              -3.8997539166653347e-17
+            ],
+            "pos": [
+              -7.971573352813721,
+              0.19998760521411896,
+              -0.7770000100135803
+            ],
+            "state": 0.3262073741855281
+          },
+          "end": {
+            "name": "C.bulkhead.C.footrest-footboard.base",
+            "count": 2,
+            "y": [
+              0.1868945062160492,
+              0.9823799729347229,
+              2.2887976707140194e-17
+            ],
+            "pos": [
+              -7.996887683868408,
+              0.1524955779314041,
+              -0.7770000100135803
+            ],
+            "state": 1
+          },
+          "restored": {
+            "name": "C.bulkhead.C.footrest-footboard.base",
+            "count": 2,
+            "y": [
+              -0.5413147807121277,
+              0.8408200144767761,
+              -6.629194173844925e-17
+            ],
+            "pos": [
+              -7.964486598968506,
+              0.2251327931880951,
+              -0.7770000100135803
+            ],
+            "state": 0
+          },
+          "before": {
+            "file": "desktop-car2-rest.png",
+            "size": [
+              1000,
+              625
+            ],
+            "captureUTC": "2026-12-24T07:26:25.250Z",
+            "savedJST": "2026-12-24T16:26:25.768+09:00",
+            "sha256": "6da251fba916a5e6bd4d6a83f8bfa7c5672a2e975592b7580fb1078540074917"
+          },
+          "after": {
+            "file": "desktop-car2-pressed.png",
+            "size": [
+              1000,
+              625
+            ],
+            "captureUTC": "2026-12-24T07:26:35.556Z",
+            "savedJST": "2026-12-24T16:26:35.871+09:00",
+            "sha256": "c2d285971841e8b9065b413d3ec7036677b786f49b3400eab2a0439a814334f3"
+          },
+          "changedPixelsBoundingBox": [
+            34,
+            93,
+            644,
+            403
+          ],
+          "goniometer": 43.5448,
+          "angleMeaning": "model plate orientation change, not measured on actual car"
+        }
+      ],
+      "rig": {
+        "render": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "initial": {
+          "available": true,
+          "context": "none",
+          "rate": 0,
+          "error": "",
+          "audio": null,
+          "disposed": false,
+          "pendingSound": false,
+          "dropped": 0
+        },
+        "backend": "WebGL 2"
+      },
+      "audible": {
+        "available": true,
+        "context": "running",
+        "rate": 44100,
+        "error": "",
+        "audio": {
+          "voices": 29,
+          "shots": 0,
+          "triggered": 0,
+          "events": {},
+          "highWater": 0,
+          "skipped": 0,
+          "sampleBytes": 3060100,
+          "prewarm": {
+            "state": "ready",
+            "attempted": 1,
+            "prepared": 14,
+            "cold": 0,
+            "abandoned": 0,
+            "keys": 14
+          },
+          "noiseBytes": 224736,
+          "muted": false,
+          "disposed": false,
+          "orders": {
+            "wheel": 0,
+            "gear": 0,
+            "motor": 0,
+            "fe": 1.5,
+            "speed": 0,
+            "load": 0,
+            "brake": false,
+            "carrier": 349,
+            "asyn": 0,
+            "order30": 0,
+            "order18": 0,
+            "order10": 0,
+            "order6": 0,
+            "audible": 698
+          },
+          "spooling": false
+        },
+        "disposed": false,
+        "pendingSound": false,
+        "dropped": 0
+      },
+      "mutedAfter": {
+        "available": true,
+        "context": "suspended",
+        "rate": 44100,
+        "error": "",
+        "audio": {
+          "voices": 29,
+          "shots": 0,
+          "triggered": 0,
+          "events": {},
+          "highWater": 0,
+          "skipped": 0,
+          "sampleBytes": 3060100,
+          "prewarm": {
+            "state": "ready",
+            "attempted": 1,
+            "prepared": 14,
+            "cold": 0,
+            "abandoned": 0,
+            "keys": 14
+          },
+          "noiseBytes": 224736,
+          "muted": true,
+          "disposed": false,
+          "orders": {
+            "wheel": 0,
+            "gear": 0,
+            "motor": 0,
+            "fe": 1.5,
+            "speed": 0,
+            "load": 0,
+            "brake": false,
+            "carrier": 349,
+            "asyn": 0,
+            "order30": 0,
+            "order18": 0,
+            "order10": 0,
+            "order6": 0,
+            "audible": 698
+          },
+          "spooling": false
+        },
+        "disposed": false,
+        "pendingSound": false,
+        "dropped": 0
+      },
+      "onOffDisplay": [
+        "客室の横加速度［右＋］ -0.19 ／ 振子なし -1.06 m/s²（推定）",
+        "客室の横加速度［右＋］ -1.06 ／ 振子なし -1.06 m/s²（推定）"
+      ],
+      "afterDispose": {
+        "available": true,
+        "context": "none",
+        "rate": 0,
+        "error": "",
+        "audio": null,
+        "disposed": true,
+        "pendingSound": false,
+        "dropped": 0
+      },
+      "endJST": "2026-12-24T16:26:37.378+09:00"
+    },
+    "mobile": {
+      "viewport": [
+        393,
+        852
+      ],
+      "dpr": 1,
+      "mobileEmulation": true,
+      "errors": [],
+      "console": [],
+      "failed": [],
+      "sourceWorkers": [
+        "/e/foley-worker.js"
+      ],
+      "seats": [
+        {
+          "car": 1,
+          "type": "green reversible",
+          "initial": {
+            "name": "C.bulkhead.C.footrest-footboard.base",
+            "count": 4,
+            "y": [
+              -0.08888255059719086,
+              0.9960421323776245,
+              -1.088497307816186e-17
+            ],
+            "pos": [
+              -5.701000213623047,
+              0.12600000202655792,
+              -0.7770000100135803
+            ],
+            "state": 0
+          },
+          "middle": {
+            "name": "C.bulkhead.C.footrest-footboard.base",
+            "count": 4,
+            "y": [
+              0.805080235004425,
+              0.593165934085846,
+              9.859389390657171e-17
+            ],
+            "pos": [
+              -5.701000213623047,
+              0.12600000202655792,
+              -0.7770000100135803
+            ],
+            "state": 0.3262073741855281
+          },
+          "end": {
+            "name": "C.bulkhead.C.footrest-footboard.base",
+            "count": 4,
+            "y": [
+              0.08888255059719086,
+              -0.9960421323776245,
+              1.088497307816186e-17
+            ],
+            "pos": [
+              -5.701000213623047,
+              0.12600000202655792,
+              -0.7770000100135803
+            ],
+            "state": 1
+          },
+          "restored": {
+            "name": "C.bulkhead.C.footrest-footboard.base",
+            "count": 4,
+            "y": [
+              -0.08888255059719086,
+              0.9960421323776245,
+              -1.088497307816186e-17
+            ],
+            "pos": [
+              -5.701000213623047,
+              0.12600000202655792,
+              -0.7770000100135803
+            ],
+            "state": 0
+          },
+          "before": {
+            "file": "mobile-car1-rest.png",
+            "size": [
+              393,
+              852
+            ],
+            "captureUTC": "2026-12-24T07:28:03.186Z",
+            "savedJST": "2026-12-24T16:28:03.296+09:00",
+            "sha256": "7c4b5f65ad7466576c381bc525218ad5cbffdcf8501c6d1ab8e0780b9ede7bee"
+          },
+          "after": {
+            "file": "mobile-car1-pressed.png",
+            "size": [
+              393,
+              852
+            ],
+            "captureUTC": "2026-12-24T07:28:11.409Z",
+            "savedJST": "2026-12-24T16:28:11.622+09:00",
+            "sha256": "7fcaa9184ed7228e6d78269f197c7df8a41a48d922115381ceaccba0ae4a3b51"
+          },
+          "changedPixelsBoundingBox": [
+            52,
+            130,
+            393,
+            316
+          ],
+          "goniometer": 180.0,
+          "angleMeaning": "model plate orientation change, not measured on actual car"
+        },
+        {
+          "car": 2,
+          "type": "ordinary spring-loaded press",
+          "initial": {
+            "name": "C.bulkhead.C.footrest-footboard.base",
+            "count": 2,
+            "y": [
+              -0.5413147807121277,
+              0.8408200144767761,
+              -6.629194173844925e-17
+            ],
+            "pos": [
+              -7.964486598968506,
+              0.2251327931880951,
+              -0.7770000100135803
+            ],
+            "state": 0
+          },
+          "middle": {
+            "name": "C.bulkhead.C.footrest-footboard.base",
+            "count": 2,
+            "y": [
+              -0.3184390962123871,
+              0.9479433298110962,
+              -3.8997539166653347e-17
+            ],
+            "pos": [
+              -7.971573352813721,
+              0.19998760521411896,
+              -0.7770000100135803
+            ],
+            "state": 0.3262073741855281
+          },
+          "end": {
+            "name": "C.bulkhead.C.footrest-footboard.base",
+            "count": 2,
+            "y": [
+              0.1868945062160492,
+              0.9823799729347229,
+              2.2887976707140194e-17
+            ],
+            "pos": [
+              -7.996887683868408,
+              0.1524955779314041,
+              -0.7770000100135803
+            ],
+            "state": 1
+          },
+          "restored": {
+            "name": "C.bulkhead.C.footrest-footboard.base",
+            "count": 2,
+            "y": [
+              -0.5413147807121277,
+              0.8408200144767761,
+              -6.629194173844925e-17
+            ],
+            "pos": [
+              -7.964486598968506,
+              0.2251327931880951,
+              -0.7770000100135803
+            ],
+            "state": 0
+          },
+          "before": {
+            "file": "mobile-car2-rest.png",
+            "size": [
+              393,
+              852
+            ],
+            "captureUTC": "2026-12-24T07:28:26.092Z",
+            "savedJST": "2026-12-24T16:28:26.273+09:00",
+            "sha256": "9f86fe42d4a5d198d80612c9ee917ddb1dc503afd99169c6ec488f52f8f6d429"
+          },
+          "after": {
+            "file": "mobile-car2-pressed.png",
+            "size": [
+              393,
+              852
+            ],
+            "captureUTC": "2026-12-24T07:28:35.354Z",
+            "savedJST": "2026-12-24T16:28:35.686+09:00",
+            "sha256": "d198826dcdedcd11c29eb94c490c8798f30bb9ce4110649195c7a9610c0b1963"
+          },
+          "changedPixelsBoundingBox": [
+            6,
+            69,
+            393,
+            273
+          ],
+          "goniometer": 43.5448,
+          "angleMeaning": "model plate orientation change, not measured on actual car"
+        }
+      ],
+      "rig": {
+        "render": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "initial": {
+          "available": true,
+          "context": "none",
+          "rate": 0,
+          "error": "",
+          "audio": null,
+          "disposed": false,
+          "pendingSound": false,
+          "dropped": 0
+        },
+        "backend": "WebGL 2"
+      },
+      "audible": {
+        "available": true,
+        "context": "running",
+        "rate": 44100,
+        "error": "",
+        "audio": {
+          "voices": 29,
+          "shots": 0,
+          "triggered": 0,
+          "events": {},
+          "highWater": 0,
+          "skipped": 0,
+          "sampleBytes": 3060100,
+          "prewarm": {
+            "state": "ready",
+            "attempted": 1,
+            "prepared": 14,
+            "cold": 0,
+            "abandoned": 0,
+            "keys": 14
+          },
+          "noiseBytes": 224736,
+          "muted": false,
+          "disposed": false,
+          "orders": {
+            "wheel": 0,
+            "gear": 0,
+            "motor": 0,
+            "fe": 1.5,
+            "speed": 0,
+            "load": 0,
+            "brake": false,
+            "carrier": 349,
+            "asyn": 0,
+            "order30": 0,
+            "order18": 0,
+            "order10": 0,
+            "order6": 0,
+            "audible": 698
+          },
+          "spooling": false
+        },
+        "disposed": false,
+        "pendingSound": false,
+        "dropped": 0
+      },
+      "mutedAfter": {
+        "available": true,
+        "context": "suspended",
+        "rate": 44100,
+        "error": "",
+        "audio": {
+          "voices": 29,
+          "shots": 0,
+          "triggered": 0,
+          "events": {},
+          "highWater": 0,
+          "skipped": 0,
+          "sampleBytes": 3060100,
+          "prewarm": {
+            "state": "ready",
+            "attempted": 1,
+            "prepared": 14,
+            "cold": 0,
+            "abandoned": 0,
+            "keys": 14
+          },
+          "noiseBytes": 224736,
+          "muted": true,
+          "disposed": false,
+          "orders": {
+            "wheel": 0,
+            "gear": 0,
+            "motor": 0,
+            "fe": 1.5,
+            "speed": 0,
+            "load": 0,
+            "brake": false,
+            "carrier": 349,
+            "asyn": 0,
+            "order30": 0,
+            "order18": 0,
+            "order10": 0,
+            "order6": 0,
+            "audible": 698
+          },
+          "spooling": false
+        },
+        "disposed": false,
+        "pendingSound": false,
+        "dropped": 0
+      },
+      "onOffDisplay": [
+        "客室の横加速度［右＋］ -0.19 ／ 振子なし -1.06 m/s²（推定）",
+        "客室の横加速度［右＋］ -1.06 ／ 振子なし -1.06 m/s²（推定）"
+      ],
+      "afterDispose": {
+        "available": true,
+        "context": "none",
+        "rate": 0,
+        "error": "",
+        "audio": null,
+        "disposed": true,
+        "pendingSound": false,
+        "dropped": 0
+      },
+      "endJST": "2026-12-24T16:28:36.584+09:00"
+    }
+  },
+  "externalRequests": [],
+  "browser": "158.0.8127.0",
+  "endJST": "2026-12-24T16:28:38.859+09:00"
+}

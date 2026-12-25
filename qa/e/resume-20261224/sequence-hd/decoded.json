@@ -1,0 +1,49 @@
+{
+  "author": "/root/train383_e_ultra",
+  "file": "383-A4-Roll-Original-720p.mp4",
+  "resolution": [
+    1280,
+    720
+  ],
+  "streams": 1,
+  "frames": 547,
+  "checkedDecoderFrames": 547,
+  "playbackSeconds": 22.791667,
+  "fps": 24,
+  "capturedJST": [
+    "2026-12-24T16:08:17+09:00",
+    "2026-12-24T16:52:23+09:00"
+  ],
+  "motionEvidence": {
+    "side+": {
+      "frames": 212,
+      "directionMatched": 212,
+      "medianSignedShiftAt512px": -7.0,
+      "medianCorrelation": 0.9946
+    },
+    "front+": {
+      "frames": 81,
+      "directionMatched": 81,
+      "medianSignedShiftAt512px": -5.0,
+      "medianCorrelation": 0.9991
+    },
+    "all+": {
+      "frames": 293,
+      "directionMatched": 293,
+      "medianSignedShiftAt512px": -7.0,
+      "medianCorrelation": 0.9953
+    },
+    "side-": {
+      "frames": 18,
+      "directionMatched": 18,
+      "medianSignedShiftAt512px": 7.0,
+      "medianCorrelation": 0.9951
+    }
+  },
+  "excludedLowTextureOrVerySlowFrames": 117,
+  "scoredPairs": 311,
+  "highConfidencePairs": 311,
+  "stationaryPairs": 116,
+  "meanStationaryEdgeRMSE": 0.00030059851457641843,
+  "method": "original label-free film decoded at 512x288; max normalized cross-correlation on horizontal-texture gradients over +/-21 image rows; score>0.75 and nonzero shift selected for direction comparison. Cropped/blank/low-texture or too-small motions may produce no observation. Not a test of real A4 up/down correspondence or the nominal browser frame rate."
+}

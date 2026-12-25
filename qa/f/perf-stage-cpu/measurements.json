@@ -1,0 +1,532 @@
+{
+  "initial": {
+    "renderer": "Canvas2D / authored CPU rasterizer",
+    "vendor": "JS",
+    "version": "CPU-1",
+    "revision": "183",
+    "frame": 1,
+    "draw": 1103,
+    "triangles": 310694,
+    "textures": 14,
+    "geometries": 377,
+    "materials": 0,
+    "backend": "Canvas2D CPU",
+    "quality": "low",
+    "scale": 1,
+    "buffer": [
+      473,
+      266
+    ],
+    "lod": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "software",
+      "pmrem": false,
+      "probes": 0,
+      "interiorMaterials": 0,
+      "missing": [],
+      "software": true,
+      "drawables": 26,
+      "triangles": 6504,
+      "trackGaugeM": 1.067
+    },
+    "timing": {
+      "init": 76.0999999998603,
+      "models": [
+        3602,
+        1096,
+        75,
+        193.9000000001397,
+        237.0999999998603,
+        455.5999999998603
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 614.8999999999069,
+      "data": 6917.09999999986,
+      "first": 11139.09999999986
+    }
+  },
+  "backend": "Canvas2D / authored CPU rasterizer",
+  "phase": "A4/Phase1",
+  "software": "Chromium 158.0.8127.0",
+  "processor": "",
+  "system": "x86_64",
+  "viewport": [
+    896,
+    504
+  ],
+  "dpr": 1,
+  "time": "day",
+  "sampling": "fixed render calls measured, update + synchronizing readPixels(1x1) for WebGL; no PNG or compositor; other team tests concurrent, not a GPU or iPhone benchmark",
+  "warmups": 2,
+  "trials": 8,
+  "results": [
+    {
+      "view": "hero",
+      "no": 1,
+      "quality": "low",
+      "times": [
+        302.89999999990687,
+        219,
+        147.39999999990687,
+        239,
+        102.39999999990687,
+        93,
+        81.4000000001397,
+        75.19999999995343
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 11,
+        "draw": 1103,
+        "triangles": 310694,
+        "textures": 14,
+        "geometries": 377,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "low",
+        "scale": 1,
+        "buffer": [
+          473,
+          266
+        ],
+        "lod": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "hero",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "median_ms": 124.89999999990687,
+      "p90_ms": 239,
+      "equivalent_fps": 8.00640512410525
+    },
+    {
+      "view": "hero",
+      "no": 1,
+      "quality": "standard",
+      "times": [
+        157.80000000004657,
+        183.29999999981374,
+        349.19999999995343,
+        231.0999999998603,
+        179.19999999995343,
+        124.30000000004657,
+        117.5,
+        228.70000000018626
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 21,
+        "draw": 1103,
+        "triangles": 311378,
+        "textures": 14,
+        "geometries": 378,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "standard",
+        "scale": 1,
+        "buffer": [
+          661,
+          371
+        ],
+        "lod": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "hero",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "median_ms": 181.24999999988358,
+      "p90_ms": 231.0999999998603,
+      "equivalent_fps": 5.517241379313888
+    },
+    {
+      "view": "hero",
+      "no": 1,
+      "quality": "high",
+      "times": [
+        146.5,
+        213.5999999998603,
+        665,
+        333.29999999981374,
+        180.89999999990687,
+        538.1999999999534,
+        383.69999999995343,
+        310
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 31,
+        "draw": 1103,
+        "triangles": 311378,
+        "textures": 14,
+        "geometries": 378,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          832,
+          468
+        ],
+        "lod": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "hero",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "median_ms": 321.64999999990687,
+      "p90_ms": 538.1999999999534,
+      "equivalent_fps": 3.1089693766525404
+    },
+    {
+      "view": "hero",
+      "no": 1,
+      "quality": "ultra",
+      "times": [
+        274,
+        239.10000000009313,
+        196.5999999998603,
+        221.60000000009313,
+        188.29999999981374,
+        200.10000000009313,
+        185,
+        200.80000000004657
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 41,
+        "draw": 1103,
+        "triangles": 311378,
+        "textures": 14,
+        "geometries": 378,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "ultra",
+        "scale": 1,
+        "buffer": [
+          896,
+          504
+        ],
+        "lod": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "hero",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "median_ms": 200.45000000006985,
+      "p90_ms": 239.10000000009313,
+      "equivalent_fps": 4.988775255672993
+    },
+    {
+      "view": "all",
+      "no": 1,
+      "quality": "standard",
+      "times": [
+        224.69999999995343,
+        251.60000000009313,
+        316,
+        114.10000000009313,
+        109.10000000009313,
+        246.60000000009313,
+        133.10000000009313,
+        110.60000000009313
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 51,
+        "draw": 1565,
+        "triangles": 337807,
+        "textures": 17,
+        "geometries": 466,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "standard",
+        "scale": 1,
+        "buffer": [
+          661,
+          371
+        ],
+        "lod": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "all",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "median_ms": 178.90000000002328,
+      "p90_ms": 251.60000000009313,
+      "equivalent_fps": 5.5897149245381215
+    },
+    {
+      "view": "salon",
+      "no": 2,
+      "quality": "standard",
+      "times": [
+        222.80000000004657,
+        233.89999999990687,
+        236.19999999995343,
+        218.19999999995343,
+        227.69999999995343,
+        199.10000000009313,
+        206.80000000004657,
+        351.4000000001397
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 61,
+        "draw": 563,
+        "triangles": 226488,
+        "textures": 22,
+        "geometries": 515,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "standard",
+        "scale": 1,
+        "buffer": [
+          661,
+          371
+        ],
+        "lod": [
+          2,
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "salon",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "median_ms": 225.25,
+      "p90_ms": 236.19999999995343,
+      "equivalent_fps": 4.439511653718091
+    },
+    {
+      "view": "sideRoll",
+      "no": 2,
+      "quality": "high",
+      "times": [
+        82.79999999981374,
+        81.10000000009313,
+        101.30000000004657,
+        96.5,
+        78.69999999995343,
+        83.5,
+        101.39999999990687,
+        78.30000000004657
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 71,
+        "draw": 94,
+        "triangles": 103877,
+        "textures": 22,
+        "geometries": 520,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          832,
+          468
+        ],
+        "lod": [
+          2,
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "median_ms": 83.14999999990687,
+      "p90_ms": 101.30000000004657,
+      "equivalent_fps": 12.026458208071197
+    },
+    {
+      "view": "underR",
+      "no": 2,
+      "quality": "high",
+      "times": [
+        348.39999999990687,
+        549.5999999998603,
+        274.60000000009313,
+        264.4000000001397,
+        270.19999999995343,
+        269.9000000001397,
+        267.39999999990687,
+        281.89999999990687
+      ],
+      "result": {
+        "revision": "183",
+        "frame": 81,
+        "draw": 347,
+        "triangles": 239885,
+        "textures": 22,
+        "geometries": 525,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          832,
+          468
+        ],
+        "lod": [
+          2,
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "underR",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "median_ms": 272.4000000000233,
+      "p90_ms": 348.39999999990687,
+      "equivalent_fps": 3.671071953009965
+    }
+  ],
+  "jst": "2026-12-24T16:12:11.982+09:00"
+}

@@ -1,0 +1,159 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "A external & rolls, B mechanical, C interior, D light & landscape, E dynamics & sound, F viewer and assembly",
+  "render": "train383_f_ultra",
+  "qa": "train383_f_ultra",
+  "jst": "2026-12-24T15:57:45.231+09:00",
+  "viewport": {
+    "width": 640,
+    "height": 360
+  },
+  "dpr": 1,
+  "mobile_emulation": false,
+  "live": false,
+  "fixture": false,
+  "webgl": true,
+  "captures": [],
+  "checks": [
+    {
+      "test": "All exported roots reload",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T15:58:06.713+09:00"
+    },
+    {
+      "test": "No non-finite matrices",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T15:58:06.715+09:00"
+    },
+    {
+      "test": "Triangle count preserved",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T15:58:06.718+09:00"
+    },
+    {
+      "test": "No raw shader materials",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T15:58:06.719+09:00"
+    }
+  ],
+  "console": [
+    [
+      "warning",
+      "THREE.GLTFExporter: Creating normalized normal attribute from the non-normalized one.",
+      {
+        "url": "https://bench383.invalid/vendor/addons/exporters/GLTFExporter.js",
+        "line": 1811,
+        "column": 11,
+        "lineNumber": 1811,
+        "columnNumber": 11
+      }
+    ]
+  ],
+  "errors": [],
+  "missing": [],
+  "failed": [],
+  "chromium": "158.0.8127.0",
+  "initial": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "revision": "183",
+    "frame": 1,
+    "draw": 494,
+    "triangles": 789084,
+    "textures": 33,
+    "geometries": 516,
+    "materials": 38,
+    "quality": "high",
+    "scale": 1,
+    "buffer": [
+      640,
+      360
+    ],
+    "lod": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "high",
+      "probes": 1,
+      "pmrem": true,
+      "probeScene": "terrain/woodlands/trackbed/sky",
+      "probeBase": [
+        0,
+        2.35,
+        0
+      ],
+      "interiorMaterials": 18,
+      "missing": []
+    },
+    "timing": {
+      "init": 57.5,
+      "models": [
+        1015.1999999999534,
+        122.40000000002328,
+        74.40000000002328,
+        78.79999999993015,
+        66.40000000002328,
+        174.10000000009313
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 181.69999999995343,
+      "data": 3409.6999999999534,
+      "first": 9745.400000000023
+    }
+  },
+  "glb": {
+    "lod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "objects": 144,
+    "materials": 51,
+    "geometries": 136,
+    "instances": 374,
+    "triangles": 352536,
+    "unsupported": [],
+    "glb": {
+      "bytes": 12258304,
+      "carRoots": [
+        "rail_A4-1__chassis__C__C__01"
+      ],
+      "size": [
+        22.167254371643068,
+        3.732999981641769,
+        2.963623285293579
+      ],
+      "min": [
+        42.2175,
+        -0.028999985456466648,
+        -1.4818116426467896
+      ],
+      "max": [
+        64.38475437164307,
+        3.7039999961853027,
+        1.4818116426467896
+      ],
+      "meshCheck": 144,
+      "triCheck": 352536,
+      "bad": 0
+    }
+  },
+  "end": "2026-12-24T15:58:06.721+09:00"
+}

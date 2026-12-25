@@ -1,0 +1,729 @@
+{
+  "agent": "train383_phase1_d",
+  "phase": "383/1 D lighting & test track fixture, not the train",
+  "viewport": [
+    960,
+    540
+  ],
+  "dpr": 1,
+  "jst": "2026-12-17T20:34:29.714+09:00",
+  "tests": [
+    {
+      "shot": "2026-12-17T20:34:36.535+09:00",
+      "saved": "2026-12-17T20:34:36.670+09:00",
+      "file": "00-side-day-standard.png",
+      "input": {
+        "view": "side",
+        "q": "standard"
+      },
+      "result": {
+        "time": 750.7000000000698,
+        "frames": [
+          515,
+          508.5,
+          488.4000000000233,
+          495,
+          479.5
+        ],
+        "calls": 54,
+        "triangles": 199882,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 13
+        },
+        "programs": 21,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        },
+        "median": 495,
+        "p95": 508.5
+      }
+    },
+    {
+      "shot": "2026-12-17T20:34:37.654+09:00",
+      "saved": "2026-12-17T20:34:37.848+09:00",
+      "file": "01-bend-day-standard.png",
+      "input": {
+        "view": "bend",
+        "k": -0.0033333333333333335,
+        "bank": -0.098,
+        "q": "standard"
+      },
+      "result": {
+        "time": 512.1999999999534,
+        "frames": [
+          464.5999999999767
+        ],
+        "calls": 274,
+        "triangles": 202522,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 13
+        },
+        "programs": 21,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        },
+        "median": 464.5999999999767,
+        "p95": 464.5999999999767
+      }
+    },
+    {
+      "shot": "2026-12-17T20:34:39.090+09:00",
+      "saved": "2026-12-17T20:34:39.285+09:00",
+      "file": "02-bend-day-standard.png",
+      "input": {
+        "view": "bend",
+        "k": 0.0033333333333333335,
+        "bank": 0.098,
+        "q": "standard"
+      },
+      "result": {
+        "time": 641.6999999999534,
+        "frames": [
+          593.5999999999767
+        ],
+        "calls": 274,
+        "triangles": 202522,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 13
+        },
+        "programs": 21,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        },
+        "median": 593.5999999999767,
+        "p95": 593.5999999999767
+      }
+    },
+    {
+      "shot": "2026-12-17T20:34:39.673+09:00",
+      "saved": "2026-12-17T20:34:39.877+09:00",
+      "file": "03-pole-day-standard.png",
+      "input": {
+        "view": "pole",
+        "k": 0.0033333333333333335,
+        "bank": 0.098,
+        "q": "standard"
+      },
+      "result": {
+        "time": 384.0999999999767,
+        "frames": [],
+        "calls": 16,
+        "triangles": 199426,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 13
+        },
+        "programs": 21,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:34:40.217+09:00",
+      "saved": "2026-12-17T20:34:40.392+09:00",
+      "file": "04-hardware-day-standard.png",
+      "input": {
+        "view": "hardware",
+        "k": 0.0033333333333333335,
+        "bank": 0.098,
+        "q": "standard"
+      },
+      "result": {
+        "time": 336.19999999995343,
+        "frames": [],
+        "calls": 16,
+        "triangles": 199426,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 13
+        },
+        "programs": 21,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:34:44.736+09:00",
+      "saved": "2026-12-17T20:34:44.855+09:00",
+      "file": "05-side-day-low.png",
+      "input": {
+        "view": "side",
+        "q": "low"
+      },
+      "result": {
+        "time": 2047.5999999999767,
+        "frames": [
+          501.69999999995343,
+          486.39999999990687,
+          443.80000000004657,
+          435.69999999995343,
+          423.60000000009313
+        ],
+        "calls": 54,
+        "triangles": 173502,
+        "gl": 0,
+        "memory": {
+          "geometries": 27,
+          "textures": 14
+        },
+        "programs": 36,
+        "env": {
+          "time": "day",
+          "quality": "low",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        },
+        "median": 443.80000000004657,
+        "p95": 486.39999999990687
+      }
+    },
+    {
+      "shot": "2026-12-17T20:34:45.835+09:00",
+      "saved": "2026-12-17T20:34:46.034+09:00",
+      "file": "06-bend-day-low.png",
+      "input": {
+        "view": "bend",
+        "k": -0.0033333333333333335,
+        "bank": -0.098,
+        "q": "low"
+      },
+      "result": {
+        "time": 499.39999999990687,
+        "frames": [
+          474.4000000000233
+        ],
+        "calls": 273,
+        "triangles": 162702,
+        "gl": 0,
+        "memory": {
+          "geometries": 27,
+          "textures": 14
+        },
+        "programs": 36,
+        "env": {
+          "time": "day",
+          "quality": "low",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        },
+        "median": 474.4000000000233,
+        "p95": 474.4000000000233
+      }
+    },
+    {
+      "shot": "2026-12-17T20:34:47.219+09:00",
+      "saved": "2026-12-17T20:34:47.432+09:00",
+      "file": "07-bend-day-low.png",
+      "input": {
+        "view": "bend",
+        "k": 0.0033333333333333335,
+        "bank": 0.098,
+        "q": "low"
+      },
+      "result": {
+        "time": 582,
+        "frames": [
+          594.3000000000466
+        ],
+        "calls": 273,
+        "triangles": 162702,
+        "gl": 0,
+        "memory": {
+          "geometries": 27,
+          "textures": 14
+        },
+        "programs": 36,
+        "env": {
+          "time": "day",
+          "quality": "low",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        },
+        "median": 594.3000000000466,
+        "p95": 594.3000000000466
+      }
+    },
+    {
+      "shot": "2026-12-17T20:34:47.897+09:00",
+      "saved": "2026-12-17T20:34:48.097+09:00",
+      "file": "08-pole-day-low.png",
+      "input": {
+        "view": "pole",
+        "k": 0.0033333333333333335,
+        "bank": 0.098,
+        "q": "low"
+      },
+      "result": {
+        "time": 460.80000000004657,
+        "frames": [],
+        "calls": 16,
+        "triangles": 173046,
+        "gl": 0,
+        "memory": {
+          "geometries": 27,
+          "textures": 14
+        },
+        "programs": 36,
+        "env": {
+          "time": "day",
+          "quality": "low",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:34:48.415+09:00",
+      "saved": "2026-12-17T20:34:48.607+09:00",
+      "file": "09-hardware-day-low.png",
+      "input": {
+        "view": "hardware",
+        "k": 0.0033333333333333335,
+        "bank": 0.098,
+        "q": "low"
+      },
+      "result": {
+        "time": 314.0999999999767,
+        "frames": [],
+        "calls": 16,
+        "triangles": 173046,
+        "gl": 0,
+        "memory": {
+          "geometries": 27,
+          "textures": 14
+        },
+        "programs": 36,
+        "env": {
+          "time": "day",
+          "quality": "low",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:34:51.957+09:00",
+      "saved": "2026-12-17T20:34:52.086+09:00",
+      "file": "10-side-day-high.png",
+      "input": {
+        "view": "side",
+        "q": "high"
+      },
+      "result": {
+        "time": 748.1999999999534,
+        "frames": [
+          506.30000000004657,
+          539.1999999999534,
+          531,
+          504.39999999990687,
+          513.7000000000698
+        ],
+        "calls": 55,
+        "triangles": 247400,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 14
+        },
+        "programs": 38,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        },
+        "median": 513.7000000000698,
+        "p95": 531
+      }
+    },
+    {
+      "shot": "2026-12-17T20:34:53.245+09:00",
+      "saved": "2026-12-17T20:34:53.464+09:00",
+      "file": "11-bend-day-high.png",
+      "input": {
+        "view": "bend",
+        "k": -0.0033333333333333335,
+        "bank": -0.098,
+        "q": "high"
+      },
+      "result": {
+        "time": 625.7999999999302,
+        "frames": [
+          529.2000000000698
+        ],
+        "calls": 274,
+        "triangles": 239020,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 14
+        },
+        "programs": 40,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        },
+        "median": 529.2000000000698,
+        "p95": 529.2000000000698
+      }
+    },
+    {
+      "shot": "2026-12-17T20:34:54.737+09:00",
+      "saved": "2026-12-17T20:34:54.934+09:00",
+      "file": "12-bend-day-high.png",
+      "input": {
+        "view": "bend",
+        "k": 0.0033333333333333335,
+        "bank": 0.098,
+        "q": "high"
+      },
+      "result": {
+        "time": 669.2000000000698,
+        "frames": [
+          599.5999999999767
+        ],
+        "calls": 274,
+        "triangles": 239020,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 14
+        },
+        "programs": 40,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        },
+        "median": 599.5999999999767,
+        "p95": 599.5999999999767
+      }
+    },
+    {
+      "shot": "2026-12-17T20:34:55.379+09:00",
+      "saved": "2026-12-17T20:34:55.557+09:00",
+      "file": "13-pole-day-high.png",
+      "input": {
+        "view": "pole",
+        "k": 0.0033333333333333335,
+        "bank": 0.098,
+        "q": "high"
+      },
+      "result": {
+        "time": 435.19999999995343,
+        "frames": [],
+        "calls": 17,
+        "triangles": 246944,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 14
+        },
+        "programs": 40,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:34:55.952+09:00",
+      "saved": "2026-12-17T20:34:56.132+09:00",
+      "file": "14-hardware-day-high.png",
+      "input": {
+        "view": "hardware",
+        "k": 0.0033333333333333335,
+        "bank": 0.098,
+        "q": "high"
+      },
+      "result": {
+        "time": 390.0999999999767,
+        "frames": [],
+        "calls": 17,
+        "triangles": 246944,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 14
+        },
+        "programs": 40,
+        "env": {
+          "time": "day",
+          "quality": "high",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:35:02.201+09:00",
+      "saved": "2026-12-17T20:35:02.324+09:00",
+      "file": "15-side-day-ultra.png",
+      "input": {
+        "view": "side",
+        "q": "ultra"
+      },
+      "result": {
+        "time": 3211.9000000000233,
+        "frames": [
+          604.5999999999767,
+          599.5999999999767,
+          572.0999999999767,
+          522.4000000000233,
+          547
+        ],
+        "calls": 55,
+        "triangles": 283296,
+        "gl": 0,
+        "memory": {
+          "geometries": 30,
+          "textures": 14
+        },
+        "programs": 55,
+        "env": {
+          "time": "day",
+          "quality": "ultra",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        },
+        "median": 572.0999999999767,
+        "p95": 599.5999999999767
+      }
+    },
+    {
+      "shot": "2026-12-17T20:35:03.671+09:00",
+      "saved": "2026-12-17T20:35:03.871+09:00",
+      "file": "16-bend-day-ultra.png",
+      "input": {
+        "view": "bend",
+        "k": -0.0033333333333333335,
+        "bank": -0.098,
+        "q": "ultra"
+      },
+      "result": {
+        "time": 735.0999999999767,
+        "frames": [
+          606.9000000000233
+        ],
+        "calls": 274,
+        "triangles": 266796,
+        "gl": 0,
+        "memory": {
+          "geometries": 30,
+          "textures": 14
+        },
+        "programs": 55,
+        "env": {
+          "time": "day",
+          "quality": "ultra",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        },
+        "median": 606.9000000000233,
+        "p95": 606.9000000000233
+      }
+    },
+    {
+      "shot": "2026-12-17T20:35:05.191+09:00",
+      "saved": "2026-12-17T20:35:05.376+09:00",
+      "file": "17-bend-day-ultra.png",
+      "input": {
+        "view": "bend",
+        "k": 0.0033333333333333335,
+        "bank": 0.098,
+        "q": "ultra"
+      },
+      "result": {
+        "time": 666.5,
+        "frames": [
+          649.4000000000233
+        ],
+        "calls": 274,
+        "triangles": 266796,
+        "gl": 0,
+        "memory": {
+          "geometries": 30,
+          "textures": 14
+        },
+        "programs": 55,
+        "env": {
+          "time": "day",
+          "quality": "ultra",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        },
+        "median": 649.4000000000233,
+        "p95": 649.4000000000233
+      }
+    },
+    {
+      "shot": "2026-12-17T20:35:05.815+09:00",
+      "saved": "2026-12-17T20:35:05.994+09:00",
+      "file": "18-pole-day-ultra.png",
+      "input": {
+        "view": "pole",
+        "k": 0.0033333333333333335,
+        "bank": 0.098,
+        "q": "ultra"
+      },
+      "result": {
+        "time": 434.5999999999767,
+        "frames": [],
+        "calls": 17,
+        "triangles": 282840,
+        "gl": 0,
+        "memory": {
+          "geometries": 30,
+          "textures": 14
+        },
+        "programs": 55,
+        "env": {
+          "time": "day",
+          "quality": "ultra",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:35:06.349+09:00",
+      "saved": "2026-12-17T20:35:06.533+09:00",
+      "file": "19-hardware-day-ultra.png",
+      "input": {
+        "view": "hardware",
+        "k": 0.0033333333333333335,
+        "bank": 0.098,
+        "q": "ultra"
+      },
+      "result": {
+        "time": 351,
+        "frames": [],
+        "calls": 17,
+        "triangles": 282840,
+        "gl": 0,
+        "memory": {
+          "geometries": 30,
+          "textures": 14
+        },
+        "programs": 55,
+        "env": {
+          "time": "day",
+          "quality": "ultra",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    }
+  ],
+  "console": [
+    "[.WebGL-0x2e9c003b2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x2e9c003b2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x2e9c003b2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x2e9c003b2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "errors": [],
+  "failed": [],
+  "boot": {
+    "init": {
+      "make": 105.09999999997672,
+      "maps": 292.9000000000233,
+      "first": 2687.5999999999767,
+      "vendor": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "rev": "183",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "boot": {
+      "time": 2687.0999999999767,
+      "frames": [],
+      "calls": 29,
+      "triangles": 210430,
+      "gl": 0,
+      "memory": {
+        "geometries": 28,
+        "textures": 13
+      },
+      "programs": 20,
+      "env": {
+        "time": "day",
+        "quality": "standard",
+        "probes": 1,
+        "pmrem": true,
+        "interiorMaterials": 1,
+        "missing": []
+      }
+    },
+    "ready": {
+      "missing": []
+    }
+  }
+}

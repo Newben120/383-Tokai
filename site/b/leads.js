@@ -1,0 +1,70 @@
+/** Bogie-to-body jumper. Only visible plug / cover sides from the mass-production
+ * A4 groups are shown. The leads bow naturally between the fixed journal and
+ * a moving upper bracket. Wiring functions, clamp spacing & diameters estimated. */
+import * as T from 'three';
+import {pm,stock,put} from './shop.js';
+function build(g,motor,first){
+  for(const s of pm)for(const h of pm){
+    const flat=h*s===1,shield=!motor&&flat,plug=motor?!flat:!flat&&(s>0)===first;
+    if(!shield&&!plug)continue;
+    const p=(v,y,z)=>[h*(1.125+v),y,s*z],r=shield?.012:.013;
+    const route=[p(.102,.45,1.003),p(.151,.487,1.012),p(.156,.627,1.019),p(.209,.68,1.012),
+      p(.291,.69,1.009),p(.361,.664,1.012),p(.442,.522,1.014),p(.528,.449,1.019),
+      p(.62,.461,1.018),p(.683,.54,1.006),p(.704,.764,.991),p(.705,.889,.991)];
+    g.cable('hoseGrey',route,r,g.near?7:5,g.near?32:15);
+    // Rubber terminal boot and metallic retaining nut/disc at upper shoulder.
+    const up=[0,1,0],tip=p(.705,.86,.991);
+    g.turn('belt',tip,up,[[0,r*.93],[.018,r*1.2],[.053,r*1.28],[.057,r]],g.near?9:6);
+    g.box('cast',tip[0],.918,tip[2],.087,.058,.080,.005,.83);
+    if(g.near)g.pin('pin',s,tip[0],.921,s*1.033,.010,.008,7);
+  }
+}
+const range=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a)));
+export function jumper(truck,id,car,index,longitudinal){
+  const baseFor=l=>stock('cable-leads-'+(car.powered?'M':'T')+'-'+index,l,g=>build(g,car.powered,index===0));
+  const own=new Map();let mesh=null;
+  const rot=new T.Quaternion(),rel=new T.Quaternion(),delta=new T.Vector3(),qa=new T.Vector3(1,0,0);
+  function geometry(lod){
+    if(!own.has(lod)){
+      const src=baseFor(lod),g=new T.BufferGeometry();
+      for(const [k,v] of Object.entries(src.attributes))g.setAttribute(k,['normal','position'].includes(k)?v.clone():v);
+      g.setIndex(src.index);
+      g.name='B/coord-leads-'+car.no+'-'+index+'-'+lod;
+      for(const k of ['position','normal'])g.attributes[k].setUsage(T.DynamicDrawUsage);
+      const p=src.attributes.position,weight=new Float32Array(p.count);
+      for(let n=0;n<p.count;n++){
+        const u=range(Math.abs(p.getX(n))-1.125,.108,.678);
+        weight[n]=u*u*(3-2*u);
+      }
+      own.set(lod,{src,g,weight});
+    }
+    return own.get(lod);
+  }
+  function update(lod,roll,qInverse){
+    if(lod===2){if(mesh)mesh.visible=false;return;}
+    const {src,g,weight}=geometry(lod);
+    if(!mesh)mesh=put(truck,id('journal-flexible-leads'),g,0,0,0,false);
+    mesh.visible=true;mesh.geometry=g;
+    rot.setFromAxisAngle(qa,roll);rel.multiplyQuaternions(qInverse,rot);
+    delta.set(0,-car.pivotY,0).applyQuaternion(rot);
+    delta.y+=car.pivotY;delta.x+=longitudinal;delta.sub(truck.position).applyQuaternion(qInverse);
+    const qx=rel.x,qy=rel.y,qz=rel.z,qw=rel.w;
+    const dx=delta.x,dy=delta.y,dz=delta.z;
+    for(const key of ['position','normal']){
+      const dst=g.attributes[key],v=dst.array,o=src.attributes[key].array,isp=(key==='position');
+      for(let i=0,j=0;i<weight.length;i++,j+=3){
+        const x=o[j],y=o[j+1],z=o[j+2],t=weight[i],
+          lx=2*(qy*z-qz*y),ly=2*(qz*x-qx*z),lz=2*(qx*y-qy*x),
+          rx=qw*lx+qy*lz-qz*ly,ry=qw*ly+qz*lx-qx*lz,rz=qw*lz+qx*ly-qy*lx;
+        let X=x+t*(rx+(isp?dx:0)),Y=y+t*(ry+(isp?dy:0)),Z=z+t*(rz+(isp?dz:0));
+        if(!isp){const h=1/(Math.hypot(X,Y,Z)||1);X*=h;Y*=h;Z*=h;}
+        v[j]=X;v[j+1]=Y;v[j+2]=Z;
+      }
+      dst.needsUpdate=true;
+    }
+    // Conservative sphere/box of two fixed-size parent poses; do not compute
+    // them from every vertex per frame or cull a banked end bracket too early.
+    if(!g.userData.boundsPrepared){g.computeBoundingSphere();g.boundingSphere.radius+=.4;g.computeBoundingBox();g.boundingBox.expandByScalar(.4);g.userData.boundsPrepared=true;}
+  }
+  return {update,get mesh(){return mesh;},geometry};
+}

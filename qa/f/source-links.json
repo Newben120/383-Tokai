@@ -1,0 +1,7 @@
+{
+  "agent": "F",
+  "origin_rows": 124,
+  "unique_cleaned_records": 77,
+  "repaired_targets": 60,
+  "scope": "Fixes punctuation surrounding links in original agent Markdown; does not retrospectively claim each server responds or authenticates."
+}

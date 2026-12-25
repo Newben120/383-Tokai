@@ -1,0 +1,186 @@
+{
+  "capturedComparisons": [
+    {
+      "view": "02-east-LOD0",
+      "before": "visual-before/02-east-LOD0.png",
+      "after": "visual-final/02-east-LOD0.png",
+      "proof": "02-east-LOD0-comparison.jpg",
+      "capture": [
+        {
+          "frame": "02-east-LOD0",
+          "environment": "Headless Chromium / WebGL2 / software fixture",
+          "captured": "2026-12-24T15:53:16+09:00",
+          "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+          "calls": 10,
+          "triangles": 54411,
+          "geos": 11,
+          "textures": 3,
+          "webgl": 0,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "frame": "02-east-LOD0",
+          "environment": "Headless Chromium / WebGL2 / software fixture",
+          "captured": "2026-12-24T16:34:01+09:00",
+          "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+          "calls": 14,
+          "triangles": 67944,
+          "geos": 17,
+          "textures": 6,
+          "webgl": 0,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      ]
+    },
+    {
+      "view": "02-trucks-LOD0",
+      "before": "visual-before/02-trucks-LOD0.png",
+      "after": "visual-final/02-trucks-LOD0.png",
+      "proof": "02-trucks-LOD0-comparison.jpg",
+      "capture": [
+        {
+          "frame": "02-trucks-LOD0",
+          "environment": "Headless Chromium / WebGL2 / software fixture",
+          "captured": "2026-12-24T15:53:16+09:00",
+          "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+          "calls": 17,
+          "triangles": 82704,
+          "geos": 11,
+          "textures": 3,
+          "webgl": 0,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "frame": "02-trucks-LOD0",
+          "environment": "Headless Chromium / WebGL2 / software fixture",
+          "captured": "2026-12-24T16:34:04+09:00",
+          "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+          "calls": 24,
+          "triangles": 111009,
+          "geos": 17,
+          "textures": 6,
+          "webgl": 0,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      ]
+    },
+    {
+      "view": "03-roof-LOD0",
+      "before": "visual-before/03-roof-LOD0.png",
+      "after": "visual-final-roof/03-roof-LOD0.png",
+      "proof": "03-roof-LOD0-comparison.jpg",
+      "capture": [
+        {
+          "frame": "03-roof-LOD0",
+          "environment": "Headless Chromium / WebGL2 / software fixture",
+          "captured": "2026-12-24T15:53:17+09:00",
+          "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+          "calls": 10,
+          "triangles": 47501,
+          "geos": 20,
+          "textures": 3,
+          "webgl": 0,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "frame": "03-roof-LOD0",
+          "environment": "Headless Chromium / WebGL2 / software fixture",
+          "captured": "2026-12-24T16:39:35+09:00",
+          "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+          "calls": 13,
+          "triangles": 60259,
+          "geos": 10,
+          "textures": 4,
+          "webgl": 0,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      ]
+    },
+    {
+      "view": "02-roofPlan-LOD0",
+      "before": "visual-before-supplement/02-roofPlan-LOD0.png",
+      "after": "visual-final-roof/02-roofPlan-LOD0.png",
+      "proof": "02-roofPlan-LOD0-comparison.jpg",
+      "capture": [
+        {
+          "frame": "02-roofPlan-LOD0",
+          "environment": "Headless Chromium / WebGL2 / software fixture",
+          "captured": "2026-12-24T16:30:33+09:00",
+          "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+          "calls": 4,
+          "triangles": 24796,
+          "geos": 4,
+          "textures": 3,
+          "webgl": 0,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "frame": "02-roofPlan-LOD0",
+          "environment": "Headless Chromium / WebGL2 / software fixture",
+          "captured": "2026-12-24T16:39:39+09:00",
+          "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+          "calls": 7,
+          "triangles": 25353,
+          "geos": 15,
+          "textures": 6,
+          "webgl": 0,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      ]
+    },
+    {
+      "view": "02-motor-LOD0",
+      "before": "visual-before-supplement/02-motor-LOD0.png",
+      "after": "visual-final/02-motor-LOD0.png",
+      "proof": "02-motor-LOD0-comparison.jpg",
+      "capture": [
+        {
+          "frame": "02-motor-LOD0",
+          "environment": "Headless Chromium / WebGL2 / software fixture",
+          "captured": "2026-12-24T16:30:34+09:00",
+          "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+          "calls": 10,
+          "triangles": 50874,
+          "geos": 8,
+          "textures": 3,
+          "webgl": 0,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        {
+          "frame": "02-motor-LOD0",
+          "environment": "Headless Chromium / WebGL2 / software fixture",
+          "captured": "2026-12-24T16:34:18+09:00",
+          "authorship": "B / train383_b_ultra (QA & capture); original mechanical source inherited",
+          "calls": 14,
+          "triangles": 64801,
+          "geos": 60,
+          "textures": 6,
+          "webgl": 0,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      ]
+    }
+  ],
+  "packing": [
+    {
+      "view": "02-trucks-LOD0.png",
+      "meanRGBLevels": 0.14310842803030302,
+      "maxDifference": 90,
+      "fractionOfPixelsAnyChannelDifferenceOver3": 0.007350852272727273
+    },
+    {
+      "view": "02-gear-LOD0.png",
+      "meanRGBLevels": 0.27147174873737373,
+      "maxDifference": 77,
+      "fractionOfPixelsAnyChannelDifferenceOver3": 0.013179450757575758
+    },
+    {
+      "view": "02-roofPlan-LOD0.png",
+      "meanRGBLevels": 0.020517676767676768,
+      "maxDifference": 28,
+      "fractionOfPixelsAnyChannelDifferenceOver3": 0.0015269886363636364
+    }
+  ],
+  "metrics": "Pixel differences quantify the combined bevel/cap/ORM optimization, not realism.",
+  "author": "B / train383_b_ultra"
+}

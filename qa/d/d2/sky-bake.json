@@ -1,0 +1,74 @@
+{
+  "author": "/root/train383_d_ultra",
+  "scene": "D procedural world + CC0 source surface inputs; no train, no photographic backdrop",
+  "cameraWorldM": [
+    0,
+    2.35,
+    0
+  ],
+  "renderer": "Three r183 WebGL2 Chromium headless/SwiftShader",
+  "probe": "5 consecutive 256x128 bottom-up equirectangular RGBM8 chunks; max channel multiplier=8",
+  "states": {
+    "morning": {
+      "sky": "sky-morning.webp",
+      "size": [
+        1536,
+        768
+      ],
+      "bytes": 27026,
+      "sha256": "c8c88dffd4ae114b7b6276bfd068f01ed5ca839595fc4941bcfc61d489aa719d",
+      "peakMultiplierQ8": 92,
+      "gl": 0
+    },
+    "day": {
+      "sky": "sky-day.webp",
+      "size": [
+        1536,
+        768
+      ],
+      "bytes": 30524,
+      "sha256": "2fdd049d3d5d0fe9dcce484d6c40741d8be74e235b17efac2985e11b39681bf9",
+      "peakMultiplierQ8": 98,
+      "gl": 0
+    },
+    "evening": {
+      "sky": "sky-evening.webp",
+      "size": [
+        1536,
+        768
+      ],
+      "bytes": 31274,
+      "sha256": "b3be64d69b7a5caeceb81ce7c59920741da63a9ebc653a87479890a8a1fdf3c9",
+      "peakMultiplierQ8": 89,
+      "gl": 0
+    },
+    "night": {
+      "sky": "sky-night.webp",
+      "size": [
+        1536,
+        768
+      ],
+      "bytes": 16324,
+      "sha256": "af461c91f66ff7329136ba7d136e0d86f1ddbbcf647d1154a8e43fe620eee7ca",
+      "peakMultiplierQ8": 5,
+      "gl": 0
+    },
+    "overcast": {
+      "sky": "sky-overcast.webp",
+      "size": [
+        1536,
+        768
+      ],
+      "bytes": 19884,
+      "sha256": "bd85749e84e620e2e0f59f21c33c36d9a18022276145807302b41453a01c42e0",
+      "peakMultiplierQ8": 57,
+      "gl": 0
+    }
+  },
+  "console": [
+    "[.WebGL-0x3314003bea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "created": "2026-12-24T07:11:19.210604+00:00",
+  "bytes": 655360,
+  "sha": "5d3e96b3854cacc586acb3b03d1dc4a6d20c229d3e67e57d6d416e4f6ffc0a11"
+}

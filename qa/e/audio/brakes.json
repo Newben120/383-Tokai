@@ -1,0 +1,237 @@
+{
+  "kind": "brakes",
+  "opts": {
+    "volume": 0.85,
+    "muted": false
+  },
+  "rate": 48000,
+  "sec": 11,
+  "scheduled": 141,
+  "elapsed": 777.6999999999534,
+  "marks": [],
+  "cues": [
+    [
+      0.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      1,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      1.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      2,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      2.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      3,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      3.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      4,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      4.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      5.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      6,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      6.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      7,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      7.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      8,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      8.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      9,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      9.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      10,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      10.5,
+      0,
+      "coast",
+      8,
+      698
+    ]
+  ],
+  "peak": 0.3012826442718506,
+  "rms": 0.04122967749407323,
+  "bytes": 2112000,
+  "maxJS": 64.60000000009313,
+  "p95JS": 0.10000000009313226,
+  "before": {
+    "voices": 29,
+    "shots": 0,
+    "triggered": 5,
+    "events": {
+      "release": 1,
+      "compressor": 1,
+      "releaseShort": 1,
+      "apply": 1,
+      "blend": 1
+    },
+    "highWater": 2,
+    "skipped": 0,
+    "sampleBytes": 1535044,
+    "noiseBytes": 224736,
+    "muted": false,
+    "disposed": false,
+    "orders": {
+      "wheel": 0,
+      "gear": 0,
+      "motor": 0,
+      "fe": 1.5,
+      "speed": 0,
+      "load": 0,
+      "brake": false,
+      "carrier": 349,
+      "asyn": 0,
+      "order30": 0,
+      "order18": 0,
+      "order10": 0,
+      "order6": 0,
+      "audible": 698
+    },
+    "spooling": false
+  },
+  "afterShots": 0,
+  "disposed": {
+    "voices": 0,
+    "shots": 0,
+    "triggered": 5,
+    "events": {
+      "release": 1,
+      "compressor": 1,
+      "releaseShort": 1,
+      "apply": 1,
+      "blend": 1
+    },
+    "highWater": 2,
+    "skipped": 0,
+    "sampleBytes": 0,
+    "noiseBytes": 0,
+    "muted": true,
+    "disposed": true,
+    "orders": {
+      "wheel": 0,
+      "gear": 0,
+      "motor": 0,
+      "fe": 1.5,
+      "speed": 0,
+      "load": 0,
+      "brake": false,
+      "carrier": 349,
+      "asyn": 0,
+      "order30": 0,
+      "order18": 0,
+      "order10": 0,
+      "order6": 0,
+      "audible": 698
+    },
+    "spooling": false
+  }
+}

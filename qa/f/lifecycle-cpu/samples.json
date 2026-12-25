@@ -1,0 +1,150 @@
+{
+  "viewport": [
+    520,
+    320
+  ],
+  "cpu": true,
+  "loopSequence": [
+    "rear/low/evening",
+    "underR/standard/overcast",
+    "sideRoll/low/night",
+    "hero/standard/day"
+  ],
+  "gc": "Chrome DevTools Runtime.getHeapUsage after requested collection; includes V8 only. Process RSS/ext GPU allocations separate. First compile may inflate. Not a long-term leak proof.",
+  "samples": [
+    {
+      "loop": 0,
+      "heapBytes": 37360128,
+      "backingStorageBytes": 138974874,
+      "geometry": 535,
+      "textures": 29,
+      "programs": 0,
+      "draw": 844,
+      "triangles": 291521,
+      "ui": 251,
+      "renderer": "Canvas2D CPU"
+    },
+    {
+      "loop": 1,
+      "heapBytes": 37400564,
+      "backingStorageBytes": 138974874,
+      "geometry": 535,
+      "textures": 29,
+      "programs": 0,
+      "draw": 844,
+      "triangles": 291521,
+      "ui": 251,
+      "renderer": "Canvas2D CPU"
+    },
+    {
+      "loop": 2,
+      "heapBytes": 37459028,
+      "backingStorageBytes": 138974874,
+      "geometry": 535,
+      "textures": 29,
+      "programs": 0,
+      "draw": 844,
+      "triangles": 291521,
+      "ui": 251,
+      "renderer": "Canvas2D CPU"
+    },
+    {
+      "loop": 3,
+      "heapBytes": 37465264,
+      "backingStorageBytes": 138974874,
+      "geometry": 535,
+      "textures": 29,
+      "programs": 0,
+      "draw": 844,
+      "triangles": 291521,
+      "ui": 251,
+      "renderer": "Canvas2D CPU"
+    },
+    {
+      "loop": 4,
+      "heapBytes": 37530480,
+      "backingStorageBytes": 138974874,
+      "geometry": 535,
+      "textures": 29,
+      "programs": 0,
+      "draw": 844,
+      "triangles": 291521,
+      "ui": 251,
+      "renderer": "Canvas2D CPU"
+    },
+    {
+      "loop": 5,
+      "heapBytes": 37543324,
+      "backingStorageBytes": 138974874,
+      "geometry": 535,
+      "textures": 29,
+      "programs": 0,
+      "draw": 844,
+      "triangles": 291521,
+      "ui": 251,
+      "renderer": "Canvas2D CPU"
+    },
+    {
+      "loop": 6,
+      "heapBytes": 37561300,
+      "backingStorageBytes": 138974874,
+      "geometry": 535,
+      "textures": 29,
+      "programs": 0,
+      "draw": 844,
+      "triangles": 291521,
+      "ui": 251,
+      "renderer": "Canvas2D CPU"
+    },
+    {
+      "loop": 7,
+      "heapBytes": 37735292,
+      "backingStorageBytes": 138974874,
+      "geometry": 535,
+      "textures": 29,
+      "programs": 0,
+      "draw": 844,
+      "triangles": 291521,
+      "ui": 251,
+      "renderer": "Canvas2D CPU"
+    },
+    {
+      "loop": 8,
+      "heapBytes": 37632332,
+      "backingStorageBytes": 138974874,
+      "geometry": 535,
+      "textures": 29,
+      "programs": 0,
+      "draw": 844,
+      "triangles": 291521,
+      "ui": 251,
+      "renderer": "Canvas2D CPU"
+    },
+    {
+      "loop": 9,
+      "heapBytes": 37639448,
+      "backingStorageBytes": 138974874,
+      "geometry": 535,
+      "textures": 29,
+      "programs": 0,
+      "draw": 844,
+      "triangles": 291521,
+      "ui": 251,
+      "renderer": "Canvas2D CPU"
+    },
+    {
+      "loop": 10,
+      "heapBytes": 37654644,
+      "backingStorageBytes": 138974874,
+      "geometry": 535,
+      "textures": 29,
+      "programs": 0,
+      "draw": 844,
+      "triangles": 291521,
+      "ui": 251,
+      "renderer": "Canvas2D CPU"
+    }
+  ],
+  "env": "Canvas2D / authored CPU rasterizer",
+  "timeJST": "2026-12-24T16:24:24.670+09:00"
+}

@@ -1,0 +1,515 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "A external & rolls, B mechanical, C interior, D light & landscape, E dynamics & sound, F viewer and assembly",
+  "render": "train383_a_ultra",
+  "qa": "train383_a_ultra",
+  "jst": "2026-12-24T16:57:47.516+09:00",
+  "viewport": {
+    "width": 660,
+    "height": 440
+  },
+  "dpr": 1,
+  "mobile_emulation": false,
+  "live": false,
+  "fixture": false,
+  "webgl": true,
+  "captures": [
+    {
+      "file": "car1-headlights.png",
+      "input": {
+        "view": "front",
+        "no": 1,
+        "time": "night",
+        "quality": "standard",
+        "eye": [
+          19,
+          1.79,
+          0
+        ],
+        "target": [
+          9.92,
+          1.82,
+          0
+        ],
+        "fov": 24,
+        "ticks": 50,
+        "dt": 0.03333333333333333,
+        "opt": {
+          "solo": true,
+          "forceDetail": true,
+          "reverse": false,
+          "head": true,
+          "tail": true
+        }
+      },
+      "jst": "2026-12-24T16:58:01.775+09:00",
+      "hud": false,
+      "start": 13115,
+      "elapsed": 14680.099999999627,
+      "stats": {
+        "revision": "183",
+        "frame": 2,
+        "draw": 180,
+        "triangles": 618764,
+        "textures": 41,
+        "geometries": 541,
+        "materials": 44,
+        "backend": "WebGL 2",
+        "quality": "standard",
+        "scale": 1,
+        "buffer": [
+          660,
+          440
+        ],
+        "lod": [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "front",
+        "active": true,
+        "world": {
+          "time": "night",
+          "quality": "standard",
+          "probes": 2,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.52,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "front",
+      "sky": "night",
+      "position": [
+        72.325,
+        1.79,
+        -1.1119792936257967e-15
+      ],
+      "quaternion": [
+        0.001168123160710588,
+        0.7071058163304,
+        -0.001168123160710588,
+        0.7071058163304
+      ],
+      "fov": 24.000000000000004,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:58:16.752+09:00",
+      "sha256": "19a9a38391b771c4c57ac762b4c5b65f9608dca3d9833a08425f1f937aa79db5",
+      "size": [
+        660,
+        440
+      ]
+    },
+    {
+      "file": "car1-red-tail.png",
+      "input": {
+        "view": "front",
+        "no": 1,
+        "time": "night",
+        "quality": "standard",
+        "eye": [
+          19,
+          1.79,
+          0
+        ],
+        "target": [
+          9.92,
+          1.82,
+          0
+        ],
+        "fov": 24,
+        "ticks": 50,
+        "dt": 0.03333333333333333,
+        "opt": {
+          "solo": true,
+          "forceDetail": true,
+          "reverse": true,
+          "head": true,
+          "tail": true
+        }
+      },
+      "jst": "2026-12-24T16:58:16.815+09:00",
+      "hud": false,
+      "start": 28057.599999999627,
+      "elapsed": 4256.700000000186,
+      "stats": {
+        "revision": "183",
+        "frame": 3,
+        "draw": 178,
+        "triangles": 618656,
+        "textures": 41,
+        "geometries": 541,
+        "materials": 44,
+        "backend": "WebGL 2",
+        "quality": "standard",
+        "scale": 1,
+        "buffer": [
+          660,
+          440
+        ],
+        "lod": [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "front",
+        "active": true,
+        "world": {
+          "time": "night",
+          "quality": "standard",
+          "probes": 2,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.52,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "front",
+      "sky": "night",
+      "position": [
+        72.325,
+        1.79,
+        -1.1119792936257967e-15
+      ],
+      "quaternion": [
+        0.001168123160710588,
+        0.7071058163304,
+        -0.001168123160710588,
+        0.7071058163304
+      ],
+      "fov": 24.000000000000004,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:58:21.105+09:00",
+      "sha256": "a5b2dfa625ee7cdbe2df92b0713de19cf38873b17e426c4b7a2d3a744849b3e5",
+      "size": [
+        660,
+        440
+      ]
+    },
+    {
+      "file": "car6-red-tail.png",
+      "input": {
+        "view": "front",
+        "no": 6,
+        "time": "night",
+        "quality": "standard",
+        "eye": [
+          -19,
+          1.79,
+          0
+        ],
+        "target": [
+          -9.92,
+          1.82,
+          0
+        ],
+        "fov": 24,
+        "ticks": 50,
+        "dt": 0.03333333333333333,
+        "opt": {
+          "solo": true,
+          "forceDetail": true,
+          "reverse": false,
+          "head": true,
+          "tail": true
+        }
+      },
+      "jst": "2026-12-24T16:58:21.118+09:00",
+      "hud": false,
+      "start": 32501.099999999627,
+      "elapsed": 1966,
+      "stats": {
+        "revision": "183",
+        "frame": 4,
+        "draw": 194,
+        "triangles": 647110,
+        "textures": 45,
+        "geometries": 631,
+        "materials": 44,
+        "backend": "WebGL 2",
+        "quality": "standard",
+        "scale": 1,
+        "buffer": [
+          660,
+          440
+        ],
+        "lod": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        "view": "front",
+        "active": true,
+        "world": {
+          "time": "night",
+          "quality": "standard",
+          "probes": 2,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.52,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 6,
+      "view": "front",
+      "sky": "night",
+      "position": [
+        -72.70750000000001,
+        1.79,
+        0
+      ],
+      "quaternion": [
+        0.001168123160710588,
+        -0.7071058163304,
+        0.001168123160710588,
+        0.7071058163304
+      ],
+      "fov": 24.000000000000004,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:58:23.267+09:00",
+      "sha256": "fdc53ec8ae64ff8849d04acf864aee456a749e8be7038c6a34b84e2583280301",
+      "size": [
+        660,
+        440
+      ]
+    },
+    {
+      "file": "car6-headlights.png",
+      "input": {
+        "view": "front",
+        "no": 6,
+        "time": "night",
+        "quality": "standard",
+        "eye": [
+          -19,
+          1.79,
+          0
+        ],
+        "target": [
+          -9.92,
+          1.82,
+          0
+        ],
+        "fov": 24,
+        "ticks": 50,
+        "dt": 0.03333333333333333,
+        "opt": {
+          "solo": true,
+          "forceDetail": true,
+          "reverse": true,
+          "head": true,
+          "tail": true
+        }
+      },
+      "jst": "2026-12-24T16:58:23.283+09:00",
+      "hud": false,
+      "start": 34521.09999999963,
+      "elapsed": 1842.2000000001863,
+      "stats": {
+        "revision": "183",
+        "frame": 5,
+        "draw": 196,
+        "triangles": 647218,
+        "textures": 45,
+        "geometries": 631,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "standard",
+        "scale": 1,
+        "buffer": [
+          660,
+          440
+        ],
+        "lod": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        "view": "front",
+        "active": true,
+        "world": {
+          "time": "night",
+          "quality": "standard",
+          "probes": 2,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.52,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 6,
+      "view": "front",
+      "sky": "night",
+      "position": [
+        -72.70750000000001,
+        1.79,
+        0
+      ],
+      "quaternion": [
+        0.001168123160710588,
+        -0.7071058163304,
+        0.001168123160710588,
+        0.7071058163304
+      ],
+      "fov": 24.000000000000004,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:58:25.158+09:00",
+      "sha256": "14806e0d665625b4e216f96cde9a21d48253ab1a2d9fc46585e4a8d4ad55e285",
+      "size": [
+        660,
+        440
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "test": "4 night aspects swap the relevant front/rear hardware",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:58:25.169+09:00"
+    }
+  ],
+  "console": [],
+  "errors": [],
+  "missing": [],
+  "failed": [],
+  "window_material": "train383_a_ultra / train383_d_ultra",
+  "actuator": "train383_e_ultra",
+  "original": "raw original files without metadata margin; timestamps and checksums retained in session.json",
+  "chromium": "158.0.8127.0",
+  "initial": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "revision": "183",
+    "frame": 1,
+    "draw": 395,
+    "triangles": 683827,
+    "textures": 40,
+    "geometries": 533,
+    "materials": 43,
+    "backend": "WebGL 2",
+    "quality": "high",
+    "scale": 1,
+    "buffer": [
+      660,
+      440
+    ],
+    "lod": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "high",
+      "probes": 1,
+      "pmrem": true,
+      "bakedLow": false,
+      "bakedFailures": [],
+      "probeScene": "terrain/woodlands/trackbed/sky",
+      "probeBase": [
+        0,
+        2.35,
+        0
+      ],
+      "adaptedCabin": 0,
+      "exposure": 1.04,
+      "interiorMaterials": 25,
+      "liteEnvironment": null,
+      "missing": []
+    },
+    "timing": {
+      "init": 45.39999999944121,
+      "models": [
+        2109.7999999998137,
+        370.59999999962747,
+        68.70000000018626,
+        71.59999999962747,
+        102,
+        238.5
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 180.29999999981374,
+      "data": 6248.399999999441,
+      "first": 12002
+    }
+  },
+  "end": "2026-12-24T16:58:25.169+09:00"
+}

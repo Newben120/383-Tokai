@@ -1,0 +1,132 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "A external & rolls, B mechanical, C interior, D light & landscape, E dynamics & sound, F viewer and assembly",
+  "render": "train383_f_ultra",
+  "qa": "train383_f_ultra",
+  "jst": "2026-12-24T16:16:18.070+09:00",
+  "viewport": {
+    "width": 768,
+    "height": 480
+  },
+  "dpr": 1,
+  "mobile_emulation": false,
+  "live": false,
+  "fixture": false,
+  "webgl": false,
+  "captures": [],
+  "checks": [
+    {
+      "test": "Pixel identity hero",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:17:04.454+09:00"
+    },
+    {
+      "test": "Pixel identity all",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:17:04.461+09:00"
+    },
+    {
+      "test": "Pixel identity salon",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:17:04.462+09:00"
+    },
+    {
+      "test": "Pixel identity sideRoll",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:17:04.463+09:00"
+    },
+    {
+      "test": "Pixel identity underR",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:17:04.464+09:00"
+    },
+    {
+      "test": "Pixel identity panorama",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:17:04.465+09:00"
+    },
+    {
+      "test": "Pixel identity rear",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:17:04.465+09:00"
+    },
+    {
+      "test": "Pixel identity footrestView",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:17:04.472+09:00"
+    }
+  ],
+  "console": [],
+  "errors": [],
+  "missing": [],
+  "failed": [],
+  "chromium": "158.0.8127.0",
+  "initial": {
+    "renderer": "Canvas2D / authored CPU rasterizer",
+    "vendor": "JS",
+    "version": "CPU-1",
+    "revision": "183",
+    "frame": 1,
+    "draw": 793,
+    "triangles": 295915,
+    "textures": 15,
+    "geometries": 338,
+    "materials": 0,
+    "backend": "Canvas2D CPU",
+    "quality": "low",
+    "scale": 1,
+    "buffer": [
+      448,
+      280
+    ],
+    "lod": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "software",
+      "pmrem": false,
+      "probes": 0,
+      "interiorMaterials": 0,
+      "missing": [],
+      "software": true,
+      "skyModes": 5,
+      "hdrGlassProbe": true,
+      "drawables": 33,
+      "triangles": 10060,
+      "trackGaugeM": 1.067
+    },
+    "timing": {
+      "init": 79.09999999962747,
+      "models": [
+        5314.4000000003725,
+        1162.1000000000931,
+        92.5,
+        278.5,
+        220.89999999990687,
+        435.3000000002794
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 457.1999999997206,
+      "data": 8958.099999999627,
+      "first": 15803
+    }
+  },
+  "end": "2026-12-24T16:17:04.475+09:00"
+}

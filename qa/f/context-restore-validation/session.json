@@ -1,0 +1,196 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "A external & rolls, B mechanical, C interior, D light & landscape, E dynamics & sound, F viewer and assembly",
+  "render": "train383_f_ultra",
+  "qa": "train383_f_ultra",
+  "jst": "2026-12-24T16:42:18.467+09:00",
+  "viewport": {
+    "width": 480,
+    "height": 300
+  },
+  "dpr": 1,
+  "mobile_emulation": false,
+  "live": false,
+  "fixture": false,
+  "webgl": true,
+  "captures": [
+    {
+      "file": "after-repeat-cpu.png",
+      "input": null,
+      "jst": "2026-12-24T16:45:14.890+09:00",
+      "hud": false,
+      "start": 26309,
+      "elapsed": 5846,
+      "stats": {
+        "revision": "183",
+        "frame": 3,
+        "draw": 874,
+        "triangles": 308440,
+        "textures": 16,
+        "geometries": 331,
+        "materials": 0,
+        "backend": "Canvas2D CPU",
+        "quality": "low",
+        "scale": 1,
+        "buffer": [
+          374,
+          234
+        ],
+        "lod": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "view": "rear",
+        "active": true,
+        "world": {
+          "time": "night",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "skyModes": 5,
+          "hdrGlassProbe": true,
+          "prelitMetal": {
+            "geometry": 6,
+            "vertices": 7148,
+            "materials": 3
+          },
+          "lampReceivers": 1256,
+          "shadeReceivers": 2960,
+          "shadeForCar": 0,
+          "drawables": 27,
+          "triangles": 10000,
+          "trackGaugeM": 1.067
+        }
+      },
+      "gl": null,
+      "car": 6,
+      "view": "rear",
+      "sky": "night",
+      "position": [
+        -71.88250000000001,
+        2.44,
+        -6.8500000000000005
+      ],
+      "quaternion": [
+        0.012278337676463894,
+        0.8672741376800472,
+        0.021416513435826772,
+        -0.4972184082347376
+      ],
+      "fov": 30.5,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:45:21.011+09:00",
+      "sha256": "67a6770d2873607b46ef4699359ce07b3b901843e7eed31024b6877c025e627f",
+      "size": [
+        374,
+        234
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "test": "CPU rescue available while paused",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:43:21.659+09:00"
+    },
+    {
+      "test": "Full rebuild with preserved selection and inputs",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:44:12.989+09:00"
+    },
+    {
+      "test": "Fresh WebGL resources render cleanly",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:44:12.990+09:00"
+    },
+    {
+      "test": "Repeated GPU failure uses same live CPU vehicle",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:45:21.028+09:00"
+    }
+  ],
+  "console": [],
+  "errors": [],
+  "missing": [],
+  "failed": [],
+  "chromium": "158.0.8127.0",
+  "initial": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "revision": "183",
+    "frame": 1,
+    "draw": 466,
+    "triangles": 772435,
+    "textures": 41,
+    "geometries": 546,
+    "materials": 43,
+    "backend": "WebGL 2",
+    "quality": "high",
+    "scale": 1,
+    "buffer": [
+      480,
+      300
+    ],
+    "lod": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "high",
+      "probes": 1,
+      "pmrem": true,
+      "bakedLow": false,
+      "bakedFailures": [],
+      "probeScene": "terrain/woodlands/trackbed/sky",
+      "probeBase": [
+        0,
+        2.35,
+        0
+      ],
+      "adaptedCabin": 0,
+      "exposure": 1.04,
+      "interiorMaterials": 25,
+      "liteEnvironment": null,
+      "missing": []
+    },
+    "timing": {
+      "init": 83,
+      "models": [
+        8707.200000000186,
+        2226,
+        182.5,
+        151.60000000009313,
+        296.10000000009313,
+        1096.3999999999069
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 2279.5,
+      "data": 18623.30000000028,
+      "first": 32617.600000000093
+    }
+  },
+  "end": "2026-12-24T16:45:21.029+09:00"
+}

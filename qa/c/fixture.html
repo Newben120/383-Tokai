@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>383系 C 客室部品試験</title>
+<style>body{margin:0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/site/vendor/three.module.js","three/addons/":"/site/vendor/addons/"}}</script>
+<script type=module>
+import * as T from 'three';
+import {build} from '/site/c/index.js';
+import {build as environment} from '/site/d/index.js';
+import {FORMATION} from '/site/spec.js';
+const params=new URL(location.href).searchParams;
+const renderer=new T.WebGLRenderer({antialias:params.get('aa')!=='0',preserveDrawingBuffer:true});
+renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);
+document.body.appendChild(renderer.domElement);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(48,innerWidth/innerHeight,.016,600);
+const state={time:'day',quality:params.get('q')||'standard',selected:1,solo:false,cabin:true,inside:true,reverse:false,dest:0,
+ motion:{k:0,bank:0,cabin:1,head:1,tail:1,wc:1,saloon:1,recline:0,table:0,rotate:0,speed:0,door:0},lodByCar:[0,1,1,2,2,2]};
+const t0=performance.now();
+const cars=FORMATION.map(car=>{
+ const root=new T.Group(),pivot=new T.Group(),body=new T.Group();
+ root.position.x=car.x;pivot.position.y=car.pivotY;body.position.y=-car.pivotY;
+ scene.add(root);root.add(pivot);pivot.add(body);
+ return {car,root,pivot,body};
+});
+const lab=environment({scene,camera,renderer,state,cars}),materials=lab.materials;
+const exterior=params.has('a')?await import('/site/a/index.js'):null;
+const exteriorB=params.has('b')?await import('/site/b/index.js'):null;
+const context={state,materials,cars,scene,camera,renderer};
+for(const o of cars){
+ o.c=build({...context,...o});
+ if(exterior)o.a=exterior.build({...context,...o});if(exteriorB)o.b=exteriorB.build({...context,...o});
+}
+lab.bindCabins();
+const init={buildMs:performance.now()-t0,ready:await lab.ready};
+await document.fonts.ready;
+const gl=renderer.getContext(),dbg=gl.getExtension('WEBGL_debug_renderer_info');
+init.renderer=dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):null;init.gl=gl.getParameter(gl.VERSION);
+init.three=T.REVISION;init.EXT=Boolean(exterior);
+const live={...state.motion};
+function render({no=1,id='salon',time='day',dest=0,override={},view=null,near=.015,hidden=false,frames=0,lod=0,adaptive=1}={}){
+ const t0=performance.now();
+ const car=cars[no-1],q=view||car.c.views[id];
+ state.selected=no;state.destination=dest;state.dest=dest;state.time=time;
+ state.motion={...live,...override};
+ state.lodByCar=FORMATION.map(o=>o.no===no?lod:Math.abs(o.no-no)===1?1:2);
+ state.cabin=!!state.motion.cabin;state.seatAdaptive=Boolean(adaptive);
+ const pos=new T.Vector3(...q.position),at=new T.Vector3(...q.target);
+ pos.x+=car.car.x;at.x+=car.car.x;
+ camera.near=near;camera.up.set(0,1,0);camera.position.copy(pos);camera.lookAt(at);
+ if(q.rollDeg)camera.rotateZ(q.rollDeg*Math.PI/180);
+ camera.fov=q.fov+(innerWidth<innerHeight?12:0);
+ camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+ for(const o of cars){o.root.visible=!hidden||o===car;o.c.update(state);o.a?.update?.(state,1/60);o.b?.update?.(state,1/60);}
+ // Snap the illumination probe into its steady state after a photographic camera cut.
+ // This fixture is not a test of exposure change when walking through the doorway.
+ lab.update(state,0);
+ function step(){
+  lab.update(state,1/60);
+  renderer.render(scene,camera);
+  const pix=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pix);
+ }
+ step(); const elapsed=performance.now()-t0,repeat=[];
+ for(let j=0;j<frames;j++){const time=performance.now();step();repeat.push(performance.now()-time)}
+ return {no,id,time,override,q,elapsed,repeat,adaptive,seatsDetail:car.c.seats.detail,render:{...renderer.info.render},memory:{...renderer.info.memory},gl:gl.getError()};
+}
+function stamp(name,t,s){
+ const src=renderer.domElement,w=src.width,h=src.height,can=document.createElement('canvas');
+ can.width=w;can.height=h+(w>630?58:82);const g=can.getContext('2d');
+ g.fillStyle='#151f27';g.fillRect(0,0,can.width,can.height);g.drawImage(src,0,0);
+ g.fillStyle='#e3e9ed';g.font='12px "Noto Sans CJK JP", sans-serif';g.textBaseline='middle';
+ const a=['JR東海383系 Phase 1 ｜ C 内装検証　'+name,'内装・撮影・検証：C ｜ 環境光：D'+(exterior?'  外装：A':'')+(exteriorB?'  台車・幌：B':''),'撮影 '+t+'　原本保存 '+s+'　JST','Chromium 158 ／ SwiftShader WebGL 2  '+w+'×'+h];
+ if(w>630){g.fillText(a[0]+'　'+a[1],11,h+17,w-20);g.fillText(a[2]+' ｜ '+a[3],11,h+39,w-20)}
+ else a.forEach((str,i)=>g.fillText(str,9,h+13+i*18,w-18));
+ return can.toDataURL();
+}
+window.cTest={render,init,lab,cars,state,stamp,raw:()=>renderer.domElement.toDataURL(),renderer,scene,camera};
+</script>
+</html>

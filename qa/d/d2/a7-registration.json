@@ -1,0 +1,212 @@
+{
+  "author": "/root/train383_d_ultra",
+  "fixture": "qa/d/d2/license/maeda-A7-20260205.jpg",
+  "sha256": "7c288ca6e74f7e6adc4f086621788fbc14f4b26b63e84b139fd68bf5b82c5b57",
+  "reference": "https://commons.wikimedia.org/wiki/File:JRC_Series383-A7_Shinano-1.jpg",
+  "credit": "MaedaAkihiko, 2026-02-05 09:53, Inariyama – Shinonoi, A7, CC0 1.0",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "modelVariant": "Model A4 / 2026-08-20, track set to straight / approximate synthetic surroundings, not identical equipment, operator, season, finish wear, or capture conditions. The original photograph is cropped/edited; its 186mm equivalent EXIF is a loose prior. Neither altitude, perspective, nor pixel residual is a measured train dimension.",
+  "referenceSize": [
+    960,
+    640
+  ],
+  "projectionModel": "right-handed pinhole, no lens distortion; estimate world origin XYZ, yaw/pitch/roll in deg and focal length 35mm eq. Input residuals from visual selection. Overdetermined robust least-squares.",
+  "params": [
+    114.86898005009861,
+    0.9509864024510107,
+    8.010968393330158,
+    6.2275143212491955,
+    1.2551753712402454,
+    0.1427578022174299,
+    212.18574408562807
+  ],
+  "position": [
+    114.86898005009861,
+    0.9509864024510107,
+    8.010968393330158
+  ],
+  "target": [
+    65.17595730826372,
+    2.046245938358804,
+    2.588432332732382
+  ],
+  "cameraUp": [
+    0.02150558059144329,
+    0.9997569492492745,
+    0.004853084710606101
+  ],
+  "fovVerticalDeg": 6.473740692055548,
+  "rmsPx": 4.542888209741776,
+  "features": [
+    {
+      "name": "secondary left",
+      "world": [
+        62.66490852202639,
+        3.129868295559705,
+        0.7680897615708276
+      ],
+      "refPx": [
+        637.0,
+        212.0
+      ],
+      "modelPx": [
+        645.2678655252433,
+        210.46349908763221
+      ],
+      "deltaPx": 8.40942539043033
+    },
+    {
+      "name": "secondary right",
+      "world": [
+        62.66490852202639,
+        3.129868295559705,
+        -0.7680897615708276
+      ],
+      "refPx": [
+        811.0,
+        212.0
+      ],
+      "modelPx": [
+        808.1401803256554,
+        211.60624866203193
+      ],
+      "deltaPx": 2.88679903802123
+    },
+    {
+      "name": "lower left",
+      "world": [
+        64.18987834762001,
+        1.545,
+        0.5663243773547572
+      ],
+      "refPx": [
+        683.0,
+        379.0
+      ],
+      "modelPx": [
+        690.2320792027222,
+        378.8224131996611
+      ],
+      "deltaPx": 7.234259234095846
+    },
+    {
+      "name": "lower right",
+      "world": [
+        64.18987834762001,
+        1.545,
+        -0.5663243773547572
+      ],
+      "refPx": [
+        817.0,
+        379.0
+      ],
+      "modelPx": [
+        813.8922730115129,
+        379.287753376776
+      ],
+      "deltaPx": 3.121020512719706
+    },
+    {
+      "name": "front film centre",
+      "world": [
+        64.20832012222453,
+        1.545,
+        0.0
+      ],
+      "refPx": [
+        752.0,
+        378.0
+      ],
+      "modelPx": [
+        752.4546900869689,
+        379.0326869170001
+      ],
+      "deltaPx": 1.1283551496452304
+    },
+    {
+      "name": "car1-2 joint band",
+      "world": [
+        42.2175,
+        1.635,
+        1.425
+      ],
+      "refPx": [
+        381.0,
+        386.0
+      ],
+      "modelPx": [
+        376.34006751842617,
+        390.6388835818685
+      ],
+      "deltaPx": 6.57527274103183
+    },
+    {
+      "name": "car2-3 joint band",
+      "world": [
+        20.917500000000004,
+        1.635,
+        1.425
+      ],
+      "refPx": [
+        260.0,
+        400.0
+      ],
+      "modelPx": [
+        260.6607063285179,
+        402.2910500796921
+      ],
+      "deltaPx": 2.384416767304095
+    },
+    {
+      "name": "car3-4 joint band",
+      "world": [
+        -0.38249999999999673,
+        1.635,
+        1.425
+      ],
+      "refPx": [
+        185.0,
+        410.0
+      ],
+      "modelPx": [
+        187.46900631624078,
+        409.66351363783474
+      ],
+      "deltaPx": 2.4918297015566844
+    },
+    {
+      "name": "car4-5 joint band",
+      "world": [
+        -21.682499999999994,
+        1.635,
+        1.425
+      ],
+      "refPx": [
+        137.0,
+        416.0
+      ],
+      "modelPx": [
+        136.98890183967103,
+        414.7482804980431
+      ],
+      "deltaPx": 1.2517687009755378
+    },
+    {
+      "name": "car5-6 joint band",
+      "world": [
+        -42.98249999999999,
+        1.635,
+        1.425
+      ],
+      "refPx": [
+        101.0,
+        421.0
+      ],
+      "modelPx": [
+        100.06902972448432,
+        418.46715042038187
+      ],
+      "deltaPx": 2.698524160882291
+    }
+  ]
+}

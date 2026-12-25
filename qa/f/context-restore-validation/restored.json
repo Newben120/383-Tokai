@@ -1,0 +1,11 @@
+{
+  "selected": 6,
+  "view": "rear",
+  "time": "night",
+  "door": true,
+  "radius": 900,
+  "mute": true,
+  "frame": 22,
+  "gl": 0,
+  "textures": 39
+}

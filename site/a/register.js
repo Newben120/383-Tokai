@@ -1,0 +1,11 @@
+// Bilateral measurement of A4 (Akashina, 2025-05-10 west; 09-13 east).
+// Local X=m toward Nagano; side+/- kept reciprocal so glyphs read correctly.
+// These are station estimates, not manufacturer's drawings; see docs/A.md.
+export const DEST_X=[null,-4.21,-6.53,-7.28,-8.27,-5.45,-5.40];
+export const RULE_X=[null,[-5.51],[6.32,-7.83],[7.62],[7.82],[7.82,-6.33],[7.89,-6.28]];
+export const PORT_SIDE={y:2.947,w:.507,h:.178};
+export const PORT_FRONT={1:{u:0,q:1.833,w:.447,h:.179},6:{u:-.775,q:1.819,w:.431,h:.172}};
+export function cutFront(f,no){
+ const v=PORT_FRONT[no],sx=Math.hypot(...f(v.u+.0001,v.q).map((x,i)=>x-f(v.u-.0001,v.q)[i]))*5000,sy=Math.hypot(...f(v.u,v.q+.0001).map((x,i)=>x-f(v.u,v.q-.0001)[i]))*5000;
+ return [v.u-(v.w+.010)/(2*sx),v.u+(v.w+.010)/(2*sx),v.q-(v.h+.010)/(2*sy),v.q+(v.h+.010)/(2*sy)];
+}

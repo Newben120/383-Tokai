@@ -1,0 +1,90 @@
+{
+  "viewport": [
+    520,
+    320
+  ],
+  "cpu": false,
+  "loopSequence": [
+    "rear/low/evening",
+    "underR/standard/overcast",
+    "sideRoll/low/night",
+    "hero/standard/day"
+  ],
+  "gc": "Chrome DevTools Runtime.getHeapUsage after requested collection; includes V8 only. Process RSS/ext GPU allocations separate. First compile may inflate. Not a long-term leak proof.",
+  "samples": [
+    {
+      "loop": 0,
+      "heapBytes": 46058616,
+      "backingStorageBytes": 64684632,
+      "geometry": 702,
+      "textures": 45,
+      "programs": 67,
+      "draw": 449,
+      "triangles": 596240,
+      "ui": 251,
+      "renderer": "WebGL 2"
+    },
+    {
+      "loop": 1,
+      "heapBytes": 46155164,
+      "backingStorageBytes": 64684632,
+      "geometry": 702,
+      "textures": 45,
+      "programs": 67,
+      "draw": 449,
+      "triangles": 596240,
+      "ui": 251,
+      "renderer": "WebGL 2"
+    },
+    {
+      "loop": 2,
+      "heapBytes": 46212496,
+      "backingStorageBytes": 64684632,
+      "geometry": 702,
+      "textures": 45,
+      "programs": 67,
+      "draw": 449,
+      "triangles": 596240,
+      "ui": 251,
+      "renderer": "WebGL 2"
+    },
+    {
+      "loop": 3,
+      "heapBytes": 46274972,
+      "backingStorageBytes": 64684632,
+      "geometry": 702,
+      "textures": 45,
+      "programs": 67,
+      "draw": 449,
+      "triangles": 596240,
+      "ui": 251,
+      "renderer": "WebGL 2"
+    },
+    {
+      "loop": 4,
+      "heapBytes": 46340692,
+      "backingStorageBytes": 64684632,
+      "geometry": 702,
+      "textures": 45,
+      "programs": 67,
+      "draw": 449,
+      "triangles": 596240,
+      "ui": 251,
+      "renderer": "WebGL 2"
+    },
+    {
+      "loop": 5,
+      "heapBytes": 46381096,
+      "backingStorageBytes": 64684632,
+      "geometry": 702,
+      "textures": 45,
+      "programs": 67,
+      "draw": 449,
+      "triangles": 596240,
+      "ui": 251,
+      "renderer": "WebGL 2"
+    }
+  ],
+  "env": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "timeJST": "2026-12-24T16:25:47.340+09:00"
+}

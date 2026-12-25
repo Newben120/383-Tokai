@@ -1,0 +1,1 @@
+const scope=document.querySelector('#scope'),cards=[...document.querySelectorAll('article[data-status]')];scope.addEventListener('change',()=>{let n=0;for(const card of cards){card.hidden=!!scope.value&&scope.value!==card.dataset.status;if(!card.hidden)n++}document.getElementById('count').textContent=n+'コマ'});

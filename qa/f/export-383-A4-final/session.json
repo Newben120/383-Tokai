@@ -1,0 +1,275 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "A external & rolls, B mechanical, C interior, D light & landscape, E dynamics & sound, F viewer and assembly",
+  "render": "train383_f_ultra",
+  "qa": "train383_f_ultra",
+  "jst": "2026-12-24T16:54:43.623+09:00",
+  "viewport": {
+    "width": 640,
+    "height": 360
+  },
+  "dpr": 1,
+  "mobile_emulation": false,
+  "live": false,
+  "fixture": false,
+  "webgl": true,
+  "captures": [],
+  "checks": [
+    {
+      "test": "All exported roots reload",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:55:09.810+09:00"
+    },
+    {
+      "test": "No non-finite matrices",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:55:09.823+09:00"
+    },
+    {
+      "test": "Triangle count preserved",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:55:09.825+09:00"
+    },
+    {
+      "test": "No raw shader materials",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:55:09.826+09:00"
+    }
+  ],
+  "console": [
+    [
+      "warning",
+      "THREE.GLTFExporter: Creating normalized normal attribute from the non-normalized one.",
+      {
+        "url": "https://bench383.invalid/vendor/addons/exporters/GLTFExporter.js",
+        "line": 1811,
+        "column": 11,
+        "lineNumber": 1811,
+        "columnNumber": 11
+      }
+    ],
+    [
+      "warning",
+      "THREE.GLTFExporter: Creating normalized normal attribute from the non-normalized one.",
+      {
+        "url": "https://bench383.invalid/vendor/addons/exporters/GLTFExporter.js",
+        "line": 1811,
+        "column": 11,
+        "lineNumber": 1811,
+        "columnNumber": 11
+      }
+    ],
+    [
+      "warning",
+      "THREE.GLTFExporter: Creating normalized normal attribute from the non-normalized one.",
+      {
+        "url": "https://bench383.invalid/vendor/addons/exporters/GLTFExporter.js",
+        "line": 1811,
+        "column": 11,
+        "lineNumber": 1811,
+        "columnNumber": 11
+      }
+    ],
+    [
+      "warning",
+      "THREE.GLTFExporter: Creating normalized normal attribute from the non-normalized one.",
+      {
+        "url": "https://bench383.invalid/vendor/addons/exporters/GLTFExporter.js",
+        "line": 1811,
+        "column": 11,
+        "lineNumber": 1811,
+        "columnNumber": 11
+      }
+    ],
+    [
+      "warning",
+      "THREE.GLTFExporter: Creating normalized normal attribute from the non-normalized one.",
+      {
+        "url": "https://bench383.invalid/vendor/addons/exporters/GLTFExporter.js",
+        "line": 1811,
+        "column": 11,
+        "lineNumber": 1811,
+        "columnNumber": 11
+      }
+    ],
+    [
+      "warning",
+      "THREE.GLTFExporter: Creating normalized normal attribute from the non-normalized one.",
+      {
+        "url": "https://bench383.invalid/vendor/addons/exporters/GLTFExporter.js",
+        "line": 1811,
+        "column": 11,
+        "lineNumber": 1811,
+        "columnNumber": 11
+      }
+    ],
+    [
+      "warning",
+      "THREE.GLTFExporter: Creating normalized normal attribute from the non-normalized one.",
+      {
+        "url": "https://bench383.invalid/vendor/addons/exporters/GLTFExporter.js",
+        "line": 1811,
+        "column": 11,
+        "lineNumber": 1811,
+        "columnNumber": 11
+      }
+    ],
+    [
+      "warning",
+      "THREE.GLTFExporter: Creating normalized normal attribute from the non-normalized one.",
+      {
+        "url": "https://bench383.invalid/vendor/addons/exporters/GLTFExporter.js",
+        "line": 1811,
+        "column": 11,
+        "lineNumber": 1811,
+        "columnNumber": 11
+      }
+    ],
+    [
+      "warning",
+      "THREE.GLTFExporter: Creating normalized normal attribute from the non-normalized one.",
+      {
+        "url": "https://bench383.invalid/vendor/addons/exporters/GLTFExporter.js",
+        "line": 1811,
+        "column": 11,
+        "lineNumber": 1811,
+        "columnNumber": 11
+      }
+    ],
+    [
+      "warning",
+      "THREE.GLTFExporter: Creating normalized normal attribute from the non-normalized one.",
+      {
+        "url": "https://bench383.invalid/vendor/addons/exporters/GLTFExporter.js",
+        "line": 1811,
+        "column": 11,
+        "lineNumber": 1811,
+        "columnNumber": 11
+      }
+    ]
+  ],
+  "errors": [],
+  "missing": [],
+  "failed": [],
+  "chromium": "158.0.8127.0",
+  "initial": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "revision": "183",
+    "frame": 1,
+    "draw": 547,
+    "triangles": 788236,
+    "textures": 42,
+    "geometries": 560,
+    "materials": 43,
+    "backend": "WebGL 2",
+    "quality": "high",
+    "scale": 1,
+    "buffer": [
+      640,
+      360
+    ],
+    "lod": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "high",
+      "probes": 1,
+      "pmrem": true,
+      "bakedLow": false,
+      "bakedFailures": [],
+      "probeScene": "terrain/woodlands/trackbed/sky",
+      "probeBase": [
+        0,
+        2.35,
+        0
+      ],
+      "adaptedCabin": 0,
+      "exposure": 1.04,
+      "interiorMaterials": 25,
+      "liteEnvironment": null,
+      "missing": []
+    },
+    "timing": {
+      "init": 34,
+      "models": [
+        1818.2999999998137,
+        391.6000000005588,
+        55.299999999813735,
+        68.20000000018626,
+        64.29999999981374,
+        183.8999999994412
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 180.8999999994412,
+      "data": 5478.199999999255,
+      "first": 11404.799999999814
+    }
+  },
+  "glb": {
+    "exportGlassOpacity": {
+      "D/glass": 0.42,
+      "D/rollGlass": 0.065,
+      "D/windshield": 0.56,
+      "D/lens": 0.14
+    },
+    "lod": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "objects": 911,
+    "materials": 80,
+    "geometries": 732,
+    "instances": 2698,
+    "triangles": 2463721,
+    "unsupported": [],
+    "glb": {
+      "bytes": 51506984,
+      "carRoots": [
+        "rail_A4-1__chassis__C__C__01",
+        "rail_A4-2__chassis__C__C__01",
+        "rail_A4-3__chassis__C__C__01",
+        "rail_A4-4__chassis__C__C__01",
+        "rail_A4-5__chassis__C__C__01",
+        "rail_A4-6__chassis__C__C__01"
+      ],
+      "size": [
+        128.82225391387942,
+        5.030156547963619,
+        2.963623285293579
+      ],
+      "min": [
+        -64.43749954223634,
+        -0.028999985456466648,
+        -1.4818116426467896
+      ],
+      "max": [
+        64.38475437164307,
+        5.001156562507153,
+        1.4818116426467896
+      ],
+      "meshCheck": 911,
+      "triCheck": 2463721,
+      "bad": 0
+    }
+  },
+  "end": "2026-12-24T16:55:09.827+09:00"
+}

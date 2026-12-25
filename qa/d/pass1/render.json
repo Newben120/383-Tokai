@@ -1,0 +1,277 @@
+{
+  "agent": "train383_phase1_d",
+  "phase": "383/1 D lighting & test track fixture, not the train",
+  "viewport": [
+    960,
+    540
+  ],
+  "dpr": 1,
+  "jst": "2026-12-17T20:31:44.830+09:00",
+  "tests": [
+    {
+      "shot": "2026-12-17T20:31:50.429+09:00",
+      "saved": "2026-12-17T20:31:50.638+09:00",
+      "file": "00-glass-day-standard.png",
+      "input": {
+        "view": "glass"
+      },
+      "result": {
+        "time": 560.0999999999767,
+        "frames": [],
+        "calls": 29,
+        "triangles": 210430,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 13
+        },
+        "programs": 20,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:31:51.249+09:00",
+      "saved": "2026-12-17T20:31:51.445+09:00",
+      "file": "01-rail-day-standard.png",
+      "input": {
+        "view": "rail"
+      },
+      "result": {
+        "time": 607.1000000000931,
+        "frames": [],
+        "calls": 16,
+        "triangles": 199426,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 13
+        },
+        "programs": 20,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:31:52.202+09:00",
+      "saved": "2026-12-17T20:31:52.407+09:00",
+      "file": "02-train-day-standard.png",
+      "input": {
+        "view": "train"
+      },
+      "result": {
+        "time": 751.9000000000233,
+        "frames": [],
+        "calls": 274,
+        "triangles": 202522,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 13
+        },
+        "programs": 21,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:31:52.727+09:00",
+      "saved": "2026-12-17T20:31:52.895+09:00",
+      "file": "03-pole-day-standard.png",
+      "input": {
+        "view": "pole"
+      },
+      "result": {
+        "time": 313.30000000004657,
+        "frames": [],
+        "calls": 16,
+        "triangles": 199426,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 13
+        },
+        "programs": 21,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:31:53.507+09:00",
+      "saved": "2026-12-17T20:31:53.604+09:00",
+      "file": "04-cab-day-standard.png",
+      "input": {
+        "view": "cab"
+      },
+      "result": {
+        "time": 608.1999999999534,
+        "frames": [],
+        "calls": 44,
+        "triangles": 146420,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 13
+        },
+        "programs": 21,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:31:54.113+09:00",
+      "saved": "2026-12-17T20:31:54.324+09:00",
+      "file": "05-aerial-day-standard.png",
+      "input": {
+        "view": "aerial"
+      },
+      "result": {
+        "time": 505.30000000004657,
+        "frames": [],
+        "calls": 271,
+        "triangles": 149144,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 13
+        },
+        "programs": 21,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:31:54.696+09:00",
+      "saved": "2026-12-17T20:31:54.889+09:00",
+      "file": "06-hardware-day-standard.png",
+      "input": {
+        "view": "hardware"
+      },
+      "result": {
+        "time": 367.5999999999767,
+        "frames": [],
+        "calls": 16,
+        "triangles": 199426,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 13
+        },
+        "programs": 21,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    },
+    {
+      "shot": "2026-12-17T20:31:55.316+09:00",
+      "saved": "2026-12-17T20:31:55.491+09:00",
+      "file": "07-field-day-standard.png",
+      "input": {
+        "view": "field"
+      },
+      "result": {
+        "time": 421.30000000004657,
+        "frames": [],
+        "calls": 16,
+        "triangles": 199426,
+        "gl": 0,
+        "memory": {
+          "geometries": 28,
+          "textures": 13
+        },
+        "programs": 21,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 1,
+          "missing": []
+        }
+      }
+    }
+  ],
+  "console": [
+    "[.WebGL-0x25f4003ba400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x25f4003ba400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x25f4003ba400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x25f4003ba400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "errors": [],
+  "failed": [],
+  "boot": {
+    "init": {
+      "make": 121.30000000004657,
+      "maps": 323.10000000009313,
+      "first": 2688.0999999999767,
+      "vendor": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "rev": "183",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "boot": {
+      "time": 2687.6999999999534,
+      "frames": [],
+      "calls": 29,
+      "triangles": 210430,
+      "gl": 0,
+      "memory": {
+        "geometries": 28,
+        "textures": 13
+      },
+      "programs": 20,
+      "env": {
+        "time": "day",
+        "quality": "standard",
+        "probes": 1,
+        "pmrem": true,
+        "interiorMaterials": 1,
+        "missing": []
+      }
+    },
+    "ready": {
+      "missing": []
+    }
+  }
+}

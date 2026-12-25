@@ -1,0 +1,120 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "A external & rolls, B mechanical, C interior, D light & landscape, E dynamics & sound, F viewer and assembly",
+  "render": "/root/train383_e_ultra",
+  "qa": "/root/train383_e_ultra",
+  "jst": "2026-12-24T16:02:54.978+09:00",
+  "viewport": {
+    "width": 704,
+    "height": 396
+  },
+  "dpr": 1,
+  "mobile_emulation": false,
+  "live": false,
+  "fixture": false,
+  "webgl": true,
+  "captures": [],
+  "checks": [
+    {
+      "test": "day roll 07..22 and night reverse to 21",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:08:15.487+09:00"
+    },
+    {
+      "test": "true intermediate hold",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:08:15.488+09:00"
+    },
+    {
+      "test": "no JS, GL, or failed loads",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:08:15.490+09:00"
+    }
+  ],
+  "console": [],
+  "errors": [],
+  "missing": [],
+  "failed": [],
+  "chromium": "158.0.8127.0",
+  "initial": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "revision": "183",
+    "frame": 1,
+    "draw": 495,
+    "triangles": 809395,
+    "textures": 35,
+    "geometries": 517,
+    "materials": 38,
+    "backend": "WebGL 2",
+    "quality": "high",
+    "scale": 1,
+    "buffer": [
+      704,
+      396
+    ],
+    "lod": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "high",
+      "probes": 1,
+      "pmrem": true,
+      "probeScene": "terrain/woodlands/trackbed/sky",
+      "probeBase": [
+        0,
+        2.35,
+        0
+      ],
+      "interiorMaterials": 19,
+      "missing": []
+    },
+    "timing": {
+      "init": 27.699999999953434,
+      "models": [
+        1497.6000000000931,
+        336.89999999990687,
+        51.800000000046566,
+        52,
+        43.5,
+        140.30000000004657
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 147.60000000009313,
+      "data": 5029.399999999907,
+      "first": 9504.399999999907
+    }
+  },
+  "filmAt": "2026-12-24T16:03:06+09:00",
+  "style": "All video frames rendered in the real application; fixed 1/120s physics, 15 encoded fps; encoding frame rate is NOT a performance measurement. No edited scenic pixels. No sound.",
+  "film": {
+    "fps": 15,
+    "unmodifiedFrames": 245,
+    "renderStartJST": "2026-12-24T16:03:06+09:00",
+    "renderEndJST": "2026-12-24T16:08:15+09:00",
+    "output": [
+      "383-Roll-Original.mp4",
+      "383-Roll-Inspection.mp4"
+    ],
+    "reelSequence": [
+      7,
+      22,
+      21
+    ],
+    "filesWithNoMusicOrOtherSound": true
+  },
+  "end": "2026-12-24T16:08:15.491+09:00"
+}

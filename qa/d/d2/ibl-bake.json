@@ -1,0 +1,51 @@
+{
+  "generator": "Three r183 PMREMGenerator.fromEquirectangular on the D procedural RGBM8 fields; output native cubeUV RGBA16F",
+  "captured": "2026-12-24T07:19:46.672337+00:00",
+  "states": {
+    "morning": {
+      "file": "ibl-morning.png",
+      "w": 336,
+      "h": 256,
+      "bytes": 98948,
+      "maxAbsLinearError": 0.006698012351989746,
+      "gl": 0,
+      "sha256": "1b751efc815980845a3900fdc48f957ebf9a3fca0fe14250397574fb96ba058e"
+    },
+    "day": {
+      "file": "ibl-day.png",
+      "w": 336,
+      "h": 256,
+      "bytes": 97211,
+      "maxAbsLinearError": 0.007720470428466797,
+      "gl": 0,
+      "sha256": "98e4ef59844db34c57f2d7d3dcf22305289cfb587ca59e1e1c3035cf7c59717c"
+    },
+    "evening": {
+      "file": "ibl-evening.png",
+      "w": 336,
+      "h": 256,
+      "bytes": 104240,
+      "maxAbsLinearError": 0.00783538818359375,
+      "gl": 0,
+      "sha256": "9815257dfd411fd32250fbf2e1aa90ce1866f9409db6a4d104e22aba772edca4"
+    },
+    "night": {
+      "file": "ibl-night.png",
+      "w": 336,
+      "h": 256,
+      "bytes": 101541,
+      "maxAbsLinearError": 0.00040259212255477905,
+      "gl": 0,
+      "sha256": "77dcf6fa6e405384526a238af66c792af0d628f5e416fc68b47da3b4d9b9df2c"
+    },
+    "overcast": {
+      "file": "ibl-overcast.png",
+      "w": 336,
+      "h": 256,
+      "bytes": 95739,
+      "maxAbsLinearError": 0.0038335323333740234,
+      "gl": 0,
+      "sha256": "f6e1b99f89b868489d3f345937822d38542269119a13d687b7eddddd94e8219a"
+    }
+  }
+}

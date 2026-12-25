@@ -1,0 +1,174 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "A external & rolls, B mechanical, C interior, D light & landscape, E dynamics & sound, F viewer and assembly",
+  "render": "train383_f_ultra",
+  "qa": "train383_f_ultra",
+  "jst": "2026-12-24T16:23:49.530+09:00",
+  "viewport": {
+    "width": 520,
+    "height": 320
+  },
+  "dpr": 1,
+  "mobile_emulation": false,
+  "live": false,
+  "fixture": false,
+  "webgl": true,
+  "captures": [],
+  "checks": [
+    {
+      "test": "All samples finite",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:25:47.341+09:00"
+    },
+    {
+      "test": "Stable document element count",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:25:47.343+09:00"
+    },
+    {
+      "test": "No page or load errors",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:25:47.345+09:00"
+    }
+  ],
+  "console": [
+    [
+      "warning",
+      "WebGL: INVALID_OPERATION: delete: object does not belong to this context",
+      {
+        "url": "https://bench383.invalid/vendor/three.module.js",
+        "line": 11384,
+        "column": 0,
+        "lineNumber": 11384,
+        "columnNumber": 0
+      }
+    ],
+    [
+      "warning",
+      "WebGL: INVALID_OPERATION: delete: object does not belong to this context",
+      {
+        "url": "https://bench383.invalid/vendor/three.module.js",
+        "line": 11388,
+        "column": 0,
+        "lineNumber": 11388,
+        "columnNumber": 0
+      }
+    ],
+    [
+      "warning",
+      "WebGL: INVALID_OPERATION: delete: object does not belong to this context",
+      {
+        "url": "https://bench383.invalid/vendor/three.module.js",
+        "line": 11413,
+        "column": 0,
+        "lineNumber": 11413,
+        "columnNumber": 0
+      }
+    ],
+    [
+      "warning",
+      "WebGL: INVALID_OPERATION: delete: object does not belong to this context",
+      {
+        "url": "https://bench383.invalid/vendor/three.module.js",
+        "line": 11384,
+        "column": 0,
+        "lineNumber": 11384,
+        "columnNumber": 0
+      }
+    ],
+    [
+      "warning",
+      "WebGL: INVALID_OPERATION: delete: object does not belong to this context",
+      {
+        "url": "https://bench383.invalid/vendor/three.module.js",
+        "line": 11388,
+        "column": 0,
+        "lineNumber": 11388,
+        "columnNumber": 0
+      }
+    ],
+    [
+      "warning",
+      "WebGL: INVALID_OPERATION: delete: object does not belong to this context",
+      {
+        "url": "https://bench383.invalid/vendor/three.module.js",
+        "line": 11413,
+        "column": 0,
+        "lineNumber": 11413,
+        "columnNumber": 0
+      }
+    ]
+  ],
+  "errors": [],
+  "missing": [],
+  "failed": [],
+  "chromium": "158.0.8127.0",
+  "initial": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "revision": "183",
+    "frame": 1,
+    "draw": 472,
+    "triangles": 749970,
+    "textures": 38,
+    "geometries": 543,
+    "materials": 41,
+    "backend": "WebGL 2",
+    "quality": "high",
+    "scale": 1,
+    "buffer": [
+      520,
+      320
+    ],
+    "lod": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "high",
+      "probes": 1,
+      "pmrem": true,
+      "bakedLow": false,
+      "bakedFailures": [],
+      "probeScene": "terrain/woodlands/trackbed/sky",
+      "probeBase": [
+        0,
+        2.35,
+        0
+      ],
+      "adaptedCabin": 0,
+      "exposure": 1.04,
+      "interiorMaterials": 25,
+      "liteEnvironment": null,
+      "missing": []
+    },
+    "timing": {
+      "init": 149.70000000018626,
+      "models": [
+        4075.5,
+        1588.9000000003725,
+        125.5,
+        152.90000000037253,
+        245.10000000009313,
+        897.3999999999069
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 817.7999999998137,
+      "data": 9966.5,
+      "first": 23115.100000000093
+    }
+  },
+  "end": "2026-12-24T16:27:09.995+09:00"
+}

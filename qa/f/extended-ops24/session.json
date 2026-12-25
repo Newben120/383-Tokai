@@ -1,0 +1,155 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "A external & rolls, B mechanical, C interior, D light & landscape, E dynamics & sound, F viewer and assembly",
+  "render": "train383_f_ultra",
+  "qa": "train383_f_ultra",
+  "jst": "2026-12-24T16:18:00.518+09:00",
+  "viewport": {
+    "width": 920,
+    "height": 600
+  },
+  "dpr": 1,
+  "mobile_emulation": false,
+  "live": false,
+  "fixture": false,
+  "webgl": false,
+  "captures": [],
+  "checks": [
+    {
+      "test": "Green footrest toggle mechanism",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:18:24.070+09:00"
+    },
+    {
+      "test": "Green footboard optics",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:18:24.217+09:00"
+    },
+    {
+      "test": "Regular footrest release",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:18:24.437+09:00"
+    },
+    {
+      "test": "Selected car lateral force comparison",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:18:24.953+09:00"
+    },
+    {
+      "test": "Right side underfloor preset",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:18:25.570+09:00"
+    },
+    {
+      "test": "Preset panorama1D",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:18:26.026+09:00"
+    },
+    {
+      "test": "Preset frontpartition",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:18:26.260+09:00"
+    },
+    {
+      "test": "Preset wash",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:18:26.438+09:00"
+    },
+    {
+      "test": "Preset washroom",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:18:26.632+09:00"
+    },
+    {
+      "test": "Preset footrestView",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:18:28.165+09:00"
+    },
+    {
+      "test": "No errors or missing modules",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:18:28.166+09:00"
+    }
+  ],
+  "console": [],
+  "errors": [],
+  "missing": [],
+  "failed": [],
+  "chromium": "158.0.8127.0",
+  "initial": {
+    "renderer": "Canvas2D / authored CPU rasterizer",
+    "vendor": "JS",
+    "version": "CPU-1",
+    "revision": "183",
+    "frame": 1,
+    "draw": 676,
+    "triangles": 271111,
+    "textures": 14,
+    "geometries": 287,
+    "materials": 0,
+    "backend": "Canvas2D CPU",
+    "quality": "low",
+    "scale": 1,
+    "buffer": [
+      439,
+      286
+    ],
+    "lod": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "software",
+      "pmrem": false,
+      "probes": 0,
+      "interiorMaterials": 0,
+      "missing": [],
+      "software": true,
+      "skyModes": 5,
+      "hdrGlassProbe": true,
+      "prelitMetal": {
+        "geometry": 6,
+        "vertices": 6772,
+        "materials": 3
+      },
+      "drawables": 33,
+      "triangles": 10060,
+      "trackGaugeM": 1.067
+    },
+    "timing": {
+      "init": 58.5,
+      "models": [
+        6190.699999999721,
+        731.8999999999069,
+        69.6999999997206,
+        84.39999999990687,
+        90.10000000009313,
+        274.79999999981374
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 1533.7999999998137,
+      "data": 10517.700000000186,
+      "first": 17096.399999999907
+    }
+  },
+  "end": "2026-12-24T16:18:28.168+09:00"
+}

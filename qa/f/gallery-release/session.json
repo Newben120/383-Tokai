@@ -1,0 +1,2086 @@
+{
+  "phase": "383 / 1 · A4",
+  "creator": "A external & rolls, B mechanical, C interior, D light & landscape, E dynamics & sound, F viewer and assembly",
+  "render": "train383_f_ultra",
+  "qa": "train383_f_ultra",
+  "jst": "2026-12-24T16:47:13.554+09:00",
+  "viewport": {
+    "width": 1024,
+    "height": 612
+  },
+  "dpr": 1.0,
+  "mobile_emulation": false,
+  "live": false,
+  "fixture": false,
+  "webgl": true,
+  "captures": [
+    {
+      "file": "00-hero_1_day_high.png",
+      "input": {
+        "view": "hero",
+        "no": 1,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:48:02.058+09:00",
+      "hud": false,
+      "start": 45775.700000000186,
+      "elapsed": 45607.59999999963,
+      "stats": {
+        "revision": "183",
+        "frame": 2,
+        "draw": 487,
+        "triangles": 775967,
+        "textures": 41,
+        "geometries": 554,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "hero",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "hero",
+      "sky": "day",
+      "position": [
+        71.88250000000001,
+        2.44,
+        -6.849999999999999
+      ],
+      "quaternion": [
+        -0.012278337676463894,
+        0.8672741376800472,
+        0.021416513435826772,
+        0.4972184082347376
+      ],
+      "fov": 30.5,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:48:47.979+09:00",
+      "sha256": "ac067b44df92547360acaad141997e75d67ce62b49972b572563dfec780f4c97",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "01-rear_6_day_high.png",
+      "input": {
+        "view": "rear",
+        "no": 6,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:48:48.024+09:00",
+      "hud": false,
+      "start": 94456.8999999999,
+      "elapsed": 27692.600000000093,
+      "stats": {
+        "revision": "183",
+        "frame": 3,
+        "draw": 471,
+        "triangles": 760297,
+        "textures": 47,
+        "geometries": 652,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          0
+        ],
+        "view": "rear",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 6,
+      "view": "rear",
+      "sky": "day",
+      "position": [
+        -71.88250000000001,
+        2.44,
+        -6.8500000000000005
+      ],
+      "quaternion": [
+        0.012278337676463894,
+        0.8672741376800472,
+        0.021416513435826772,
+        -0.4972184082347376
+      ],
+      "fov": 30.5,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:49:19.096+09:00",
+      "sha256": "641bda6485d7e2cf46b8185d6e3607386f0510c8aa3212e6144f521ad99eede6",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "02-all_1_day_standard.png",
+      "input": {
+        "view": "all",
+        "no": 1,
+        "time": "day",
+        "quality": "standard",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:49:19.116+09:00",
+      "hud": false,
+      "start": 122862.8999999999,
+      "elapsed": 10683,
+      "stats": {
+        "revision": "183",
+        "frame": 4,
+        "draw": 580,
+        "triangles": 498105,
+        "textures": 47,
+        "geometries": 655,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "standard",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "all",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "all",
+      "sky": "day",
+      "position": [
+        51.772291045176715,
+        70.59911246808485,
+        -100.36351546893465
+      ],
+      "quaternion": [
+        -0.05730822870044731,
+        0.940255821559377,
+        0.2696140182650049,
+        0.19985754452088061
+      ],
+      "fov": 36,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:49:30.063+09:00",
+      "sha256": "294178abf82642e78e0e367ffbdef15c1b30adfcc18e58c1fa0e65a257830c4a",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "03-side_2_day_standard.png",
+      "input": {
+        "view": "side",
+        "no": 2,
+        "time": "day",
+        "quality": "standard",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:49:30.069+09:00",
+      "hud": false,
+      "start": 133792.1000000001,
+      "elapsed": 9959,
+      "stats": {
+        "revision": "183",
+        "frame": 5,
+        "draw": 247,
+        "triangles": 383922,
+        "textures": 47,
+        "geometries": 655,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "standard",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          2,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "side",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 2,
+      "view": "side",
+      "sky": "day",
+      "position": [
+        31.567500000000003,
+        2.14,
+        -9
+      ],
+      "quaternion": [
+        0,
+        0.9999924385860787,
+        0.0038888006721707583,
+        0
+      ],
+      "fov": 87.19576226456122,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:49:40.256+09:00",
+      "sha256": "041758c4fdf870e7b11711552cb68bd95dc77aa9dc0bef78f2e44bb90e9f8e0d",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "04-roof_2_day_high.png",
+      "input": {
+        "view": "roof",
+        "no": 2,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:49:40.272+09:00",
+      "hud": false,
+      "start": 144147.7999999998,
+      "elapsed": 9750.200000000186,
+      "stats": {
+        "revision": "183",
+        "frame": 6,
+        "draw": 302,
+        "triangles": 582169,
+        "textures": 47,
+        "geometries": 710,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          0,
+          0,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "roof",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 2,
+      "view": "roof",
+      "sky": "day",
+      "position": [
+        41.167500000000004,
+        8.8,
+        -2.750000000000001
+      ],
+      "quaternion": [
+        -0.17230149919252108,
+        0.7887691918230755,
+        0.2555388013634539,
+        0.5318414015517324
+      ],
+      "fov": 48,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:49:50.362+09:00",
+      "sha256": "3656c92d318b6f76eb3a9194788bdf5b146ce0bc35eb7309b8d77051a48eb4ad",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "05-under_4_day_high.png",
+      "input": {
+        "view": "under",
+        "no": 4,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:49:50.364+09:00",
+      "hud": false,
+      "start": 154400.2000000002,
+      "elapsed": 12102.299999999814,
+      "stats": {
+        "revision": "183",
+        "frame": 7,
+        "draw": 179,
+        "triangles": 732882,
+        "textures": 47,
+        "geometries": 752,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "view": "under",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 4,
+      "view": "under",
+      "sky": "day",
+      "position": [
+        -6.9924999999999935,
+        0.354,
+        -3.085
+      ],
+      "quaternion": [
+        0.012360441173220221,
+        0.9055395643727834,
+        -0.026444651470646483,
+        0.4232564202208269
+      ],
+      "fov": 35,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:50:02.928+09:00",
+      "sha256": "4e39bb7309c7864e2d9d67e5cdbfbf3bfb7be663fe1ec250986ae289aba66e9e",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "06-underR_2_day_high.png",
+      "input": {
+        "view": "underR",
+        "no": 2,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:50:02.930+09:00",
+      "hud": false,
+      "start": 166665.6000000001,
+      "elapsed": 11073.600000000093,
+      "stats": {
+        "revision": "183",
+        "frame": 8,
+        "draw": 123,
+        "triangles": 571099,
+        "textures": 47,
+        "geometries": 754,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "view": "underR",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 2,
+      "view": "underR",
+      "sky": "day",
+      "position": [
+        36.0675,
+        0.75,
+        5.9
+      ],
+      "quaternion": [
+        -0.015653924866141065,
+        0.25264995605828194,
+        0.004088145086190473,
+        0.9674224730746065
+      ],
+      "fov": 36,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:50:14.137+09:00",
+      "sha256": "c5a86c262ed779610229193af99292f8762ace3b916b918342af7f18b4633f29",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "07-bogie_2_day_high.png",
+      "input": {
+        "view": "bogie",
+        "no": 2,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:50:14.139+09:00",
+      "hud": false,
+      "start": 177916.1000000001,
+      "elapsed": 7097.100000000093,
+      "stats": {
+        "revision": "183",
+        "frame": 9,
+        "draw": 130,
+        "triangles": 580465,
+        "textures": 47,
+        "geometries": 756,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "view": "bogie",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 2,
+      "view": "bogie",
+      "sky": "day",
+      "position": [
+        39.7175,
+        0.694,
+        -4.860000000000001
+      ],
+      "quaternion": [
+        -0.0024433992123328143,
+        0.993718015664551,
+        0.022138769625696768,
+        0.10967410826378632
+      ],
+      "fov": 33,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:50:21.373+09:00",
+      "sha256": "7d49c4b73f564d40b79447c57d5fc7ef7858e4364566d028b16df811a670e98c",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "08-panto_2_day_high.png",
+      "input": {
+        "view": "panto",
+        "no": 2,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:50:21.375+09:00",
+      "hud": false,
+      "start": 185081.7000000002,
+      "elapsed": 3559.0999999996275,
+      "stats": {
+        "revision": "183",
+        "frame": 10,
+        "draw": 117,
+        "triangles": 551232,
+        "textures": 47,
+        "geometries": 758,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "view": "panto",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 2,
+      "view": "panto",
+      "sky": "day",
+      "position": [
+        41.2885,
+        4.923,
+        -3.630000000000001
+      ],
+      "quaternion": [
+        -0.024485189598331906,
+        0.9583241278902874,
+        0.0865351261705806,
+        0.27115864974640874
+      ],
+      "fov": 33,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:50:25.095+09:00",
+      "sha256": "7ebf8ec1a0e62d9d57feda982c315963d5047c66e571a8534ad68cfed6dbb9ae",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "09-salon_1_day_high.png",
+      "input": {
+        "view": "salon",
+        "no": 1,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:50:25.113+09:00",
+      "hud": false,
+      "start": 188830.1000000001,
+      "elapsed": 6452.399999999907,
+      "stats": {
+        "revision": "183",
+        "frame": 11,
+        "draw": 129,
+        "triangles": 418209,
+        "textures": 47,
+        "geometries": 759,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          0,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "salon",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.3259999999999998,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "salon",
+      "sky": "day",
+      "position": [
+        47.139,
+        2.5540000000000003,
+        0.018
+      ],
+      "quaternion": [
+        -0.010697708072095673,
+        -0.706158246337852,
+        -0.010671495492413235,
+        0.7078927951003663
+      ],
+      "fov": 66,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:50:31.737+09:00",
+      "sha256": "c618505b211760229ace507a8d72d3d3ad3e3422172aadde184ce8976f452356",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "10-salon_2_day_high.png",
+      "input": {
+        "view": "salon",
+        "no": 2,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:50:31.740+09:00",
+      "hud": false,
+      "start": 195474.2000000002,
+      "elapsed": 8709,
+      "stats": {
+        "revision": "183",
+        "frame": 12,
+        "draw": 244,
+        "triangles": 445949,
+        "textures": 47,
+        "geometries": 763,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          1,
+          0,
+          0,
+          2,
+          2,
+          2
+        ],
+        "view": "salon",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.3259999999999998,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 2,
+      "view": "salon",
+      "sky": "day",
+      "position": [
+        23.0165,
+        2.5540000000000003,
+        0.018
+      ],
+      "quaternion": [
+        -0.009095243082905196,
+        -0.7063105724627865,
+        -0.00907629022240915,
+        0.7077854708429329
+      ],
+      "fov": 66,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:50:40.539+09:00",
+      "sha256": "a5ce6ce40bf349a6a3a7e5b8d871cec4f8b7df34f0060078195f73d682573b85",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "11-seat_2_day_high.png",
+      "input": {
+        "view": "seat",
+        "no": 2,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:50:40.541+09:00",
+      "hud": false,
+      "start": 204257.1000000001,
+      "elapsed": 4756.299999999814,
+      "stats": {
+        "revision": "183",
+        "frame": 13,
+        "draw": 211,
+        "triangles": 522851,
+        "textures": 47,
+        "geometries": 763,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          1,
+          0,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "seat",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.3259999999999998,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 2,
+      "view": "seat",
+      "sky": "day",
+      "position": [
+        33.429500000000004,
+        2.471,
+        0.037
+      ],
+      "quaternion": [
+        -0.09535307582652737,
+        0.9044237857406318,
+        0.28329361226902905,
+        0.3044176998214284
+      ],
+      "fov": 69,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:50:45.525+09:00",
+      "sha256": "b1bc533d65195d71e7804428d2403371c95ead3e1e558a9e0c5db0c46c0945d2",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "12-moquette_1_day_high.png",
+      "input": {
+        "view": "moquette",
+        "no": 1,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:50:45.527+09:00",
+      "hud": false,
+      "start": 209242.3999999999,
+      "elapsed": 8713.69999999972,
+      "stats": {
+        "revision": "183",
+        "frame": 14,
+        "draw": 597,
+        "triangles": 780703,
+        "textures": 47,
+        "geometries": 763,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "view": "moquette",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.3259999999999998,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "moquette",
+      "sky": "day",
+      "position": [
+        55.376000000000005,
+        2.106,
+        0.354
+      ],
+      "quaternion": [
+        -0.04212820712521914,
+        0.872073518522188,
+        0.07629266719831176,
+        0.48155209623519807
+      ],
+      "fov": 46.99999999999999,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:50:54.409+09:00",
+      "sha256": "7f7eb66f96d28ebeb3ec349b850ceb259563f296fffedd5f3ef1f45b6f5ce5a2",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "13-deck_3_day_high.png",
+      "input": {
+        "view": "deck",
+        "no": 3,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:50:54.428+09:00",
+      "hud": false,
+      "start": 218146.40000000037,
+      "elapsed": 3000.5,
+      "stats": {
+        "revision": "183",
+        "frame": 15,
+        "draw": 191,
+        "triangles": 415758,
+        "textures": 47,
+        "geometries": 776,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          2,
+          0,
+          0,
+          2,
+          2,
+          2
+        ],
+        "view": "deck",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.3259999999999998,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "deck",
+      "sky": "day",
+      "position": [
+        19.605500000000003,
+        2.577,
+        -0.253
+      ],
+      "quaternion": [
+        0.015803135538409875,
+        0.9839522197699069,
+        0.13624647735273812,
+        -0.11412794366848712
+      ],
+      "fov": 78,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:50:57.530+09:00",
+      "sha256": "88e97f6d9c9b28054b9d2de1e47a873495157958a4098de6bc7420a1b8193855",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "14-cab_6_day_high.png",
+      "input": {
+        "view": "cab",
+        "no": 6,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:50:57.533+09:00",
+      "hud": false,
+      "start": 221254.40000000037,
+      "elapsed": 3459.899999999441,
+      "stats": {
+        "revision": "183",
+        "frame": 16,
+        "draw": 84,
+        "triangles": 307732,
+        "textures": 47,
+        "geometries": 776,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        "view": "cab",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.3259999999999998,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 6,
+      "view": "cab",
+      "sky": "day",
+      "position": [
+        -62.9975,
+        2.4770000000000003,
+        0.808
+      ],
+      "quaternion": [
+        -0.11966509643460253,
+        0.6913310154315959,
+        0.11771747313087084,
+        0.7027690149098056
+      ],
+      "fov": 77,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:51:01.073+09:00",
+      "sha256": "5c51eacb8bc0fa954e43bacb3f752f4940e5cbb50b97cf85d12f834bd14e0c8c",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "15-toilet_1_day_high.png",
+      "input": {
+        "view": "toilet",
+        "no": 1,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:51:01.081+09:00",
+      "hud": false,
+      "start": 224813,
+      "elapsed": 2109.7999999998137,
+      "stats": {
+        "revision": "183",
+        "frame": 17,
+        "draw": 165,
+        "triangles": 381224,
+        "textures": 47,
+        "geometries": 776,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          0,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "toilet",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.3259999999999998,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "toilet",
+      "sky": "day",
+      "position": [
+        44.607,
+        2.62,
+        0.046
+      ],
+      "quaternion": [
+        -0.06806832519699199,
+        0.915333708175439,
+        0.35630486151486795,
+        0.17486495201597033
+      ],
+      "fov": 79,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:51:03.257+09:00",
+      "sha256": "1d91cfece182cd6134092f769ca25b8d8ff9d11b89eefc37332f2123238363d5",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "16-sideRoll_2_day_high.png",
+      "input": {
+        "view": "sideRoll",
+        "no": 2,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:51:03.263+09:00",
+      "hud": false,
+      "start": 227135.90000000037,
+      "elapsed": 2513.7999999998137,
+      "stats": {
+        "revision": "183",
+        "frame": 18,
+        "draw": 93,
+        "triangles": 549373,
+        "textures": 47,
+        "geometries": 780,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "view": "sideRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 2,
+      "view": "sideRoll",
+      "sky": "day",
+      "position": [
+        25.0375,
+        3.0773175639082773,
+        2.5711315514591835
+      ],
+      "quaternion": [
+        -0.05530394579775282,
+        0,
+        0,
+        0.998469565674988
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:51:05.999+09:00",
+      "sha256": "9949be37022a4222b4fe363d018f19fd594e00c1b1bf913dcbbb6587808f0efd",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "17-frontRoll_1_day_high.png",
+      "input": {
+        "view": "frontRoll",
+        "no": 1,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:51:06.006+09:00",
+      "hud": false,
+      "start": 229716,
+      "elapsed": 2693.7000000001863,
+      "stats": {
+        "revision": "183",
+        "frame": 19,
+        "draw": 113,
+        "triangles": 585830,
+        "textures": 47,
+        "geometries": 783,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          0,
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        "view": "frontRoll",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "frontRoll",
+      "sky": "day",
+      "position": [
+        65.19409128067068,
+        2.200828653823126,
+        -1.203143064812162e-16
+      ],
+      "quaternion": [
+        -0.20458677431530342,
+        0.6768635399955143,
+        0.20458677431530348,
+        0.6768635399955142
+      ],
+      "fov": 25,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:51:08.732+09:00",
+      "sha256": "cd3010e835d30b5106555c79cea8d35e6755b3697e29d5b04840113d1fd6a82c",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "18-panorama_1_day_high.png",
+      "input": {
+        "view": "panorama",
+        "no": 1,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:51:08.735+09:00",
+      "hud": false,
+      "start": 232446.90000000037,
+      "elapsed": 2933.7999999998137,
+      "stats": {
+        "revision": "183",
+        "frame": 20,
+        "draw": 109,
+        "triangles": 417287,
+        "textures": 47,
+        "geometries": 783,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          0,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "panorama",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.3259999999999998,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "panorama",
+      "sky": "day",
+      "position": [
+        59.777,
+        2.302,
+        0.532
+      ],
+      "quaternion": [
+        0.003440036937340854,
+        -0.689170447914366,
+        0.003271908766965271,
+        0.724583711161383
+      ],
+      "fov": 63,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:51:11.761+09:00",
+      "sha256": "6f350e0671e185538f73668df26c1fab8de12d1b90dca3140b465683df64dc8c",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "19-nagoyaPartition_6_day_high.png",
+      "input": {
+        "view": "nagoyaPartition",
+        "no": 6,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:51:11.768+09:00",
+      "hud": false,
+      "start": 235487.2999999998,
+      "elapsed": 4558.799999999814,
+      "stats": {
+        "revision": "183",
+        "frame": 21,
+        "draw": 142,
+        "triangles": 434291,
+        "textures": 47,
+        "geometries": 784,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          0
+        ],
+        "view": "nagoyaPartition",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.3259999999999998,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 6,
+      "view": "nagoyaPartition",
+      "sky": "day",
+      "position": [
+        -58.3005,
+        2.512,
+        0.018
+      ],
+      "quaternion": [
+        -0.03980203756905534,
+        0.7034496424524277,
+        0.03951672198182835,
+        0.7085286352877449
+      ],
+      "fov": 62,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:51:16.613+09:00",
+      "sha256": "72c02471e9a983b384a90fca15c673f4e64b178d2cdcb70aed892be456efa089",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "20-cabRegistered_1_day_high.png",
+      "input": {
+        "view": "cabRegistered",
+        "no": 1,
+        "time": "day",
+        "quality": "high",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:51:16.617+09:00",
+      "hud": false,
+      "start": 240338.90000000037,
+      "elapsed": 3232.399999999441,
+      "stats": {
+        "revision": "183",
+        "frame": 22,
+        "draw": 97,
+        "triangles": 349872,
+        "textures": 47,
+        "geometries": 784,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "high",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          0,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "cabRegistered",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "high",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.3259999999999998,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 1,
+      "view": "cabRegistered",
+      "sky": "day",
+      "position": [
+        61.390190000000004,
+        2.31363,
+        -0.58747
+      ],
+      "quaternion": [
+        -0.11792533829167347,
+        -0.7113214931019931,
+        -0.09503443483933309,
+        0.6863554503569663
+      ],
+      "fov": 70.47596,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:51:19.993+09:00",
+      "sha256": "27ab0a05300cab3ef86b100e212a6e2e840500ea3a1990f30d6d2ad01fb2a7e0",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "21-serviceCounter_2_day_standard.png",
+      "input": {
+        "view": "serviceCounter",
+        "no": 2,
+        "time": "day",
+        "quality": "standard",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:51:20.000+09:00",
+      "hud": false,
+      "start": 243723.5,
+      "elapsed": 3379.2000000001863,
+      "stats": {
+        "revision": "183",
+        "frame": 23,
+        "draw": 206,
+        "triangles": 373024,
+        "textures": 47,
+        "geometries": 784,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "standard",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          1,
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "view": "serviceCounter",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.3259999999999998,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 2,
+      "view": "serviceCounter",
+      "sky": "day",
+      "position": [
+        39.246500000000005,
+        2.505,
+        0.078
+      ],
+      "quaternion": [
+        -0.0777833951787747,
+        -0.470600022670223,
+        -0.041694901001395605,
+        0.8779219198355468
+      ],
+      "fov": 68,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:51:23.472+09:00",
+      "sha256": "fff801d3c8b4fb06092ddeb8b871a64fe9fdfa2386fe75507761d45513f4d776",
+      "size": [
+        1024,
+        612
+      ]
+    },
+    {
+      "file": "22-urinal_3_day_standard.png",
+      "input": {
+        "view": "urinal",
+        "no": 3,
+        "time": "day",
+        "quality": "standard",
+        "opt": {},
+        "ticks": 0
+      },
+      "jst": "2026-12-24T16:51:23.475+09:00",
+      "hud": false,
+      "start": 247187,
+      "elapsed": 2091.0999999996275,
+      "stats": {
+        "revision": "183",
+        "frame": 24,
+        "draw": 168,
+        "triangles": 371037,
+        "textures": 47,
+        "geometries": 799,
+        "materials": 45,
+        "backend": "WebGL 2",
+        "quality": "standard",
+        "scale": 1,
+        "buffer": [
+          1024,
+          612
+        ],
+        "lod": [
+          2,
+          2,
+          0,
+          0,
+          2,
+          2
+        ],
+        "view": "urinal",
+        "active": true,
+        "world": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "bakedLow": false,
+          "bakedFailures": [],
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.3259999999999998,
+          "interiorMaterials": 25,
+          "liteEnvironment": null,
+          "missing": []
+        }
+      },
+      "gl": 0,
+      "car": 3,
+      "view": "urinal",
+      "sky": "day",
+      "position": [
+        0.5625000000000036,
+        2.544,
+        -0.272
+      ],
+      "quaternion": [
+        -0.325201517721179,
+        0.01803641760940864,
+        0.006203877217661452,
+        0.9454523639079491
+      ],
+      "fov": 72,
+      "near": 0.016,
+      "far": 600,
+      "frame": 8,
+      "front": 5,
+      "saved": "2026-12-24T16:51:25.595+09:00",
+      "sha256": "78bdd593da6fcdb7400d03e4882b2d79721d4ac2056ca00b4ea99f1c07c31448",
+      "size": [
+        1024,
+        612
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "test": "GL errors",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:51:25.596+09:00"
+    },
+    {
+      "test": "No script errors",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:51:25.598+09:00"
+    },
+    {
+      "test": "All local files available",
+      "value": true,
+      "passed": true,
+      "jst": "2026-12-24T16:51:25.599+09:00"
+    }
+  ],
+  "console": [],
+  "errors": [],
+  "missing": [],
+  "failed": [],
+  "chromium": "158.0.8127.0",
+  "initial": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "WebKit",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "revision": "183",
+    "frame": 1,
+    "draw": 487,
+    "triangles": 775967,
+    "textures": 41,
+    "geometries": 554,
+    "materials": 43,
+    "backend": "WebGL 2",
+    "quality": "high",
+    "scale": 1,
+    "buffer": [
+      1024,
+      612
+    ],
+    "lod": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "view": "hero",
+    "active": true,
+    "world": {
+      "time": "day",
+      "quality": "high",
+      "probes": 1,
+      "pmrem": true,
+      "bakedLow": false,
+      "bakedFailures": [],
+      "probeScene": "terrain/woodlands/trackbed/sky",
+      "probeBase": [
+        0,
+        2.35,
+        0
+      ],
+      "adaptedCabin": 0,
+      "exposure": 1.04,
+      "interiorMaterials": 25,
+      "liteEnvironment": null,
+      "missing": []
+    },
+    "timing": {
+      "init": 199.39999999990687,
+      "models": [
+        6204.800000000279,
+        2032.8000000002794,
+        363,
+        684.5,
+        502.5,
+        1504.6000000000931
+      ],
+      "checks": [],
+      "frames": [],
+      "imports": 703.1999999997206,
+      "data": 15978.600000000093,
+      "first": 42048.799999999814
+    }
+  },
+  "end": "2026-12-24T16:51:25.615+09:00"
+}

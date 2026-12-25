@@ -1,0 +1,155 @@
+{
+  "kind": "static",
+  "opts": {
+    "volume": 0.85,
+    "muted": false
+  },
+  "rate": 48000,
+  "sec": 6,
+  "scheduled": 27.5,
+  "elapsed": 344.19999999995343,
+  "marks": [],
+  "cues": [
+    [
+      0.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      1,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      1.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      2,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      2.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      3,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      3.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      4,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      4.5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      5,
+      0,
+      "coast",
+      8,
+      698
+    ],
+    [
+      5.5,
+      0,
+      "coast",
+      8,
+      698
+    ]
+  ],
+  "peak": 0.04441952705383301,
+  "rms": 0.008931542907777082,
+  "bytes": 1152000,
+  "maxJS": 0.5999999998603016,
+  "p95JS": 0.10000000009313226,
+  "before": {
+    "voices": 29,
+    "shots": 0,
+    "triggered": 0,
+    "events": {},
+    "highWater": 0,
+    "skipped": 0,
+    "sampleBytes": 0,
+    "noiseBytes": 224736,
+    "muted": false,
+    "disposed": false,
+    "orders": {
+      "wheel": 0,
+      "gear": 0,
+      "motor": 0,
+      "fe": 1.5,
+      "speed": 0,
+      "load": 0,
+      "brake": false,
+      "carrier": 349,
+      "asyn": 0,
+      "order30": 0,
+      "order18": 0,
+      "order10": 0,
+      "order6": 0,
+      "audible": 698
+    },
+    "spooling": false
+  },
+  "afterShots": 0,
+  "disposed": {
+    "voices": 0,
+    "shots": 0,
+    "triggered": 0,
+    "events": {},
+    "highWater": 0,
+    "skipped": 0,
+    "sampleBytes": 0,
+    "noiseBytes": 0,
+    "muted": true,
+    "disposed": true,
+    "orders": {
+      "wheel": 0,
+      "gear": 0,
+      "motor": 0,
+      "fe": 1.5,
+      "speed": 0,
+      "load": 0,
+      "brake": false,
+      "carrier": 349,
+      "asyn": 0,
+      "order30": 0,
+      "order18": 0,
+      "order10": 0,
+      "order6": 0,
+      "audible": 698
+    },
+    "spooling": false
+  }
+}

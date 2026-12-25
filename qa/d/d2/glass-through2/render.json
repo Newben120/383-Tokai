@@ -1,0 +1,553 @@
+{
+  "agent": "/root/train383_d_ultra",
+  "contributors": "A: shell, B: running, C: interior, D: graphics/shots/technical record, E: state; D component harness, not Sites/UI QA.",
+  "phase": "383 Phase 1",
+  "variant": "glass-through2",
+  "scene": "actual-A4-all-modules",
+  "dVersion": "D2 work",
+  "checked": "2026-12-24T16:12:38+09:00",
+  "source_sha256": {
+    "site/a/film.js": "aac7161f520996478c412902849bab7c4bbd1289d98ced9cd7be8b44cb5c279b",
+    "site/a/form.js": "d58addad965827e0c38ec5d2fef43b21f80798eea4d56f5a4893532e127de464",
+    "site/a/glyphs.js": "ad22c96cef07ec5a697c850f9ad38a93a0afce5133ada3e371f12b5d6aa1f1a6",
+    "site/a/head-loft.js": "2a130da97492f1fdddb9f44ac9e947c7070c5489b38d154bb0fcae8bce03a081",
+    "site/a/heads.js": "634eb03af2fa7f4bf3f79a19e04341db10abf503d55d2c6cb3d46d1e431fbc86",
+    "site/a/index.js": "ebf4fe97917430d4ff0a475994205e37b5a985f9527198d5d9896e599def5b12",
+    "site/a/layout.js": "494490f741bfc5fc7e7e514116013dba326efb8f76db2352ecf3d86a2aa2eee6",
+    "site/a/lettering.js": "ca44c56fafcf8afaa8b8d607c256f16f13441dba8b9bf8858e58c8851fa354b1",
+    "site/a/print.js": "371832673b7daf3fa9b8957922b0a8d7418bc7466f2f31e851bb046d0b83082e",
+    "site/a/profile.js": "d15ca50d83d851b0f07af3462553763f6c5826c73b4bf078155bc965c8c583e2",
+    "site/a/receiver.js": "b45ca9d76fb2e905ccbb8949bdb3af9675fd5eb51d2e7e4c83fe75e8078eb3c6",
+    "site/a/register.js": "eb9a8d76757a9c966cd42045fca44c22f24c93657fcba6fe5fb4dae60d6328a4",
+    "site/a/shell.js": "9e94d9709ca189154e14c5157399b46c560862f4dd1bc0bc8a7400600a421ad1",
+    "site/b/bogie.js": "cd85a7daab43f5de2edb36109b967cf76ecdb103a1d8e97845ede02ae4fdc6ca",
+    "site/b/collector.js": "1c61345a8a96086179fb43e5f615a7039a1d0106b255a87cc87c1590afd256b0",
+    "site/b/gangway.js": "10ba6b5f8573f40e03f89765d6f9c67ca857c9de8b7d57c080b10c5f493fdd6c",
+    "site/b/index.js": "44edd028ecc4122757b6c75e5e5312417e01a2f52f27ca819b2a954cfdaf944d",
+    "site/b/observations.js": "9e603e901d75ba0e409900833e12e626ae99953a9b36f1782b3de0a88d66ec55",
+    "site/b/roof.js": "1abb3146ce454fc01bc7b8dcc88c51daa33b4fa5d6af362d252d7ac1e09b7272",
+    "site/b/screens.js": "c7e9a69587b1d47318aa18c2be9648ceac25825bc9adc382792d531c4c039eac",
+    "site/b/shop.js": "1237263946387ae9985e6e5163e997613cb3f09a2ce962b7070c3c08149a3615",
+    "site/b/under.js": "3d6625815e3576c62aa7623ce3210a972aefa4accef20069c9589e439ef3ef9e",
+    "site/c/cab.js": "894c75d416ea0d6e46c8b5077b5a41a04b5ecdff801b040c8c5e7f082828a786",
+    "site/c/deck.js": "04b6161d87ed41ccfedb7930b1b12e66f5f90e80ddd274e14c1e1b8e1b8c5d83",
+    "site/c/finish.js": "36312e97bff956ed61f41e70d1bd64200a215dce28be534c0449206009ee5b1a",
+    "site/c/index.js": "9d643d5331bb0711f4b868004697da2a15b4a6b1c7c501246692ada90cde646b",
+    "site/c/layout.js": "0276bca3e872c67517bf8ae6a5f70fc3fd0c2232991af0261fa4a2d0aad16d2e",
+    "site/c/mesh.js": "0730fe83823f4a113f5fb7168338cc9f37041b15351e063eeeb10981f19da554",
+    "site/c/salon.js": "6b6c8bff69f90b1b1bbd650347e25a52ab567d16de74e78db171ae1679411849",
+    "site/c/seats.js": "37d10abefa2c4330960059966d512621b787af3c2d340d42906c7e96e2102202",
+    "site/c/wc.js": "cf0cd8e701edbfef5d9dd47c46c32a7b52435b27827841d9b5b2936fa710eef6",
+    "site/d/index.js": "24e6be4beb7310aee93b17ed12fff8dd46d25371113195630cc718ae03064b52",
+    "site/d/landscape.js": "db0f3e7df46be994a4cddd33fa8fbc8b9cf1d72d4b5aba8a087e0b38428450eb",
+    "site/d/materials.js": "6f60bb530b05ffa5dc07a7f317441514574f826256bcff5952deb75a7bdf1832",
+    "site/d/mesh.js": "8b714810e57db361e20baf37a76ddca08d175da561f643eed46075e19981353d",
+    "site/d/sky.js": "84272006400a95f6461b0497e0c961fa4e162e5790144a5cf2cf60a882e535c5",
+    "site/d/soft-optics.js": "e9ffb139fe9f0edb0f5c1ad47881d33071eb355953887758facd141a2b33a618",
+    "site/d/software.js": "2999ef7328cb9d27b14f395670a6e68f9925d73a170ca4163de7730b88136f56",
+    "site/d/track.js": "556d7cd23ae3e81d03bc39272a3ccd15cf6e0620441b8c9d6e22a0ef36cf4f7e",
+    "site/e/blinds.js": "20717b2e56606989411df10f3fcb8c86c7f63917ac1653018a962bddbc32dcc5",
+    "site/e/field.js": "28187954a48e4d4a2e7cb4767bcc073c59ccffbda0666eeff447afe8543ea3b9",
+    "site/e/foley.js": "60d27043db4318ec3fc93c8a363292e2c6c9d11130831e19fbc887e2baed4094",
+    "site/e/index.js": "b1861f5c3243e60ee7c0757d50b50ff5a907585d08fbd64dd93984a688f7baa0",
+    "site/e/mileage.js": "896b85aa34fb29afb011c6317565fd52f5eb317bb051dcc8594dc164e1aee544",
+    "site/e/motion.js": "b1fa336dd6b05f8625647eeba3e5687634057b3850ff7a00295c92228bd9b9b1",
+    "site/e/sound.js": "408bcdd9778565e679aa4505ac4a22856f25e7a98b891d3b5896d2b0a334b3ca",
+    "site/e/track.js": "766f7cc4cab073b9cfa9118c7e284a178f9bca8944e6ce8f9059e7b86054807b",
+    "site/e/traction.js": "d6bfccd34c31167ed922c4535a9ff75a86c4e51d0706604cdb712c9487400f95"
+  },
+  "viewport": [
+    896,
+    504
+  ],
+  "dpr": 1,
+  "device": "Offscreen Chromium via Playwright; not a hardware/phone test.",
+  "gl_errors": [],
+  "js_errors": [],
+  "console": [
+    "[.WebGL-0x32e40039aa00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "tests": [
+    {
+      "input": {
+        "view": "panorama1",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 5680,
+        "frames": [],
+        "calls": 98,
+        "triangles": 319002,
+        "gl": 0,
+        "renderTarget": [
+          896,
+          504
+        ],
+        "memory": {
+          "geometries": 226,
+          "textures": 28
+        },
+        "programs": 33,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.3259999999999998,
+          "interiorMaterials": 21,
+          "missing": []
+        }
+      },
+      "file": "00-panorama1-day-standard-1.png",
+      "shot": "2026-12-24T16:13:18+09:00",
+      "saved": "2026-12-24T16:13:18+09:00",
+      "sha256": "2d813830eca9e01e490831b2efee8c3196157ba779278f767fd0f8e2d99d9d03",
+      "mean": 96.09820764243197,
+      "shadows": 0.0,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "cab1",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 3866,
+        "frames": [],
+        "calls": 83,
+        "triangles": 342466,
+        "gl": 0,
+        "renderTarget": [
+          896,
+          504
+        ],
+        "memory": {
+          "geometries": 226,
+          "textures": 28
+        },
+        "programs": 33,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.3259999999999998,
+          "interiorMaterials": 21,
+          "missing": []
+        }
+      },
+      "file": "01-cab1-day-standard-1.png",
+      "shot": "2026-12-24T16:13:22+09:00",
+      "saved": "2026-12-24T16:13:23+09:00",
+      "sha256": "378ea457948d5aea51b62b6192f6f039be32372f8cec875154a17e9157c48b4b",
+      "mean": 77.09417517006803,
+      "shadows": 0.04091376133786848,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "cab6",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 3116,
+        "frames": [],
+        "calls": 65,
+        "triangles": 239444,
+        "gl": 0,
+        "renderTarget": [
+          896,
+          504
+        ],
+        "memory": {
+          "geometries": 380,
+          "textures": 30
+        },
+        "programs": 33,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.3259999999999998,
+          "interiorMaterials": 21,
+          "missing": []
+        }
+      },
+      "file": "02-cab6-day-standard-1.png",
+      "shot": "2026-12-24T16:13:26+09:00",
+      "saved": "2026-12-24T16:13:26+09:00",
+      "sha256": "5e15281418094efd1b61dcefd81610abd51d8690c1c70666e7f3cdda883492f6",
+      "mean": 72.41039097930839,
+      "shadows": 0.00824874220521542,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "side",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 5413.700000000186,
+        "frames": [],
+        "calls": 87,
+        "triangles": 283832,
+        "gl": 0,
+        "renderTarget": [
+          896,
+          504
+        ],
+        "memory": {
+          "geometries": 459,
+          "textures": 30
+        },
+        "programs": 35,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 21,
+          "missing": []
+        }
+      },
+      "file": "03-side-day-standard-1.png",
+      "shot": "2026-12-24T16:13:32+09:00",
+      "saved": "2026-12-24T16:13:32+09:00",
+      "sha256": "499bc1e11d1b639da77c228a76bb6631ca38481c84a82852f5dc166dcd48556e",
+      "mean": 89.8050462372449,
+      "shadows": 0.006260186366213152,
+      "clipped": 0.0002768034297052154
+    },
+    {
+      "input": {
+        "view": "train",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 14230.800000000047,
+        "frames": [],
+        "calls": 634,
+        "triangles": 785444,
+        "gl": 0,
+        "renderTarget": [
+          896,
+          504
+        ],
+        "memory": {
+          "geometries": 574,
+          "textures": 38
+        },
+        "programs": 36,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 21,
+          "missing": []
+        }
+      },
+      "file": "04-train-day-standard-1.png",
+      "shot": "2026-12-24T16:13:47+09:00",
+      "saved": "2026-12-24T16:13:47+09:00",
+      "sha256": "f701b9822de72860e6e69403097eff816d326368b047dc78666f06390ad1626b",
+      "mean": 106.92581225198413,
+      "shadows": 0.00015943877551020407,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "maker",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 10492.800000000047,
+        "frames": [],
+        "calls": 613,
+        "triangles": 597375,
+        "gl": 0,
+        "renderTarget": [
+          896,
+          504
+        ],
+        "memory": {
+          "geometries": 574,
+          "textures": 38
+        },
+        "programs": 36,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 21,
+          "missing": []
+        }
+      },
+      "file": "05-maker-day-standard-1.png",
+      "shot": "2026-12-24T16:13:58+09:00",
+      "saved": "2026-12-24T16:13:58+09:00",
+      "sha256": "dd1dfa9684cbe3b2081d61baad0d8b62a1c93483be4748c0b204ee39bc632fda",
+      "mean": 97.31752453585601,
+      "shadows": 0.002265359268707483,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "gangmaker",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 14469.600000000093,
+        "frames": [],
+        "calls": 615,
+        "triangles": 607635,
+        "gl": 0,
+        "renderTarget": [
+          896,
+          504
+        ],
+        "memory": {
+          "geometries": 575,
+          "textures": 38
+        },
+        "programs": 36,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 0,
+          "exposure": 1.04,
+          "interiorMaterials": 21,
+          "missing": []
+        }
+      },
+      "file": "06-gangmaker-day-standard-1.png",
+      "shot": "2026-12-24T16:14:13+09:00",
+      "saved": "2026-12-24T16:14:14+09:00",
+      "sha256": "3ec5c8a23796238f2c1aa45ca8be19f22ada76ad7e04d398a580d8952f3a99bc",
+      "mean": 104.80944851899093,
+      "shadows": 0.009001647534013606,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "panorama1",
+        "time": "night",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 8148.699999999953,
+        "frames": [],
+        "calls": 80,
+        "triangles": 233570,
+        "gl": 0,
+        "renderTarget": [
+          896,
+          504
+        ],
+        "memory": {
+          "geometries": 575,
+          "textures": 39
+        },
+        "programs": 36,
+        "env": {
+          "time": "night",
+          "quality": "standard",
+          "probes": 2,
+          "pmrem": true,
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.6662392,
+          "interiorMaterials": 21,
+          "missing": []
+        }
+      },
+      "file": "07-panorama1-night-standard-1.png",
+      "shot": "2026-12-24T16:14:22+09:00",
+      "saved": "2026-12-24T16:14:22+09:00",
+      "sha256": "a1ce41480f33f024f355064ca9bdbb21e5d9061995d4af0a050d92fc6b1f95b7",
+      "mean": 67.76261559311224,
+      "shadows": 0.0,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "salon1",
+        "time": "night",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 8095.09999999986,
+        "frames": [],
+        "calls": 116,
+        "triangles": 351516,
+        "gl": 0,
+        "renderTarget": [
+          896,
+          504
+        ],
+        "memory": {
+          "geometries": 575,
+          "textures": 39
+        },
+        "programs": 36,
+        "env": {
+          "time": "night",
+          "quality": "standard",
+          "probes": 2,
+          "pmrem": true,
+          "probeScene": "terrain/woodlands/trackbed/sky",
+          "probeBase": [
+            0,
+            2.35,
+            0
+          ],
+          "adaptedCabin": 1,
+          "exposure": 1.6662392,
+          "interiorMaterials": 21,
+          "missing": []
+        }
+      },
+      "file": "08-salon1-night-standard-1.png",
+      "shot": "2026-12-24T16:14:30+09:00",
+      "saved": "2026-12-24T16:14:30+09:00",
+      "sha256": "ca21bcd17b71d83cc1fcdefa2ff4c1dc1dadd99cc2b68bdd76055f7c8d41b2b3",
+      "mean": 100.06927171910431,
+      "shadows": 0.04087833049886622,
+      "clipped": 0.0
+    }
+  ],
+  "environment": {
+    "make": 1194.8000000000466,
+    "maps": 11477.59999999986,
+    "first": 19240.300000000047,
+    "vendor": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "rev": "183",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "boot": {
+    "time": 19235.600000000093,
+    "frames": [],
+    "calls": 96,
+    "triangles": 239814,
+    "gl": 0,
+    "renderTarget": [
+      896,
+      504
+    ],
+    "memory": {
+      "geometries": 190,
+      "textures": 27
+    },
+    "programs": 32,
+    "env": {
+      "time": "day",
+      "quality": "standard",
+      "probes": 1,
+      "pmrem": true,
+      "probeScene": "terrain/woodlands/trackbed/sky",
+      "probeBase": [
+        0,
+        2.35,
+        0
+      ],
+      "adaptedCabin": 1,
+      "exposure": 1.3259999999999998,
+      "interiorMaterials": 21,
+      "missing": []
+    }
+  }
+}

@@ -1,0 +1,409 @@
+{
+  "agent": "/root/train383_d_ultra",
+  "contributors": "A: shell, B: running, C: interior, D: graphics/shots/technical record, E: state; D component harness, not Sites/UI QA.",
+  "phase": "383 Phase 1",
+  "variant": "baseline",
+  "scene": "actual-A4-all-modules",
+  "dVersion": "restore v3",
+  "checked": "2026-12-24T15:50:55+09:00",
+  "source_sha256": {
+    "site/a/film.js": "220cb4489b019694a58ff79db066224ea8a24cb60a552e2f47d5951e4045595e",
+    "site/a/form.js": "d58addad965827e0c38ec5d2fef43b21f80798eea4d56f5a4893532e127de464",
+    "site/a/glyphs.js": "ad22c96cef07ec5a697c850f9ad38a93a0afce5133ada3e371f12b5d6aa1f1a6",
+    "site/a/head-loft.js": "68c521c9a7887de8a0babda5d344599ae2c32f0b1e2037be115993158b8bf874",
+    "site/a/heads.js": "634eb03af2fa7f4bf3f79a19e04341db10abf503d55d2c6cb3d46d1e431fbc86",
+    "site/a/index.js": "05aea401c7335a20740c4a3efd47b2a714e465d354e8cdb15f75e74a4904acdd",
+    "site/a/layout.js": "494490f741bfc5fc7e7e514116013dba326efb8f76db2352ecf3d86a2aa2eee6",
+    "site/a/lettering.js": "f337ec0efa1cfd3f337fffb9c8ecd786aa111a1428e65b6f8e8489876227818c",
+    "site/a/print.js": "371832673b7daf3fa9b8957922b0a8d7418bc7466f2f31e851bb046d0b83082e",
+    "site/a/profile.js": "626ec0abe9f2c1638b60f036ef57ec496232aaf200e2ccb3f57ac74d04c9f89c",
+    "site/a/receiver.js": "32842c815681e7da34e138ebcf21f16d050269a77b297ccea96e1cf65f78a86e",
+    "site/a/shell.js": "31895a2c2bd83172c6dd34586987f060558457ac879beec1e0033aca14693433",
+    "site/b/bogie.js": "c6bf21fc787a52aadd8d72c464aabc6527dbb545bbd2acbae6f60f37147ccd36",
+    "site/b/collector.js": "1c61345a8a96086179fb43e5f615a7039a1d0106b255a87cc87c1590afd256b0",
+    "site/b/gangway.js": "10ba6b5f8573f40e03f89765d6f9c67ca857c9de8b7d57c080b10c5f493fdd6c",
+    "site/b/index.js": "ef1d08962445a7257bdf44dead5daca78faf38cf13457471ce36f25219973f04",
+    "site/b/roof.js": "1abb3146ce454fc01bc7b8dcc88c51daa33b4fa5d6af362d252d7ac1e09b7272",
+    "site/b/shop.js": "98e0ed43cdeba7d8e910b2b562462ecf5eaedd8d7ee1987fa36e1b7ed752d164",
+    "site/b/under.js": "861f9ffcca0488214e7b869d5107b44991864eb26b9415f5d434d86716086320",
+    "site/c/cab.js": "cb62d8f5eaae0b8607afb6053a2e875b8fb0731a9f2acc78b59506f1c87ab3f5",
+    "site/c/deck.js": "acf6d1cc1807b69b1da230792a415b4d57cff050d9b15ffdec5eada2d4ddb707",
+    "site/c/finish.js": "4d7d43e3f677543abd0b6b81c6830c9d6018e3a5b2a1edb7b7044cc7f4648d59",
+    "site/c/index.js": "66bb1d09af0ab4325d0d9b9c9e42527fbf0d75ba3c54c1f0017ca8d4eed0e9c4",
+    "site/c/layout.js": "113bb6a7d2ef59a3cbb0786c4b2f62a087eeca778dcb7533f4c23f6f9dfad763",
+    "site/c/mesh.js": "0730fe83823f4a113f5fb7168338cc9f37041b15351e063eeeb10981f19da554",
+    "site/c/salon.js": "22c495f0e2c166bfc2653307ba31a36435c41f6bebb34099760c95648cd65291",
+    "site/c/seats.js": "ef9969ba47eb81e5341e7247e8c65738b0284555a5d511c9307f55b4853c6372",
+    "site/c/wc.js": "6f07afbfaeadeeb0bfa4cbcd1fc85885a14236a6a6700bc202b584aa79164c3b",
+    "site/d/index.js": "5282fd19486c606b100309ce47d43b533b4aa799220941ba8e730f3de07cc791",
+    "site/d/landscape.js": "1735278ec5560549a7d8c193e1557ffa2c0f9929e46bf9f4bc7616bd62cfa272",
+    "site/d/materials.js": "008ce128a683fa8d4ce4a23a8c550fa4c5c6cb2cc016e69774a5b640a2eb6ce0",
+    "site/d/mesh.js": "8b714810e57db361e20baf37a76ddca08d175da561f643eed46075e19981353d",
+    "site/d/sky.js": "afae2c1c18e66ab48de266a73fa26438ed393f9109e324a9db0a90b5ed27755d",
+    "site/d/track.js": "556d7cd23ae3e81d03bc39272a3ccd15cf6e0620441b8c9d6e22a0ef36cf4f7e",
+    "site/e/blinds.js": "20717b2e56606989411df10f3fcb8c86c7f63917ac1653018a962bddbc32dcc5",
+    "site/e/field.js": "de1e8171df1d923fcb7c91aa74391bfd2771b414d44d7e8f33333cf5efa68951",
+    "site/e/foley.js": "60d27043db4318ec3fc93c8a363292e2c6c9d11130831e19fbc887e2baed4094",
+    "site/e/index.js": "d039adeabbb8e86945b537dc4be7b752ae4487ae2edb7bdc2dfef49a535e93c4",
+    "site/e/motion.js": "05532dee4dc97978899ea7cf4f1418c3cfe2df2c66df1f852c4f3833d00d3f19",
+    "site/e/sound.js": "6c448a6e5997815b146c6c7ca85d157aec1ad1209a7d263001d2e79cb5aaa852",
+    "site/e/track.js": "766f7cc4cab073b9cfa9118c7e284a178f9bca8944e6ce8f9059e7b86054807b",
+    "site/e/traction.js": "d6bfccd34c31167ed922c4535a9ff75a86c4e51d0706604cdb712c9487400f95"
+  },
+  "viewport": [
+    896,
+    504
+  ],
+  "dpr": 1,
+  "device": "Offscreen Chromium via Playwright; not a hardware/phone test.",
+  "gl_errors": [],
+  "js_errors": [],
+  "console": [
+    "[.WebGL-0x39ac003b6a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "tests": [
+    {
+      "input": {
+        "view": "train",
+        "time": "day",
+        "q": "standard",
+        "lights": 1
+      },
+      "result": {
+        "time": 3772.600000000093,
+        "frames": [],
+        "calls": 593,
+        "triangles": 716293,
+        "gl": 0,
+        "memory": {
+          "geometries": 531,
+          "textures": 32
+        },
+        "programs": 33,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "file": "00-train-day-standard-1.png",
+      "shot": "2026-12-24T15:51:11+09:00",
+      "saved": "2026-12-24T15:51:11+09:00",
+      "sha256": "3d2acf26b3ce3e71e817b991bfcccd62a2683b5199e47b04e4462d43b2ef027e",
+      "mean": 108.69911688633786,
+      "shadows": 4.650297619047619e-05,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "side",
+        "time": "day",
+        "q": "standard",
+        "lights": 1
+      },
+      "result": {
+        "time": 2299.1999999999534,
+        "frames": [],
+        "calls": 86,
+        "triangles": 421690,
+        "gl": 0,
+        "memory": {
+          "geometries": 534,
+          "textures": 32
+        },
+        "programs": 33,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "file": "01-side-day-standard-1.png",
+      "shot": "2026-12-24T15:51:13+09:00",
+      "saved": "2026-12-24T15:51:13+09:00",
+      "sha256": "5ccfa2168f16e3dd42f5db3ee79d6fd17c4511493e7c8f9a50b2886dc48aca97",
+      "mean": 96.17284491921768,
+      "shadows": 0.005881519274376417,
+      "clipped": 0.00027901785714285713
+    },
+    {
+      "input": {
+        "view": "salon1",
+        "time": "day",
+        "q": "standard",
+        "lights": 1
+      },
+      "result": {
+        "time": 1897.5,
+        "frames": [],
+        "calls": 98,
+        "triangles": 381118,
+        "gl": 0,
+        "memory": {
+          "geometries": 534,
+          "textures": 32
+        },
+        "programs": 33,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "file": "02-salon1-day-standard-1.png",
+      "shot": "2026-12-24T15:51:15+09:00",
+      "saved": "2026-12-24T15:51:15+09:00",
+      "sha256": "d58594d9888ac6c0b7e8416820b284416010f11f61d48bddcf9ce2102a6c9fd1",
+      "mean": 120.21899801587301,
+      "shadows": 0.0016121031746031745,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "salon2",
+        "time": "day",
+        "q": "standard",
+        "lights": 1
+      },
+      "result": {
+        "time": 3375.5,
+        "frames": [],
+        "calls": 219,
+        "triangles": 456837,
+        "gl": 0,
+        "memory": {
+          "geometries": 587,
+          "textures": 32
+        },
+        "programs": 33,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "file": "03-salon2-day-standard-1.png",
+      "shot": "2026-12-24T15:51:19+09:00",
+      "saved": "2026-12-24T15:51:19+09:00",
+      "sha256": "de92e242d40fb9ba2eefe74ce01398dbea9779c18de7ab62d7d945b2c66bdd52",
+      "mean": 129.38194223001702,
+      "shadows": 0.0010518530328798186,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "frontRoll1",
+        "time": "day",
+        "q": "standard",
+        "lights": 1
+      },
+      "result": {
+        "time": 1325,
+        "frames": [],
+        "calls": 85,
+        "triangles": 421226,
+        "gl": 0,
+        "memory": {
+          "geometries": 587,
+          "textures": 32
+        },
+        "programs": 33,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "file": "04-frontRoll1-day-standard-1.png",
+      "shot": "2026-12-24T15:51:20+09:00",
+      "saved": "2026-12-24T15:51:21+09:00",
+      "sha256": "54cccb853357a7eb11226ff0331c304ff756679af0c68e86ee138fb6516a2362",
+      "mean": 68.04041108630952,
+      "shadows": 0.0,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "sideRoll1",
+        "time": "day",
+        "q": "standard",
+        "lights": 1
+      },
+      "result": {
+        "time": 1506.0999999999767,
+        "frames": [],
+        "calls": 67,
+        "triangles": 434696,
+        "gl": 0,
+        "memory": {
+          "geometries": 589,
+          "textures": 32
+        },
+        "programs": 33,
+        "env": {
+          "time": "day",
+          "quality": "standard",
+          "probes": 1,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "file": "05-sideRoll1-day-standard-1.png",
+      "shot": "2026-12-24T15:51:22+09:00",
+      "saved": "2026-12-24T15:51:22+09:00",
+      "sha256": "ace174261fca5ba511e698ead4a86156955ae51a0564ed0c5ff15d2ef9aec3fd",
+      "mean": 96.51375823767007,
+      "shadows": 0.02918172477324263,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "train",
+        "time": "evening",
+        "q": "standard",
+        "lights": 1
+      },
+      "result": {
+        "time": 3294.20000000007,
+        "frames": [],
+        "calls": 595,
+        "triangles": 746331,
+        "gl": 0,
+        "memory": {
+          "geometries": 590,
+          "textures": 33
+        },
+        "programs": 33,
+        "env": {
+          "time": "evening",
+          "quality": "standard",
+          "probes": 2,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "file": "06-train-evening-standard-1.png",
+      "shot": "2026-12-24T15:51:26+09:00",
+      "saved": "2026-12-24T15:51:26+09:00",
+      "sha256": "f08f93e32b18ea467f1b1f4781ed78b80d0766580529a7a3797d0f38cb2925ee",
+      "mean": 81.07258228812358,
+      "shadows": 0.005316840277777778,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "train",
+        "time": "night",
+        "q": "standard",
+        "lights": 1
+      },
+      "result": {
+        "time": 1771.5,
+        "frames": [],
+        "calls": 591,
+        "triangles": 666141,
+        "gl": 0,
+        "memory": {
+          "geometries": 590,
+          "textures": 34
+        },
+        "programs": 33,
+        "env": {
+          "time": "night",
+          "quality": "standard",
+          "probes": 3,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "file": "07-train-night-standard-1.png",
+      "shot": "2026-12-24T15:51:28+09:00",
+      "saved": "2026-12-24T15:51:28+09:00",
+      "sha256": "844bcb3abd90453f23b63b7782ea70a7d37d5ad737e2b6a9cc2261cf8135f367",
+      "mean": 24.458492772108844,
+      "shadows": 0.12920519770408162,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "side",
+        "time": "night",
+        "q": "standard",
+        "lights": 1
+      },
+      "result": {
+        "time": 1372,
+        "frames": [],
+        "calls": 86,
+        "triangles": 421690,
+        "gl": 0,
+        "memory": {
+          "geometries": 590,
+          "textures": 34
+        },
+        "programs": 33,
+        "env": {
+          "time": "night",
+          "quality": "standard",
+          "probes": 3,
+          "pmrem": true,
+          "interiorMaterials": 16,
+          "missing": []
+        }
+      },
+      "file": "08-side-night-standard-1.png",
+      "shot": "2026-12-24T15:51:29+09:00",
+      "saved": "2026-12-24T15:51:29+09:00",
+      "sha256": "24bb5a3574e8e302707a81ab61be153957f98f8e21ec54ce656b37822f41b7f5",
+      "mean": 20.175017272534014,
+      "shadows": 0.483960902069161,
+      "clipped": 0.0
+    }
+  ],
+  "environment": {
+    "make": 148.09999999997672,
+    "maps": 2321.5999999999767,
+    "first": 7267.70000000007,
+    "vendor": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "rev": "183",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "boot": {
+    "time": 7262.199999999953,
+    "frames": [],
+    "calls": 96,
+    "triangles": 369346,
+    "gl": 0,
+    "memory": {
+      "geometries": 190,
+      "textures": 25
+    },
+    "programs": 31,
+    "env": {
+      "time": "day",
+      "quality": "standard",
+      "probes": 1,
+      "pmrem": true,
+      "interiorMaterials": 16,
+      "missing": []
+    }
+  }
+}

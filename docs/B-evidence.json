@@ -1,0 +1,698 @@
+{
+  "schema": 1,
+  "sources": {
+    "NS": {
+      "title": "JR東海殿向け383系",
+      "publisher": "日本車輌製造",
+      "url": "https://www.n-sharyo.co.jp/business/tetsudo/pages/jrc383.htm",
+      "published": null,
+      "checked": "2026-12-24",
+      "locator": "本文及び貫通式先頭車の写真に関する説明",
+      "rights": "資料参照のみ。画像転載可否は未確認。",
+      "shot_date": null,
+      "car_no": null,
+      "side": null,
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    },
+    "RT": {
+      "title": "振子車両・車体傾斜車両（上）",
+      "publisher": "鉄道総合技術研究所",
+      "url": "https://www.rtri.or.jp/rd/news/vehicle/vehicle_201901.html",
+      "published": "2019-01",
+      "checked": "2026-12-24",
+      "locator": "車両ニュースレター、ベアリングガイド式振子装置の採用例",
+      "rights": "内容参照。図表・写真の再配布なし。"
+    },
+    "SC": {
+      "title": "383系A4編成+A203編成 長編成サイドビュー（2025/5/10）",
+      "publisher": "mikanmike",
+      "url": "https://www.mikanmike.com/12588",
+      "locator": "明科駅付近、篠ノ井線西側から。記事と撮影欄に号数表記差、列車番号の判定には使用しない。",
+      "published": "2025-05-16",
+      "checked": "2026-12-24",
+      "rights": "参照のみ、写真・紙面・図版を同梱せず。",
+      "shot_date": "2025-05-10",
+      "car_no": "A4 1〜6",
+      "side": "−Z 長野方が左",
+      "camera": "SONY α7R IV + FE 70-200mm F4 Macro G OSS II",
+      "focal_length": null,
+      "crop": "16405×480 合成から先頭6両の床下・屋根"
+    },
+    "SR": {
+      "title": "383系A5編成+A201編成 長編成サイドビュー（2025/9/6）",
+      "publisher": "mikanmike",
+      "url": "https://www.mikanmike.com/13029",
+      "locator": "右から6両を同系列量産車として参照。",
+      "published": "2025-09-09",
+      "checked": "2026-12-17",
+      "rights": "参照のみ、写真・紙面・図版を同梱せず。",
+      "shot_date": "2025-09-06",
+      "car_no": "A5 1〜6",
+      "side": "+Z 長野方が右",
+      "camera": "SONY α1 + FE 70-200mm F4 Macro G OSS II",
+      "focal_length": null,
+      "crop": "14409×480 合成から6両の床下・屋根"
+    },
+    "PR": {
+      "title": "383系長編成サイドビュー",
+      "publisher": "mikanmike",
+      "url": "https://www.mikanmike.com/16168",
+      "locator": "A1 側面・台車可視部。量産車の配置確定には不使用。",
+      "published": null,
+      "checked": "2026-12-17",
+      "rights": "参照のみ、写真・紙面・図版を同梱せず。",
+      "shot_date": "2025-12-06",
+      "car_no": "A1",
+      "side": "−Z 長野方が左",
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    },
+    "JR": {
+      "title": "特急しなの号・床下点検蓋に関する資料",
+      "publisher": "東海旅客鉄道",
+      "url": "https://jr-central.co.jp/news/release/_pdf/000022024.pdf",
+      "locator": "別紙クモハ383の側面模式図、点検蓋寸法。",
+      "published": "2014-04-04",
+      "checked": "2026-12-17",
+      "rights": "参照のみ、写真・紙面・図版を同梱せず。",
+      "shot_date": null,
+      "car_no": "A5 クモハ383-5",
+      "side": "−Z 長野方が左",
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    },
+    "IT": {
+      "title": "383系特急形直流電車",
+      "publisher": "I TRENI",
+      "url": "https://www.itreni.net/jnrkeishikipage/ec/jrec383.html",
+      "locator": "解説・量産車写真。クモハ383-10/11・モハ383-10/11（2017年）、クロ383-5・サハ383-4/105（2013年）、サハ383-7（2016年）。",
+      "published": null,
+      "checked": "2026-12-17",
+      "rights": "参照のみ、写真・紙面・図版を同梱せず。",
+      "shot_date": null,
+      "car_no": "複数の量産車、サハ383-4含む",
+      "side": "左右斜視",
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    },
+    "CO": {
+      "title": "383系",
+      "publisher": "JR車両図鑑",
+      "url": "https://jrrollingstock.travel.coocan.jp/intercity/383~jp.html",
+      "locator": "台車形式・主電動機・冷房装置",
+      "published": null,
+      "checked": "2026-12-17",
+      "rights": "参照のみ、写真・紙面・図版を同梱せず。",
+      "shot_date": null,
+      "car_no": null,
+      "side": null,
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    },
+    "MI": {
+      "title": "383系",
+      "publisher": "TRAIN DATA FILE",
+      "url": "https://train.mi-ktt.ne.jp/jrt/train_383/",
+      "locator": "寸法・編成表",
+      "published": null,
+      "checked": "2026-12-17",
+      "rights": "参照のみ、写真・紙面・図版を同梱せず。",
+      "shot_date": null,
+      "car_no": null,
+      "side": null,
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    },
+    "HO": {
+      "title": "C-DT61A C-TR245A ／ JR東海383系",
+      "publisher": "鉄道ホビダス 台車近影",
+      "url": "https://rail.hobidas.com/bogie/archives/2007/04/cdt61actr245a_j.html",
+      "locator": "旧公開記事、1996-10-07 撮影のキャプションと本文を確認。画像本体は再取得不能、新記事はログインのため不使用。",
+      "published": "2007-04",
+      "checked": "2026-12-24",
+      "rights": "参照のみ、写真・紙面・図版を同梱せず。",
+      "shot_date": null,
+      "car_no": null,
+      "side": null,
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    },
+    "4G": {
+      "title": "383系車両概要",
+      "publisher": "4号車の5号車寄り",
+      "url": "https://4gousya.net/page/jr_w/6021.php?class=2",
+      "locator": "主変換器・補助電源の記述がITと不一致。区別のある資料の表記を暫定優先。",
+      "published": null,
+      "checked": "2026-12-17",
+      "rights": "参照のみ、写真・紙面・図版を同梱せず。",
+      "shot_date": null,
+      "car_no": null,
+      "side": null,
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    },
+    "SE4": {
+      "title": "383系A4編成+A202編成+A204編成 特急しなの5号（9月13日）",
+      "publisher": "mikanmike",
+      "url": "https://www.mikanmike.com/13074",
+      "locator": "明科・東側、右端の6両がA4。20017×480の原画像で車端・床下・台車・パンタグラフを確認。",
+      "published": "2025-10-12",
+      "checked": "2026-12-24",
+      "rights": "参照のみ、写真・紙面・図版を同梱せず。",
+      "shot_date": "2025-09-13",
+      "car_no": "A4 1〜6",
+      "side": "+Z、長野方右",
+      "camera": "Sony α1 / FE 70-200mm F4 Macro G OSS II",
+      "focal_length": null,
+      "crop": "20017×480、画像右側の6両。参照のみ。"
+    },
+    "ACT": {
+      "title": "季刊ニッポンスチール vol.20 車体・台車の技術",
+      "publisher": "日本製鉄",
+      "url": "https://www.nipponsteel.com/common/secure/company/publications/quarterly-nipponsteel/pdf/2024_20_all.pdf#page=4",
+      "locator": "須田研究室と383系、1両単位で前後対称になる柔剛の配置。",
+      "published": null,
+      "checked": "2026-12-24",
+      "rights": "参照のみ、写真・紙面・図版を同梱せず。",
+      "shot_date": null,
+      "car_no": null,
+      "side": null,
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    },
+    "SUDA": {
+      "title": "都市交通における鉄道の展望",
+      "publisher": "東京大学生産技術研究所・須田義大",
+      "url": "https://www.fml.t.u-tokyo.ac.jp/~sakai/kougi/komaba/09116SUDA.pdf",
+      "locator": "スライド42–46、383系及び車体対称配置の説明。",
+      "published": null,
+      "checked": "2026-12-24",
+      "rights": "参照のみ、写真・紙面・図版を同梱せず。",
+      "shot_date": null,
+      "car_no": null,
+      "side": null,
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    },
+    "TOYO": {
+      "title": "技術史・集電装置",
+      "publisher": "東洋電機製造",
+      "url": "https://www.toyodenki.co.jp/100th/history_pdf/theme.pdf#page=36",
+      "locator": "C-PS27を取上げた図・解説。可動リンクの寸法表ではない。",
+      "published": null,
+      "checked": "2026-12-24",
+      "rights": "参照のみ、写真・紙面・図版を同梱せず。",
+      "shot_date": null,
+      "car_no": null,
+      "side": null,
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    },
+    "RTRI": {
+      "title": "鉄道車両における振子・車体傾斜技術",
+      "publisher": "鉄道総合技術研究所",
+      "url": "https://www.rtri.or.jp/rd/news/vehicle/vehicle_201901.html",
+      "locator": "383系でのベアリングガイド採用。公開概念図はA4台車の現車寸法ではない。",
+      "published": "2019-01",
+      "checked": "2026-12-24",
+      "rights": "参照のみ、写真・紙面・図版を同梱せず。",
+      "shot_date": null,
+      "car_no": null,
+      "side": null,
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    },
+    "TG6": {
+      "title": "JR Central 383 series EMU 006.jpg",
+      "publisher": "Tennen-Gas / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:JR_Central_383_series_EMU_006.jpg",
+      "locator": "公表区分はC-DT61。量産末尾Aと編成番号は撮影資料から確定できず。",
+      "published": "2009-08-28",
+      "checked": "2026-12-24",
+      "rights": "撮影 Tennen-Gas、CC BY-SA 3.0 Unported https://creativecommons.org/licenses/by-sa/3.0/ 。使用した場合、画像・付記に出典と変更内容を併記。",
+      "shot_date": "2008-04-05",
+      "car_no": "383系・号車未確認",
+      "side": "側面",
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    },
+    "TG7": {
+      "title": "JR Central 383 series EMU 007.jpg",
+      "publisher": "Tennen-Gas / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:JR_Central_383_series_EMU_007.jpg",
+      "locator": "公表区分はC-TR245。量産末尾Aと編成番号は撮影資料から確定できず。",
+      "published": "2009-08-28",
+      "checked": "2026-12-24",
+      "rights": "撮影 Tennen-Gas、CC BY-SA 3.0 Unported https://creativecommons.org/licenses/by-sa/3.0/ 。使用した場合、画像・付記に出典と変更内容を併記。",
+      "shot_date": "2008-04-05",
+      "car_no": "383系・号車未確認",
+      "side": "側面",
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    },
+    "TOP4": {
+      "title": "383系の屋根観察（A4＋A204）",
+      "publisher": "跨線橋チャンネル",
+      "url": "https://www.youtube.com/watch?v=RMayB-1Tdeg",
+      "locator": "公開動画の説明で全車番を確認し、配信元の公開プレビュー静止画hq2で天面を確認。動画全編の再生確認ではない。",
+      "published": null,
+      "checked": "2026-12-24",
+      "rights": "参照のみ、写真・紙面・図版を同梱せず。",
+      "shot_date": "2023-07-22",
+      "car_no": "A4＋A204、個別コマの車番未特定",
+      "side": "上面斜視",
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    },
+    "MT95": {
+      "title": "三菱電機技報 1995年1月号「鉄道車両用主電動機」",
+      "publisher": "三菱電機",
+      "url": "https://www.giho.mitsubishielectric.co.jp/giho/pdf/1995/9501.pdf#page=72",
+      "locator": "印刷頁72：383系用155kW、振子車体に合わせた端子箱と駆動側吸気・反駆動側排気。メーカーの外観写真。",
+      "published": "1995-01",
+      "checked": "2026-12-24",
+      "rights": "参照のみ、写真・紙面・図版を同梱せず。",
+      "shot_date": null,
+      "car_no": "383系用・A4搭載個体は未特定",
+      "side": "主電動機外観",
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    },
+    "DEN": {
+      "title": "JR東海383系 VVVF・SIV",
+      "publisher": "でんたく（Made of 紙）",
+      "url": "https://madeofpaper.blog.jp/archives/36545160.html",
+      "locator": "車番モハ383-4が読める矢印つき現物写真。撮影者がVVVFを指示。SIVの搭載記述は推定形のため断定に使用しない。",
+      "published": "2014-01-24",
+      "checked": "2026-12-24",
+      "rights": "参照のみ、写真・紙面・図版を同梱せず。",
+      "shot_date": null,
+      "car_no": "モハ383-4",
+      "side": "側面（2025年の−Z画像と照合）",
+      "camera": null,
+      "focal_length": null,
+      "crop": null
+    }
+  },
+  "claims": [
+    {
+      "id": "tilt",
+      "key": "tilting_system",
+      "scope": "383系・方式",
+      "status": "verified",
+      "value": "制御付き自然振子、ベアリングガイド式",
+      "unit": null,
+      "sources": [
+        "NS",
+        "RT"
+      ],
+      "note": "制御係数と最大傾斜角は対象外。385系用次世代制御を既存全車の仕様とはしない。"
+    },
+    {
+      "id": "gear",
+      "key": "features",
+      "scope": "383系・メーカー説明",
+      "status": "verified",
+      "value": [
+        "シングルアームパンタグラフ",
+        "操舵台車"
+      ],
+      "unit": null,
+      "sources": [
+        "NS"
+      ],
+      "note": "搭載車の特定・台数・個別配置は別途必要。"
+    },
+    {
+      "id": "trucks",
+      "key": "bogie_type",
+      "scope": "量産車 電動/付随",
+      "status": "verified",
+      "value": [
+        "C-DT61A",
+        "C-TR245A"
+      ],
+      "unit": null,
+      "sources": [
+        "IT",
+        "CO",
+        "HO"
+      ],
+      "note": "柔剛軸ばね式操舵・円錐ゴム軸箱支持・空気ばね。",
+      "method": "",
+      "uncertainty": ""
+    },
+    {
+      "id": "diam",
+      "key": "wheel_diameter",
+      "scope": "量産車基準",
+      "status": "verified",
+      "value": 810,
+      "unit": "mm",
+      "sources": [
+        "IT",
+        "HO"
+      ],
+      "note": "新品の公称寸法相当、摩耗や踏面勾配を含めた実測ではない。",
+      "method": "",
+      "uncertainty": ""
+    },
+    {
+      "id": "wb",
+      "key": "bogie_wheelbase",
+      "scope": "量産車",
+      "status": "verified",
+      "value": 2250,
+      "unit": "mm",
+      "sources": [
+        "HO"
+      ],
+      "note": "公表諸元の軸距。",
+      "method": "",
+      "uncertainty": ""
+    },
+    {
+      "id": "pivot",
+      "key": "tilt_pivot",
+      "scope": "実験・全車",
+      "status": "provisional",
+      "value": 2,
+      "unit": "m",
+      "sources": [
+        "RT"
+      ],
+      "note": "実車値不明。381系の値を転用せずEと協議した原点。",
+      "method": "",
+      "uncertainty": ""
+    },
+    {
+      "id": "controls",
+      "key": "mechanism_dimensions",
+      "scope": "全車",
+      "status": "unknown",
+      "value": null,
+      "unit": null,
+      "sources": [
+        "RT",
+        "IT"
+      ],
+      "note": "ガイド曲率・制御／減衰係数・操舵剛性の数値は未確認。",
+      "method": "",
+      "uncertainty": ""
+    },
+    {
+      "id": "p35",
+      "key": "pantograph",
+      "scope": "2,4,6号車",
+      "status": "verified",
+      "value": "C-PS27",
+      "unit": null,
+      "sources": [
+        "NS",
+        "IT",
+        "SC",
+        "TOYO",
+        "SE4"
+      ],
+      "note": "シングルアーム・長野方の各1基。可動範囲の実測ではない。",
+      "method": "",
+      "uncertainty": ""
+    },
+    {
+      "id": "pantox",
+      "key": "pantograph_shoe",
+      "scope": "上昇時車両中心から長野方",
+      "status": "estimated",
+      "value": 7.1,
+      "unit": "m",
+      "sources": [
+        "SC",
+        "JR"
+      ],
+      "note": "A4合成像の接触点概算。",
+      "method": "隣車との連結面・中心間隔と画像上の比率",
+      "uncertainty": "合成ずれ、上昇高さや編成差を含み数十cm。"
+    },
+    {
+      "id": "roof",
+      "key": "roof_air_conditioning",
+      "scope": "量産車各車",
+      "status": "verified",
+      "value": "C-AU35S",
+      "unit": null,
+      "sources": [
+        "CO",
+        "IT",
+        "SC"
+      ],
+      "note": "床下と屋根に分散。室内外の呼称と循環経路は資料間に差があるため表示は中立。",
+      "method": "",
+      "uncertainty": ""
+    },
+    {
+      "id": "airbox",
+      "key": "cowl_length",
+      "scope": "各車の屋根カバー",
+      "status": "estimated",
+      "value": 4.9,
+      "unit": "m",
+      "sources": [
+        "SC",
+        "JR"
+      ],
+      "note": "傾斜側を含む。",
+      "method": "連結面基準の水平画像比率",
+      "uncertainty": "端部の概略位置とパースにより約0.2m。"
+    },
+    {
+      "id": "inv",
+      "key": "controller",
+      "scope": "2→4→6号車の量産型",
+      "status": "provisional",
+      "value": [
+        "C-SC35A",
+        "C-SC35C",
+        "C-SC35C"
+      ],
+      "unit": null,
+      "sources": [
+        "IT",
+        "CO",
+        "4G"
+      ],
+      "note": "外部から識別不能な箱内や更新履歴は対象外。4GはC-SC35Aのみ。",
+      "method": "",
+      "uncertainty": ""
+    },
+    {
+      "id": "under",
+      "key": "visible_installation",
+      "scope": "量産A4・左右両側の外部から見える面",
+      "status": "estimated",
+      "value": "写真基準の側面配置・成形",
+      "unit": null,
+      "sources": [
+        "SC",
+        "SE4",
+        "SR",
+        "IT",
+        "JR"
+      ],
+      "note": "−Zは2025-05-10、+Zは2025-09-13のA4実車画像。+Zは6両63区画をA5代理から置換。反対側や底面の奥行は未実測。",
+      "method": "各車連結面間隔→長さを基準に、幅と縦位置を撮影側別に観察した。縦方向は比較用参考、非等方補正を外形精度とはしない。",
+      "uncertainty": "床下装置名・奥行・裏面・影や合成による高さと位置の誤差、2026-08の現況との差。"
+    },
+    {
+      "id": "aux",
+      "key": "SIV",
+      "scope": "1・5号車の大型連続機器箱",
+      "status": "provisional",
+      "value": "C-SC36",
+      "unit": null,
+      "sources": [
+        "IT",
+        "4G",
+        "SC",
+        "SR"
+      ],
+      "note": "4Gは電動車を挙げる。機器の配置は外観の観察を優先し、形式を箱の銘板には描かない。",
+      "method": "",
+      "uncertainty": ""
+    },
+    {
+      "id": "cp",
+      "key": "underframe_compressor",
+      "scope": "1・5号車 +Z床下の露出機械",
+      "status": "unknown",
+      "value": null,
+      "unit": null,
+      "sources": [
+        "SR",
+        "IT",
+        "SE4"
+      ],
+      "note": "外観からコンプレッサ状部位を再現。圧縮機との断定、形式、動作実測なし。",
+      "method": "",
+      "uncertainty": ""
+    },
+    {
+      "id": "asym",
+      "key": "axlebox_support",
+      "scope": "量産383系、全6両",
+      "status": "verified",
+      "value": "車端側を柔支持・車体中央側を剛支持。1両単位で前後対称。",
+      "unit": null,
+      "sources": [
+        "ACT",
+        "SUDA",
+        "HO"
+      ],
+      "note": "模型の操舵角やばね定数をメーカー公表値としない。",
+      "method": "",
+      "uncertainty": ""
+    },
+    {
+      "id": "steer",
+      "key": "exhibition_steering",
+      "scope": "A4模型中の幾何モデル",
+      "status": "provisional",
+      "value": "車端輪軸＝近似曲線の接線方向、中央輪軸＝台車枠直角",
+      "unit": null,
+      "sources": [
+        "ACT",
+        "SUDA"
+      ],
+      "note": "柔・剛の違いを2つの理想境界として示す。実車の倒れ、支持剛性、横クリープ・接触力学・摩耗は未同定。",
+      "method": "",
+      "uncertainty": ""
+    },
+    {
+      "id": "screen",
+      "key": "underframe_screen_families",
+      "scope": "2・4・6号車 +Z",
+      "status": "estimated",
+      "value": "懸垂三連打抜き・異形小箱・大小網窓が独立する放熱箱",
+      "unit": null,
+      "sources": [
+        "SE4",
+        "SR"
+      ],
+      "note": "代表6両編成の該当3動力車で確認。赤褐色の内部と網の前後感のみ。冷却コアの材質は断定しない。",
+      "method": "単一直線合成写真を3両の機器位置で横比較、A5も相互参照。",
+      "uncertainty": "網目数、網間隔、孔径、内部が寸法確定できないため暫定。"
+    },
+    {
+      "id": "journal",
+      "key": "journal_fronts",
+      "scope": "A4量産動力・付随、2側面・前後台車",
+      "status": "estimated",
+      "value": "小丸蓋、配線付き突出部、大径多角形蓋の差／前後台車のシリンダ向き反転",
+      "unit": null,
+      "sources": [
+        "SE4",
+        "SC",
+        "TG6",
+        "TG7"
+      ],
+      "note": "A4両側写真を主、2008年同系列写真は補助。ボルト本数・配線の正確な経路は未確認。",
+      "method": "各台車両輪軸の前後向きと左/右を保持して見比べる。",
+      "uncertainty": "見えない奥行と遮蔽された取付部は概略。"
+    },
+    {
+      "id": "acTop",
+      "key": "visible_air_conditioning_cover",
+      "scope": "A4+A204の2023屋上。2025年A4側面で裾を照合",
+      "status": "estimated",
+      "value": "中央は2枚の灰色保守蓋、両エンドは小さな格子2枚と中央小蓋をもつ曲面カバー。",
+      "unit": null,
+      "sources": [
+        "TOP4",
+        "SE4",
+        "SC"
+      ],
+      "note": "映像の配信元プレビュー静止画を目視。フレームの車番は判別不能。A4全車の2026年同一仕様は未確認。",
+      "method": "屋根上俯瞰と両側面で手入れ蓋と通風開口を識別。",
+      "uncertainty": "ハッチの厚み、グリルピッチ、配管、ばね回転軸は未測定。"
+    },
+    {
+      "id": "motorMT",
+      "key": "motor_assembly",
+      "scope": "1995年三菱電機による383系用誘導主電動機",
+      "status": "verified",
+      "value": "155kW、端子箱付き、駆動側に吸気・反駆動側に排気。外形写真あり。",
+      "unit": null,
+      "sources": [
+        "MT95"
+      ],
+      "note": "量産A4の全12台の個体番号・年次更新まで示した資料ではない。",
+      "method": "",
+      "uncertainty": ""
+    },
+    {
+      "id": "motorModel",
+      "key": "motor_surface",
+      "scope": "モーター車2/4/6の各電動台車",
+      "status": "estimated",
+      "value": "円筒鋳物、軸受フランジ、端子箱・導入口、通風側区別",
+      "unit": null,
+      "sources": [
+        "MT95",
+        "SC",
+        "SE4"
+      ],
+      "note": "床下奥の配置・配線や寸法は近似。",
+      "method": "メーカー外観写真と既存軌間・車輪形状に合わせる。",
+      "uncertainty": "軸・吸排気径、端子箱寸法、量産改修は未計測。"
+    },
+    {
+      "id": "driveFace",
+      "key": "traction_cabinet_cover",
+      "scope": "モハ383-4のVVVF筐体と、他量産動力車の形状列",
+      "status": "estimated",
+      "value": "左・中央・右が同じ主制御箱。両翼に平たい幅広蓋、中央に表記と狭い点検蓋。",
+      "unit": null,
+      "sources": [
+        "DEN",
+        "SC",
+        "IT"
+      ],
+      "note": "2014年掲載のモハ383-4写真＋2025-05のA4側面を照合。当時の見え方は十分確認できるが、2026年の銘板や同一装置番号は断定しない。",
+      "method": "車番直下の点検蓋、その両翼の蓋、隣接ルーバーの位置を照合。",
+      "uncertainty": "裏面・内部や機器の交換歴、読めない注意文は未確認。"
+    },
+    {
+      "id": "jumper",
+      "key": "visible_bogie_jumpers",
+      "scope": "383系量産台車、軸箱外部の接続",
+      "status": "estimated",
+      "value": "対応する外蓋の配線は大きく曲がり車体側ブラケットへ到る。ばねコードでなく曲がりをもつ連結形状。",
+      "unit": null,
+      "sources": [
+        "TG6",
+        "TG7",
+        "SC",
+        "SE4"
+      ],
+      "note": "カバーの違いで側面ごとに弧を変える。電気系統名は断定しない。",
+      "method": "2枚の許諾写真で形状を比較し、A4側面両側で取付位置を照合。",
+      "uncertainty": "配線全行程、断面径、クリップ位置と2026年の交換有無は未確認。"
+    }
+  ]
+}

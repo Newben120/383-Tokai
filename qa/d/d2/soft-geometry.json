@@ -1,0 +1,187 @@
+{
+  "author": "/root/train383_d_ultra",
+  "checked": "2026-12-24T07:33:27.014Z",
+  "scene": "CPU D environment without browser, not a visual comparison or FPS",
+  "stats": {
+    "time": "morning",
+    "quality": "software",
+    "pmrem": false,
+    "probes": 0,
+    "interiorMaterials": 0,
+    "missing": [],
+    "software": true,
+    "skyModes": 0,
+    "hdrGlassProbe": false,
+    "prelitMetal": {
+      "geometry": 0,
+      "vertices": 0,
+      "materials": 0
+    },
+    "lampReceivers": 1256,
+    "shadeReceivers": 2960,
+    "shadeForCar": 3,
+    "drawables": 27,
+    "triangles": 10000,
+    "trackGaugeM": 1.067
+  },
+  "ready": {
+    "missing": []
+  },
+  "cases": 25,
+  "seamMatches": 8400,
+  "maxSeamErrorM": 0,
+  "finiteVertexOrNormal": 821450,
+  "captures": [
+    {
+      "r": 0,
+      "b": 0,
+      "time": "day",
+      "sky": "#a9cee7"
+    },
+    {
+      "r": 0,
+      "b": 0,
+      "time": "evening",
+      "sky": "#e0a47b"
+    },
+    {
+      "r": 0,
+      "b": 0,
+      "time": "night",
+      "sky": "#192b42"
+    },
+    {
+      "r": 0,
+      "b": 0,
+      "time": "overcast",
+      "sky": "#c8d2d6"
+    },
+    {
+      "r": 0,
+      "b": 0,
+      "time": "morning",
+      "sky": "#e5cdb2"
+    },
+    {
+      "r": 300,
+      "b": 105,
+      "time": "day",
+      "sky": "#a9cee7"
+    },
+    {
+      "r": 300,
+      "b": 105,
+      "time": "evening",
+      "sky": "#e0a47b"
+    },
+    {
+      "r": 300,
+      "b": 105,
+      "time": "night",
+      "sky": "#192b42"
+    },
+    {
+      "r": 300,
+      "b": 105,
+      "time": "overcast",
+      "sky": "#c8d2d6"
+    },
+    {
+      "r": 300,
+      "b": 105,
+      "time": "morning",
+      "sky": "#e5cdb2"
+    },
+    {
+      "r": -300,
+      "b": -105,
+      "time": "day",
+      "sky": "#a9cee7"
+    },
+    {
+      "r": -300,
+      "b": -105,
+      "time": "evening",
+      "sky": "#e0a47b"
+    },
+    {
+      "r": -300,
+      "b": -105,
+      "time": "night",
+      "sky": "#192b42"
+    },
+    {
+      "r": -300,
+      "b": -105,
+      "time": "overcast",
+      "sky": "#c8d2d6"
+    },
+    {
+      "r": -300,
+      "b": -105,
+      "time": "morning",
+      "sky": "#e5cdb2"
+    },
+    {
+      "r": 800,
+      "b": -80,
+      "time": "day",
+      "sky": "#a9cee7"
+    },
+    {
+      "r": 800,
+      "b": -80,
+      "time": "evening",
+      "sky": "#e0a47b"
+    },
+    {
+      "r": 800,
+      "b": -80,
+      "time": "night",
+      "sky": "#192b42"
+    },
+    {
+      "r": 800,
+      "b": -80,
+      "time": "overcast",
+      "sky": "#c8d2d6"
+    },
+    {
+      "r": 800,
+      "b": -80,
+      "time": "morning",
+      "sky": "#e5cdb2"
+    },
+    {
+      "r": -2000,
+      "b": 15,
+      "time": "day",
+      "sky": "#a9cee7"
+    },
+    {
+      "r": -2000,
+      "b": 15,
+      "time": "evening",
+      "sky": "#e0a47b"
+    },
+    {
+      "r": -2000,
+      "b": 15,
+      "time": "night",
+      "sky": "#192b42"
+    },
+    {
+      "r": -2000,
+      "b": 15,
+      "time": "overcast",
+      "sky": "#c8d2d6"
+    },
+    {
+      "r": -2000,
+      "b": 15,
+      "time": "morning",
+      "sky": "#e5cdb2"
+    }
+  ],
+  "disposedSceneObjects": 0
+}

@@ -1,0 +1,968 @@
+{
+  "method": "manual 2D landmarks; constrained pinhole camera fitted to fixed approximate desk geometry, not dimensional validation",
+  "source": "../../qa/f/real-photos/cab.json",
+  "size": [
+    960,
+    720
+  ],
+  "fit": [
+    {
+      "test": "fitted",
+      "parameters": {
+        "x": 8.123445454380295,
+        "y": 1.1921800683164028,
+        "z": -0.6068818602064768,
+        "yawDeg": 3.87767249104653,
+        "pitchDeg": -18.196754895979783,
+        "rollDeg": 3.832761401057619,
+        "fov": 75.31680345527403
+      },
+      "rmsPx": 34.09588089751248,
+      "medianPx": 23.478851157923902,
+      "heldOutErrorsPx": [],
+      "points": [
+        {
+          "name": "main-left-dial",
+          "model": [
+            9.479,
+            1.024,
+            -0.849
+          ],
+          "actualPixel": [
+            367,
+            256
+          ],
+          "predictedPixel": [
+            368.7,
+            261.5
+          ],
+          "errorPx": 5.74
+        },
+        {
+          "name": "speed-dial",
+          "model": [
+            9.479,
+            1.024,
+            -0.673
+          ],
+          "actualPixel": [
+            428,
+            257
+          ],
+          "predictedPixel": [
+            431.1,
+            265.1
+          ],
+          "errorPx": 8.68
+        },
+        {
+          "name": "green-lamp",
+          "model": [
+            9.48,
+            1.001,
+            -0.767
+          ],
+          "actualPixel": [
+            398,
+            273
+          ],
+          "predictedPixel": [
+            397.9,
+            271.3
+          ],
+          "errorPx": 1.72
+        },
+        {
+          "name": "indication-bank",
+          "model": [
+            9.485,
+            0.929,
+            -0.761
+          ],
+          "actualPixel": [
+            398,
+            298
+          ],
+          "predictedPixel": [
+            399.9,
+            296.0
+          ],
+          "errorPx": 2.8
+        },
+        {
+          "name": "front-colour-monitor",
+          "model": [
+            9.458,
+            1.014,
+            -0.329
+          ],
+          "actualPixel": [
+            500,
+            269
+          ],
+          "predictedPixel": [
+            550.9,
+            276.6
+          ],
+          "errorPx": 51.47
+        },
+        {
+          "name": "wing-gauge-forward",
+          "model": [
+            9.406,
+            1.092,
+            -0.114
+          ],
+          "actualPixel": [
+            644,
+            277
+          ],
+          "predictedPixel": [
+            635.1,
+            255.3
+          ],
+          "errorPx": 23.48
+        },
+        {
+          "name": "wing-gauge-aft",
+          "model": [
+            9.267,
+            1.092,
+            -0.114
+          ],
+          "actualPixel": [
+            668,
+            289
+          ],
+          "predictedPixel": [
+            655.6,
+            261.1
+          ],
+          "errorPx": 30.57
+        },
+        {
+          "name": "handset",
+          "model": [
+            8.678,
+            0.987,
+            -0.17
+          ],
+          "actualPixel": [
+            811,
+            421
+          ],
+          "predictedPixel": [
+            779.5,
+            389.8
+          ],
+          "errorPx": 44.31
+        },
+        {
+          "name": "seat-back-left-shoulder",
+          "model": [
+            8.647,
+            0.95,
+            -0.855
+          ],
+          "actualPixel": [
+            238,
+            408
+          ],
+          "predictedPixel": [
+            239.0,
+            404.6
+          ],
+          "errorPx": 3.59
+        },
+        {
+          "name": "seat-back-right-shoulder",
+          "model": [
+            8.647,
+            0.95,
+            -0.389
+          ],
+          "actualPixel": [
+            601,
+            406
+          ],
+          "predictedPixel": [
+            621.3,
+            419.2
+          ],
+          "errorPx": 24.19
+        },
+        {
+          "name": "ledge-left-corner",
+          "model": [
+            9.208,
+            0.8,
+            -1.13
+          ],
+          "actualPixel": [
+            267,
+            376
+          ],
+          "predictedPixel": [
+            230.6,
+            362.4
+          ],
+          "errorPx": 38.81
+        },
+        {
+          "name": "ledge-right-corner",
+          "model": [
+            9.208,
+            0.8,
+            -0.048
+          ],
+          "actualPixel": [
+            589,
+            375
+          ],
+          "predictedPixel": [
+            669.4,
+            381.7
+          ],
+          "errorPx": 80.67
+        },
+        {
+          "name": "wing-near-edge",
+          "model": [
+            8.537,
+            0.829,
+            -0.145
+          ],
+          "actualPixel": [
+            846,
+            548
+          ],
+          "predictedPixel": [
+            844.5,
+            564.8
+          ],
+          "errorPx": 16.85
+        }
+      ]
+    },
+    {
+      "test": "leave-seat-right-out",
+      "parameters": {
+        "x": 8.14441209693121,
+        "y": 1.2005768497468599,
+        "z": -0.6275770923157089,
+        "yawDeg": 4.9994239297005985,
+        "pitchDeg": -18.71030304585519,
+        "rollDeg": 4.9999999999999964,
+        "fov": 76.00387238642826
+      },
+      "rmsPx": 34.0166841302565,
+      "medianPx": 23.126530441282725,
+      "heldOutErrorsPx": [
+        37.39569277219352
+      ],
+      "points": [
+        {
+          "name": "main-left-dial",
+          "model": [
+            9.479,
+            1.024,
+            -0.849
+          ],
+          "actualPixel": [
+            367,
+            256
+          ],
+          "predictedPixel": [
+            368.7,
+            260.1
+          ],
+          "errorPx": 4.39
+        },
+        {
+          "name": "speed-dial",
+          "model": [
+            9.479,
+            1.024,
+            -0.673
+          ],
+          "actualPixel": [
+            428,
+            257
+          ],
+          "predictedPixel": [
+            431.4,
+            264.8
+          ],
+          "errorPx": 8.52
+        },
+        {
+          "name": "green-lamp",
+          "model": [
+            9.48,
+            1.001,
+            -0.767
+          ],
+          "actualPixel": [
+            398,
+            273
+          ],
+          "predictedPixel": [
+            397.9,
+            270.4
+          ],
+          "errorPx": 2.59
+        },
+        {
+          "name": "indication-bank",
+          "model": [
+            9.485,
+            0.929,
+            -0.761
+          ],
+          "actualPixel": [
+            398,
+            298
+          ],
+          "predictedPixel": [
+            399.5,
+            295.2
+          ],
+          "errorPx": 3.19
+        },
+        {
+          "name": "front-colour-monitor",
+          "model": [
+            9.458,
+            1.014,
+            -0.329
+          ],
+          "actualPixel": [
+            500,
+            269
+          ],
+          "predictedPixel": [
+            551.1,
+            278.4
+          ],
+          "errorPx": 51.91
+        },
+        {
+          "name": "wing-gauge-forward",
+          "model": [
+            9.406,
+            1.092,
+            -0.114
+          ],
+          "actualPixel": [
+            644,
+            277
+          ],
+          "predictedPixel": [
+            635.4,
+            258.8
+          ],
+          "errorPx": 20.14
+        },
+        {
+          "name": "wing-gauge-aft",
+          "model": [
+            9.267,
+            1.092,
+            -0.114
+          ],
+          "actualPixel": [
+            668,
+            289
+          ],
+          "predictedPixel": [
+            656.7,
+            265.5
+          ],
+          "errorPx": 26.11
+        },
+        {
+          "name": "handset",
+          "model": [
+            8.678,
+            0.987,
+            -0.17
+          ],
+          "actualPixel": [
+            811,
+            421
+          ],
+          "predictedPixel": [
+            786.9,
+            401.2
+          ],
+          "errorPx": 31.17
+        },
+        {
+          "name": "seat-back-left-shoulder",
+          "model": [
+            8.647,
+            0.95,
+            -0.855
+          ],
+          "actualPixel": [
+            238,
+            408
+          ],
+          "predictedPixel": [
+            242.2,
+            410.9
+          ],
+          "errorPx": 5.1
+        },
+        {
+          "name": "seat-back-right-shoulder",
+          "model": [
+            8.647,
+            0.95,
+            -0.389
+          ],
+          "actualPixel": [
+            601,
+            406
+          ],
+          "predictedPixel": [
+            630.1,
+            429.5
+          ],
+          "errorPx": 37.4
+        },
+        {
+          "name": "ledge-left-corner",
+          "model": [
+            9.208,
+            0.8,
+            -1.13
+          ],
+          "actualPixel": [
+            267,
+            376
+          ],
+          "predictedPixel": [
+            228.4,
+            360.7
+          ],
+          "errorPx": 41.55
+        },
+        {
+          "name": "ledge-right-corner",
+          "model": [
+            9.208,
+            0.8,
+            -0.048
+          ],
+          "actualPixel": [
+            589,
+            375
+          ],
+          "predictedPixel": [
+            667.8,
+            385.6
+          ],
+          "errorPx": 79.46
+        },
+        {
+          "name": "wing-near-edge",
+          "model": [
+            8.537,
+            0.829,
+            -0.145
+          ],
+          "actualPixel": [
+            846,
+            548
+          ],
+          "predictedPixel": [
+            850.9,
+            578.5
+          ],
+          "errorPx": 30.91
+        }
+      ]
+    },
+    {
+      "test": "leave-monitor-out",
+      "parameters": {
+        "x": 8.102759890552994,
+        "y": 1.194122415236446,
+        "z": -0.6060587276501672,
+        "yawDeg": 3.6065862625243508,
+        "pitchDeg": -17.615073416861744,
+        "rollDeg": 4.27677213062923,
+        "fov": 73.43242229591029
+      },
+      "rmsPx": 32.95269301959073,
+      "medianPx": 20.65095214901029,
+      "heldOutErrorsPx": [
+        55.04318778805058
+      ],
+      "points": [
+        {
+          "name": "main-left-dial",
+          "model": [
+            9.479,
+            1.024,
+            -0.849
+          ],
+          "actualPixel": [
+            367,
+            256
+          ],
+          "predictedPixel": [
+            369.0,
+            262.2
+          ],
+          "errorPx": 6.51
+        },
+        {
+          "name": "speed-dial",
+          "model": [
+            9.479,
+            1.024,
+            -0.673
+          ],
+          "actualPixel": [
+            428,
+            257
+          ],
+          "predictedPixel": [
+            432.3,
+            266.4
+          ],
+          "errorPx": 10.35
+        },
+        {
+          "name": "green-lamp",
+          "model": [
+            9.48,
+            1.001,
+            -0.767
+          ],
+          "actualPixel": [
+            398,
+            273
+          ],
+          "predictedPixel": [
+            398.5,
+            272.4
+          ],
+          "errorPx": 0.77
+        },
+        {
+          "name": "indication-bank",
+          "model": [
+            9.485,
+            0.929,
+            -0.761
+          ],
+          "actualPixel": [
+            398,
+            298
+          ],
+          "predictedPixel": [
+            400.3,
+            297.5
+          ],
+          "errorPx": 2.34
+        },
+        {
+          "name": "front-colour-monitor",
+          "model": [
+            9.458,
+            1.014,
+            -0.329
+          ],
+          "actualPixel": [
+            500,
+            269
+          ],
+          "predictedPixel": [
+            554.1,
+            279.1
+          ],
+          "errorPx": 55.04
+        },
+        {
+          "name": "wing-gauge-forward",
+          "model": [
+            9.406,
+            1.092,
+            -0.114
+          ],
+          "actualPixel": [
+            644,
+            277
+          ],
+          "predictedPixel": [
+            639.9,
+            258.2
+          ],
+          "errorPx": 19.27
+        },
+        {
+          "name": "wing-gauge-aft",
+          "model": [
+            9.267,
+            1.092,
+            -0.114
+          ],
+          "actualPixel": [
+            668,
+            289
+          ],
+          "predictedPixel": [
+            660.3,
+            264.2
+          ],
+          "errorPx": 25.95
+        },
+        {
+          "name": "handset",
+          "model": [
+            8.678,
+            0.987,
+            -0.17
+          ],
+          "actualPixel": [
+            811,
+            421
+          ],
+          "predictedPixel": [
+            781.1,
+            394.2
+          ],
+          "errorPx": 40.13
+        },
+        {
+          "name": "seat-back-left-shoulder",
+          "model": [
+            8.647,
+            0.95,
+            -0.855
+          ],
+          "actualPixel": [
+            238,
+            408
+          ],
+          "predictedPixel": [
+            239.5,
+            403.3
+          ],
+          "errorPx": 4.9
+        },
+        {
+          "name": "seat-back-right-shoulder",
+          "model": [
+            8.647,
+            0.95,
+            -0.389
+          ],
+          "actualPixel": [
+            601,
+            406
+          ],
+          "predictedPixel": [
+            621.4,
+            422.0
+          ],
+          "errorPx": 25.89
+        },
+        {
+          "name": "ledge-left-corner",
+          "model": [
+            9.208,
+            0.8,
+            -1.13
+          ],
+          "actualPixel": [
+            267,
+            376
+          ],
+          "predictedPixel": [
+            228.0,
+            363.2
+          ],
+          "errorPx": 41.02
+        },
+        {
+          "name": "ledge-right-corner",
+          "model": [
+            9.208,
+            0.8,
+            -0.048
+          ],
+          "actualPixel": [
+            589,
+            375
+          ],
+          "predictedPixel": [
+            673.9,
+            387.1
+          ],
+          "errorPx": 85.78
+        },
+        {
+          "name": "wing-near-edge",
+          "model": [
+            8.537,
+            0.829,
+            -0.145
+          ],
+          "actualPixel": [
+            846,
+            548
+          ],
+          "predictedPixel": [
+            844.4,
+            570.0
+          ],
+          "errorPx": 22.03
+        }
+      ]
+    },
+    {
+      "test": "leave-wing-gauge-out",
+      "parameters": {
+        "x": 8.214003345236955,
+        "y": 1.1732955851776066,
+        "z": -0.6213992322156391,
+        "yawDeg": 5.845292125180549,
+        "pitchDeg": -19.696723077427084,
+        "rollDeg": 3.9005643263315894,
+        "fov": 84.5280086767368
+      },
+      "rmsPx": 30.01873728202773,
+      "medianPx": 16.5470950954581,
+      "heldOutErrorsPx": [
+        43.18880882132267
+      ],
+      "points": [
+        {
+          "name": "main-left-dial",
+          "model": [
+            9.479,
+            1.024,
+            -0.849
+          ],
+          "actualPixel": [
+            367,
+            256
+          ],
+          "predictedPixel": [
+            370.4,
+            262.3
+          ],
+          "errorPx": 7.15
+        },
+        {
+          "name": "speed-dial",
+          "model": [
+            9.479,
+            1.024,
+            -0.673
+          ],
+          "actualPixel": [
+            428,
+            257
+          ],
+          "predictedPixel": [
+            428.3,
+            265.5
+          ],
+          "errorPx": 8.52
+        },
+        {
+          "name": "green-lamp",
+          "model": [
+            9.48,
+            1.001,
+            -0.767
+          ],
+          "actualPixel": [
+            398,
+            273
+          ],
+          "predictedPixel": [
+            397.7,
+            271.3
+          ],
+          "errorPx": 1.71
+        },
+        {
+          "name": "indication-bank",
+          "model": [
+            9.485,
+            0.929,
+            -0.761
+          ],
+          "actualPixel": [
+            398,
+            298
+          ],
+          "predictedPixel": [
+            399.9,
+            294.2
+          ],
+          "errorPx": 4.24
+        },
+        {
+          "name": "front-colour-monitor",
+          "model": [
+            9.458,
+            1.014,
+            -0.329
+          ],
+          "actualPixel": [
+            500,
+            269
+          ],
+          "predictedPixel": [
+            538.0,
+            275.7
+          ],
+          "errorPx": 38.62
+        },
+        {
+          "name": "wing-gauge-forward",
+          "model": [
+            9.406,
+            1.092,
+            -0.114
+          ],
+          "actualPixel": [
+            644,
+            277
+          ],
+          "predictedPixel": [
+            614.8,
+            255.8
+          ],
+          "errorPx": 36.12
+        },
+        {
+          "name": "wing-gauge-aft",
+          "model": [
+            9.267,
+            1.092,
+            -0.114
+          ],
+          "actualPixel": [
+            668,
+            289
+          ],
+          "predictedPixel": [
+            635.4,
+            260.7
+          ],
+          "errorPx": 43.19
+        },
+        {
+          "name": "handset",
+          "model": [
+            8.678,
+            0.987,
+            -0.17
+          ],
+          "actualPixel": [
+            811,
+            421
+          ],
+          "predictedPixel": [
+            773.5,
+            383.2
+          ],
+          "errorPx": 53.25
+        },
+        {
+          "name": "seat-back-left-shoulder",
+          "model": [
+            8.647,
+            0.95,
+            -0.855
+          ],
+          "actualPixel": [
+            238,
+            408
+          ],
+          "predictedPixel": [
+            237.3,
+            406.7
+          ],
+          "errorPx": 1.42
+        },
+        {
+          "name": "seat-back-right-shoulder",
+          "model": [
+            8.647,
+            0.95,
+            -0.389
+          ],
+          "actualPixel": [
+            601,
+            406
+          ],
+          "predictedPixel": [
+            623.9,
+            414.9
+          ],
+          "errorPx": 24.57
+        },
+        {
+          "name": "ledge-left-corner",
+          "model": [
+            9.208,
+            0.8,
+            -1.13
+          ],
+          "actualPixel": [
+            267,
+            376
+          ],
+          "predictedPixel": [
+            241.0,
+            357.7
+          ],
+          "errorPx": 31.78
+        },
+        {
+          "name": "ledge-right-corner",
+          "model": [
+            9.208,
+            0.8,
+            -0.048
+          ],
+          "actualPixel": [
+            589,
+            375
+          ],
+          "predictedPixel": [
+            646.8,
+            370.8
+          ],
+          "errorPx": 57.97
+        },
+        {
+          "name": "wing-near-edge",
+          "model": [
+            8.537,
+            0.829,
+            -0.145
+          ],
+          "actualPixel": [
+            846,
+            548
+          ],
+          "predictedPixel": [
+            843.9,
+            555.4
+          ],
+          "errorPx": 7.74
+        }
+      ]
+    }
+  ]
+}

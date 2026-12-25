@@ -1,0 +1,118 @@
+// Analytic stainless body and enamel loft. Measurements / uncertainty: docs/A.
+import {DEST_X,RULE_X,PORT_SIDE} from './register.js';
+import {mix,spline,smooth,lin} from './form.js';
+export const EAVES=3.045,SOLE=.842;
+export const SHAPE=spline([[SOLE,1.269,.303],[.9,1.286],[1.028,1.326],[1.12,1.355],[1.24,1.389],[1.392,1.414],[1.551,1.424],[1.73,1.426],[2.04,1.426],[2.428,1.423],[2.68,1.413],[2.941,1.392],[EAVES,1.376,-.203]]);
+const lowRoof=spline([[0,3.37,0],[.51,3.357],[.85,3.335],[1.04,3.311],[1.12,3.288],[1.221,3.242],[1.282,3.196],[1.325,3.149],[1.358,3.105],[1.376,EAVES,-4.926]]);
+const highRoof=spline([[0,3.444,0],[.52,3.434],[.92,3.409],[1.073,3.385],[1.18,3.355],[1.246,3.32],[1.305,3.25],[1.343,3.157],[1.376,EAVES,-4.926]]);
+export const CAB_START={1:7.274,6:8.025},HEAD_JOIN={1:9.295,6:9.774},ROOF_TRIM={1:7.73,6:8.36};
+export function crown(x,z,no){
+ let k=no===1?smooth(7.09,8.08,x):no===6?smooth(7.72,8.22,-x):0;
+ return mix(lowRoof(Math.abs(z)),highRoof(Math.abs(z)),k);
+}
+export const roofHalf=[0,.24,.5,.71,.85,.955,1.04,1.08,1.12,1.175,1.22,1.247,1.27,1.29,1.305,1.316,1.328,1.342,1.351,1.358,1.366,1.371,1.376];
+export const roofZ=[...roofHalf.slice(1).reverse().map(q=>-q),...roofHalf];
+export const S=side=>(x,y,w=0)=>[x,y,(SHAPE(y)+w)*side];
+export const headEnd=(no,ends)=>no===1?[ends[0],HEAD_JOIN[1]]:no===6?[-HEAD_JOIN[6],ends[1]]:ends.slice();
+export const BANDS={lowerWhite:1.505,thinLow:1.522,thinHigh:1.55,wideLow:1.571,wideHigh:1.701,brown:1.724,pinTop:2.753,pinTop2:2.774,steelBand:2.915,cabWhite:2.974};
+export const SEAMS=[1.017,1.228,1.404,1.822,1.996,2.17,2.344,2.518,2.692,2.998];
+export const SECTION=[SOLE,.869,.899,.976,1.031,1.09,1.12,1.178,1.213,1.265,1.32,1.38,1.447,1.48,...Object.values(BANDS),1.85,2.04,2.22,2.42,2.59,2.68,2.877,2.943,EAVES].sort((a,b)=>a-b);
+export function partition(lo,hi,values){
+ const splits=[lo,...values.filter(v=>v>lo+1e-6&&v<hi-1e-6),hi].sort((a,b)=>a-b);
+ return splits.filter((v,i)=>i===0||v-splits[i-1]>.000001);
+}
+export function bandAt(y,m,cab=false){
+ const b=BANDS;
+ return y<b.lowerWhite?(cab?m.white:m.steel):y<b.thinLow?m.white:y<b.thinHigh?m.orange:y<b.wideLow?m.white:y<b.wideHigh?m.orange:y<b.brown?m.white:y<b.pinTop?m.warm:!cab&&y<b.pinTop2?m.white:y<(cab?b.cabWhite:b.steelBand)?m.warm:cab?m.white:m.steel;
+}
+export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=null,inside=false}={}){
+ const seams=cab||flat?[]:SEAMS.filter(y=>y>bottom+.01&&y<top-.01);
+ const CUTS=holes.flatMap(h=>[h.y-h.h*.5,h.y+h.h*.5]);
+ const ys=partition(bottom,top,flat?CUTS:[...SECTION,...CUTS,...seams.flatMap(y=>[y-.0065,y,y+.0045])]);
+ const bead=y=>seams.some(v=>Math.abs(v-y)<.000001)?.0022:0;
+ const sign=inside?-side:side;
+ for(let j=1;j<ys.length;j++){
+  const y0=ys[j-1],y1=ys[j],y=(y0+y1)*.5;
+  const mat=flat||(bead(y1)?(y>1.7?m.hair:m.brushed):bead(y0)?m.gasket:bandAt(y,m,cab));
+  const row=holes.filter(h=>Math.abs(h.y-y)<h.h/2).sort((a,b)=>a.x-b.x);
+  let x=lo;
+  function span(x0,x1){
+   if(x1-x0<.000005)return;
+   const curvature=(u,v)=>{
+    let dy=(bead(y1)-bead(y0))/(y1-y0);
+    const p=face(u,v-.0002),q=face(u,v+.0002);
+    const dz=(q[2]-p[2])/.0004+dy*side,ks=1/Math.hypot(1,dz);
+    return [0,-dz*ks,ks];
+   };
+   form.grid(mat,[x0,x1],[y0,y1],(x,y)=>face(x,y,bead(y)),sign,null,curvature);
+  }
+  for(const h of row){span(x,Math.min(hi,h.x-h.w*.5));x=Math.max(x,h.x+h.w*.5)}
+  span(x,hi);
+ }
+}
+export function roof(form,m,x0,x1,no){
+ if(no===1)x1=ROOF_TRIM[1];if(no===6)x0=-ROOF_TRIM[6];
+ const edge=no===1?7.274:no===6?-8.025:null;
+ const U=partition(x0,x1,edge!==null?[edge,...lin(edge-.34,edge+.84,20)]:[]);
+ for(let i=1;i<U.length;i++){
+   let x=U[i],prev=U[i-1],isCab=edge!==null&&(no===1?prev>=edge:x<=edge);
+   for(let k=0;k<3;k++){
+    const [a,b]=[[-1.376,-1.27],[-1.27,1.27],[1.27,1.376]][k];
+    const norm=(x,z)=>{
+      let u=(crown(x+.001,z,no)-crown(x-.001,z,no))*500,v=(crown(x,z+.001,no)-crown(x,z-.001,no))*500;
+      let d=1/Math.hypot(u,1,v);return [u*d,-d,v*d];
+    };
+    form.grid(isCab?m.white:k===1?m.roof:m.steel,[prev,x],roofZ.filter(t=>t>=a&&t<=b),(x,z)=>[x,crown(x,z,no),z],-1,null,norm);
+   }
+ }
+ const steelX=no===6?edge:x0,end=no===1?edge:x1;
+ for(let side of [-1,1]){
+   const s=S(side);
+   // The longitudinal press line terminates before every display, visible
+   // from both sides of A4. A continuous pipe occludes the printed legend.
+   const gaps=[[DEST_X[no],PORT_SIDE.w*.5+.070],...RULE_X[no].map(x=>[x,.246])].sort((a,b)=>a[0]-b[0]);
+   for(const [y,r,metal] of [[2.932,.006,m.brushed],[2.928,.0021,m.gasket]]){
+     let left=steelX+.01;
+     for(const [cx,half] of [...gaps,[end,0]]){
+        if(cx-half>left+.003)form.pipe(metal,[s(left,y,.004),s(cx-half,y,.004)],r,6);
+        left=Math.max(left,cx+half);
+     }
+   }
+   // Both elementary upper roll-formed edges run continuously ABOVE the
+   // display. The lower longitudinal pressing alone is interrupted at a bezel.
+   // A4 east side scan rows 173 / 184 / 199 around indicator centre 198.
+   for(const [z,d,r] of [[1.344,.0016,.0062],[1.250,.002,.0065]]){
+    form.pipe(m.brushed,partition(steelX,end,U).map(x=>[x,crown(x,z,no),side*(z+d)]),r,7);
+   }
+ }
+}
+export function bottom(form,m,x0,x1){
+ const l=SHAPE(SOLE);
+ form.box(m.iron,(x0+x1)*.5,.964,0,x1-x0,.24,2*l-.0004);
+ for(let side of [-1,1]){
+   const chart=S(side);
+   form.pipe(m.dark,[chart(x0+.004,SOLE,.001),chart(x1-.004,SOLE,.001)],.014,6);
+   form.patch(m.iron,chart,x0,x1,SOLE,1.12,-.027,-side,1,6);
+   form.grid(m.iron,[x0,x1],[1.266,1.326],(x,z)=>[x,1.095,side*z],-side);
+ }
+}
+export function endwall(form,m,x,dir,width){
+ const half=width/2,lintel=3.095;
+ const shape=(z,y,w=0)=>[x+w*dir,y,z];
+ const ys=partition(SOLE,EAVES,[...SECTION,1.12]);
+ for(const sign of [-1,1])form.grid(m.steel,[0,1],ys,(t,y)=>shape(sign*mix(half,SHAPE(y),t),y),-dir*sign);
+ form.patch(m.iron,shape,-half,half,SOLE,1.12,0,-dir);
+ const zs=partition(-1.376,1.376,[...roofZ,-half,half]);
+ for(let i=1;i<zs.length;i++){
+   let z0=zs[i-1],z1=zs[i],y0=Math.abs((z1+z0)/2)<half?lintel:EAVES;
+   form.grid(m.roof,[z0,z1],[0,1],(z,q)=>shape(z,mix(y0,crown(x,z,0),q)),-dir);
+ }
+ for(const z of [-half,half])form.grid(m.gasket,[-.098,.005],[1.12,lintel],(w,y)=>shape(z,y,w),-Math.sign(z)*dir);
+ form.grid(m.gasket,[-half,half],[-.098,.005],(z,w)=>shape(z,lintel,w),-dir);
+ for(const s of [-1,1]){
+  for(const y of [1.17,1.53,1.79,2.18,2.62,2.95])form.pipe(m.brushed,[shape(s*(half+.14),y),shape(s*(SHAPE(y)-.063),y)],.008,4);
+  const z=s*.89;
+  form.pipe(m.gasket,[shape(z,1.085,.025),shape(z,3.117,.025)],.015,6);
+  form.pipe(m.brushed,[shape(z+.055*s,1.04,.028),shape(z+.055*s,2.91,.028)],.021,6);
+ }
+}

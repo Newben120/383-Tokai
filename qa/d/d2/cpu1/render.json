@@ -1,0 +1,735 @@
+{
+  "agent": "/root/train383_d_ultra",
+  "contributors": "A: shell, B: running, C: interior, D: graphics/shots/technical record, E: state; D component harness, not Sites/UI QA.",
+  "phase": "383 Phase 1",
+  "variant": "cpu1",
+  "scene": "actual-A4-all-modules",
+  "dVersion": "D2 work",
+  "checked": "2026-12-24T16:01:45+09:00",
+  "source_sha256": {
+    "site/a/film.js": "0b389ff42c38443b3f149d4a5c4091fd43aa27b6cd3ca5140fac1f33890d17da",
+    "site/a/form.js": "d58addad965827e0c38ec5d2fef43b21f80798eea4d56f5a4893532e127de464",
+    "site/a/glyphs.js": "ad22c96cef07ec5a697c850f9ad38a93a0afce5133ada3e371f12b5d6aa1f1a6",
+    "site/a/head-loft.js": "2a130da97492f1fdddb9f44ac9e947c7070c5489b38d154bb0fcae8bce03a081",
+    "site/a/heads.js": "634eb03af2fa7f4bf3f79a19e04341db10abf503d55d2c6cb3d46d1e431fbc86",
+    "site/a/index.js": "ebf4fe97917430d4ff0a475994205e37b5a985f9527198d5d9896e599def5b12",
+    "site/a/layout.js": "494490f741bfc5fc7e7e514116013dba326efb8f76db2352ecf3d86a2aa2eee6",
+    "site/a/lettering.js": "ca44c56fafcf8afaa8b8d607c256f16f13441dba8b9bf8858e58c8851fa354b1",
+    "site/a/print.js": "371832673b7daf3fa9b8957922b0a8d7418bc7466f2f31e851bb046d0b83082e",
+    "site/a/profile.js": "d15ca50d83d851b0f07af3462553763f6c5826c73b4bf078155bc965c8c583e2",
+    "site/a/receiver.js": "0360933cf7274285daca83b37782bed4f3c04a0359514cbb07642175b1084772",
+    "site/a/register.js": "eb9a8d76757a9c966cd42045fca44c22f24c93657fcba6fe5fb4dae60d6328a4",
+    "site/a/shell.js": "9e94d9709ca189154e14c5157399b46c560862f4dd1bc0bc8a7400600a421ad1",
+    "site/b/bogie.js": "8dc943297931e2ce05bf964828d79354caec109c35c60e6b6477642d8fccdc37",
+    "site/b/collector.js": "1c61345a8a96086179fb43e5f615a7039a1d0106b255a87cc87c1590afd256b0",
+    "site/b/gangway.js": "10ba6b5f8573f40e03f89765d6f9c67ca857c9de8b7d57c080b10c5f493fdd6c",
+    "site/b/index.js": "ef1d08962445a7257bdf44dead5daca78faf38cf13457471ce36f25219973f04",
+    "site/b/observations.js": "9e603e901d75ba0e409900833e12e626ae99953a9b36f1782b3de0a88d66ec55",
+    "site/b/roof.js": "1abb3146ce454fc01bc7b8dcc88c51daa33b4fa5d6af362d252d7ac1e09b7272",
+    "site/b/screens.js": "c7e9a69587b1d47318aa18c2be9648ceac25825bc9adc382792d531c4c039eac",
+    "site/b/shop.js": "1237263946387ae9985e6e5163e997613cb3f09a2ce962b7070c3c08149a3615",
+    "site/b/under.js": "3d6625815e3576c62aa7623ce3210a972aefa4accef20069c9589e439ef3ef9e",
+    "site/c/cab.js": "f47bf931f7deebac02a9991c9b3edac8e463e93c309fc1e278eccef9ce99c3e1",
+    "site/c/deck.js": "85492e46f59a8677e96076ef0eecdcc151061da545d7152be2d863362fbf8453",
+    "site/c/finish.js": "04d626c6c8c5a00961fa41906fca25d1aab8ea6ecc142b03a8a4bafe770f46de",
+    "site/c/index.js": "66683c4b38393d1b07c005cef071348e5e800626355571f10db4258345647004",
+    "site/c/layout.js": "3ae5b8fea430d57d66ae50891941dc29bf8855a80dcc85c78f99b8bc6b5e19c0",
+    "site/c/mesh.js": "0730fe83823f4a113f5fb7168338cc9f37041b15351e063eeeb10981f19da554",
+    "site/c/salon.js": "097f88563f3fae68e2cbaa61378174c0ae8fbfb699f962a116f3993ebfd09686",
+    "site/c/seats.js": "950e6b6f97df8e7e866e547f68d5373229d2d662eb88b95df953a7988a8f4453",
+    "site/c/wc.js": "cf0cd8e701edbfef5d9dd47c46c32a7b52435b27827841d9b5b2936fa710eef6",
+    "site/d/index.js": "eca7c344358591b4257ec82645f75cb452f92af0829c16f583455c22173d2888",
+    "site/d/landscape.js": "7183a978b925ee7ae35d03d509f9de881d072fe43cc3ac08243f124970b6bd1b",
+    "site/d/materials.js": "437e6d044dad7918caa859ef276988de284a71f735ff468c1664ef94abf76f1a",
+    "site/d/mesh.js": "8b714810e57db361e20baf37a76ddca08d175da561f643eed46075e19981353d",
+    "site/d/sky.js": "d22f318dc0f6513198c1b154e594167498bd1098f373e03d05efc68d0e02e305",
+    "site/d/software.js": "d683630faf03e6b93a712579b863ab2e683dbf81c9cad5b31fede645f4ef3a12",
+    "site/d/track.js": "556d7cd23ae3e81d03bc39272a3ccd15cf6e0620441b8c9d6e22a0ef36cf4f7e",
+    "site/e/blinds.js": "20717b2e56606989411df10f3fcb8c86c7f63917ac1653018a962bddbc32dcc5",
+    "site/e/field.js": "e999108bcabc280f88327f3b3bb92ecd130071737c55f79220d5c58d21f7292a",
+    "site/e/foley.js": "60d27043db4318ec3fc93c8a363292e2c6c9d11130831e19fbc887e2baed4094",
+    "site/e/index.js": "df85aba8282ba75bb6d98a0317200ba4a8bba7929048ffa875bf30c96f390b5f",
+    "site/e/mileage.js": "896b85aa34fb29afb011c6317565fd52f5eb317bb051dcc8594dc164e1aee544",
+    "site/e/motion.js": "00ffde9ea13950487a8d7144bcee262207f1269127aae2b8dfee323e17c79fd0",
+    "site/e/sound.js": "654f6f93609cf275885bfb7d506ef790033067238c325156752c0b274c73be3c",
+    "site/e/track.js": "766f7cc4cab073b9cfa9118c7e284a178f9bca8944e6ce8f9059e7b86054807b",
+    "site/e/traction.js": "d6bfccd34c31167ed922c4535a9ff75a86c4e51d0706604cdb712c9487400f95"
+  },
+  "viewport": [
+    802,
+    452
+  ],
+  "dpr": 1,
+  "device": "Offscreen Chromium via Playwright; not a hardware/phone test.",
+  "gl_errors": [],
+  "js_errors": [],
+  "console": [],
+  "tests": [
+    {
+      "input": {
+        "view": "maker",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 523.1000000000931,
+        "frames": [],
+        "calls": 1715,
+        "triangles": 602424,
+        "gl": null,
+        "renderTarget": [
+          660,
+          372
+        ],
+        "memory": {
+          "textures": 23,
+          "geometries": 542
+        },
+        "programs": 0,
+        "env": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "00-maker-day-standard-1.png",
+      "shot": "2026-12-24T16:01:51+09:00",
+      "saved": "2026-12-24T16:01:51+09:00",
+      "sha256": "580578d795727e3d6d2462397d62083799b00ad47e5c17c57c90e8f4f1a31903",
+      "mean": 124.39315704102576,
+      "shadows": 0.0,
+      "clipped": 0.009798512568137178
+    },
+    {
+      "input": {
+        "view": "gangmaker",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 92.0999999998603,
+        "frames": [],
+        "calls": 1714,
+        "triangles": 565316,
+        "gl": null,
+        "renderTarget": [
+          660,
+          372
+        ],
+        "memory": {
+          "textures": 23,
+          "geometries": 547
+        },
+        "programs": 0,
+        "env": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "01-gangmaker-day-standard-1.png",
+      "shot": "2026-12-24T16:01:51+09:00",
+      "saved": "2026-12-24T16:01:51+09:00",
+      "sha256": "47e0860ac79cb1165a51406d206ad02bbc6094b05ee282244877d1d26ccba33d",
+      "mean": 116.39121223489947,
+      "shadows": 0.0,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "train",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 99.60000000009313,
+        "frames": [],
+        "calls": 1702,
+        "triangles": 529055,
+        "gl": null,
+        "renderTarget": [
+          660,
+          372
+        ],
+        "memory": {
+          "textures": 23,
+          "geometries": 549
+        },
+        "programs": 0,
+        "env": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "02-train-day-standard-1.png",
+      "shot": "2026-12-24T16:01:51+09:00",
+      "saved": "2026-12-24T16:01:51+09:00",
+      "sha256": "10fa4d75c00d3c13f7e2c71df3819b08a8d4874fa3f7b1b2e7645fc55384497f",
+      "mean": 115.22681404894843,
+      "shadows": 0.0,
+      "clipped": 0.002433076600534063
+    },
+    {
+      "input": {
+        "view": "side",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 92.4000000001397,
+        "frames": [],
+        "calls": 374,
+        "triangles": 252778,
+        "gl": null,
+        "renderTarget": [
+          660,
+          372
+        ],
+        "memory": {
+          "textures": 23,
+          "geometries": 549
+        },
+        "programs": 0,
+        "env": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "03-side-day-standard-1.png",
+      "shot": "2026-12-24T16:01:51+09:00",
+      "saved": "2026-12-24T16:01:51+09:00",
+      "sha256": "59b008d9256ad9e300bd9b0ece13851424071e8f3ac86c1b638d58dbd24d7271",
+      "mean": 114.27778727958864,
+      "shadows": 0.0,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "frontRoll1",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 57.9000000001397,
+        "frames": [],
+        "calls": 74,
+        "triangles": 103116,
+        "gl": null,
+        "renderTarget": [
+          660,
+          372
+        ],
+        "memory": {
+          "textures": 23,
+          "geometries": 549
+        },
+        "programs": 0,
+        "env": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "04-frontRoll1-day-standard-1.png",
+      "shot": "2026-12-24T16:01:51+09:00",
+      "saved": "2026-12-24T16:01:52+09:00",
+      "sha256": "d8dfe1a2a31a9072a3d8fd13543b312d8f5a5a04ef078517122efa9292607ea6",
+      "mean": 61.89300807715225,
+      "shadows": 0.0,
+      "clipped": 0.0010041268510140578
+    },
+    {
+      "input": {
+        "view": "sideRoll2",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 41.5,
+        "frames": [],
+        "calls": 94,
+        "triangles": 79481,
+        "gl": null,
+        "renderTarget": [
+          660,
+          372
+        ],
+        "memory": {
+          "textures": 23,
+          "geometries": 572
+        },
+        "programs": 0,
+        "env": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "05-sideRoll2-day-standard-1.png",
+      "shot": "2026-12-24T16:01:52+09:00",
+      "saved": "2026-12-24T16:01:52+09:00",
+      "sha256": "7854bd58d77e3e85f66d189db076d0e764b358424df16a5b10d16ad501edd873",
+      "mean": 144.54993048352569,
+      "shadows": 0.0,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "salon1",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 161.89999999990687,
+        "frames": [],
+        "calls": 443,
+        "triangles": 300774,
+        "gl": null,
+        "renderTarget": [
+          660,
+          372
+        ],
+        "memory": {
+          "textures": 23,
+          "geometries": 572
+        },
+        "programs": 0,
+        "env": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "06-salon1-day-standard-1.png",
+      "shot": "2026-12-24T16:01:52+09:00",
+      "saved": "2026-12-24T16:01:52+09:00",
+      "sha256": "6d3e9e1df49e90f534958e0359e83e740ffc9115ef7efd1d9c6c343cf538aefb",
+      "mean": 148.52735142232913,
+      "shadows": 0.0,
+      "clipped": 0.03575132964050052
+    },
+    {
+      "input": {
+        "view": "salon2",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 179.5,
+        "frames": [],
+        "calls": 654,
+        "triangles": 357750,
+        "gl": null,
+        "renderTarget": [
+          660,
+          372
+        ],
+        "memory": {
+          "textures": 23,
+          "geometries": 604
+        },
+        "programs": 0,
+        "env": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "07-salon2-day-standard-1.png",
+      "shot": "2026-12-24T16:01:52+09:00",
+      "saved": "2026-12-24T16:01:52+09:00",
+      "sha256": "c5a97fcfb0bf01434fe7707beec65832a60012d61cdb7230973abe3b389f4ed2",
+      "mean": 158.81863924260145,
+      "shadows": 0.0,
+      "clipped": 0.04490433209012866
+    },
+    {
+      "input": {
+        "view": "seat1",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 162.39999999990687,
+        "frames": [],
+        "calls": 271,
+        "triangles": 195341,
+        "gl": null,
+        "renderTarget": [
+          660,
+          372
+        ],
+        "memory": {
+          "textures": 23,
+          "geometries": 604
+        },
+        "programs": 0,
+        "env": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "08-seat1-day-standard-1.png",
+      "shot": "2026-12-24T16:01:52+09:00",
+      "saved": "2026-12-24T16:01:52+09:00",
+      "sha256": "622eaba000c42edf9fdc0d014d1172656a8ab40a26e86404ee3fc8bf24a2ca2b",
+      "mean": 123.09393827378456,
+      "shadows": 0.0,
+      "clipped": 6.620616600092688e-05
+    },
+    {
+      "input": {
+        "view": "bogie2",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 51.10000000009313,
+        "frames": [],
+        "calls": 161,
+        "triangles": 105490,
+        "gl": null,
+        "renderTarget": [
+          660,
+          372
+        ],
+        "memory": {
+          "textures": 23,
+          "geometries": 604
+        },
+        "programs": 0,
+        "env": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "09-bogie2-day-standard-1.png",
+      "shot": "2026-12-24T16:01:53+09:00",
+      "saved": "2026-12-24T16:01:53+09:00",
+      "sha256": "dbd6eaa8bb1de8a1e2818f7ef9207ee742f28a750998fa9f477eb27387def111",
+      "mean": 111.68272901816256,
+      "shadows": 0.0,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "panto2",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 216.80000000004657,
+        "frames": [],
+        "calls": 144,
+        "triangles": 129836,
+        "gl": null,
+        "renderTarget": [
+          660,
+          372
+        ],
+        "memory": {
+          "textures": 23,
+          "geometries": 614
+        },
+        "programs": 0,
+        "env": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "10-panto2-day-standard-1.png",
+      "shot": "2026-12-24T16:01:53+09:00",
+      "saved": "2026-12-24T16:01:53+09:00",
+      "sha256": "e2122f5fdfa2f0f4ccefd170942f45e1b7d49b250a14e48d55b3b092e1c27b54",
+      "mean": 113.7396194248891,
+      "shadows": 0.0,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "rail",
+        "time": "day",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 140.39999999990687,
+        "frames": [],
+        "calls": 1705,
+        "triangles": 612054,
+        "gl": null,
+        "renderTarget": [
+          660,
+          372
+        ],
+        "memory": {
+          "textures": 23,
+          "geometries": 616
+        },
+        "programs": 0,
+        "env": {
+          "time": "day",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "11-rail-day-standard-1.png",
+      "shot": "2026-12-24T16:01:53+09:00",
+      "saved": "2026-12-24T16:01:53+09:00",
+      "sha256": "e3d7f21d88775ed95f17d41a959ccde4d14b433dc1f54cf773cb1d19c0729940",
+      "mean": 136.82513296405006,
+      "shadows": 0.0,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "train",
+        "time": "evening",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 95.70000000018626,
+        "frames": [],
+        "calls": 1708,
+        "triangles": 597643,
+        "gl": null,
+        "renderTarget": [
+          660,
+          372
+        ],
+        "memory": {
+          "textures": 23,
+          "geometries": 617
+        },
+        "programs": 0,
+        "env": {
+          "time": "evening",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "12-train-evening-standard-1.png",
+      "shot": "2026-12-24T16:01:53+09:00",
+      "saved": "2026-12-24T16:01:53+09:00",
+      "sha256": "1153270dfeee281f0118aef0e0eeee7fc077764ce4ebf4692d397d5fd2ab0350",
+      "mean": 95.4317607529848,
+      "shadows": 0.0,
+      "clipped": 0.0
+    },
+    {
+      "input": {
+        "view": "train",
+        "time": "night",
+        "q": "standard",
+        "lights": 1,
+        "k": 0,
+        "bank": 0.0
+      },
+      "result": {
+        "time": 92.80000000004657,
+        "frames": [],
+        "calls": 1706,
+        "triangles": 553001,
+        "gl": null,
+        "renderTarget": [
+          660,
+          372
+        ],
+        "memory": {
+          "textures": 23,
+          "geometries": 617
+        },
+        "programs": 0,
+        "env": {
+          "time": "night",
+          "quality": "software",
+          "pmrem": false,
+          "probes": 0,
+          "interiorMaterials": 0,
+          "missing": [],
+          "software": true,
+          "drawables": 26,
+          "triangles": 6504,
+          "trackGaugeM": 1.067
+        }
+      },
+      "file": "13-train-night-standard-1.png",
+      "shot": "2026-12-24T16:01:54+09:00",
+      "saved": "2026-12-24T16:01:54+09:00",
+      "sha256": "79e762519c779d4f7cf622042a71f01ccd33a79fc7c60dabbfe9eb1528587939",
+      "mean": 39.45534669962262,
+      "shadows": 0.0,
+      "clipped": 0.0
+    }
+  ],
+  "environment": {
+    "make": 24.5999999998603,
+    "maps": 1335.8000000000466,
+    "first": 2927.2999999998137,
+    "vendor": "F CPU rasterizer / Canvas2D",
+    "rev": "183",
+    "webgl": "unavailable (intentionally disabled for this test)"
+  },
+  "boot": {
+    "time": 2926.4000000001397,
+    "frames": [],
+    "calls": 441,
+    "triangles": 289002,
+    "gl": null,
+    "renderTarget": [
+      660,
+      372
+    ],
+    "memory": {
+      "textures": 14,
+      "geometries": 97
+    },
+    "programs": 0,
+    "env": {
+      "time": "day",
+      "quality": "software",
+      "pmrem": false,
+      "probes": 0,
+      "interiorMaterials": 0,
+      "missing": [],
+      "software": true,
+      "drawables": 26,
+      "triangles": 6504,
+      "trackGaugeM": 1.067
+    }
+  }
+}

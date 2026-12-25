@@ -1,0 +1,464 @@
+{
+  "geometry": [
+    {
+      "car": 1,
+      "mountedWindows": [
+        "sideRollR",
+        "sideRoll",
+        "frontRoll"
+      ],
+      "viewNormalDirections": [
+        {
+          "name": "sideRollR",
+          "distance": 1.1799999999999997,
+          "towardsTarget": [
+            0,
+            -0.11043861348159087,
+            0.9938829471583984
+          ],
+          "onExpectedSide": true
+        },
+        {
+          "name": "sideRoll",
+          "distance": 1.1799999999999997,
+          "towardsTarget": [
+            0,
+            -0.11043861348159087,
+            -0.9938829471583984
+          ],
+          "onExpectedSide": true
+        },
+        {
+          "name": "frontRoll",
+          "distance": 1.1800000000000006,
+          "towardsTarget": [
+            -0.8325770071010361,
+            -0.5539093131972787,
+            0
+          ],
+          "onExpectedSide": true
+        }
+      ],
+      "negativeDeterminants": [],
+      "missingUV": []
+    },
+    {
+      "car": 2,
+      "mountedWindows": [
+        "sideRollR",
+        "sideRoll"
+      ],
+      "viewNormalDirections": [
+        {
+          "name": "sideRollR",
+          "distance": 1.1799999999999997,
+          "towardsTarget": [
+            0,
+            -0.11043861348159087,
+            0.9938829471583984
+          ],
+          "onExpectedSide": true
+        },
+        {
+          "name": "sideRoll",
+          "distance": 1.1799999999999997,
+          "towardsTarget": [
+            0,
+            -0.11043861348159087,
+            -0.9938829471583984
+          ],
+          "onExpectedSide": true
+        }
+      ],
+      "negativeDeterminants": [],
+      "missingUV": []
+    },
+    {
+      "car": 3,
+      "mountedWindows": [
+        "sideRollR",
+        "sideRoll"
+      ],
+      "viewNormalDirections": [
+        {
+          "name": "sideRollR",
+          "distance": 1.1799999999999997,
+          "towardsTarget": [
+            0,
+            -0.11043861348159087,
+            0.9938829471583984
+          ],
+          "onExpectedSide": true
+        },
+        {
+          "name": "sideRoll",
+          "distance": 1.1799999999999997,
+          "towardsTarget": [
+            0,
+            -0.11043861348159087,
+            -0.9938829471583984
+          ],
+          "onExpectedSide": true
+        }
+      ],
+      "negativeDeterminants": [],
+      "missingUV": []
+    },
+    {
+      "car": 4,
+      "mountedWindows": [
+        "sideRollR",
+        "sideRoll"
+      ],
+      "viewNormalDirections": [
+        {
+          "name": "sideRollR",
+          "distance": 1.1799999999999997,
+          "towardsTarget": [
+            0,
+            -0.11043861348159087,
+            0.9938829471583984
+          ],
+          "onExpectedSide": true
+        },
+        {
+          "name": "sideRoll",
+          "distance": 1.1799999999999997,
+          "towardsTarget": [
+            0,
+            -0.11043861348159087,
+            -0.9938829471583984
+          ],
+          "onExpectedSide": true
+        }
+      ],
+      "negativeDeterminants": [],
+      "missingUV": []
+    },
+    {
+      "car": 5,
+      "mountedWindows": [
+        "sideRollR",
+        "sideRoll"
+      ],
+      "viewNormalDirections": [
+        {
+          "name": "sideRollR",
+          "distance": 1.1799999999999997,
+          "towardsTarget": [
+            0,
+            -0.11043861348159087,
+            0.9938829471583984
+          ],
+          "onExpectedSide": true
+        },
+        {
+          "name": "sideRoll",
+          "distance": 1.1799999999999997,
+          "towardsTarget": [
+            0,
+            -0.11043861348159087,
+            -0.9938829471583984
+          ],
+          "onExpectedSide": true
+        }
+      ],
+      "negativeDeterminants": [],
+      "missingUV": []
+    },
+    {
+      "car": 6,
+      "mountedWindows": [
+        "sideRollR",
+        "sideRoll",
+        "frontRoll"
+      ],
+      "viewNormalDirections": [
+        {
+          "name": "sideRollR",
+          "distance": 1.1799999999999997,
+          "towardsTarget": [
+            0,
+            -0.11043861348159087,
+            0.9938829471583984
+          ],
+          "onExpectedSide": true
+        },
+        {
+          "name": "sideRoll",
+          "distance": 1.1799999999999997,
+          "towardsTarget": [
+            0,
+            -0.11043861348159087,
+            -0.9938829471583984
+          ],
+          "onExpectedSide": true
+        },
+        {
+          "name": "frontRoll",
+          "distance": 1.1800000000000008,
+          "towardsTarget": [
+            0.9886568304188942,
+            -0.02330664986219696,
+            0.14837274594165467
+          ],
+          "onExpectedSide": true
+        }
+      ],
+      "negativeDeterminants": [],
+      "missingUV": []
+    }
+  ],
+  "rolls": {
+    "front": [
+      {
+        "slot": 1,
+        "label": "回送",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 2,
+        "label": "試運転",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 3,
+        "label": "臨時",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 4,
+        "label": "団体",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 5,
+        "label": "しなの",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 6,
+        "label": "しなの",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 7,
+        "label": "しなの",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 8,
+        "label": "ホームライナー",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 9,
+        "label": "ちくま",
+        "status": "実物資料確認済み"
+      },
+      {
+        "slot": 10,
+        "label": "シュプール",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 11,
+        "label": "シュプールつがいけ",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 12,
+        "label": "シュプール栂池八方",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 13,
+        "label": "つがいけ",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 14,
+        "label": "記載なし",
+        "status": "収録内容未確認"
+      },
+      {
+        "slot": 15,
+        "label": "セントラルライナー",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 16,
+        "label": "記載なし",
+        "status": "収録内容未確認"
+      },
+      {
+        "slot": 17,
+        "label": "記載なし",
+        "status": "収録内容未確認"
+      },
+      {
+        "slot": 18,
+        "label": "記載なし",
+        "status": "収録内容未確認"
+      },
+      {
+        "slot": 19,
+        "label": "記載なし",
+        "status": "収録内容未確認"
+      }
+    ],
+    "side": [
+      {
+        "slot": 1,
+        "label": "回送",
+        "status": "実物資料確認済み"
+      },
+      {
+        "slot": 2,
+        "label": "試運転",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 3,
+        "label": "臨時",
+        "status": "実物資料確認済み"
+      },
+      {
+        "slot": 4,
+        "label": "団体",
+        "status": "実物資料確認済み"
+      },
+      {
+        "slot": 5,
+        "label": "記載なし",
+        "status": "収録内容未確認"
+      },
+      {
+        "slot": 6,
+        "label": "しなの　大阪",
+        "status": "実物資料確認済み"
+      },
+      {
+        "slot": 7,
+        "label": "しなの　名古屋",
+        "status": "実物資料確認済み"
+      },
+      {
+        "slot": 8,
+        "label": "しなの　長野",
+        "status": "実物資料確認済み"
+      },
+      {
+        "slot": 9,
+        "label": "しなの　松本",
+        "status": "実物資料確認済み"
+      },
+      {
+        "slot": 10,
+        "label": "ちくま　大阪",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 11,
+        "label": "しなの　白馬",
+        "status": "実物資料確認済み"
+      },
+      {
+        "slot": 12,
+        "label": "しなの　妙高高原",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 13,
+        "label": "しなの　南小谷",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 14,
+        "label": "ホームライナー",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 15,
+        "label": "ちくま　長野",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 16,
+        "label": "シュプール",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 17,
+        "label": "シュプールつがいけ",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 18,
+        "label": "シュプール栂池八方",
+        "status": "実物資料確認済み"
+      },
+      {
+        "slot": 19,
+        "label": "つがいけ　名古屋",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 20,
+        "label": "つがいけ　信濃森上",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 21,
+        "label": "記載なし",
+        "status": "収録内容未確認"
+      },
+      {
+        "slot": 22,
+        "label": "しなの　木曽福島",
+        "status": "複数資料による推定"
+      },
+      {
+        "slot": 23,
+        "label": "記載なし",
+        "status": "収録内容未確認"
+      },
+      {
+        "slot": 24,
+        "label": "記載なし",
+        "status": "収録内容未確認"
+      },
+      {
+        "slot": 25,
+        "label": "セントラルライナー　名古屋",
+        "status": "資料不足"
+      },
+      {
+        "slot": 26,
+        "label": "セントラルライナー　中津川",
+        "status": "実物資料確認済み"
+      },
+      {
+        "slot": 27,
+        "label": "記載なし",
+        "status": "収録内容未確認"
+      },
+      {
+        "slot": 28,
+        "label": "記載なし",
+        "status": "収録内容未確認"
+      },
+      {
+        "slot": 29,
+        "label": "記載なし",
+        "status": "収録内容未確認"
+      },
+      {
+        "slot": 30,
+        "label": "記載なし",
+        "status": "収録内容未確認"
+      }
+    ]
+  },
+  "wheelOrFormationMeasurements": false
+}

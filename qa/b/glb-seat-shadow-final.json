@@ -1,0 +1,18 @@
+{
+  "source": "383-A4-final.glb",
+  "sha256": "194b36811974af7dcebc482e12bf252dd009f879096316247cd002550e229c62",
+  "JST": "2026-12-24T16:55:14+09:00",
+  "author": "B / train383_b_ultra",
+  "scope": "C accessible-seat pedestal shadow; glTF POSITION in body coordinate with per-instance and node transforms. A texture with transparent corners may not be visible. Source of C fix: C.",
+  "halfBodyWidthM": 1.426,
+  "cases": [
+    {
+      "car": 2,
+      "node": 340,
+      "instanceCount": 1,
+      "leftZ": 0.7369999587535858,
+      "rightZ": 1.3069999516010284
+    }
+  ],
+  "allWithinNominalBody": true
+}

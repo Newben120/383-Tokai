@@ -1,0 +1,494 @@
+{
+  "what": "GLB standard PBR + actual bufferViews, positions, normals, UV coordinates, KHR_texture_transform; no source screenshot substituted",
+  "name": "383-A4-final.glb",
+  "sha256": "194b36811974af7dcebc482e12bf252dd009f879096316247cd002550e229c62",
+  "bytes": 51506984,
+  "panes": [
+    {
+      "name": "D/glass",
+      "rgba": [
+        0.08650046202808521,
+        0.14126329113044458,
+        0.13286832154414627,
+        0.42
+      ],
+      "alphaMode": "BLEND",
+      "optics": {}
+    },
+    {
+      "name": "D/rollGlass",
+      "rgba": [
+        0.38642943377667954,
+        0.4452011945063733,
+        0.4019777798219466,
+        0.065
+      ],
+      "alphaMode": "BLEND",
+      "optics": {}
+    },
+    {
+      "name": "D/windshield",
+      "rgba": [
+        0.05126945836711539,
+        0.09758734713304495,
+        0.13843161502267545,
+        0.56
+      ],
+      "alphaMode": "BLEND",
+      "optics": {}
+    },
+    {
+      "name": "D/lens",
+      "rgba": [
+        0.7912979403281551,
+        0.8468732315065057,
+        0.8387990117372213,
+        0.14
+      ],
+      "alphaMode": "BLEND",
+      "optics": {}
+    }
+  ],
+  "headlightsAndTails": [
+    {
+      "name": "A/whiteField",
+      "gltfMaterialIndex": 25,
+      "alpha": 1,
+      "emissiveRGB": [
+        1,
+        0.623960391667596,
+        0.2874408377161099
+      ],
+      "strength": 6.2,
+      "car": 1
+    },
+    {
+      "name": "A/headLit",
+      "gltfMaterialIndex": 26,
+      "alpha": 1,
+      "emissiveRGB": [
+        1,
+        0.55201140150344,
+        0.24228112245478564
+      ],
+      "strength": 5.9,
+      "car": 1
+    },
+    {
+      "name": "A/headlight-exit",
+      "gltfMaterialIndex": 28,
+      "alpha": 0.88,
+      "emissiveRGB": [
+        0,
+        0,
+        0
+      ],
+      "strength": 1,
+      "car": 1
+    },
+    {
+      "name": "A/redLit",
+      "gltfMaterialIndex": 30,
+      "alpha": 1,
+      "emissiveRGB": [
+        1,
+        0.009134058699157796,
+        0.02955683443236377
+      ],
+      "strength": 0,
+      "car": 1
+    },
+    {
+      "name": "A/upperLit",
+      "gltfMaterialIndex": 32,
+      "alpha": 1,
+      "emissiveRGB": [
+        1,
+        0.7835377915215659,
+        0.5394794890033748
+      ],
+      "strength": 5,
+      "car": 1
+    },
+    {
+      "name": "A/brow-exit",
+      "gltfMaterialIndex": 33,
+      "alpha": 0.92,
+      "emissiveRGB": [
+        0,
+        0,
+        0
+      ],
+      "strength": 1,
+      "car": 1
+    },
+    {
+      "name": "A/whiteField",
+      "gltfMaterialIndex": 70,
+      "alpha": 1,
+      "emissiveRGB": [
+        1,
+        0.623960391667596,
+        0.2874408377161099
+      ],
+      "strength": 0,
+      "car": 6
+    },
+    {
+      "name": "A/headLit",
+      "gltfMaterialIndex": 71,
+      "alpha": 1,
+      "emissiveRGB": [
+        1,
+        0.55201140150344,
+        0.24228112245478564
+      ],
+      "strength": 0,
+      "car": 6
+    },
+    {
+      "name": "A/headlight-exit",
+      "gltfMaterialIndex": 72,
+      "alpha": 0,
+      "emissiveRGB": [
+        0,
+        0,
+        0
+      ],
+      "strength": 1,
+      "car": 6
+    },
+    {
+      "name": "A/redLit",
+      "gltfMaterialIndex": 74,
+      "alpha": 1,
+      "emissiveRGB": [
+        1,
+        0.009134058699157796,
+        0.02955683443236377
+      ],
+      "strength": 4.8,
+      "car": 6
+    },
+    {
+      "name": "A/upperLit",
+      "gltfMaterialIndex": 76,
+      "alpha": 1,
+      "emissiveRGB": [
+        1,
+        0.7835377915215659,
+        0.5394794890033748
+      ],
+      "strength": 0,
+      "car": 6
+    },
+    {
+      "name": "A/brow-exit",
+      "gltfMaterialIndex": 77,
+      "alpha": 0,
+      "emissiveRGB": [
+        0,
+        0,
+        0
+      ],
+      "strength": 1,
+      "car": 6
+    }
+  ],
+  "mountedPhysicalFilms": [
+    {
+      "receiver": "side-car1-0",
+      "component": "front normal +X Nagano or -X Nagoya; right is camera-right",
+      "baseImage": 5,
+      "embeddedSize": [
+        1024,
+        738
+      ],
+      "rectPixels": [
+        0,
+        380,
+        1024,
+        738
+      ],
+      "selectedSource": "image/png",
+      "frameArtworkSha256RGB": "7f198dc92355f530ebf43c3da190027f4c50d25aa7cdfafa7eb10735ef6366ef",
+      "corrScreenRightWithU": 1.0,
+      "corrWorldUpWithV": 1.0,
+      "screenSizedImage": "side-car1-0.png",
+      "sourceMaterial": 36
+    },
+    {
+      "receiver": "side-car1-1",
+      "component": "front normal +X Nagano or -X Nagoya; right is camera-right",
+      "baseImage": 5,
+      "embeddedSize": [
+        1024,
+        738
+      ],
+      "rectPixels": [
+        0,
+        380,
+        1024,
+        738
+      ],
+      "selectedSource": "image/png",
+      "frameArtworkSha256RGB": "7f198dc92355f530ebf43c3da190027f4c50d25aa7cdfafa7eb10735ef6366ef",
+      "corrScreenRightWithU": 1.0,
+      "corrWorldUpWithV": 1.0,
+      "screenSizedImage": "side-car1-1.png",
+      "sourceMaterial": 36
+    },
+    {
+      "receiver": "front-car1-0",
+      "component": "front normal +X Nagano or -X Nagoya; right is camera-right",
+      "baseImage": 6,
+      "embeddedSize": [
+        1024,
+        845
+      ],
+      "rectPixels": [
+        0,
+        435,
+        1024,
+        845
+      ],
+      "selectedSource": "image/png",
+      "frameArtworkSha256RGB": "b3f66b3ad8796e8bf13522d194ca4e1bf6b3c951d7399f1b396ccf725b1272a5",
+      "corrScreenRightWithU": 1.0,
+      "corrWorldUpWithV": 1.0,
+      "screenSizedImage": "front-car1-0.png",
+      "sourceMaterial": 37
+    },
+    {
+      "receiver": "side-car2-0",
+      "component": "front normal +X Nagano or -X Nagoya; right is camera-right",
+      "baseImage": 5,
+      "embeddedSize": [
+        1024,
+        738
+      ],
+      "rectPixels": [
+        0,
+        380,
+        1024,
+        738
+      ],
+      "selectedSource": "image/png",
+      "frameArtworkSha256RGB": "7f198dc92355f530ebf43c3da190027f4c50d25aa7cdfafa7eb10735ef6366ef",
+      "corrScreenRightWithU": 1.0,
+      "corrWorldUpWithV": 1.0,
+      "screenSizedImage": "side-car2-0.png",
+      "sourceMaterial": 61
+    },
+    {
+      "receiver": "side-car2-1",
+      "component": "front normal +X Nagano or -X Nagoya; right is camera-right",
+      "baseImage": 5,
+      "embeddedSize": [
+        1024,
+        738
+      ],
+      "rectPixels": [
+        0,
+        380,
+        1024,
+        738
+      ],
+      "selectedSource": "image/png",
+      "frameArtworkSha256RGB": "7f198dc92355f530ebf43c3da190027f4c50d25aa7cdfafa7eb10735ef6366ef",
+      "corrScreenRightWithU": 1.0,
+      "corrWorldUpWithV": 1.0,
+      "screenSizedImage": "side-car2-1.png",
+      "sourceMaterial": 61
+    },
+    {
+      "receiver": "side-car3-0",
+      "component": "front normal +X Nagano or -X Nagoya; right is camera-right",
+      "baseImage": 5,
+      "embeddedSize": [
+        1024,
+        738
+      ],
+      "rectPixels": [
+        0,
+        380,
+        1024,
+        738
+      ],
+      "selectedSource": "image/png",
+      "frameArtworkSha256RGB": "7f198dc92355f530ebf43c3da190027f4c50d25aa7cdfafa7eb10735ef6366ef",
+      "corrScreenRightWithU": 1.0,
+      "corrWorldUpWithV": 1.0,
+      "screenSizedImage": "side-car3-0.png",
+      "sourceMaterial": 66
+    },
+    {
+      "receiver": "side-car3-1",
+      "component": "front normal +X Nagano or -X Nagoya; right is camera-right",
+      "baseImage": 5,
+      "embeddedSize": [
+        1024,
+        738
+      ],
+      "rectPixels": [
+        0,
+        380,
+        1024,
+        738
+      ],
+      "selectedSource": "image/png",
+      "frameArtworkSha256RGB": "7f198dc92355f530ebf43c3da190027f4c50d25aa7cdfafa7eb10735ef6366ef",
+      "corrScreenRightWithU": 1.0,
+      "corrWorldUpWithV": 1.0,
+      "screenSizedImage": "side-car3-1.png",
+      "sourceMaterial": 66
+    },
+    {
+      "receiver": "side-car4-0",
+      "component": "front normal +X Nagano or -X Nagoya; right is camera-right",
+      "baseImage": 5,
+      "embeddedSize": [
+        1024,
+        738
+      ],
+      "rectPixels": [
+        0,
+        380,
+        1024,
+        738
+      ],
+      "selectedSource": "image/png",
+      "frameArtworkSha256RGB": "7f198dc92355f530ebf43c3da190027f4c50d25aa7cdfafa7eb10735ef6366ef",
+      "corrScreenRightWithU": 1.0,
+      "corrWorldUpWithV": 1.0,
+      "screenSizedImage": "side-car4-0.png",
+      "sourceMaterial": 68
+    },
+    {
+      "receiver": "side-car4-1",
+      "component": "front normal +X Nagano or -X Nagoya; right is camera-right",
+      "baseImage": 5,
+      "embeddedSize": [
+        1024,
+        738
+      ],
+      "rectPixels": [
+        0,
+        380,
+        1024,
+        738
+      ],
+      "selectedSource": "image/png",
+      "frameArtworkSha256RGB": "7f198dc92355f530ebf43c3da190027f4c50d25aa7cdfafa7eb10735ef6366ef",
+      "corrScreenRightWithU": 1.0,
+      "corrWorldUpWithV": 1.0,
+      "screenSizedImage": "side-car4-1.png",
+      "sourceMaterial": 68
+    },
+    {
+      "receiver": "side-car5-0",
+      "component": "front normal +X Nagano or -X Nagoya; right is camera-right",
+      "baseImage": 5,
+      "embeddedSize": [
+        1024,
+        738
+      ],
+      "rectPixels": [
+        0,
+        380,
+        1024,
+        738
+      ],
+      "selectedSource": "image/png",
+      "frameArtworkSha256RGB": "7f198dc92355f530ebf43c3da190027f4c50d25aa7cdfafa7eb10735ef6366ef",
+      "corrScreenRightWithU": 1.0,
+      "corrWorldUpWithV": 1.0,
+      "screenSizedImage": "side-car5-0.png",
+      "sourceMaterial": 69
+    },
+    {
+      "receiver": "side-car5-1",
+      "component": "front normal +X Nagano or -X Nagoya; right is camera-right",
+      "baseImage": 5,
+      "embeddedSize": [
+        1024,
+        738
+      ],
+      "rectPixels": [
+        0,
+        380,
+        1024,
+        738
+      ],
+      "selectedSource": "image/png",
+      "frameArtworkSha256RGB": "7f198dc92355f530ebf43c3da190027f4c50d25aa7cdfafa7eb10735ef6366ef",
+      "corrScreenRightWithU": 1.0,
+      "corrWorldUpWithV": 1.0,
+      "screenSizedImage": "side-car5-1.png",
+      "sourceMaterial": 69
+    },
+    {
+      "receiver": "side-car6-0",
+      "component": "front normal +X Nagano or -X Nagoya; right is camera-right",
+      "baseImage": 5,
+      "embeddedSize": [
+        1024,
+        738
+      ],
+      "rectPixels": [
+        0,
+        380,
+        1024,
+        738
+      ],
+      "selectedSource": "image/png",
+      "frameArtworkSha256RGB": "7f198dc92355f530ebf43c3da190027f4c50d25aa7cdfafa7eb10735ef6366ef",
+      "corrScreenRightWithU": 1.0,
+      "corrWorldUpWithV": 1.0,
+      "screenSizedImage": "side-car6-0.png",
+      "sourceMaterial": 78
+    },
+    {
+      "receiver": "side-car6-1",
+      "component": "front normal +X Nagano or -X Nagoya; right is camera-right",
+      "baseImage": 5,
+      "embeddedSize": [
+        1024,
+        738
+      ],
+      "rectPixels": [
+        0,
+        380,
+        1024,
+        738
+      ],
+      "selectedSource": "image/png",
+      "frameArtworkSha256RGB": "7f198dc92355f530ebf43c3da190027f4c50d25aa7cdfafa7eb10735ef6366ef",
+      "corrScreenRightWithU": 1.0,
+      "corrWorldUpWithV": 1.0,
+      "screenSizedImage": "side-car6-1.png",
+      "sourceMaterial": 78
+    },
+    {
+      "receiver": "front-car6-0",
+      "component": "front normal +X Nagano or -X Nagoya; right is camera-right",
+      "baseImage": 6,
+      "embeddedSize": [
+        1024,
+        845
+      ],
+      "rectPixels": [
+        0,
+        435,
+        1024,
+        845
+      ],
+      "selectedSource": "image/png",
+      "frameArtworkSha256RGB": "b3f66b3ad8796e8bf13522d194ca4e1bf6b3c951d7399f1b396ccf725b1272a5",
+      "corrScreenRightWithU": 1.0,
+      "corrWorldUpWithV": 1.0,
+      "screenSizedImage": "front-car6-0.png",
+      "sourceMaterial": 79
+    }
+  ]
+}

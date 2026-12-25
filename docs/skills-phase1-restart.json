@@ -1,0 +1,245 @@
+{
+  "phase": "Phase 1 / 2026-12-24",
+  "total": 26,
+  "used": 24,
+  "skills": [
+    {
+      "skill": "383-series-reference",
+      "agents": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "activity": "撮影時期・編成と確認範囲を記録"
+    },
+    {
+      "skill": "game-audio",
+      "agents": [
+        "E"
+      ],
+      "activity": "明示操作で音を開始、ミュートと再開と機器発音"
+    },
+    {
+      "skill": "game-playtest",
+      "agents": [
+        "B",
+        "D",
+        "E",
+        "F"
+      ],
+      "activity": "実アプリでPC/タッチ操作、撮影、繰返し確認"
+    },
+    {
+      "skill": "img2threejs",
+      "agents": [
+        "A"
+      ],
+      "activity": "写真と輪郭・窓・灯具の反復比較（外部生成なし）"
+    },
+    {
+      "skill": "railway-tilting-dynamics",
+      "agents": [
+        "B",
+        "E"
+      ],
+      "activity": "曲率・カントと台車／車体の位置を検算"
+    },
+    {
+      "skill": "railway-traction-audio",
+      "agents": [
+        "E"
+      ],
+      "activity": "負荷・速度・ブレーキ・音源位置を独立検証"
+    },
+    {
+      "skill": "railway-vehicle-modeling",
+      "agents": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "activity": "単位・座標・連結点を統一"
+    },
+    {
+      "skill": "railway-vehicle-qa",
+      "agents": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "activity": "実車と異なる箇所、根拠・再検査を記録"
+    },
+    {
+      "skill": "scenario-blender-expert",
+      "agents": [
+        "F"
+      ],
+      "activity": "ヘッドレス別シーンで全編成を取り込み・保存"
+    },
+    {
+      "skill": "scenario-blender-export",
+      "agents": [
+        "F"
+      ],
+      "activity": "GLB→Blender→再読込、寸法と埋込画像を照合"
+    },
+    {
+      "skill": "scenario-blender-hard-surface",
+      "agents": [],
+      "activity": "今回、新しいBlenderハードサーフェス工程は実施せず"
+    },
+    {
+      "skill": "scenario-blender-texturing-shading",
+      "agents": [],
+      "activity": "ブラウザ側の材質を制作。Blender側で再塗装なし"
+    },
+    {
+      "skill": "threejs-animation",
+      "agents": [
+        "E"
+      ],
+      "activity": "扉・幕・座席・足受けの連続位相と復帰"
+    },
+    {
+      "skill": "threejs-assets",
+      "agents": [
+        "A",
+        "B",
+        "D"
+      ],
+      "activity": "文字・環境マップのローカル配布と権利整理"
+    },
+    {
+      "skill": "threejs-audio",
+      "agents": [
+        "E"
+      ],
+      "activity": "Web Audio連携・カメラ相対の定位と距離"
+    },
+    {
+      "skill": "threejs-debugging",
+      "agents": [
+        "D"
+      ],
+      "activity": "GL実コンパイル・近景異常と原因の切分け"
+    },
+    {
+      "skill": "threejs-geometry",
+      "agents": [
+        "A",
+        "B",
+        "C"
+      ],
+      "activity": "断面、開口、機器の面と法線の構築"
+    },
+    {
+      "skill": "threejs-interaction",
+      "agents": [
+        "F"
+      ],
+      "activity": "同じカメラ状態をマウス・タッチ・キーで共有"
+    },
+    {
+      "skill": "threejs-lighting",
+      "agents": [
+        "D"
+      ],
+      "activity": "客室の窓から入る光と時間帯別照明"
+    },
+    {
+      "skill": "threejs-materials",
+      "agents": [
+        "A",
+        "C",
+        "D"
+      ],
+      "activity": "ガラス・布・金属と発光材を分けた比較"
+    },
+    {
+      "skill": "threejs-performance",
+      "agents": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "activity": "LOD・共有・不可視面削減の計測・回帰検査"
+    },
+    {
+      "skill": "threejs-physics",
+      "agents": [
+        "E"
+      ],
+      "activity": "120 Hz固定刻みの比較、客室横加速度の近似"
+    },
+    {
+      "skill": "threejs-postprocessing",
+      "agents": [
+        "D"
+      ],
+      "activity": "トーンマップ済み天空の二重露出を回避"
+    },
+    {
+      "skill": "threejs-product-viewer",
+      "agents": [
+        "D",
+        "F"
+      ],
+      "activity": "オービット・画質・情報を邪魔しない鑑賞UI"
+    },
+    {
+      "skill": "threejs-shaders",
+      "agents": [
+        "D"
+      ],
+      "activity": "ガラスの視線依存反射と材質別光学"
+    },
+    {
+      "skill": "threejs-testing",
+      "agents": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "activity": "実描画、状態の組合せ、エラー・欠損の確認"
+    }
+  ],
+  "byAgent": {
+    "A": {
+      "work": "車頭部の断面・灯具とA4両側面の資料登録、独自の幕面作図・49停止 × 実表示。img2threejsは形状の比較手順を使用し、外部モデルの生成機能は未使用。",
+      "record": "docs/A.md"
+    },
+    "B": {
+      "work": "同編成両側写真、台車支点・輪軸・架線・4節運動、LODと三角形の向きの回帰。",
+      "record": "docs/B-20261224.md"
+    },
+    "C": {
+      "work": "客室寸法・配列、機構別座席と生地、窓・出入口の衝突判定、画角固定の実画像。",
+      "record": "docs/C-20261224.md"
+    },
+    "D": {
+      "work": "窓のフレネル反射、車内採光、5条件HDR、GPU/CPUの空の焼付、軽量環境、同視点で材質と露出を比較。",
+      "record": "docs/D2-PRODUCTION.md"
+    },
+    "E": {
+      "work": "実移動距離を指令に反映する振子・固定刻み、幕・方向・音源位置の検査、Web Audioの負荷別検証と実機能の音声・映像出力。",
+      "record": "docs/E-20261224.md"
+    },
+    "F": {
+      "work": "手指とマウス・キーボードの共通操作と回復、歩行・各視点の統合、同条件の性能試験、実車との権利付き比較、別プロセスのGLB/Blender再読込と計測。",
+      "record": "docs/F-20261224.md"
+    }
+  }
+}

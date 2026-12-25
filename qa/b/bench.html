@@ -1,0 +1,29 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>383 A4 Mechanical Rig QA</title><style>*{margin:0}canvas{display:block}</style><canvas></canvas><script type=importmap>{"imports":{"three":"/site/vendor/three.module.js"}}</script><script type=module>
+import * as T from 'three';
+import {FORMATION} from '/site/spec.js';
+import {build} from '/site/b/index.js';
+import {poseCar} from '/site/e/track.js';
+const canvas=document.querySelector('canvas'), gl=canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true});
+const rend=new T.WebGLRenderer({canvas,context:gl,antialias:true,preserveDrawingBuffer:true});rend.setSize(960,440,false);rend.setPixelRatio(1);rend.setClearColor(0xdce1de);
+rend.outputColorSpace=T.SRGBColorSpace;rend.toneMapping=T.ACESFilmicToneMapping;rend.toneMappingExposure=1.23;
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(36,960/440,.012,200),hemi=new T.HemisphereLight(0xf4f7ff,0x877768,1.78),sun=new T.DirectionalLight(0xffefe1,2.7);sun.position.set(7,10,6);scene.add(hemi,sun); scene.background=new T.Color(0xdce1de);
+const cars=FORMATION.map(car=>{const root=new T.Group(),pivot=new T.Group(),body=new T.Group();root.position.x=car.x;pivot.position.y=car.pivotY;body.position.y=-car.pivotY;scene.add(root);root.add(pivot);pivot.add(body);return {car,root,pivot,body}});
+const state={selected:2,quality:'high',view:'qa',forceDetail:true,lodByCar:Array(6).fill(0),solo:false};for(const ctx of cars)ctx.parts=build({...ctx,cars,state,camera:cam});
+window.bshot=({no=2,which='gear',lod=0,k=0,bank=0,roll=0,panto=1,orbit=0,pitch=0,range=1}={})=>{
+ const ctx=cars[no-1], car=ctx.car,j=car.bogies[0];
+ const configs={
+  gear:[[3.8,.62,4.15],[.2,.57,.98],28], east:[[-.9,1.05,6.2],[.05,.53,.7],43],axle:[[j+1.07,.77,3.72],[j,.46,.85],31],
+  trucks:[[j+3.27,.32,2.49],[j,.44,.13],36],pan:[[9.5,5.25,4.09],[7.67,4.02,0],33],
+  roof:[[-3.22,5.8,3.54],[-.18,3.48,.02],37],coupler:[[-12,.92,1.1],[-10.42,.788,0],34],
+  roofPlan:[[-.45,8.2,.98],[-.14,3.55,.01],29], motor:[[1.39+j,.08,1.021],[j+.66,.50,-.02],42],
+  west:[[2.57,.62,-5.43],[.15,.59,-.77],39]
+ };
+ const [pos,tar,deg]=configs[which]; const m={k,bank,panto,wheel:0,cars:[]};state.motion=m;state.lodByCar.fill(lod);state.selected=no;
+ for(const c of cars){const q=poseCar(c.car,k,bank,{bogies:[{},{}]});q.roll=roll;m.cars.push(q); c.root.position.set(q.x,q.y,q.z);c.root.rotation.order='YXZ';c.root.rotation.set(bank,q.yaw,0,'YXZ');c.pivot.rotation.x=roll;c.root.visible=c===ctx}
+ scene.updateMatrixWorld(true);
+ const p=ctx.root.localToWorld(new T.Vector3(...pos)),t=ctx.root.localToWorld(new T.Vector3(...tar));const qOrbit=new T.Spherical().setFromVector3(p.clone().sub(t));qOrbit.theta+=orbit;qOrbit.phi=Math.min(Math.PI-.04,Math.max(.04,qOrbit.phi+pitch));qOrbit.radius*=range;cam.position.copy(new T.Vector3().setFromSpherical(qOrbit).add(t));cam.fov=deg;cam.lookAt(t);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+ for(const c of cars)c.parts.update(state);scene.updateMatrixWorld(true);rend.render(scene,cam);gl.finish();
+ const ext=gl.getExtension('WEBGL_debug_renderer_info');return {calls:rend.info.render.calls,triangles:rend.info.render.triangles,geos:rend.info.memory.geometries,textures:rend.info.memory.textures,webgl:gl.getError(),gpu:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):null}
+};
+window.bready=true;
+</script></html>

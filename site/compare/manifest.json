@@ -1,0 +1,330 @@
+[
+  {
+    "id": "end",
+    "label": "長野方の非貫通前面",
+    "cap": "クロ383・前面斜め",
+    "look": "窓の上下端と車体の絞りを比較。背景・画角・編成が異なるため、輪郭一致率は計上していません。",
+    "subjects": "A2編成、稲荷山駅（2024年）／A4モデル",
+    "actual": {
+      "key": "end",
+      "file": "Series383-A2 Shinano 20240311.jpg",
+      "author": "快速踊り子",
+      "source": "https://commons.wikimedia.org/wiki/File:Series383-A2_Shinano_20240311.jpg",
+      "photo_date": "2024-03-11",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "383系A2編成による特急しなの1号 長野行き（2024年3月11日 稲荷山駅）",
+      "downloaded_image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Series383-A2_Shinano_20240311.jpg/960px-Series383-A2_Shinano_20240311.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha256": "286e115b9ebbdc30fff6775f3026cc8a245551db85ff55bd89ec375a27858c8e",
+      "use": "Licensed photo for visual comparison only. Separate from vehicle textures. Resolution may be reduced; original scenery/subject retained."
+    },
+    "model": {
+      "author": "A–E 車両・環境／F 統合・撮影・検証",
+      "captured": "2026-12-24T16:27:17.376+09:00",
+      "saved": "2026-12-24T16:27:40.918+09:00",
+      "original": "end.png",
+      "environment": "Three.js r183 / Chromium 158 WebGL2 / SwiftShader",
+      "camera": {
+        "position": [
+          88.525,
+          3.26,
+          7.849999999999997
+        ],
+        "quaternion": [
+          -0.016465161670506358,
+          0.6150708429298524,
+          0.012848645745733899,
+          0.7881951972266931
+        ],
+        "vfov": 12.3
+      }
+    }
+  },
+  {
+    "id": "tail",
+    "label": "名古屋方の貫通前面",
+    "cap": "クモハ383・側面斜め",
+    "look": "運転台の高さ、貫通幌、隣り合う側窓の関係に注目。実車写真は編成途中に連結した状態で、展示は先頭開放状態です。",
+    "subjects": "クモハ383-10（2008年）／クモハ383-4",
+    "actual": {
+      "key": "tail",
+      "file": "JRCkumoha383-10.jpg",
+      "author": "Rsa",
+      "source": "https://commons.wikimedia.org/wiki/File:JRCkumoha383-10.jpg",
+      "photo_date": "2008-10-19",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description": "JR東海383系電車クモハ383形",
+      "downloaded_image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/JRCkumoha383-10.jpg/960px-JRCkumoha383-10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha256": "a532339c46966309c4b735f3abce5f5f41474b249a9edd9bd32903e3d8969c9a",
+      "use": "Licensed photo for visual comparison only. Separate from vehicle textures. Resolution may be reduced; original scenery/subject retained."
+    },
+    "model": {
+      "author": "A–E 車両・環境／F 統合・撮影・検証",
+      "captured": "2026-12-24T16:27:56.622+09:00",
+      "saved": "2026-12-24T16:28:23.279+09:00",
+      "original": "tail.png",
+      "environment": "Three.js r183 / Chromium 158 WebGL2 / SwiftShader",
+      "camera": {
+        "position": [
+          -69.50750000000001,
+          2.35,
+          -8.949999999999998
+        ],
+        "quaternion": [
+          0.007919201953762544,
+          0.882977064900897,
+          0.014905747732920693,
+          -0.46911257474505547
+        ],
+        "vfov": 36
+      }
+    }
+  },
+  {
+    "id": "nose",
+    "label": "パノラマ先頭部の側面",
+    "cap": "クロ383・側面",
+    "look": "窓下端・オレンジ帯の上り方、側扉の高さを見る比較。レンズの距離と枠位置は厳密には一致しません。",
+    "subjects": "クロ383-2（2024年）／クロ383-4",
+    "actual": {
+      "key": "nose",
+      "file": "Series383 Kuro383-2 cab body.jpg",
+      "author": "快速踊り子",
+      "source": "https://commons.wikimedia.org/wiki/File:Series383_Kuro383-2_cab_body.jpg",
+      "photo_date": "Taken on 16 January 2024",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "383系A2編成クロ383-2運転台付近の外観",
+      "downloaded_image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Series383_Kuro383-2_cab_body.jpg/960px-Series383_Kuro383-2_cab_body.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha256": "89aecd570d0d56033c51d995b32245f0cf871b45aa087687152ede2af8afe448",
+      "use": "Licensed photo for visual comparison only. Separate from vehicle textures. Resolution may be reduced; original scenery/subject retained."
+    },
+    "model": {
+      "author": "A–E 車両・環境／F 統合・撮影・検証",
+      "captured": "2026-12-24T16:27:40.931+09:00",
+      "saved": "2026-12-24T16:27:56.621+09:00",
+      "original": "nose.png",
+      "environment": "Three.js r183 / Chromium 158 WebGL2 / SwiftShader",
+      "camera": {
+        "position": [
+          61.485,
+          2.49,
+          -8.7
+        ],
+        "quaternion": [
+          0,
+          0.9998310462780919,
+          0.018381482487983256,
+          0
+        ],
+        "vfov": 35
+      }
+    }
+  },
+  {
+    "id": "green",
+    "label": "グリーン車",
+    "cap": "クロ383・客室",
+    "look": "頭の白い布、青いモケット、通路・荷棚の位置関係を比較。織り・色は撮影時の照明を含むため物性測定ではありません。",
+    "subjects": "系列写真（2021年）／1号車",
+    "actual": {
+      "key": "green",
+      "file": "Series383 Inside Green-car.jpg",
+      "author": "MaedaAkihiko",
+      "source": "https://commons.wikimedia.org/wiki/File:Series383_Inside_Green-car.jpg",
+      "photo_date": "2021-10-30 07:31:41",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Inside the JR Central 383 series Green Car",
+      "downloaded_image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Series383_Inside_Green-car.jpg/960px-Series383_Inside_Green-car.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha256": "6c56b9b2f359bf48eb4df14d794b47928b8046a712ce5a99ad8642bced79d461",
+      "use": "Licensed photo for visual comparison only. Separate from vehicle textures. Resolution may be reduced; original scenery/subject retained."
+    },
+    "model": {
+      "author": "A–E 車両・環境／F 統合・撮影・検証",
+      "captured": "2026-12-24T16:25:47.795+09:00",
+      "saved": "2026-12-24T16:26:46.447+09:00",
+      "original": "green.png",
+      "environment": "Three.js r183 / Chromium 158 WebGL2 / SwiftShader",
+      "camera": {
+        "position": [
+          57.545,
+          2.24,
+          0.006
+        ],
+        "quaternion": [
+          -0.03340411689119723,
+          0.7060536584222851,
+          0.03337913562816429,
+          0.7065820757052523
+        ],
+        "vfov": 59.99999999999999
+      }
+    }
+  },
+  {
+    "id": "regular",
+    "label": "普通車",
+    "cap": "普通車・客室",
+    "look": "灰緑色の座面、暖色の通路、前後列ピッチを比較。座席の丸みと奥行き、細かな布の色むらは引き続き調整対象です。",
+    "subjects": "系列写真（2021年）／2号車",
+    "actual": {
+      "key": "regular",
+      "file": "Series383 Inside.jpg",
+      "author": "MaedaAkihiko",
+      "source": "https://commons.wikimedia.org/wiki/File:Series383_Inside.jpg",
+      "photo_date": "2021-10-30 07:30:41",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Inside the JR Tokai 383 series ordinary car",
+      "downloaded_image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Series383_Inside.jpg/960px-Series383_Inside.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha256": "31b4402e52191254269a6fa4ea394d19f2e76eece42a307be21b41d20055e829",
+      "use": "Licensed photo for visual comparison only. Separate from vehicle textures. Resolution may be reduced; original scenery/subject retained."
+    },
+    "model": {
+      "author": "A–E 車両・環境／F 統合・撮影・検証",
+      "captured": "2026-12-24T16:26:46.460+09:00",
+      "saved": "2026-12-24T16:27:01.261+09:00",
+      "original": "regular.png",
+      "environment": "Three.js r183 / Chromium 158 WebGL2 / SwiftShader",
+      "camera": {
+        "position": [
+          38.0375,
+          2.4,
+          0
+        ],
+        "quaternion": [
+          -0.02396708325362846,
+          0.7067004874204585,
+          0.023967083253628462,
+          0.7067004874204585
+        ],
+        "vfov": 65
+      }
+    }
+  },
+  {
+    "id": "blind",
+    "label": "側面幕 11｜白馬",
+    "cap": "側面行先幕",
+    "look": "「特急しなの」と「白馬／Hakuba」の階層、黒い窓枠と幕の距離を比較。写真は別編成で、A4の使用履歴を示すものではありません。",
+    "subjects": "A102編成（2025年）／2号車",
+    "actual": {
+      "key": "blind",
+      "file": "Series383-A102 Destination display.jpg",
+      "author": "D.Rapid",
+      "source": "https://commons.wikimedia.org/wiki/File:Series383-A102_Destination_display.jpg",
+      "photo_date": "11 February 2025",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "383系ｼﾝA102編成 方向幕「特急しなの 白馬」",
+      "downloaded_image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Series383-A102_Destination_display.jpg/960px-Series383-A102_Destination_display.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha256": "ecf963662047d00ee04b32d862063ede8137d647a07ba91dbfc94bb8379de1e4",
+      "use": "Licensed photo for visual comparison only. Separate from vehicle textures. Resolution may be reduced; original scenery/subject retained."
+    },
+    "model": {
+      "author": "A–E 車両・環境／F 統合・撮影・検証",
+      "captured": "2026-12-24T16:27:01.378+09:00",
+      "saved": "2026-12-24T16:27:17.375+09:00",
+      "original": "blind.png",
+      "environment": "Three.js r183 / Chromium 158 WebGL2 / SwiftShader",
+      "camera": {
+        "position": [
+          25.0375,
+          3.0773175639082773,
+          2.5711315514591835
+        ],
+        "quaternion": [
+          -0.05530394579775282,
+          0,
+          0,
+          0.998469565674988
+        ],
+        "vfov": 39
+      }
+    }
+  },
+  {
+    "id": "cab",
+    "label": "非貫通先頭の運転室",
+    "cap": "クロ383・運転台",
+    "look": "左方の計器群、右へ続く盤、座席との距離を比較。スイッチ配列や計器表示は模擬で、運転取扱を再現していません。",
+    "subjects": "系列写真（2023年）／1号車",
+    "actual": {
+      "key": "cab",
+      "file": "Series 383 Cab.jpg",
+      "author": "快速踊り子",
+      "source": "https://commons.wikimedia.org/wiki/File:Series_383_Cab.jpg",
+      "photo_date": "Taken on 11 July 2023",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "383系パノラマ先頭車 運転台",
+      "downloaded_image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Series_383_Cab.jpg/960px-Series_383_Cab.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha256": "c3eb95cb93c69491f6272662e3515b67c450fee28f06c86642c99fa2b5b1ec58",
+      "use": "Licensed photo for visual comparison only. Separate from vehicle textures. Resolution may be reduced; original scenery/subject retained."
+    },
+    "model": {
+      "author": "A–E 車両・環境／F 統合・撮影・検証",
+      "captured": "2026-12-24T16:28:23.281+09:00",
+      "saved": "2026-12-24T16:28:37.509+09:00",
+      "original": "cab.png",
+      "environment": "Three.js r183 / Chromium 158 WebGL2 / SwiftShader",
+      "camera": {
+        "position": [
+          61.512,
+          2.625,
+          -0.599
+        ],
+        "quaternion": [
+          -0.14311226569173105,
+          -0.7062968016715302,
+          -0.14929807484577964,
+          0.6770330805835787
+        ],
+        "vfov": 70
+      }
+    }
+  },
+  {
+    "id": "wc",
+    "label": "普通車の洋式トイレ",
+    "cap": "サハ383・衛生区画",
+    "look": "便器や壁面装備の位置は時期・車種で異なります。5号車に同じ設備配置があることをこの一枚で実証するものではありません。",
+    "subjects": "サハ383-12（2024年）／5号車",
+    "actual": {
+      "key": "wc",
+      "file": "Series383 saha383-12 Western style toilet.jpg",
+      "author": "快速踊り子",
+      "source": "https://commons.wikimedia.org/wiki/File:Series383_saha383-12_Western_style_toilet.jpg",
+      "photo_date": "30 November 2024",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "383系サハ383-12洋式トイレ",
+      "downloaded_image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Series383_saha383-12_Western_style_toilet.jpg/960px-Series383_saha383-12_Western_style_toilet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sha256": "bfa87928531f112a88226c90a6f57d6bde20a57284bdd83b4fa7a01c80cb85f7",
+      "use": "Licensed photo for visual comparison only. Separate from vehicle textures. Resolution may be reduced; original scenery/subject retained."
+    },
+    "model": {
+      "author": "A–E 車両・環境／F 統合・撮影・検証",
+      "captured": "2026-12-24T16:28:37.522+09:00",
+      "saved": "2026-12-24T16:28:53.453+09:00",
+      "original": "wc.png",
+      "environment": "Three.js r183 / Chromium 158 WebGL2 / SwiftShader",
+      "camera": {
+        "position": [
+          -41.22049999999999,
+          2.62,
+          0.046
+        ],
+        "quaternion": [
+          -0.06806832519699199,
+          0.915333708175439,
+          0.35630486151486795,
+          0.17486495201597033
+        ],
+        "vfov": 77
+      }
+    }
+  }
+]

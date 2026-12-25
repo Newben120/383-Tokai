@@ -1,0 +1,124 @@
+/**
+ * 383 Phase 2.1: Agent D. Dedicated leading-car paints and optical surfaces.
+ * Normal transmittance, thickness and material coefficients are visual estimates,
+ * not measurements or manufacturer glazing specifications.
+ * Existing car-side materials and 5 lighting presets remain untouched.
+ */
+import * as T from 'three';
+const cache=new WeakMap();
+const P=(name,color,roughness,metalness,extra={})=>new T.MeshPhysicalMaterial({name:'P21/D/'+name,color,roughness,metalness,...extra});
+const S=(name,color,roughness,metalness,extra={})=>new T.MeshStandardMaterial({name:'P21/D/'+name,color,roughness,metalness,...extra});
+function laminated(base,name,tau,f0,veil,opacity){
+  const t=base.clone();t.name='P21/D/'+name;t.opacity=opacity;
+  t.userData={...base.userData,physicalApproximation:'Tinted laminate single geometrical surface; two-interface optical fit'};
+  const previous=base.onBeforeCompile,prevKey=base.customProgramCacheKey();
+  t.onBeforeCompile=function(sh,r){
+    previous.call(this,sh,r);
+    if(sh.uniforms.dOptic){
+      const w=sh.uniforms.dOptic.value.w;
+      sh.uniforms.dOptic={value:new T.Vector4(tau,f0,veil,w)};
+    }
+  };
+  t.customProgramCacheKey=()=>prevKey+'|p21-nose-'+name;
+  // Software renderer's existing angular HDR reflection field is retained.
+  // A bounded alpha correction adjusts pale glazing without adding a per-pixel shader.
+  if(base.userData.cpuGlassSample){
+    const prior=base.userData.cpuGlassSample;
+    // Compare with v12 windshield or clear lens values. Do not change its inside/exposure logic.
+    const oldTau=base.name.endsWith('rollGlass')?.967:base.name.endsWith('lens')?.89:.385;
+    t.userData.cpuGlassSample=(nx,ny,nz,vx,vy,vz,time,out)=>{
+      prior(nx,ny,nz,vx,vy,vz,time,out);
+      const old=out[3],n=Math.max(.008,Math.min(1,Math.abs(nx*vx+ny*vy+nz*vz)));
+      const a=Math.max(.012,Math.min(.994,1-(1-old)*Math.pow(tau/oldTau,1/Math.sqrt(1-.434*(1-n*n)))));
+      const ratio=old/a;for(let i=0;i<3;i++)out[i]=Math.max(0,Math.min(255,out[i]*ratio));
+      out[3]=a;
+    };
+  }
+  return t;
+}
+function fieldMap(kind) {
+ const upper=kind==='upper',tail=kind==='tail',size=256,data=new Uint8Array(size*size*4);
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+   const u=2*(x+.5)/size-1,v=2*(y+.5)/size-1,r=Math.hypot(u,v);
+   const h=upper?Math.max(Math.abs(u),Math.abs(v)) : r;
+   const fall=Math.max(0,Math.min(1,(1-h)*7));
+   // Subtle lens flutes break homogenized disk. No copied lamp image.
+   const prism=.82+.115*Math.cos((u*10+v*.09)*Math.PI)+.065*Math.cos(v*19*Math.PI);
+   const core=Math.exp(-r*r*(upper?5.2:1.8)),rad=fall*(.82+.18*core)*prism;
+   const i=(y*size+x)*4;
+   data[i]=255;data[i+1]=tail?Math.round(17+32*core):Math.round(207+43*core);
+   data[i+2]=tail?Math.round(18+18*core):Math.round(150+75*core);data[i+3]=Math.round(255*Math.max(0,Math.min(1,rad)));
+ }
+ const t=new T.DataTexture(data,size,size,T.RGBAFormat);t.colorSpace=T.SRGBColorSpace;t.name='P21/D/lamp-exit-'+kind;
+ t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t;
+}
+const maps={};
+function exit(kind,dir) {
+ const t=new T.MeshBasicMaterial({name:'P21/D/'+kind+'-exit',map:maps[kind]??(maps[kind]=fieldMap(kind)),color:0xffffff,transparent:true,depthWrite:false,opacity:0,toneMapped:false});
+ t.userData.outerShadow=false;t.userData.exitPupil=true;t.visible=false;
+ // Accurate placement on the physical exit surface, angular falloff towards its own
+ // direction of travel. Not an area-sized bloom halo or opaque overlay on paint.
+ t.onBeforeCompile=sh=>{
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float p21Beam;')
+   .replace('#include <project_vertex>',`#include <project_vertex>
+   p21Beam=max(0.,dot(normalize(normalMatrix*vec3(${dir}.,0.,0.)),normalize(-mvPosition.xyz)));`);
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float p21Beam;')
+   .replace('#include <alphamap_fragment>', '#include <alphamap_fragment>\ndiffuseColor.a*=.28+.72*pow(p21Beam,1.75);');
+ };
+ t.customProgramCacheKey=()=>`P21-exit-${kind}-${dir}`;
+ return t;
+}
+export function noseFinishes(ctx){
+ if(cache.has(ctx))return cache.get(ctx);
+ const b=ctx.m,dir=ctx.car.no===1?1:-1;
+ const m={
+  // B/C own the aperture outlines and matching surface normals. The dark
+  // protective fascia is an opaque black backing with a smooth clear cover;
+  // lamp and roll apertures receive separate optically transparent faces.
+  windshield:laminated(b.windshield,'windscreen-panorama',.405,.045,.008,.62),
+  doorWindshield:laminated(b.windshield,'windscreen-gangway',.463,.047,.009,.57),
+  // Tint is neutral for covers, not nearly-black windshield opacity.
+  lampGlass:laminated(b.lens,'clear-lamp-cover',.943,.031,.002,.12),
+  rollGlass:laminated(b.rollGlass,'print-protective-glass',.972,.026,.0015,.08),
+  lowerPanel:P('black-glazed-fascia',0x181a1a,.105,.13,{clearcoat:.93,clearcoatRoughness:.075,envMapIntensity:1.18}),
+  charcoalBand:b.warm||P('dark-warm-front-enamel',0x64605d,.34,.09,{clearcoat:.36}),
+  gasket:S('dense-black-window-seal',0x27292a,.72,.025),
+  rim:S('compressed-dark-neoprene',0x151717,.53,.025),
+  inner:S('deep-lamp-interior',0x131619,.65,.18),
+  graphite:S('lamp-cavity-lip',0x242729,.38,.22),
+  rimMetal:S('lamp-retaining-edge',0xa4a39a,.24,.81),
+  mirror:P('silver-reflector',0xf5efe2,.205,.91,{clearcoat:.27,envMapIntensity:1.20}),
+  upperMirror:P('upper-reflector',0xe3ddd0,.235,.86,{envMapIntensity:1.22}),
+  filament:S('lamp-filament',0x7f6650,.44,.56,{emissive:0xffce82,emissiveIntensity:0}),
+  upperFilament:S('upper-filament',0xa29c85,.35,.5,{emissive:0xffdfaa,emissiveIntensity:0}),
+  redMirror:S('tail-lamp-backing',0x421821,.32,.65,{emissive:0xff102d,emissiveIntensity:0}),
+  clearTail:S('tail-lamp-clear-reflector',0x8d8f8d,.33,.62,{emissive:0xff0a18,emissiveIntensity:0}),
+  carrier:S('lamp-housing-carrier',0x3a3b3a,.52,.16),
+  redLens:P('tail-moulded-dark-red-lens',0x580d19,.125,.045,{clearcoat:.9,clearcoatRoughness:.06,envMapIntensity:1.05,transparent:true,depthWrite:false,opacity:.46,emissive:0xe70812,emissiveIntensity:0}),
+  blade:S('wiper-rubber',0x202222,.88,.02),
+  wiperPaint:P('wiper-black-metal',0x303232,.37,.44,{clearcoat:.21,clearcoatRoughness:.18}),
+  screw:S('weathered-fastener',0x5d605d,.45,.76),
+  sealFilm:S('matte-internal-print-mask',0x1c2020,.64,.03),
+  headExit:exit('head',dir),upperExit:exit('upper',dir),tailExit:exit('tail',dir)
+ };
+ m.lampGlass.userData.lens=true;
+ m.redLens.userData.lens=true;
+ m.rollGlass.userData.lens=true;
+ for(const x of [m.redLens,m.lampGlass,m.rollGlass])x.userData.outerShadow=false;
+ for(const x of [m.mirror,m.upperMirror])x.userData.outerShadow=false;
+ // Small emitter fields on the reflector are visible when lit but retain facet
+ // shading in the unlit mode. Scatter and bulb wattage are unmeasured.
+ m.mirror.emissive=new T.Color(0xffd9a0);m.mirror.emissiveIntensity=0;
+ m.upperMirror.emissive=new T.Color(0xffe1b5);m.upperMirror.emissiveIntensity=0;
+ cache.set(ctx,m);return m;
+}
+export function updateNoseLights(ctx,s){
+ const m=noseFinishes(ctx),motion=s.motion??{},lead=s.reverse?ctx.car.no===6:ctx.car.no===1;
+ const h=lead?(motion.head??Number(!!s.head)):0,t=!lead?(motion.tail??Number(!!s.tail)):0;
+ m.mirror.emissiveIntensity=3.25*h;m.upperMirror.emissiveIntensity=2.35*h;
+ m.filament.emissiveIntensity=7.3*h;m.upperFilament.emissiveIntensity=6.7*h;
+ m.redMirror.emissiveIntensity=4.2*t;m.clearTail.emissiveIntensity=1.9*t;m.redLens.emissiveIntensity=1.3*t;
+ for(const [k,v] of [['headExit',h],['upperExit',h],['tailExit',t]]){
+  m[k].opacity=.86*v;m[k].visible=v>.001;
+ }
+}

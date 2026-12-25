@@ -1,0 +1,125 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D • 車内の結合試験 / 未確定モデル</title>
+<style>body{margin:0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/site/vendor/three.module.js","three/addons/":"/site/vendor/addons/"}}</script>
+<script type="module">
+import * as T from 'three';
+import {build} from '/site/d/index.js';
+import {point,station,tangent} from '/site/d/mesh.js';
+import {FORMATION} from '/site/spec.js';
+const params=new URL(location.href).searchParams;
+const soft=params.get('software')==='1';
+const renderer=soft?new (await import('/site/software-renderer.js')).SoftwareRenderer({canvas:document.createElement('canvas'),state:{quality:'standard'}}):
+                    new T.WebGLRenderer({antialias:params.get('aa')!=='0',preserveDrawingBuffer:true});
+function fit(){if(soft)renderer.setDrawingBufferSize(innerWidth,innerHeight,1);else renderer.setSize(innerWidth,innerHeight);}
+if(!soft)renderer.setPixelRatio(1);
+fit();renderer.domElement.style.cssText='width:100vw;height:100vh;display:block';
+document.body.appendChild(renderer.domElement);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(48,innerWidth/innerHeight,.016,600);
+import {defaults,build as ebuild} from '/site/e/index.js';
+import {build as interior} from '/site/c/index.js';
+const state={...defaults,time:'day',quality:params.get('q')||'standard',selected:1,solo:false,cabin:true,inside:false,reverse:false,
+ motion:{k:0,bank:0,cabin:1,head:1,tail:1},lodByCar:[0,1,1,2,2,2]};
+if(soft) renderer.state=state;
+const t0=performance.now();
+const cars=FORMATION.map(car=>{
+  const root=new T.Group(),pivot=new T.Group(),body=new T.Group();
+  root.position.x=car.x;pivot.position.y=car.pivotY;body.position.y=-car.pivotY;
+  scene.add(root);root.add(pivot);pivot.add(body);
+  return {car,root,pivot,body};
+});
+window.ccc='D-building';const lab=build({scene,camera,renderer,state,cars});window.ccc='D-built';
+const make=performance.now()-t0,M=lab.materials;
+
+const E=ebuild({scene,camera,renderer,state,cars});
+const models=[['C',interior]];
+for (const owner of (params.get('other')||'')){
+ const module=await import('/site/'+owner+'/index.js');
+ models.push([owner.toUpperCase(),module.build]);
+}
+for(const car of cars) {
+ car.mods={};
+ for(const [k,mode] of models)car.mods[k]=mode({...car,scene,camera,cars,renderer,state,materials:M});
+}
+lab.bindCabins();
+window.ccc='waiting-D';const ready=await lab.ready;window.ccc='D-ready';
+const t1=performance.now();
+const views={
+ a7:[[114.86898,.9509864,8.0109684],[65.175957,2.046246,2.5884323],6.47374069],
+ maker:[[73.7,1.58,6.2],[50.9,1.71,.04],28], gangmaker:[[-73.7,1.58,-6.2],[-50.9,1.71,-.04],28],
+ opposing:[[68.0,3.55,3.2],[61.0,2.55,0],35], forest:[[75,1.55,-4.1],[19,2.1,-8.0],56],
+ glass:[[3.2,1.57,-5.4],[.29,1.55,.2],39],
+ neutral:[[.5,1.7,-6.86],[0,1.47,0],34],close:[[0.1,1.005,-1.43],[-.53,1.1,.1],39],
+ train:[[77,2.45,-9.35],[58.6,1.75,-.04],40],
+ side:[[51.3,1.49,-5.9],[52.,1.59,0],49],
+ cab:[[51.3,2.56,-.35],[60,1.94,0],66],
+ rail:[[64.55,.76,-.85],[56.1,-.07,.06],51],
+ head:[[68,2.3,-2.18],[80,.17,.06],51],
+ tail:[[-68,2.3,-2.18],[-80,.17,.06],51],
+ hardware:[[4.15,.245,-1.4],[3.67,-.13,-.53],42],
+ field:[[53,1.78,-2.4],[78,1.46,0],57],
+ pole:[[39.1,5.41,-2.59],[40.0,5.39,1.1],57],
+ bend:[[94,14,-15],[38,1,0],31],
+ aerial:[[72,25,-83],[5,1.6,0],46],
+ long:[[2.63,1.803,-2.49],[-35,1.72,-2],54],
+ skyDay:[[0,3,-3],[100,43,51],62],
+ skyNight:[[0,3,-3],[-50,43,51],62],
+ reverse:[[43,12,-24],[33,1,0],34],
+ flat:[[30,2.6,3],[15,2.3,22],42]
+};
+
+function pose(opts={}){
+ const {view='salon1',q='standard',k=0,bank=0,time='day',lights=1,x=0,reverse=false}=opts;
+ camera.up.set(0,1,0);
+ const match=view.match(/(.*?)([1-6])$/),preset=match?.[1],idx=match?Number(match[2])-1:0;
+ const car=cars[idx], info=car.mods.C.views[preset] || car.mods.A?.views?.[preset] || car.mods.B?.views?.[preset];
+ const inside=!!car.mods.C.views[preset];
+ Object.assign(state,{quality:q,time,inside,reverse,cabin:!!lights,head:!!lights,tail:!!lights,rollLight:!!lights,
+            selected:idx+1,wc:preset==='toilet',saloon:true,table:preset==='table',direction:Math.sign(k),radius:k?1/Math.abs(k):300,cant:Math.abs(Math.tan(bank))*1067});
+ for(let i=0;i<20;i++)E.update(state,.2);
+ const lod=[];
+ for(const c of cars){
+    lod.push(Math.min(2,Math.abs(c.car.no-idx-1)));c.root.visible=!inside||Math.abs(c.car.no-idx-1)<2;
+ }
+ state.lodByCar=lod;
+ for(const c of cars)for(const m of Object.values(c.mods))m.update?.(state,.016);
+ scene.updateMatrixWorld();
+ if(info){
+    const pt=p=>car.body.localToWorld(new T.Vector3(...p).add(new T.Vector3(x,0,0)));
+    camera.position.copy(pt(info.position));camera.lookAt(pt(info.target));camera.fov=info.fov||53;
+ }else{
+    const [[s,y,z],[e,f,l],fov]=views[view]||views.train;
+    if(view==='a7')camera.up.set(.02150558,.99975695,.00485308);
+    camera.position.copy(point(station(s+x,k,bank),y,z));camera.lookAt(point(station(e+x,k,bank),f,l));camera.fov=fov;
+ }
+ camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+ fit();
+ renderer.shadowMap.needsUpdate=true;
+ lab.update(state,0);renderer.render(scene,camera);
+}
+const gl=soft?null:renderer.getContext(),dbg=gl?.getExtension('WEBGL_debug_renderer_info');
+function sync(){
+ const p=new Uint8Array(4);if(gl)gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,p);
+}
+function sample(opts,frames=0){
+ const t=performance.now();
+ pose(opts);sync();const time=performance.now()-t, seq=[];
+ for(let i=0;i<frames;i++){
+   const a=performance.now();
+   pose({...opts,x:i*.098});sync();seq.push(performance.now()-a);
+ }
+ const r=renderer.info;
+ return {time,frames:seq,calls:r.render.calls,triangles:r.render.triangles,gl:gl?gl.getError():null,renderTarget:[renderer.domElement.width,renderer.domElement.height],
+    memory:{...r.memory},programs:r.programs.length,env:lab.stats()};
+}
+async function qualityRun(opts,n,scenePart){
+ pose(opts);await lab.pending;const saved=cars.map(c=>c.root.visible);if(scenePart==='envOnly')cars.forEach(c=>{c.root.visible=false;});
+ const frames=[];for(let i=0;i<n+1;i++){
+   await new Promise(r=>setTimeout(r,18));const t=performance.now();renderer.render(scene,camera);sync();if(i)frames.push(performance.now()-t);
+ }
+ const ret={frames,draw:renderer.info.render.calls,triangles:renderer.info.render.triangles,world:lab.stats(),gl:gl?gl.getError():null};
+ cars.forEach((c,i)=>{c.root.visible=saved[i]});return ret;
+}
+window.ccc='boot';const boot=sample({view:'salon1',q:state.quality}),init={make,maps:t1-t0,first:performance.now()-t1,
+ vendor:soft?'F CPU rasterizer / Canvas2D':dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):null,rev:T.REVISION,webgl:gl?gl.getParameter(gl.VERSION):'unavailable (intentionally disabled for this test)'};
+window.trial={qualityRun,sample,lab,renderer,ready,boot,init,cars,state,scene,camera};
+</script></html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><script type=importmap>{"imports":{"three":"/site/vendor/three.module.js"}}</script>
+<script type=module>
+import * as T from 'three';import {build} from '/site/d/index.js';import {domeFS} from '/site/d/sky.js';
+const re=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});
+document.body.appendChild(re.domElement);let w=1536,h=768;re.setSize(w,h,false);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(52,2,.08,500);
+const state={dFullProbeCapture:true,time:'day',quality:'low',selected:1,solo:false,motion:{k:0,bank:0},lodByCar:[2,2,2,2,2,2]};
+const d=build({scene,camera:cam,renderer:re,state,cars:[]});await d.ready;
+const source=scene.getObjectByName('D / 中央西線・背景放射輝度');
+const vs='varying vec2 dUV;void main(){dUV=uv;gl_Position=vec4(position.xy,0.,1.);}';
+const ray='float dCapAz=(dUV.x-.5)*6.28318530718,l=(dUV.y-.5)*3.14159265359;vec3 ray=vec3(cos(dCapAz)*cos(l),sin(l),sin(dCapAz)*cos(l));';
+const sky=new T.ShaderMaterial({uniforms:source.material.uniforms,vertexShader:vs,
+ fragmentShader:domeFS.replace('varying vec3 vDirection;','varying vec2 dUV;').replace('vec3 ray=normalize(vDirection);',ray),depthWrite:false,depthTest:false});
+const cubert=new T.WebGLCubeRenderTarget(128,{type:T.HalfFloatType,format:T.RGBAFormat,generateMipmaps:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter,colorSpace:T.LinearSRGBColorSpace});
+const cube=new T.CubeCamera(.08,460,cubert);cube.position.set(0,2.35,0);
+const rgbm=new T.ShaderMaterial({uniforms:{sceneField:{value:cubert.texture}},vertexShader:vs,
+ fragmentShader:'uniform samplerCube sceneField;varying vec2 dUV;void main(){'+ray+
+ 'vec3 v=max(vec3(0.),textureCube(sceneField,ray).rgb);float m=ceil(clamp(max(max(v.r,v.g),max(v.b,.00005))/8.,0.,1.)*255.)/255.;gl_FragColor=vec4(clamp(v/(8.*m),0.,1.),m);}',depthWrite:false,depthTest:false,toneMapped:false});
+const qscene=new T.Scene(),qcam=new T.OrthographicCamera(-1,1,1,-1,.01,3),plane=new T.Mesh(new T.PlaneGeometry(2,2),sky);qscene.add(plane);qcam.position.z=1;
+const byteRT=new T.WebGLRenderTarget(256,128,{type:T.UnsignedByteType,format:T.RGBAFormat,colorSpace:T.NoColorSpace,depthBuffer:false,stencilBuffer:false});
+function probe(time){
+ state.time=time;d.update(state,0);plane.material=sky;re.setRenderTarget(null);re.render(qscene,qcam);
+ const skyURL=re.domElement.toDataURL('image/png');cube.update(re,scene);
+ plane.material=rgbm;re.setRenderTarget(byteRT);re.render(qscene,qcam);const data=new Uint8Array(256*128*4);re.readRenderTargetPixels(byteRT,0,0,256,128,data);re.setRenderTarget(null);
+ let text='';for(let i=0;i<data.length;i+=16384)text+=String.fromCharCode(...data.subarray(i,i+16384));
+ return {sky:skyURL,rgbm:btoa(text),gl:re.getContext().getError(),d:d.stats()};
+}
+window.baker={probe};
+</script>
