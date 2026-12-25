@@ -89,5 +89,5 @@ export function crewDoor(ctx,s,side,pane,direction,glass){
  form.patch(m.gasket,s,x-.152,x+.152,1.0895,1.0925,.0035,side);
  glass(form,{...m,glass:m.crewGlass},(a,y,q=0)=>leaf(a,y,q),side,pane,{r:.052,half:.015,back:1.328,thick:true,round:.060});
  const plane=Math.abs(leaf(pane.x,pane.y+pane.h/2)[2])-.005-.012+.0016;
- marks.crew(form,s,side,x+direction*.470,{x:pane.x,at:(a,y)=>[a,y,plane*side]});
+ marks.crew(form,s,side,x,{x:pane.x,at:(a,y)=>[a,y,plane*side]});
 }

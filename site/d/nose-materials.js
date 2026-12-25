@@ -5,6 +5,7 @@
  * Existing car-side materials and 5 lighting presets remain untouched.
  */
 import * as T from 'three';
+import {clamp,mix} from '../a/form.js';
 const cache=new WeakMap();
 const P=(name,color,roughness,metalness,extra={})=>new T.MeshPhysicalMaterial({name:'P21/D/'+name,color,roughness,metalness,...extra});
 const S=(name,color,roughness,metalness,extra={})=>new T.MeshStandardMaterial({name:'P21/D/'+name,color,roughness,metalness,...extra});
@@ -92,9 +93,39 @@ function fieldMap(kind) {
  const t=new T.DataTexture(data,size,size,T.RGBAFormat);t.colorSpace=T.SRGBColorSpace;t.name='P21/D/lamp-exit-'+kind;
  t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t;
 }
+const hash=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s);};
+/** Gangway-end lamps as photographed lit. Head (A6, A101, A7): a white burnt-out core sitting off
+ * centre in a cut reflector whose facets flash gold or stay brown. Tail (A205): crimson, broken up
+ * by the beads of the lens and darker towards its edge. `spill`: plain soft disc of thrown light. */
+function gateMap(kind){
+ const size=256,data=new Uint8Array(size*size*4),S=3;
+ const px=(u,v)=>{
+  const r=Math.hypot(u,v),a=Math.atan2(v,u)/(2*Math.PI)+.5;
+  if(kind==='spill'){const g=Math.pow(Math.max(0,1-r*r),2.2);return [1,1,1,g];}
+  const fall=clamp((1-r)*14);
+  if(kind==='gate-tail'){
+   const n=9.5,y=v*n,row=Math.round(y/.866),x=u*n-(row&1?.5:0),dx=x-Math.round(x),dy=(y-row*.866),b=Math.exp(-(dx*dx+dy*dy)*11),w=.72+.42*hash(Math.round(x)+31,row+17),e=1-.55*Math.pow(r,5);
+   return [Math.min(1,(.70+.34*b*w)*e),(.02+.20*b*w*(1-.7*r))*e,(.15+.22*b*w)*e,clamp((1-r)*45)];
+  }
+  const ring=r<.34?0:r<.58?1:r<.80?2:3,K=[7,12,17,23][ring],sector=Math.floor(a*K+ring*.37),h=hash(sector,ring+3),tone=h>.60?[1,.93,.70,.94]:h>.30?[1,.75,.38,.86]:[.60,.38,.17,.70];
+  const cx=u-.05,cy=v-.03,q=Math.hypot(cx,cy)/(.60+.085*Math.cos(a*2*Math.PI*5+.7)+.05*Math.cos(a*2*Math.PI*9)),core=Math.exp(-Math.pow(q,5)),rim=r>.93?.35:0;
+  return [0,1,2].map(i=>mix(mix(tone[i],[1,.86,.60][i],rim),[1,.985,.93][i],core)).concat(fall*Math.max(core,tone[3]));
+ };
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const c=[0,0,0,0];for(let j=0;j<S;j++)for(let i=0;i<S;i++){const p=px(2*(x+(i+.5)/S)/size-1,2*(y+(j+.5)/S)/size-1);for(let k=0;k<3;k++)c[k]+=p[k]*p[3];c[3]+=p[3];}
+  for(let k=0;k<3;k++)data[(y*size+x)*4+k]=Math.round(255*clamp(c[3]?c[k]/c[3]:1));data[(y*size+x)*4+3]=Math.round(255*clamp(c[3]/(S*S)));
+ }
+ const t=new T.DataTexture(data,size,size,T.RGBAFormat);t.colorSpace=T.SRGBColorSpace;t.name='P21/D/lamp-exit-'+kind;
+ t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t;
+}
 const maps={};
+/** Light thrown on the walls of the lamp well beside a lit lamp (A6, A7, A205). */
+function spill(name,color){
+ const t=new T.MeshBasicMaterial({name:'P21/D/'+name,map:maps.spill??(maps.spill=gateMap('spill')),color,transparent:true,depthWrite:false,opacity:0,toneMapped:false,side:T.DoubleSide});
+ t.userData.outerShadow=false;t.visible=false;return t; // drawn before the lamp faces, never over them
+}
 function exit(kind,dir) {
- const t=new T.MeshBasicMaterial({name:'P21/D/'+kind+'-exit',map:maps[kind]??(maps[kind]=fieldMap(kind)),color:0xffffff,transparent:true,depthWrite:false,opacity:0,toneMapped:false});
+ const t=new T.MeshBasicMaterial({name:'P21/D/'+kind+'-exit',map:maps[kind]??(maps[kind]=kind.startsWith('gate')?gateMap(kind):fieldMap(kind)),color:0xffffff,transparent:true,depthWrite:false,opacity:0,toneMapped:false});
  t.userData.outerShadow=false;t.userData.exitPupil=true;t.visible=false;
  // Accurate placement on the physical exit surface, angular falloff towards its own
  // direction of travel. Not an area-sized bloom halo or opaque overlay on paint.
@@ -146,7 +177,8 @@ export function noseFinishes(ctx){
   wiperPaint:P('wiper-black-metal',0x303232,.37,.44,{clearcoat:.21,clearcoatRoughness:.18}),
   screw:S('weathered-fastener',0x5d605d,.45,.76),
   sealFilm:S('matte-internal-print-mask',0x1c2020,.64,.03),
-  headExit:exit('head',dir),upperExit:exit('upper',dir),tailExit:exit('tail',dir)
+  headExit:exit(dir<0?'gate-head':'head',dir),upperExit:exit('upper',dir),tailExit:exit(dir<0?'gate-tail':'tail',dir),
+  headSpill:spill('head-spill',0xffb45c),tailSpill:spill('tail-spill',0xd8103c)
  };
  m.lampGlass.userData.lens=true;
  m.redLens.userData.lens=true;
@@ -162,9 +194,10 @@ export function noseFinishes(ctx){
 export function updateNoseLights(ctx,s){
  const m=noseFinishes(ctx),motion=s.motion??{},lead=s.reverse?ctx.car.no===6:ctx.car.no===1;
  const h=lead?(motion.head??Number(!!s.head)):0,t=!lead?(motion.tail??Number(!!s.tail)):0;
- m.mirror.emissiveIntensity=3.25*h;m.upperMirror.emissiveIntensity=2.35*h;m.upperWell.emissiveIntensity=1.05*h;
+ m.mirror.emissiveIntensity=(ctx.car.no===6?1.15:3.25)*h;m.upperMirror.emissiveIntensity=2.35*h;m.upperWell.emissiveIntensity=1.05*h;
  m.filament.emissiveIntensity=7.3*h;m.upperFilament.emissiveIntensity=6.7*h;
  m.redMirror.emissiveIntensity=4.2*t;m.clearTail.emissiveIntensity=1.25*t;m.redCup.emissiveIntensity=9*t;m.drumLens.emissiveIntensity=8*h;m.redLens.emissiveIntensity=1.3*t;
+ for(const [k,v,o] of [['headSpill',h,.80],['tailSpill',t,.80]]){m[k].opacity=o*v;m[k].visible=v>.001;}
  for(const [k,v] of [['headExit',h],['upperExit',h],['tailExit',t]]){
   m[k].opacity=(k==='tailExit'?(ctx.car.no===1?.22:.96):k==='headExit'&&ctx.car.no===1?.80:.98)*v;m[k].visible=v>.001;
  }

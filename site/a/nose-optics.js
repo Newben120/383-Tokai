@@ -126,6 +126,10 @@ function deepWell(form,m,at,p){
   form.link(i?m.inner:m.carrier,edge,hole,-side*dir);
  });
  for(const w of [-1,1])form.grid(m.carrier,p.plates.map(v=>dir*v),Y,(x,y)=>[x,y,p.split],w);
+ // Thrown light: a warm patch on the wall next to the head lamp, a halo on both plates.
+ const [a,b]=p.lamps,uv=(x,y)=>[x,y],inner=Math.min(...seat.map(q=>Math.abs(q[2])));
+ form.grid(m.headSpill,[0,.5,1],[0,.5,1],(s,t)=>[dir*mix(p.plates[0]+.004,p.plates[0]+.112,s),a.q+(t-.5)*.120,side*(inner+.0012)],1,uv);
+ for(const [mat,l,x,k] of [[m.headSpill,a,p.plates[0],1.22],[m.tailSpill,b,p.plates[1],1.62]])form.grid(mat,lin(0,1,8),lin(0,1,8),(s,t)=>{const z=clamp(l.u+(s*2-1)*l.r*k,Math.max(inner+.002,l===b?Math.abs(p.split)+.001:0),l===a?Math.abs(p.split)-.001:9);return [dir*(x+.0008),l.q+(t*2-1)*l.r*k,side*z];},1,uv);
 }
 /** Roof lamp of the gangway nose: a rectangular sealed beam that stands square to
  * the track 9 cm behind the opening (parallax between A101 and A6). */

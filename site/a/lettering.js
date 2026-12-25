@@ -2,6 +2,7 @@
 import {canvas,text,texture,line,rounded,shape} from './print.js';
 import {FORMATION} from '../spec.js';
 import {mk,lin,clamp} from './form.js';
+import {DataTexture,RGBAFormat,SRGBColorSpace,LinearFilter,LinearMipmapLinearFilter} from 'three';
 import {RULE_X as res} from './register.js';
 const ink='#252525',milk='#f7f5de';
 function create(){
@@ -63,13 +64,6 @@ function create(){
    c.beginPath();c.arc(66,26,16,0,Math.PI*2);c.fillStyle='white';c.fill();
    for(const v of [[66,43,76,102],[71,69,124,69],[74,93,124,93],[117,93,143,149],[139,146,165,139]])line(c,...v,14,'#f6f3e8');
  });
- part('label',1280,491,342,195,()=>{
-   // Two boxed train-protection marks beside the crew door (A2, A5, A101).
-   c.strokeStyle='#85888a';c.lineWidth=9;c.strokeRect(6,22,330,150);line(c,171,22,171,172,9,'#85888a');
-   for(const [x,k] of [[88,'S'],[253,'P']]){
-    text(c,k,x-22,84,74,104,'#85888a',{latin:true});text(c,'T',x+36,116,46,66,'#85888a',{latin:true});
-   }
- });
  part('fcode',1280,711,280,154,()=>text(c,'A4',140,79,250,128,'#e9e1c8',{latin:true,tracking:190}));
  part('crewSign',1294,884,150,70,()=>{
    text(c,'乗務員室',75,24,140,34,'#e9ebe8',{tracking:40});text(c,'Crew',75,55,62,24,'#e9ebe8',{latin:true});
@@ -87,9 +81,33 @@ function create(){
  mat.userData.outerShadow=sign.userData.outerShadow=false;
  return {parts,map,mat,sign}
 }
-let atlas;
+/** Boxed train-protection marks beside the crew door (ST = ATS-ST, PT = ATS-PT). Letter shapes, the
+ * even stroke and the frame with one divider and rounded corners follow a close view supplied by
+ * the owner; size and place are read off registered photographs A2, A5, A8 (car 1) and A205, A7 (car 6),
+ * within about 1 cm; the far side of car 6 carries it 5 cm higher (A7, 2018). Both boxes stand on either side of both cars: A2 in 2024 shows them where A7 in
+ * May 2010 still had ST alone, before ATS-PT. Only the coverage is drawn: a plain ink colour under
+ * it keeps the thin lines from blackening far away. */
+const INK=0x848583,PLATE={w:.157,h:.079};
+function stencil(){
+ const W=1024,H=512,c=canvas(W,H).getContext('2d',{willReadFrequently:true}),k=6115,t=34;
+ c.lineJoin='round';c.strokeStyle='#fff';
+ const letters=(ox,oy)=>{
+  c.save();c.translate(ox,oy);c.scale(1.021,1.178);c.translate(-20,-20);c.lineCap='butt';c.lineWidth=33;
+  const tee=(x0,x1,xm)=>{c.beginPath();c.moveTo(x0,207);c.lineTo(x1,207);c.moveTo(xm,192);c.lineTo(xm,357);c.stroke();};
+  return {S(){c.beginPath();c.moveTo(283,162);c.bezierCurveTo(268,124,240,109,205,109);c.bezierCurveTo(158,109,130,137,130,170);c.bezierCurveTo(130,208,165,220,205,232);c.bezierCurveTo(252,246,283,262,283,297);c.bezierCurveTo(283,328,250,343,205,343);c.bezierCurveTo(160,343,132,328,119,293);c.stroke();tee(302,440,368);},
+   P(){c.beginPath();c.moveTo(586,357);c.lineTo(586,111);c.lineTo(655,111);c.bezierCurveTo(704,111,727,138,727,173);c.bezierCurveTo(727,210,704,235,655,235);c.lineTo(586,235);c.stroke();tee(762,896,826);},done(){c.restore()}};
+ };
+ const frame=(y,w,h)=>{c.lineWidth=t;c.strokeRect(12+t/2,y+t/2,w*k-t,h*k-t);};
+ frame(12,PLATE.w,PLATE.h);c.beginPath();c.moveTo(500,12);c.lineTo(500,12+PLATE.h*k);c.stroke();const l=letters(12,12);l.S();l.P();l.done();
+ const a=c.getImageData(0,0,W,H).data,d=new Uint8Array(W*H*4),ink=[INK>>16,INK>>8&255,INK&255];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const o=((H-1-y)*W+x)*4;d[o]=ink[0];d[o+1]=ink[1];d[o+2]=ink[2];d[o+3]=a[(y*W+x)*4+3];}
+ const map=new DataTexture(d,W,H,RGBAFormat);map.colorSpace=SRGBColorSpace;map.magFilter=LinearFilter;map.minFilter=LinearMipmapLinearFilter;map.generateMipmaps=true;map.anisotropy=8;map.name='A/train-protection-marks';map.needsUpdate=true;
+ const mat=mk('stencil',0xffffff,.62,.0,{map,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});mat.userData.outerShadow=false;
+ return {mat,at:[8/W,1-(16+PLATE.h*k)/H,(PLATE.w*k+8)/W,(PLATE.h*k+8)/H]};
+}
+let atlas,boxes;
 export function markings(m){
- const {parts,mat,sign}=atlas??(atlas=create());
+ const {parts,mat,sign}=atlas??(atlas=create());boxes??=stencil();
  function patch(form,f,name,face,x,y,w,h,dep,material=mat,divide=false){
    const [a,b,c,d]=parts[name];
    const u=x-w/2,v=y-h/2;
@@ -112,7 +130,8 @@ export function markings(m){
    }
  }
  function crew(form,s,dir,x,pane){
-  patch(form,s,'label',dir,x,1.362,.157,.080,.002);
+  const [off,y]=x>0?[.461,1.353]:[-.438,dir>0?1.380:1.428],w=PLATE.w+8/6115,h=PLATE.h+8/6115,[u,v,du,dv]=boxes.at,l=x+off-w/2;
+  form.patch(boxes.mat,s,l,l+w,y-h/2,y+h/2,.0014,dir,4,4,(i,j)=>[u+du*(dir===1?(i-l)/w:1-(i-l)/w),v+dv*(j-y+h/2)/h]);
   patch(form,pane.at,'crewSign',dir,pane.x,2.516,.118,.055,0);patch(form,pane.at,'crewNo',dir,pane.x,2.142,.069,.040,0);
  }
  function door(form,back,dir,x,top,move,w){
