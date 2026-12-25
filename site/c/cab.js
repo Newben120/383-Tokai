@@ -78,9 +78,11 @@ function partition(ctx){
 function floor(ctx){
  const {s,b,hi}=ctx,green=s.green;
  const edges=green?[[s.right,1.326],[9.48,1.31],[9.83,1.257],[10.29,1.067]]:[[-10.45,.75],[-10.35,.92],[-10.24,1.045],[-10.08,1.150],[-9.90,1.205],[s.left,1.238]];
- for(let i=1;i<edges.length;i++){
-  const [a,l]=edges[i-1],[q,r]=edges[i];
-  b.quad('base',0x6b6a64,[a,0,-l],[a,0,l],[q,0,r],[q,0,-r]);
+ // Low side boards; on the gangway car they step round the lamp housings.
+ const boards=green?edges:[[-10.45,.53],[-10.262,.55],[-10.25,1.035],...edges.slice(3)];
+ for(let i=1;i<edges.length;i++){const [a,l]=edges[i-1],[q,r]=edges[i];b.quad('base',0x6b6a64,[a,0,-l],[a,0,l],[q,0,r],[q,0,-r]);}
+ for(let i=1;i<boards.length;i++){
+  const [a,l]=boards[i-1],[q,r]=boards[i];
   for(const d of [-1,1]){
    const a0=[a,0,d*l],a1=[q,0,d*r],a2=[q,.612,d*r],a3=[a,.612,d*l],ring=[a0,a1,a2,a3];
    if(d===1)ring.reverse();

@@ -1,5 +1,6 @@
 import {layout} from '../a/layout.js';
 import {lin,smooth} from '../a/form.js';
+import {SHAPE,CAB6_TAPER,cabNarrow} from '../a/profile.js';
 import {CAP0,JOIN_RIGHT,roofAt,sideAt} from '../a/kuro-section.js';
 const white=0xe9e8e1,edge=0xb6b6ae,metal=0x9d9c96,pvc=0xb2a394;
 function floor(ctx) {
@@ -142,11 +143,16 @@ function windows(ctx,d) {
   const xs=lin(x0,x1,Math.max(1,Math.ceil((x1-x0)/.09))),ys=lin(y0,y1,Math.max(1,Math.ceil((y1-y0)/.12))),at=(x,y)=>[x,y,d*Math.min(1.325,shoulder(s.car.floor,x,y))];
   for(let i=1;i<xs.length;i++)for(let j=1;j<ys.length;j++){const q=[at(xs[i-1],ys[j-1]),at(xs[i-1],ys[j]),at(xs[i],ys[j]),at(xs[i],ys[j-1])];if(d<0)q.reverse();b.quad('base',0x777e7b,...q);}
  }
+ // The gangway cab is drawn in toward the nose; its lining stays inside that skin.
+ function drawn(x0,x1,y0,y1){
+  if(x1<=x0)return;const turn=-CAB6_TAPER[0],Y=lin(y0,y1,Math.max(1,Math.ceil((y1-y0)/.12))),X=x1>turn&&x0<turn?[...lin(x0,turn,4),x1]:lin(x0,x1,4),at=(x,y)=>[x,y,d*Math.min(1.325,SHAPE(Math.min(y+s.car.floor,3.045))-(x<turn?cabNarrow(x,Math.min(y+s.car.floor,3.045)):0)-.047)];
+  for(let i=1;i<X.length;i++)for(let j=1;j<Y.length;j++){const q=[at(X[i-1],Y[j-1]),at(X[i-1],Y[j]),at(X[i],Y[j]),at(X[i],Y[j-1])];if(d<0)q.reverse();b.quad('base',0x808780,...q);}
+ }
  function line(x0,x1,y0,y1){
   if(x1-x0<=.0001||y1-y0<=.0001)return;
   const cut=s.cab?s.cab.partition:100,f=(a,e,paint)=>{if(e>a)b.face('base',paint,(a+e)*.5,(y0+y1)*.5,d*1.325,e-a,y1-y0,0,-d)};
   if(s.green){f(x0,Math.min(x1,cut),wcolor);skirt(Math.max(cut,x0),x1,y0,y1);}
-  else if(s.no===6){f(x0,Math.min(x1,cut),0x808780);f(Math.max(cut,x0),x1,wcolor)}
+  else if(s.no===6){drawn(x0,Math.min(x1,cut),y0,y1);f(Math.max(cut,x0),x1,wcolor)}
   else f(x0,x1,wcolor);
  }
  let cursor=left;

@@ -37,9 +37,9 @@ export function crewDoor(ctx,s,side,pane,direction,glass){
   const span=(L,R)=>form.grid(paint(y),[0,1],rows,(t,v)=>leaf(mix(L(v),R(v),t),v),side,null,(t,v)=>N(x,v));
   if(hole){span(v=>edge(-1,v),()=>w0);span(()=>w1,v=>edge(1,v));}else span(v=>edge(-1,v),v=>edge(1,v));
  }
- // Inside lining, one flat panel.
- const inside=(a,y,q=0)=>[a,y,side*(1.329-q)];
- for(const [a,b,c,d] of [[-C.seal,C.seal,C.y0,wy0],[-C.seal,C.seal,wy1,C.y1],[-C.seal,w0-x,wy0,wy1],[w1-x,C.seal,wy0,wy1]])form.patch(m.inner,inside,x+a,x+b,c,d,0,-side);
+ // Inside lining: flat, but never outside the skin where the cab is drawn in.
+ const inside=(a,y,q=0)=>[a,y,side*(Math.min(1.329,Math.abs(s(a,y,-.042)[2]))-q)];
+ for(const [a,b,c,d] of [[-C.seal,C.seal,C.y0,wy0],[-C.seal,C.seal,wy1,C.y1],[-C.seal,w0-x,wy0,wy1],[w1-x,C.seal,wy0,wy1]])form.patch(m.inner,inside,x+a,x+b,c,d,0,-side,2,Math.max(1,Math.ceil((d-c)/.12)));
  roundCorners(form,paint,s,side,x-C.seal,x+C.seal,C.y0,C.y1,C.r);
  roundCorners(form,paint,leaf,side,w0,w1,wy0,wy1,.060);
  // Wide black seal in a stepped gap.
