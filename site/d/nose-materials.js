@@ -19,7 +19,10 @@ export function laminated(base,name,tau,f0,veil,opacity){
       sh.uniforms.dOptic={value:new T.Vector4(tau,f0,veil,w)};
     }
     // Through a grey interlayer the mirrored hillside loses most of its colour (A5, A101, A205).
-    if(name.startsWith('windscreen'))sh.fragmentShader=sh.fragmentShader.replace('vec3 dEnv=radiance;','vec3 dEnv=mix(vec3(dot(radiance,vec3(.21,.72,.07)))*vec3(.97,1.,1.02),radiance,.34);');
+    if(name.startsWith('windscreen'))sh.fragmentShader=sh.fragmentShader.replace('vec3 dEnv=radiance;','vec3 dEnv=mix(vec3(dot(radiance,vec3(.21,.72,.07)))*vec3(.97,1.,1.02),radiance,.34);')
+     // The shared haze map is a brushed grain. On these large curved panes it drew the sun's glint out
+     // into long streaks; the real screens mirror cleanly (A5, A9).
+     .replace('vec3 dMicro=texture2D(dGrain,dUV).rgb-.5;','vec3 dMicro=(texture2D(dGrain,dUV).rgb-.5)*.10;');
   };
   t.customProgramCacheKey=()=>prevKey+'|p21-nose-'+name;
   // Software renderer's existing angular HDR reflection field is retained.
@@ -129,13 +132,13 @@ export function noseFinishes(ctx){
   graphite:S('lamp-cavity-lip',0x242729,.38,.22),
   rimMetal:S('lamp-retaining-edge',0xa4a39a,.24,.81),
   mirror:P('silver-reflector',0xf5efe2,.205,.91,{clearcoat:.27,envMapIntensity:1.20}),
-  upperMirror:P('upper-reflector',0xe3ddd0,.235,.86,{envMapIntensity:1.22}),
+  upperMirror:ctx.car.no===1?P('upper-reflector',0xbfb8ab,.42,.34,{envMapIntensity:1.12}):P('upper-reflector',0xe3ddd0,.235,.86,{envMapIntensity:1.22}),
   filament:S('lamp-filament',0x7f6650,.44,.56,{emissive:0xffce82,emissiveIntensity:0}),
   upperWell:S('upper-lamp-box',0xaaa296,.46,.12,{emissive:0xffab35,emissiveIntensity:0}),
   upperFilament:S('upper-filament',0xa29c85,.35,.5,{emissive:0xffdfaa,emissiveIntensity:0}),
   redMirror:S('tail-lamp-backing',0x2c0d13,.32,.65,{emissive:0xff102d,emissiveIntensity:0}),
   clearTail:S('tail-lamp-clear-reflector',0x8d8f8d,.33,.62,{emissive:0xff2406,emissiveIntensity:0}),
-  redCup:P('tail-recessed-red-lens',0x341416,.34,.10,{clearcoat:.35,clearcoatRoughness:.14,envMapIntensity:.35,emissive:0xff6414,emissiveIntensity:0}),
+  redCup:P('tail-recessed-red-lens',0x552224,.34,.10,{clearcoat:.35,clearcoatRoughness:.14,envMapIntensity:.35,emissive:0xff6414,emissiveIntensity:0}),
   drumLens:P('head-recessed-drum-lens',0xc9ccc8,.16,.55,{clearcoat:.9,clearcoatRoughness:.05,envMapIntensity:1.1,emissive:0xffe0ac,emissiveIntensity:0}),
   carrier:S('lamp-housing-carrier',0x3a3b3a,.52,.16),
   redLens:P('tail-moulded-dark-red-lens',0x2a070c,.125,.045,{clearcoat:.9,clearcoatRoughness:.06,envMapIntensity:1.05,transparent:true,depthWrite:false,opacity:.55,emissive:0xe70812,emissiveIntensity:0}),

@@ -139,16 +139,19 @@ function sealedBeam(ctx,f,at,p){
  const top={...p,w:p.w-.010,h:p.h-.010,corner:Math.max(.005,(p.corner??.018)-.005)};
  roundSheet(form,m.lampGlass,at,top,.0014,true,22);
 }
-/** Panoramic end: the same unit stands about 0.3 m back at the end of a satin metal box,
- * so an oblique view meets the box wall, an even grey-brown (A7, A8, A9 unlit), and lit it
- * glows amber beside the lens (parallax of the hot spot between A9 head-on and A7). */
+/** Panoramic end: the bowl stands about 0.3 m back at the end of a satin metal box. Box and
+ * bowl run into each other without a rim or lens pattern: an oblique view meets one soft
+ * silver-brown surface (A7, A8, A9 unlit), and lit it glows amber beside the hot spot. */
 function boxedBeam(ctx,f,at,p){
  const {form}=ctx,m=noseFinishes(ctx),{x}=p.beam,dir=f.dir;
  const lip=ringAt(at,p,-.001),edge=ringAt(at,p,.0012,.0022),seat=ringAt(at,p,-.0030,-.0035);
- form.link(m.gasket,lip,edge);form.link(m.gasket,edge,seat);
+ const line=ringAt(at,p,-.0014,.0004);
+ form.link(m.gasket,lip,edge);form.link(m.gasket,edge,line);form.link(m.upperWell,line,seat);
  const far=k=>seat.map(q=>[mix(q[0],dir*x,k),q[1],q[2]]);
- let prev=seat;for(const k of [.12,.4,.7,1]){const next=far(k);form.link(m.upperWell,prev,next);prev=next;}
- form.fill(m.upperWell,prev);
+ // The last part draws in from the opening's outline to the barrel shape of the bowl.
+ const {w,h}=p.beam,cy=p.q+(p.beam.drop??0),cz=-dir*p.u,bowl=q=>{const a=(q[2]-cz)/w,b=(q[1]-cy)/h,e=Math.pow(Math.abs(a)**5+Math.abs(b)**5,-.2);return [dir*(x+.006),cy+b*e*(h/2-.0055),cz+a*e*(w/2-.0055)];};
+ let prev=seat;for(const k of [.12,.4,.62]){const next=far(k);form.link(m.upperWell,prev,next,1,true);prev=next;}
+ const from=prev,to=seat.map(bowl);for(const k of [.35,.7,1]){const t=1-(1-k)**1.8,next=from.map((q,i)=>[mix(q[0],to[i][0],k),mix(q[1],to[i][1],t),mix(q[2],to[i][2],t)]);form.link(m.upperWell,prev,next,1,true);prev=next;}
  beamUnit(ctx,p,dir,.010);
  roundSheet(form,m.lampGlass,at,{...p,w:p.w-.008,h:p.h-.008,corner:Math.max(.005,(p.corner??.018)-.004)},.0010,true,22);
 }
@@ -162,18 +165,18 @@ function beamUnit(ctx,p,dir,lift=0){
   return o((w/2+d)*e*c,(h/2+d)*e*v,z);
  },ring=(z,d=0)=>turn.slice(0,-1).map(t=>at2(1,t,z,d)),bowl=(k,t)=>at2(k,t,-.004-.036*(1-k*k),-.0055);
  if(!p.beam.box)roundSheet(form,m.inner,o,{w:w+.10,h:h+.10,corner:.01},-.042,false,8);
- form.link(m.graphite,ring(-.042),ring(-.002),1,true);form.link(m.rimMetal,ring(-.002),ring(.002,-.0035),1,true);
- form.link(m.rimMetal,ring(.002,-.0035),ring(-.004,-.0055),1,true);
+ const plain=p.beam.box;
+ if(!plain){form.link(m.graphite,ring(-.042),ring(-.002),1,true);form.link(m.rimMetal,ring(-.002),ring(.002,-.0035),1,true);form.link(m.rimMetal,ring(.002,-.0035),ring(-.004,-.0055),1,true);}
  form.grid(m.upperMirror,turn,lin(.05,1,14),(t,k)=>bowl(k,t),-1,null,(t,k)=>{
   const h=1e-3,K=Math.min(k,1-h),A=sub(bowl(K+h,t),bowl(K-h,t)),B=sub(bowl(K,t+h),bowl(K,t-h));let q=unit(cross(A,B));return dot(q,[dir,0,0])>0?scale(q,-1):q;
  });
  form.fill(m.upperMirror,turn.slice(0,-1).map(t=>bowl(.05,t)));
- detail.pipe(m.screw,[o(0,0,-.040),o(0,0,-.024)],.010,16);detail.pipe(m.upperFilament,[o(0,0,-.024),o(0,0,-.013)],.011,16,true);
+ if(!plain)detail.pipe(m.screw,[o(0,0,-.040),o(0,0,-.024)],.010,16);detail.pipe(m.upperFilament,[o(0,0,-.024),o(0,0,-.013)],.011,16,true);
  const lens={w:w-.011,h:h-.011,corner:.040};
- roundSheet(form,m.lampGlass,(a,b,z)=>o(a,b,z+.007*(1-(2*a/w)**2)*(1-(2*b/h)**2)),lens,.0005,true,20);
+ if(!plain)roundSheet(form,m.lampGlass,(a,b,z)=>o(a,b,z+.007*(1-(2*a/w)**2)*(1-(2*b/h)**2)),lens,.0005,true,20);
  // Moulded prism ribs of the lens: vertical columns and three cross bars.
- for(let i=-4;i<=4;i++)detail.pipe(m.lampGlass,lin(-1,1,6).map(t=>o(i*w*.104,t*h*.43,.0025+.006*(1-t*t)*(1-(i*.2)**2))),.0011,4);
- for(const v of [-.24,0,.24])detail.pipe(m.lampGlass,lin(-1,1,8).map(t=>o(t*w*.45,v*h,.0025+.006*(1-t*t)*(1-4*v*v))),.0011,4);
+ if(!plain)for(let i=-4;i<=4;i++)detail.pipe(m.lampGlass,lin(-1,1,6).map(t=>o(i*w*.104,t*h*.43,.0025+.006*(1-t*t)*(1-(i*.2)**2))),.0011,4);
+ if(!plain)for(const v of [-.24,0,.24])detail.pipe(m.lampGlass,lin(-1,1,8).map(t=>o(t*w*.45,v*h,.0025+.006*(1-t*t)*(1-4*v*v))),.0011,4);
  roundSheet(form,m.upperExit,o,{w:w-.016,h:h-.016,corner:.038},.0092,true,16);
 }
 function bulb(ctx,at,r,ry,kind,z,depth,clear=false,plain=false){

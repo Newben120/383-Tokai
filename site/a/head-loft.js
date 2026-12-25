@@ -16,7 +16,7 @@ export function chart(no){
  const f=(u,q,d=0)=>d?add(raw(u,q),scale(surfNormal(raw,u,q),d)):raw(u,q);
  f.dir=dir;f.raw=raw;f.no=no;f.place=skin.place;f.roofNormal=skin.roofNormal;f.top=skin.TOP;return f;
 }
-const panes1=[[-PAN.U_IN,PAN.U_IN,1.997,2.91,.020],[-PAN.U_REAR,-PAN.U_OUT,1.763,2.902,.017],[PAN.U_OUT,PAN.U_REAR,1.763,2.898,.011]];
+const panes1=[[-PAN.U_IN,PAN.U_IN,1.997,2.91,.020],[-PAN.U_REAR,-PAN.U_OUT,1.763,2.902,.007],[PAN.U_OUT,PAN.U_REAR,1.763,2.898,.006]];
 // Nagoya end, metres from A101 head-on: the two gangway-door lights, then the
 // windscreens. The observer's left one starts higher, above the roll sign.
 const panes6=[[-.370,-.080,1.832,2.796,.012],[.080,.370,1.832,2.796,.012],[-GAN.U_REAR,-.529,1.990,2.796,.016],[.523,GAN.U_REAR,1.832,2.796,.016]];
@@ -106,7 +106,7 @@ export function frontLoft(ctx){
  const ports=apertures(f,no);
  for(const {box} of ports){uCuts.push(box[0],box[1]);vCuts.push(box[2],box[3]);}
  const t0=[0,.24,.48,.67,.81,.933,1.081,1.205,1.257,1.302,1.352,1.388,1.419,1.449,1.475,1.506,1.545,1.565,1.593,1.604,1.634,1.662];
- if(no===1)t0.splice(0,t0.length,...lin(0,PAN.U_IN,20),...lin(PAN.U_IN,PAN.U_OUT,4),...lin(PAN.U_OUT,PAN.U_REAR,44),...lin(PAN.U_REAR,L,8),PAN.U_POST,PAN.U_THIN(1),PAN.U_THIN(-1));
+ if(no===1)t0.splice(0,t0.length,...lin(0,PAN.U_IN,20),...lin(PAN.U_IN,PAN.U_OUT,4),...lin(PAN.U_OUT,PAN.U_REAR,44),...lin(PAN.U_REAR,L,8),PAN.U_POST,PAN.U_THIN(1),PAN.U_THIN(-1),...PAN.THIN_TIP.map(x=>PAN.sideU(x,1.535)));
  if(no===6)t0.splice(0,t0.length,...lin(0,GAN.FLAT,24),...lin(GAN.FLAT,GAN.U_REAR,24),...lin(GAN.U_REAR,L,10),...[-.008,-.005,-.002,0,.002].map(d=>GAN.PORTAL.w+d),STEP[2],GAN.U_POST,GAN.U_THIN);
  // Regular infill: the original stations alone left 0.24 m chords whose
  // skewed triangles streaked the white enamel in grazing light.

@@ -56,11 +56,11 @@ export function appliance(kind,no){
   // from the opening to the print (A2 head-on, low sun).
   const [ow,oh]=open??[],DEPTH=open?.036:.023;
   // The Kuro's print hangs well back in its box, level with the opening: seen from five
-  // directions it lies at x = 10.75 m (A5, A7, A8, A9 twice), some 0.12 m behind the glass box edge.
-  const BACK=.085,back=open?(x,y,d)=>{const p=f(x,y,d);return [p[0]-Math.sign(p[0])*BACK,p[1],p[2]];}:f;
+  // directions it lies at x = 10.76 m (A5, A7, A8, A9 twice), some 0.16 m behind the glass box edge, 1 cm above its middle.
+  const BACK=.125,RISE=.010,back=open?(x,y,d)=>{const p=f(x,y,d);return [p[0]-Math.sign(p[0])*BACK,p[1]+RISE,p[2]];}:f;
   const rings=open?[
     [ow+.008,oh+.008,.030,-.004],[ow+.008,oh+.008,.030,.0022,m.gasket],[ow-.002,oh-.002,.025,.0022,m.gasket],
-    [w+.020,h+.020,.022,-DEPTH+.003,m.signReveal],[w,h,r,-DEPTH+.001,m.signReveal],[w,h,r,-DEPTH,m.dark]
+    [w+.007,h+.007,.017,-DEPTH+.002,m.signReveal],[w,h,r,-DEPTH+.001,m.signReveal],[w,h,r,-DEPTH,m.signReveal]
   ]:slim?[
     // Kumoha front: a plain narrow black surround (A101, A6), no broad bezel.
     [w+.030,h+.030,r+.014,-.008],[w+.030,h+.030,r+.014,.0022,m.rubber],[w+.026,h+.026,r+.012,.0040,m.gasket],

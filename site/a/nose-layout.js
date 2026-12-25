@@ -9,7 +9,8 @@ export function fittings(no){
   // metres: camera-right, height above rail. Each corner was lifted off five registered
   // photographs onto the skin and the sides averaged (spread 1-2 cm).
   lowers:both([{u:.607,q:1.481,r:.104,ry:.121,kind:'head',clear:true},{u:.860,q:1.488,r:.085,ry:.099,kind:'tail',clear:true}]),
-  uppers:both([{u:.815,q:3.024,w:.212,h:.250,corner:.028,upright:'level',dense:.018,beam:{w:.182,h:.132,x:9.06,drop:-.010,box:true}}]),
+  // Corners of the roof lamps triangulated on four photographs (A5, A8, A9 twice), both sides alike.
+  uppers:both([{u:.8105,q:3.0292,w:.2145,bottomWidth:.224,h:.260,corner:.028,upright:'level',dense:.018,beam:{w:.182,h:.132,x:9.06,drop:-.010,box:true}}]).map(p=>({...p,rake:Math.sign(p.u)})),
   wipers:[1,-1].map(s=>({pivot:[s*.575,1.807],blade:s>0?[[.958,1.972],[.938,2.425]]:[[-.880,1.990],[-.862,2.435]],hand:s}))
  };
  return {
