@@ -24,7 +24,12 @@ export function metricFace(f,u,q,upright=false) {
   // (u,q) are metres here: camera-right and height above rail.
   const F=(s,y,d=0)=>f(...f.place(s,y),d);
   if(upright){
-   // Sides stay vertical when seen from ahead (roof lamps).
+   // Sides stay vertical when seen from ahead (roof lamps). 'level': top and bottom
+   // edges stay horizontal as well, as on the panoramic car (A9 head-on).
+   if(upright==='level'){
+    const h=1e-3,X=scale(sub(F(u+h,q),F(u-h,q)),500),Y=scale(sub(F(u,q+h),F(u,q-h)),500),w=Math.hypot(...X),l=Math.hypot(...Y);
+    const chart=(x,y)=>f.place(u+x/w,q+y/l),map=(x,y,z=0)=>f(...chart(x,y),z);map.chart=chart;return map;
+   }
    const h=1e-3,ts=scale(sub(F(u+h,q),F(u-h,q)),500),ty=scale(sub(F(u,q+h),F(u,q-h)),500),Y=unit(ty),k=dot(ts,Y),w=Math.sqrt(dot(ts,ts)-k*k),l=Math.sqrt(dot(ty,ty));
    const chart=(x,y)=>f.place(u+x/w,q+(y-x/w*k)/l),map=(x,y,z=0)=>f(...chart(x,y),z);map.chart=chart;return map;
   }

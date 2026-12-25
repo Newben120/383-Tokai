@@ -28,7 +28,7 @@ function joint(ctx,f,pan){
   for(let i=1;i<=10;i++)edge.push(rim(U,mix(low(U),Q[1],i/10)));
   for(let i=1;i<=n;i++)edge.push(rim(U-2*U*i/n,Q[1]));
   for(let i=1;i<=10;i++)edge.push(rim(-U,mix(Q[1],low(U),i/10)));
-  detail.pipe(m.fasciaJoint,edge,.0026,5,false);
+  detail.pipe(m.fasciaJoint,edge,.0040,6,false);
  }else{
   const at=(x,y,d=0)=>f(...f.place(x,y),d),{w,top,r,bottom}=PORTAL,foot=f(STEP[2],SOLE)[1],T=-.040;
   // Returned edges of the coupler opening: doors, step, and the outer cheeks.

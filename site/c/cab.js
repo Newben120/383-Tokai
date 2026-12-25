@@ -111,12 +111,20 @@ function floor(ctx){
 // Photograph: 2023-07-11, panoramic lead cab, 快速踊り子, Wikimedia Commons
 // (source credited in qa/f/real-photos/cab.json). Devices are visual props;
 // analogue legends, screen content and this model's alignment are not operating instructions.
+// Heights of the hood and of this wing were read through the glass on A2 (broadside), A7
+// and A9 (head-on): the top is level at 2.15-2.17 m above the rail and pale grey.
+const lowered=(o,d)=>({
+ box:(k,c,x,y,...r)=>o.box(k,c,x,y+d,...r),round:(k,c,x,y,...r)=>o.round(k,c,x,y+d,...r),
+ rod:(k,c,x,y,z,X,Y,...r)=>o.rod(k,c,x,y+d,z,X,Y+d,...r),wire:(k,c,p,...r)=>o.wire(k,c,p.map(q=>[q[0],q[1]+d,q[2]]),...r),
+ quad:(k,c,...q)=>o.quad(k,c,...q.map((v,i)=>i<4?[v[0],v[1]+d,v[2]]:v)),tag:(id,x,y,...r)=>o.tag(id,x,y+d,...r),tagdisc:(id,x,y,...r)=>o.tagdisc(id,x,y+d,...r)
+});
+const SINK=-.170,hood=0xa3a197;
 function panoramaWing(ctx){
- const {hi,b,s}=ctx;
+ const {s}=ctx,hi=lowered(ctx.hi,SINK),b=lowered(ctx.b,SINK);
  const front=9.633,back=8.537,L=front-back,xc=.5*(front+back),zl=.025,zface=-.102,
-  shell=0x656c6d,panel=0x909395,chrom=0xbbbbb2;
+  shell=hood,panel=0x909395,chrom=0xbbbbb2;
  // Front right elbow sweeps rearward toward the driver's right hand.
- b.round('cabTop',shell,xc,.462,zl+.086,L+.083,.914,.346,.066,4);
+ b.round('cabTop',shell,xc,.547,zl+.086,L+.083,.744,.346,.066,4);
  b.round('metal',0x545b5c,xc,.812,zl+.019,L+.093,.069,.392,.027,4);
  b.box('base',0x373e3d,xc,.629,zface-.014,L-.041,.021,.028);
  const xs=[[back,-.069,.839,1.074],[back+.035,-.082,.821,1.124],
@@ -125,16 +133,16 @@ function panoramaWing(ctx){
   const [a,z0,b0,t0]=xs[j-1],[c,z1,b1,t1]=xs[j],topZ=.121;
   // Left-facing panel and dark rounding on the top/two ends.
   b.quad('cabTop',panel,[a,b0,z0],[a,t0,z0+.022],[c,t1,z1+.022],[c,b1,z1],[a*1.6,0,c*1.6,1]);
-  b.quad('cabTop',0x434b4d,[a,t0,z0+.022],[a,t0+.012,topZ],[c,t1+.012,topZ],[c,t1,z1+.022]);
-  b.quad('base',0x353c3d,[a,t0+.012,topZ],[a,b0,topZ+.018],[c,b1,topZ+.018],[c,t1+.012,topZ]);
+  b.quad('cabTop',0x8f8e86,[a,t0,z0+.022],[a,t0+.012,topZ],[c,t1+.012,topZ],[c,t1,z1+.022]);
+  b.quad('base',hood,[a,t0+.012,topZ],[a,b0,topZ+.018],[c,b1,topZ+.018],[c,t1+.012,topZ]);
  }
  for(const [i,dir] of [[0,-1],[xs.length-1,1]]){
   const [x,z,b0,t]=xs[i],q=[[x,b0,z],[x,b0,.14],[x,t+.012,.121],[x,t,z+.022]];
   if(dir>0)q.reverse();b.quad('cabTop',shell,...q);
  }
- hi.box('base',0x464a49,xc,.415,zface-.016,L-.065,.765,.012);
- hi.box('cabTop',0x767a79,xc,.418,zface-.027,L-.095,.715,.018);
- for(const x of [back+.227,back+.598,front-.055])hi.box('base',0x555b5b,x,.417,zface-.038,.006,.713,.004);
+ hi.box('base',0x464a49,xc,.493,zface-.016,L-.065,.609,.012);
+ hi.box('cabTop',0x767a79,xc,.493,zface-.027,L-.095,.565,.018);
+ for(const x of [back+.227,back+.598,front-.055])hi.box('base',0x555b5b,x,.493,zface-.038,.006,.563,.004);
  for(const [x,h] of [[back+.073,.507],[back+.392,.556]]){
   hi.box('metal',0x747975,x,h,zface-.043,.066,.173,.014);
   hi.box('base',0x34393a,x,h,zface-.053,.045,.145,.012);
@@ -208,7 +216,7 @@ function operator(ctx){
   hi.box('base',0x464744,x(.212),.133,z(k*.113),.147,.028,.13,0,0,.244*d);
  }
  const width=g?1.158:.749,center=g?z(.071):zz;
- if(g)b.box('base',base,x(.329),.408,center,.704,.793,width);
+ if(g)b.box('base',base,x(.329),.373,center,.704,.746,width);
  else{
   // The forward outside corner follows the moulded cab nose. A box whose
   // corner is ahead of the lining protrudes through the white body.
@@ -225,20 +233,20 @@ function operator(ctx){
   hi.rod('base',0x882e3e,x(-.168),.813,z(-.038),x(-.179),.813,z(-.038),.015,11);
  }
  // Shallow hood shading scale face, meter surrounds, timeline holder, mimic indicator banks.
- const drop=g?0:.098;
- if(g)b.box('base',0x343d3d,x(.323),1.003,center,.294,.342,width-.009);
+ const drop=g?.085:.098;
+ if(g)b.round('cabTop',hood,9.737,.885,-.655,.506,.330,1.030,.070,4);
  else b.box('base',0x84908a,x(.262),.888,center,.220,.170,width-.009);
  if(g){
   // Narrow rounded metal brow continuous with the two side wraps, not a thick hanging visor.
-  b.round('cabTop',0x666c6b,x(.322),1.179,center,.316,.029,width+.012,.012,3);
-  for(const k of [-1,1])hi.box('cabTop',0x696d69,x(.262),1.117,center+width*.495*k,.193,.133,.021);
+  b.round('cabTop',hood,x(.200),1.036,-.655,.300,.028,1.040,.012,3);
+  for(const k of [-1,1])hi.box('cabTop',0x8f8e86,x(.180),.940,-.655+.512*k,.150,.190,.016);
  }else{
   // Grey-green hood, 2.10 m above the rail at the glass and 2.18 m at the driver's side.
   b.box('base',0x86918b,x(.262),1.022,center,.262,.022,width+.012,0,0,.345);
   for(const k of [-1,1])b.box('base',0x7b8680,x(.262),.955,center+k*(width*.5-.004),.216,.150,.012);
   hi.box('base',0x3a4142,x(.146),1.055,center,.020,.026,width+.012);
  }
- b.box('cabTop',g?0x838582:0x545955,x(.162),g?1.019:.922,center,.032,g?.299:.232,width-.017);
+ b.box('cabTop',g?0x838582:0x545955,x(.162),g?.945:.922,g?-.655:center,.032,g?.190:.232,g?1.010:width-.017);
  const gauges=g?[[-.227,.048,1],[-.051,.05,0]]:[[-.201,.068,1],[0,.087,0]];
  for(const [u,r,i] of gauges){
   const y=1.024-drop;
@@ -255,29 +263,29 @@ function operator(ctx){
  }
  if(g){
   panoramaWing(ctx);
-  hi.box('base',0x23282d,x(.114),1.015,z(.167),.044,.195,.204);
-  hi.tag('cabmonitor',x(.09),1.014,z(.167),.181,.159,-1,0);
+  hi.box('base',0x23282d,x(.114),.945,z(.167),.044,.150,.186);
+  hi.tag('cabmonitor',x(.09),.945,z(.167),.156,.128,-1,0);
   // The tiny dark telltale high between the gauges is not a large white placard.
-  hi.box('base',0x353736,x(.139),1.11,z(-.119),.018,.038,.052);
-  hi.box('base',0x542c32,x(.127),1.11,z(-.119),.003,.022,.026);
-  hi.box('base',0x3e4140,x(.138),1.057,z(-.355),.013,.127,.068);
-  hi.box('base',0x2e3031,x(.13),1.056,z(-.354),.003,.105,.051);
+  hi.box('base',0x353736,x(.139),1.010,z(.036),.018,.030,.046);
+  hi.box('base',0x542c32,x(.127),1.010,z(.036),.003,.018,.024);
+  hi.box('base',0x3e4140,x(.138),.950,z(-.355),.013,.120,.068);
+  hi.box('base',0x2e3031,x(.13),.950,z(-.354),.003,.100,.051);
 
   hi.tag('switches',x(.107),.859,z(.32),.169,.042,-1,0);
-  // Sustained green lamp and two rows of amber annunciator covers below the dials.
-  hi.box('base',0x272f2e,x(.131),.929,z(-.139),.025,.066,.277);
-  for(let i=0;i<7;i++)for(let j=0;j<2;j++)hi.box('base',j?0x7e6b50:0x6d5743,x(.116),.913+j*.029,z(-.25+i*.037),.003,.021,.03);
-  hi.rod('metal',0x94958c,x(.126),1.001,z(-.145),x(.11),1.001,z(-.145),.03,16);
-  hi.rod('cabTop',0x2c6947,x(.108),1.001,z(-.145),x(.103),1.001,z(-.145),.025,16);
+  // Sustained green lamp between the dials, two rows of amber annunciator covers above.
+  hi.box('base',0x272f2e,x(.131),1.011,z(-.139),.025,.034,.277);
+  for(let i=0;i<7;i++)for(let j=0;j<2;j++)hi.box('base',j?0x7e6b50:0x6d5743,x(.116),1.003+j*.016,z(-.25+i*.037),.003,.012,.03);
+  hi.rod('metal',0x94958c,x(.126),.930,z(-.139),x(.11),.930,z(-.139),.024,16);
+  hi.rod('cabTop',0x2c6947,x(.108),.930,z(-.139),x(.103),.930,z(-.139),.020,16);
   // Short left-hand return of the wraparound desk at the window, unlike the long right cabinet.
-  b.loft('cabTop',0x757a78,-1.096,[[.818,9.293,.509,.146,.031],[.858,9.29,.536,.148,.032],[.972,9.30,.513,.145,.039],[1.122,9.358,.413,.151,.043],[1.172,9.406,.29,.146,.047]],4);
-  hi.box('cabTop',0x606664,9.282,.883,-1.013,.444,.081,.011);
+  b.loft('cabTop',hood,-1.110,[[.760,9.293,.560,.146,.031],[.830,9.28,.580,.148,.032],[.920,9.27,.560,.145,.039],[1.010,9.31,.480,.151,.043],[1.045,9.35,.38,.146,.047]],4);
+  hi.box('cabTop',0x606664,9.282,.870,-1.028,.444,.081,.011);
   for(let k=0;k<4;k++){const ux=9.178+k*.047;
-   hi.box('base',0x343a3c,ux,.979,-1.015,.031,.057,.016);
-   hi.rod('metal',0xa5a69e,ux,.979,-1.005,ux+.006,.995,-.994,.004,6);
+   hi.box('base',0x343a3c,ux,.945,-1.030,.031,.050,.016);
+   hi.rod('metal',0xa5a69e,ux,.945,-1.020,ux+.006,.961,-1.009,.004,6);
   }
-  hi.box('cabTop',0x484f50,x(-.01),.989,z(-.516),.39,.281,.046,0,0,-.104);
-  for(let k=0;k<4;k++)hi.box('base',0x252c2d,x(-.09+k*.036),.989,z(-.489),.017,.043,.012,0,0,-.13);
+  hi.box('cabTop',0x484f50,x(-.01),.920,z(-.505),.36,.160,.040,0,0,-.06);
+  for(let k=0;k<4;k++)hi.box('base',0x252c2d,x(-.09+k*.036),.935,z(-.481),.017,.043,.012,0,0,-.13);
   for(let j=0;j<2;j++)hi.box('base',0x9c9f94,x(-.084),.851,z(-.269+j*.11),.114,.013,.059);
   hi.box('base',0xa75249,x(-.146),.805,z(-.002),.006,.016,.017);
  }else{

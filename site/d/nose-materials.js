@@ -50,12 +50,11 @@ function fieldMap(kind) {
    const u=2*(x+.5)/size-1,v=2*(y+.5)/size-1,r=Math.hypot(u,v);
    const h=upper?Math.max(Math.abs(u),Math.abs(v)) : r;
    const fall=Math.max(0,Math.min(1,(1-h)*7));
-   // Subtle lens flutes break homogenized disk. No copied lamp image.
-   const prism=.82+.115*Math.cos((u*10+v*.09)*Math.PI)+.065*Math.cos(v*19*Math.PI);
-   const core=Math.exp(-r*r*(upper?5.2:1.8)),rad=fall*(.82+.18*core)*prism;
-   const i=(y*size+x)*4;
-   data[i]=255;data[i+1]=tail?Math.round(17+32*core):Math.round(207+43*core);
-   data[i+2]=tail?Math.round(18+18*core):Math.round(150+75*core);data[i+3]=Math.round(255*Math.max(0,Math.min(1,rad)));
+   // A lit lamp burns out to white in daylight photographs, with a warm rim where the
+   // bowl falls off (A9, A2 head-on). The flutes only just show there.
+   const flute=1+.03*Math.cos((u*10+v*.09)*Math.PI),glow=Math.exp(-Math.pow(r/(upper?.86:.80),5)),core=Math.exp(-r*r*(upper?5.2:1.8));
+   const i=(y*size+x)*4,put=(k,x)=>{data[i+k]=Math.round(255*Math.max(0,Math.min(1,x)));};
+   put(0,1);put(1,tail?.067+.125*core:(.66+.335*glow)*flute);put(2,tail?.07+.07*core:(.30+.64*glow)*flute);put(3,fall*(tail?.82+.18*core:.90+.10*glow)*flute);
  }
  const t=new T.DataTexture(data,size,size,T.RGBAFormat);t.colorSpace=T.SRGBColorSpace;t.name='P21/D/lamp-exit-'+kind;
  t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t;
@@ -86,7 +85,7 @@ export function noseFinishes(ctx){
   windshield:twoPass(laminated(b.windshield,'windscreen-panorama',.405,.045,.008,.62)),
   doorWindshield:twoPass(laminated(b.windshield,'windscreen-gangway',.300,.050,.011,.70)),
   // Glazed black surround: the sky used to turn it navy.
-  fascia:repaint(b.black,'fascia-black',0x1b1a19,.62),
+  fascia:repaint(b.black,'fascia-black',0x232120,.42),
   // Tint is neutral for covers, not nearly-black windshield opacity.
   lampGlass:laminated(b.lens,'clear-lamp-cover',.943,.031,.002,.12),
   rollGlass:laminated(b.rollGlass,'print-protective-glass',.972,.026,.0015,.08),
@@ -129,6 +128,6 @@ export function updateNoseLights(ctx,s){
  m.filament.emissiveIntensity=7.3*h;m.upperFilament.emissiveIntensity=6.7*h;
  m.redMirror.emissiveIntensity=4.2*t;m.clearTail.emissiveIntensity=1.9*t;m.redLens.emissiveIntensity=1.3*t;
  for(const [k,v] of [['headExit',h],['upperExit',h],['tailExit',t]]){
-  m[k].opacity=.86*v;m[k].visible=v>.001;
+  m[k].opacity=(k==='tailExit'?.86:.98)*v;m[k].visible=v>.001;
  }
 }

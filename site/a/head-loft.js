@@ -70,8 +70,8 @@ function paneFrame(ctx,f,[a,b,c,d],radius,trim){
  const P=loop.map(([u,q])=>f(u,q)),N=loop.map(([u,q])=>surfNormal(f.raw,u,q)),n=P.length;
  const O=P.map((_,i)=>unit(cross(unit(sub(P[(i+1)%n],P[(i+n-1)%n])),N[i])));
  const ring=(pad,lift)=>P.map((p,i)=>add(p,add(scale(O[i],pad),scale(N[i],lift))));
- const steps=trim==='gate'?[[.0125,-.002],[.0115,.0016,m.rubber],[.0045,.0024,m.rubber],[.0005,.0008,m.rubber],[-.0015,-.0020,m.rubber],[-.0015,-.020,m.black]]:trim?[[.024,-.002],[.023,.0022,m.black],[.0115,.0026,m.black],[.0100,.0046,m.paneTrim],[.0015,.0046,m.paneTrim],[-.001,.0012,m.rubber],[-.001,-.020,m.black]]
-  :[[.018,-.002],[.0165,.0018,m.rubber],[.0015,.0018,m.rubber],[-.0015,-.0006,m.rubber],[-.0015,-.020,m.black]];
+ const steps=trim==='gate'?[[.0125,-.002],[.0115,.0016,m.rubber],[.0045,.0024,m.rubber],[.0005,.0008,m.rubber],[-.0015,-.0020,m.rubber],[-.0015,-.036,m.black]]:trim?[[.024,-.002],[.023,.0022,m.black],[.0115,.0026,m.black],[.0100,.0046,m.paneTrim],[.0015,.0046,m.paneTrim],[-.001,.0012,m.rubber],[-.001,-.036,m.black]]
+  :[[.018,-.002],[.0165,.0018,m.rubber],[.0015,.0018,m.rubber],[-.0015,-.0006,m.rubber],[-.0015,-.036,m.black]];
  let prev=ring(...steps[0]);
  for(const [pad,lift,mat] of steps.slice(1)){const next=ring(pad,lift);form.link(mat,prev,next,1,true);prev=next;}
 }
