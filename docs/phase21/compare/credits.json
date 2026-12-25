@@ -1,0 +1,92 @@
+[
+ {
+  "file": "nagano-quarter.webp",
+  "car": 1,
+  "title": "長野方 斜め（写真はA5編成）",
+  "photo": "File:JRC Kuro383-5.jpg",
+  "author": "MaedaAkihiko",
+  "date": "2026-02-05",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:JRC_Kuro383-5.jpg"
+ },
+ {
+  "file": "nagano-near.webp",
+  "car": 1,
+  "title": "長野方 近接（写真はA9編成）",
+  "photo": "File:JR383.jpg",
+  "author": "セロン",
+  "date": "2017-08-29 09:45:23",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:JR383.jpg"
+ },
+ {
+  "file": "nagano-front.webp",
+  "car": 1,
+  "title": "長野方 ほぼ正面・望遠（写真はA9編成）",
+  "photo": "File:JR 383-0 しなの Shinano, 高蔵寺駅 (20190615) (54909789093).jpg",
+  "author": "Takeshi Aida",
+  "date": "15 June 2019 11:15:4",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:JR_383-0_%E3%81%97%E3%81%AA%E3%81%AE_Shinano,_%E9%AB%98%E8%94%B5%E5%AF%BA%E9%A7%85_(20190615)_(54909789093).jpg"
+ },
+ {
+  "file": "nagano-side.webp",
+  "car": 1,
+  "title": "長野方 真横（写真はA2編成）",
+  "photo": "File:Series383 Kuro383-2 cab body.jpg",
+  "author": "快速踊り子",
+  "date": "Taken on 16 January ",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Series383_Kuro383-2_cab_body.jpg"
+ },
+ {
+  "file": "nagano-long.webp",
+  "car": 1,
+  "title": "長野方 側面から（写真はA7編成）",
+  "photo": "File:JRCkuro383-7.jpg",
+  "author": "Rsa",
+  "date": "2010-05-01",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:JRCkuro383-7.jpg"
+ },
+ {
+  "file": "nagoya-quarter.webp",
+  "car": 6,
+  "title": "名古屋方 斜め（写真はA6編成）",
+  "photo": "File:JRC Series383-A6 Shinano-8.jpg",
+  "author": "MaedaAkihiko",
+  "date": "2025-01-18",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:JRC_Series383-A6_Shinano-8.jpg"
+ },
+ {
+  "file": "nagoya-front.webp",
+  "car": 6,
+  "title": "名古屋方 正面・望遠（写真はA101編成）",
+  "photo": "File:JR 383-100 しなの Shinano, 高蔵寺駅 (20250628) (54908698542).jpg",
+  "author": "Takeshi Aida",
+  "date": "28 June 2025 17:45:2",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:JR_383-100_%E3%81%97%E3%81%AA%E3%81%AE_Shinano,_%E9%AB%98%E8%94%B5%E5%AF%BA%E9%A7%85_(20250628)_(54908698542).jpg"
+ },
+ {
+  "file": "nagoya-near.webp",
+  "car": 6,
+  "title": "名古屋方 近接（写真はA205編成）",
+  "photo": "File:JRCkumoha383-17.jpg",
+  "author": "Rsa",
+  "date": "14 October 2012, 08:",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:JRCkumoha383-17.jpg"
+ },
+ {
+  "file": "nagoya-tele.webp",
+  "car": 6,
+  "title": "名古屋方 望遠（写真はA7編成）",
+  "photo": "File:JR Central Series383 Limited Express Shinano in Matsumoto.jpg",
+  "author": "Kuroc622",
+  "date": "2018-03-11 10:51:25",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:JR_Central_Series383_Limited_Express_Shinano_in_Matsumoto.jpg"
+ }
+]

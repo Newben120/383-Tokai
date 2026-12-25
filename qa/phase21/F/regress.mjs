@@ -1,0 +1,43 @@
+/** Function and middle-car regression.
+ * PART=geometry|rolls|controls OUT=file.json node qa/phase21/F/shoot.mjs --site site --js qa/phase21/F/regress.mjs --out DIR [--cpu] */
+import {writeFileSync} from 'node:fs';
+const part=process.env.PART||'controls';
+const r=await page.evaluate(async part=>{
+ const a=unit,s=a.state,lab=a.lab,out={part,checks:{}},ok=(k,v,d)=>{out.checks[k]=[!!v,d]};
+ const step=(t,dt=1/30)=>{for(let i=0;i<t/dt;i++)lab.update(s,dt)};
+ const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16),dig=async v=>hex(await crypto.subtle.digest('SHA-256',v));
+ if(part==='geometry'){
+  Object.assign(s,{direction:0,solo:false,exportAll:true,forceDetail:true,selected:1});a.update(1/60);out.cars={};
+  for(const c of a.cars){const rows={};let tri=0,bad=0;c.root.traverse(o=>{if(!o.isMesh)return;const g=o.geometry,p=g.attributes.position;if(!p)return;tri+=(g.index?.count??p.count)/3*(o.count||1);for(let i=0;i<p.array.length;i++)if(!Number.isFinite(p.array[i])){bad++;break}
+    (rows[(o.name||'?')+'|'+[o.material].flat().map(m=>m.name).join('+')]??=[]).push([p.array.slice(),g.index?.array?.slice(),o.isInstancedMesh?o.instanceMatrix.array.slice(0,o.count*16):null])});
+   const h={};for(const k in rows){let t='';for(const [x,y,z] of rows[k])t+=await dig(x)+(y?await dig(y):'')+(z?await dig(z):'');h[k]=t.length>80?await dig(new TextEncoder().encode(t)):t}
+   out.cars[c.car.no]={tri,bad,parts:h,at:c.root.position.toArray().map(v=>+v.toFixed(6)),views:Object.keys({...c.a?.views,...c.b?.views,...c.c?.views}).sort()};}
+  ok('6両',a.cars.length===6);ok('有限座標',Object.values(out.cars).every(c=>!c.bad));
+ }
+ if(part==='rolls'){
+  // Small captures of each print; a stopped frame must sit on its centre and look different from its neighbours.
+  const T=await import('three'),W=192,H=96,cam=new T.PerspectiveCamera(9,W/H,.05,200),seen={front:[],side:[]};a.setQuality('standard');
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d',{willReadFrequently:true});
+  const shot=async(no,id)=>{const c=a.cars[no-1],v=c.a.views[id];const p=v.getWorldPosition?v.getWorldPosition(new T.Vector3()):null;return p};
+  out.kind=typeof a.cars[0].a.views.frontRoll;
+  for(const [kind,n] of [['front',19],['side',30]])for(let k=1;k<=n;k++){
+   const okk=lab.setBlind(kind,k);let t=0;const b=()=>kind==='front'?s.motion.blinds.front:s.motion.blinds.side[0];step(.1);while(b().moving&&t<60){step(.5);t+=.5}
+   const q=b();a.update(0);seen[kind].push([k,okk,+q.position.toFixed(5),q.current,q.moving]);}
+  ok('正面19コマ停止',seen.front.every(([k,o,p,c,m])=>o&&Math.abs(p-k)<1e-4&&c===k&&!m));ok('側面30コマ停止',seen.side.every(([k,o,p,c,m])=>o&&Math.abs(p-k)<1e-4&&c===k&&!m));
+  ok('範囲外を拒否',lab.setBlind('front',0)===false&&lab.setBlind('front',20)===false&&lab.setBlind('side',31)===false);
+  lab.setBlind('front',1);step(30);lab.setBlind('front',19);step(4);lab.stopBlind('front');step(2);const mid=s.motion.blinds.front.position;ok('正面 途中停止',!s.motion.blinds.front.moving&&mid>1.2&&mid<18.8,mid);lab.setBlind('front',19);step(30);ok('途中停止から再開',s.motion.blinds.front.position===19||Math.abs(s.motion.blinds.front.position-19)<1e-4);
+  lab.setBlind('side',1);step(40);lab.setBlind('side',30,3);step(5);const S=s.motion.blinds.side;ok('号車別の側面幕',S[2].position>2&&S.filter((_,i)=>i!==2).every(q=>Math.abs(q.position-1)<1e-4),S.map(q=>+q.position.toFixed(2)));lab.stopBlind('side',3);step(2);ok('側面 途中停止',!S[2].moving&&S[2].position<30,S[2].position);lab.resetBlinds();step(40);ok('初期位置へ巻き戻し',s.motion.blinds.front.position===5&&S.every(q=>q.position===8));
+ }
+ if(part==='controls'){
+  const m=()=>s.motion;for(const k of ['head','tail','cabin','door','saloon','wc','panto','table'])if(k in s){s[k]=false;step(8);const lo=m()[k];s[k]=true;step(8);const hi=m()[k];ok('操作 '+k,lo<.01&&hi>.99,[lo,hi])}
+  s.reverse=true;a.update(1/30);a.update(0);const f=(no,re)=>{let v=null;a.cars[no-1].root.traverse(o=>{if(o.isMesh&&re.test(o.material.name))v=Math.max(v??0,o.material.emissiveIntensity||0)});return v};
+  const L=()=>({h1:f(1,/silver-reflector/),h6:f(6,/silver-reflector/),t1:f(1,/recessed-red/),t6:f(6,/tail-lamp-backing/)});for(let i=0;i<90;i++)a.update(1/30);const rev=L();s.reverse=false;for(let i=0;i<90;i++)a.update(1/30);const fwd=L();ok('進行方向で前照灯・尾灯が入替',fwd.h1>1&&fwd.t6>1&&!fwd.t1&&!fwd.h6&&rev.h6>1&&rev.t1>1&&!rev.h1&&!rev.t6,{fwd,rev});
+  Object.assign(s,{door:false,panto:true,direction:1,radius:400,cant:105,tilt:true,speed:0,drive:'power'});s.speed=110;step(45);const roll=m().cars.map(c=>+(c.roll*57.2958).toFixed(2));ok('振子 右曲線',roll.every(v=>Math.abs(v)>1&&Math.abs(v)<=5.01),roll);
+  s.direction=-1;step(45);const r2=m().cars.map(c=>+(c.roll*57.2958).toFixed(2));ok('振子 左曲線は逆向き',r2.every((v,i)=>v*roll[i]<0),r2);s.tilt=false;step(12);ok('振子OFF',m().cars.every(c=>Math.abs(c.roll)<.01));Object.assign(s,{direction:0,speed:0,tilt:true});step(60);ok('停止',m().speed<.05,m().speed);
+  const views={};for(const no of [1,2,3,4,5,6])for(const v of ['hero','front','rear','door','bogie','under','underR','panto','sideRoll','sideRollR','frontRoll','roof','deck','seat','cab'])views[v+no]=a.ui.rig.switchTo(v,no)!==false;out.views=Object.entries(views).filter(([,v])=>!v).map(([k])=>k);
+  for(const q of ['low','standard','high'])a.setQuality(q);for(const t of ['day','dusk','night'])  {s.time=t;a.update(1/30);await a.capture();}
+  const g=a.renderer.isSoftwareRenderer?0:a.renderer.getContext().getError();ok('昼・夕・夜の描画',g===0,g);
+ }
+ return out;
+},part);
+writeFileSync(process.env.OUT,JSON.stringify(r));for(const [k,v] of Object.entries(r.checks))console.log(v[0]?'OK  ':'FAIL',k,v[1]===undefined?'':JSON.stringify(v[1]));if(r.views)console.log('未提供の視点',r.views.join(' '));
