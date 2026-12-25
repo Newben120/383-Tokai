@@ -13,6 +13,7 @@
  * lines to about 1 px. The tables are then smoothed (1.1 mm rms, 6 mm at most, qa/phase21/R/smooth_sections.py)
  * so that reflections run without kinks. See docs/phase21/REFERENCES.md and qa/phase21/R/face1_fit.py. */
 import {mix,clamp,smooth,spline} from './form.js';
+export const ROUND=.30; // see lift()
 export const EAVES=3.045,SOLE=.842,TOP=3.444,CAP0=7.30;
 export const SHAPE=spline([[SOLE,1.269,.303],[.9,1.286],[1.028,1.326],[1.12,1.355],[1.24,1.389],[1.392,1.414],[1.551,1.424],[1.73,1.426],[2.04,1.426],[2.428,1.423],[2.68,1.413],[2.941,1.392],[EAVES,1.376,-.203]]);
 export const highRoof=spline([[0,TOP,0],[.52,3.434],[.92,3.409],[1.073,3.385],[1.18,3.355],[1.246,3.32],[1.305,3.25],[1.343,3.157],[1.376,EAVES,-4.926]]);
@@ -37,18 +38,24 @@ const drawn=spline([[.60,.018],[.70,.018],[.79,.020],[.90,.026],[1.05,.030],[1.1
 export const tuck1=(x,y)=>y>=1.64?0:drawn(y)*smooth(CAP0,8.5,x);
 /** half width and corner exponent of the nose; the exponent keeps the section where |z| = 1 m */
 const noseW=y=>wall(y)-(y<1.64?drawn(y):0),noseM=(e,y)=>{const m=Ms(e);if(y>=1.64)return m;return m*Math.log(wall(y))/Math.log(noseW(y));};
+/** The exponent falls to about 1 at the top of the dome, which taken literally is a crease along the
+ * centre line; the real roof is a rounded hump there. (|z|/W)^M is therefore rounded over the middle
+ * A of the half width above the brow. Both ends keep their place and M = 2 is not changed at all. */
+const roundA=e=>ROUND*smooth(3.10,3.30,e);
+const lift=(t,m,a)=>{if(a<=0)return Math.pow(t,m);const o=Math.pow(a,m);return (Math.pow(t*t+a*a,m/2)-o)/(Math.pow(1+a*a,m/2)-o);};
+const drop=(g,m,a)=>{if(a<=0)return Math.pow(g,1/m);const o=Math.pow(a,m);return Math.sqrt(Math.max(0,Math.pow(g*(Math.pow(1+a*a,m/2)-o)+o,2/m)-a*a));};
 /** plan section at height y: distance off the centre line -> x */
 export function planX(s,y){
  const e=eta(y),W=y>EAVES?Ws(e):noseW(y),R=Rs(e);
- return R+(Xs(e)-R)*Math.pow(clamp(1-Math.pow(clamp(s/W),noseM(e,y))),1/Ns(e));
+ return R+(Xs(e)-R)*Math.pow(clamp(1-lift(clamp(s/W),noseM(e,y),roundA(e))),1/Ns(e));
 }
 // Tables against w = sqrt((TOP-y)/RISE), so that the roof height can be solved quickly.
-const K=1024,T=(()=>{const f=[Xs,Rs,Ns,Ms,Ws,Hs].map(()=>new Float64Array(K+1));for(let i=0;i<=K;i++){const e=EAVES+(1-i/K)*2*RISE;[Xs,Rs,Ns,Ms,Ws,Hs].forEach((g,j)=>f[j][i]=g(e));}return f;})();
+const K=1024,T=(()=>{const f=[Xs,Rs,Ns,Ms,Ws,Hs,roundA].map(()=>new Float64Array(K+1));for(let i=0;i<=K;i++){const e=EAVES+(1-i/K)*2*RISE;[Xs,Rs,Ns,Ms,Ws,Hs,roundA].forEach((g,j)=>f[j][i]=g(e));}return f;})();
 const FULL=8.55;
 function widthW(x,w,k){
  const u=clamp(w)*K,i=Math.min(K-1,u|0),t=u-i,g=j=>T[j][i]+(T[j][i+1]-T[j][i])*t,W=mix(g(5),g(4),k),R=g(1);
  if(x<=R)return W;
- const X=g(0);return x>=X?0:W*Math.pow(1-Math.pow((x-R)/(X-R),g(2)),1/g(3));
+ const X=g(0);return x>=X?0:W*drop(1-Math.pow((x-R)/(X-R),g(2)),g(3),g(6));
 }
 /** half width of the car at station x and height y */
 export function sideAt(x,y){
