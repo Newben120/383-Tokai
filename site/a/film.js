@@ -54,9 +54,12 @@ function shinano(c,aged){
  // The Kuro's lettering fills more of the box: 0.340 m wide on A7 and A9.
  c.save();if(!aged){c.translate(787,305);c.scale(1.12,1.18);c.translate(-787,-313);}
  c.lineJoin='round';
- for(let t of chars){const p=new Path2D(t);c.strokeStyle=ivory;c.lineWidth=30;c.stroke(p)}
+ // On the Kuro the three letters stand clear of one another with slimmer strokes (A5, A9): each is
+ // drawn in towards the outer edge or centre it keeps, and its ink trimmed by the halo colour.
+ const space=i=>{c.save();if(aged)return;const x=[262,735,1320][i];c.translate(x,0);c.scale(.962,1);c.translate(-x,0);};
+ c.strokeStyle=ivory;chars.forEach((t,i)=>{space(i);c.lineWidth=30;c.stroke(new Path2D(t));c.restore();});
  c.fillStyle=ink;
- for(let t of chars)c.fill(new Path2D(t),'evenodd');
+ chars.forEach((t,i)=>{const p=new Path2D(t);space(i);c.fill(p,'evenodd');if(!aged){c.lineWidth=9;c.stroke(p);}c.restore();});
  c.restore();
 }
 function chikuma(c){

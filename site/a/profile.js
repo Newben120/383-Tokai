@@ -3,7 +3,9 @@ import {DEST_X,RULE_X,PORT_SIDE} from './register.js';
 import {mix,clamp,spline,smooth,lin} from './form.js';
 import {EAVES,SOLE,SHAPE,lowRoof,CAP0,capInset,edgeAt,roofAt} from './kuro-section.js';
 export {EAVES,SOLE,SHAPE,CAP0,capInset};
-export const CAB_START={1:7.274,6:8.43},HEAD_JOIN={1:9.16,6:9.60},ROOF_TRIM={1:7.73,6:8.75};
+/** End of the painted cab. On the Kuro it lies about 7 cm further back on the side of the long pane
+ * (A5, A8 and a panorama against A2 broadside; windows and crew door agree on both sides). */
+export const CAB_SKEW=.075,CAB_START={1:7.274,6:8.43},HEAD_JOIN={1:9.16,6:9.60},ROOF_TRIM={1:7.73,6:8.75};
 // Kumoha: the cab section draws in below the waist and a little at the cap
 // (pairs of points on A205 and A6; half widths of the finished front section).
 export const CAB_HALF=spline([[.60,1.200],[.673,1.222],[.75,1.238],[SOLE,1.250],[.9,1.262],[1.0,1.281],[1.12,1.310],[1.24,1.345],[1.34,1.377],[1.45,1.403],[1.551,1.418],[1.73,1.425],[2.04,1.426],[2.428,1.423],[2.68,1.412],[2.92,1.389],[EAVES,1.355,-.30]]);
@@ -103,7 +105,7 @@ export function roof(form,m,x0,x1,no){
  if(no===1)x1=ROOF_TRIM[1];if(no===6)x0=-ROOF_TRIM[6];
  const edge=no===1?7.274:no===6?-CAB_START[6]:null;
  // Kumoha: the end of the white cap stands almost upright and rounds over with the shoulder (A205, A6).
- const lean=(x,z)=>no===6?-.030*smooth(EAVES,3.36,crown(x,z,6))*Math.max(0,1-Math.abs(x-edge)/.32):0;
+ const lean=(x,z)=>no===1?-CAB_SKEW*(.5+z/2.752)*Math.max(0,1-Math.abs(x-edge)/.32):no===6?-.030*smooth(EAVES,3.36,crown(x,z,6))*Math.max(0,1-Math.abs(x-edge)/.32):0;
  const ends=[no===6?edge:x0,no===1?edge:x1],run=x=>smooth(0,.045,Math.min(x-ends[0],ends[1]-x));
  const U=partition(x0,x1,[ends[0]+.022,ends[0]+.045,ends[1]-.045,ends[1]-.022,...(edge!==null?[edge,...lin(edge-.34,edge+.84,20),...(no===6?lin(-8.9,-4.2,32):[])]:[])]);
  for(let i=1;i<U.length;i++){
@@ -119,8 +121,9 @@ export function roof(form,m,x0,x1,no){
     form.grid(isCab?m.white:k===2?m.steel:k?m.roofGroove:m.roof,[prev,x],zs,(x,t)=>{const z=across(x,t),d=cut?grooveAt(t)*run(x):0;x+=lean(x,z);return [x,crown(x,z,no)-d,z]},-1,null,cut||norm);
    }
  }
- const steelX=no===6?edge:x0,end=no===1?edge:x1;
+ const steelX=no===6?edge:x0;
  for(let side of [-1,1]){
+   const end=no===1?edge-(side>0?CAB_SKEW:0):x1;
    const s=S(side);
    // The longitudinal press line terminates before every display, visible
    // from both sides of A4. A continuous pipe occludes the printed legend.

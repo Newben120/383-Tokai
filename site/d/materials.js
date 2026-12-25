@@ -180,12 +180,13 @@ export function vehicleMaterials(tex,lights) {
        .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+
         'normal=normalize(normal+mat3(viewMatrix)*vec3(dScuff*.007,dLine*.21+dWash.b*.017,.001*dTex.b));')
        // What a body side mirrors below the horizon is the ballast it stands on, not the
-       // meadow of the wide probe: lower panels are grey-brown in photographs (A5, A8, A102).
+       // meadow of the wide probe: lower panels are grey-brown in photographs (A5, A8, A102). Pale, dry stone
+       // lies in the light there: bare steel shows 0.14-0.20 of the white paint (A205, A101, A102).
        .replace('#include <lights_fragment_maps>',[
         '#include <lights_fragment_maps>',
         '#if defined( RE_IndirectSpecular ) && defined( USE_ENVMAP )',
         ' {float dBelow=1.-smoothstep(-.18,.10,(reflect(-geometryViewDir,normal)*mat3(viewMatrix)).y);',
-        ' radiance=mix(radiance,dot(radiance,vec3(.2126,.7152,.0722))*vec3(1.10,1.,.87),.88*dBelow);',
+        ' radiance=mix(radiance,dot(radiance,vec3(.2126,.7152,.0722))*'+(axis?'vec3(2.32,2.14,1.94)':'vec3(1.10,1.,.87)')+',.88*dBelow);',
         ' #ifdef USE_CLEARCOAT',
         '  clearcoatRadiance=mix(clearcoatRadiance,dot(clearcoatRadiance,vec3(.2126,.7152,.0722))*vec3(1.10,1.,.87),.88*dBelow);',
         ' #endif',

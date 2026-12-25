@@ -8,7 +8,7 @@ import {layout} from './layout.js';
 import {pressings} from './pressing.js';
 import {DEST_X,RULE_X,PORT_SIDE} from './register.js';
 import {hull as hull6} from './nose-gangway.js';
-import {HEAD_JOIN,CAB6_TAPER,cabNarrow,tuck6,SHAPE,S,bandAt,STRIP,capInset,CAP0,headEnd,endwall,sheet,roof,bottom,CAB_START,CAB_WHITE,EAVES,SOLE} from './profile.js';
+import {HEAD_JOIN,CAB6_TAPER,cabNarrow,tuck6,SHAPE,S,bandAt,STRIP,capInset,CAP0,headEnd,endwall,sheet,roof,bottom,CAB_START,CAB_SKEW,CAB_WHITE,EAVES,SOLE} from './profile.js';
 import {sheetX,JOIN_RIGHT,liningAt,tuck1} from './kuro-section.js';
 import {bandDrop} from './nose-panorama.js';
 
@@ -136,7 +136,7 @@ function wall(ctx,side,x0,x1){
  const {m,form,car,detail,marks}=ctx,n=car.no;
  const p=layout(n,side),base=S(side),s=n===1?(x,y,w=0)=>base(x,y,x>CAP0?w-(y>2.001?capInset(x,y):tuck1(x,y)):w):n===6?(x,y,w=0)=>base(x,y,x<-CAB6_TAPER[0]?w-cabNarrow(x,y)-tuck6(-x,y):w):base;
  const holes=[{x:DEST_X[n],y:PORT_SIDE.y,w:PORT_SIDE.w+.014,h:PORT_SIDE.h+.010},...p.doors.map(d=>({...d,y:d.y+d.h/2})),...p.windows.flatMap(g=>g.kind==='crew'?crewHoles(g.x):[g])];
- const c=CAB_START[n],cabin=p.windows.filter(g=>g.kind==='saloon'),strip=[cabin.at(-1).x-cabin.at(-1).w/2-STRIP.beyond,cabin[0].x+cabin[0].w/2+STRIP.beyond];
+ const c=CAB_START[n]-(n===1&&side>0?CAB_SKEW:0),cabin=p.windows.filter(g=>g.kind==='saloon'),strip=[cabin.at(-1).x-cabin.at(-1).w/2-STRIP.beyond,cabin[0].x+cabin[0].w/2+STRIP.beyond];
  if(n===1){const long=side>0,end=long?JOIN_RIGHT:x1;sheet(form,m,x0,c,SOLE,EAVES,holes,s,side,{strip});sheet(form,m,c,end,SOLE,EAVES,holes,long?s:(x,y,w)=>s(sheetX(x,y),y+bandDrop(x,y),w),side,{cab:CAB_WHITE[1],fine:lin(CAP0,end,40),fineFrom:0,rows:[2.06,2.14,2.29,2.36,2.42,2.50,2.59,2.68,2.74,2.80,2.85,2.91,2.96,3.0]})}
  else if(n===6){sheet(form,m,x0,-c,SOLE,EAVES,holes,s,side,{cab:CAB_WHITE[6],fine:lin(x0,-c,32),fineFrom:0,rows:lin(SOLE,.884,10)});
   // Between the cab and the first saloon door only the foot step crosses the panel (A205, A6x broadsides).

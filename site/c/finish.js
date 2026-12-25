@@ -267,6 +267,9 @@ export function palette(shared) {
  shadow.colorSpace=T.NoColorSpace;
  mat.ao=new T.MeshBasicMaterial({color:0x17191e,vertexColors:true,alphaMap:shadow,transparent:true,opacity:.37,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
  mat.ao.name='C.contact-proxy';
+ // Seen exactly edge-on, the end of a partition 10 cm inside the body leaked through the skin as a
+ // one-pixel line (interpolated depth of a sliver). A slope-scaled offset pushes only such faces back.
+ Object.assign(mat.base,{polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:0});
  cache.set(shared,mat);return mat;
 }
 

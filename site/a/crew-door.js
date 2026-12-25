@@ -5,12 +5,15 @@
  * a tear-drop finger recess, key escutcheon and a narrow kick step.
  * Pocket and seal depths are estimates; outlines are within about 1 cm.
  */
-import {lin,mix,ringXY} from './form.js';
+import {clamp,lin,mix,ringXY} from './form.js';
 import {bandAt,CAB_WHITE,BANDS,SECTION,partition} from './profile.js';
 export const CREW={seal:.256,leaf:.220,y0:1.126,y1:2.873,r:.105,ri:.082,gap:.013,bar:.2685,pocket:[.281,.331],p0:1.337,p1:2.541};
 const Y=(CREW.y0+CREW.y1)/2,H=CREW.y1-CREW.y0;
 export const crewHoles=x=>[{x,y:Y,w:2*CREW.seal,h:H},...[-1,1].map(s=>({x:x+s*(CREW.pocket[0]+CREW.pocket[1])/2,y:(CREW.p0+CREW.p1)/2,w:CREW.pocket[1]-CREW.pocket[0],h:CREW.p1-CREW.p0}))];
-// Finger recess, as the amount it takes out of the leaf at each height.
+// Finger recess: dark and deep round the handle, running out shallow in the colours of the livery
+// towards the lock (A2 square on; A7, A8, A205 in sunlight).
+const DEEP=1.735;
+// Its outline, as the amount it takes out of the leaf at each height.
 const DISH=[[1.591,0],[1.594,.022],[1.603,.044],[1.625,.066],[1.665,.088],[1.715,.112],[1.765,.130],[1.802,.136],[1.835,.128],[1.856,.108],[1.869,.080],[1.8729,.050],[1.873,0]];
 const dish=y=>{if(y<=DISH[0][0]||y>=DISH.at(-1)[0])return 0;let i=0;while(y>DISH[i+1][0])i++;return mix(DISH[i][1],DISH[i+1][1],(y-DISH[i][0])/(DISH[i+1][0]-DISH[i][0]));};
 const round=(y,lo,hi,half,r)=>{const d=Math.max(lo+r-y,y-hi+r,0);return half-r+Math.sqrt(Math.max(0,r*r-d*d));};
@@ -59,10 +62,10 @@ export function crewDoor(ctx,s,side,pane,direction,glass){
  let prev=null;for(const [q,,d,mat] of steps){const k=q/(C.seal-C.leaf),next=ring(C.seal-q,C.y0+g*k,C.y1-g*k,mix(C.r,C.ri,Math.min(1,k)),d);if(prev)seal(mat,prev,next,q);prev=next;}
  // Finger recess: floor and rim.
  {
-  const rows=partition(DISH[0][0],DISH.at(-1)[0],[...bands,...DISH.map(d=>d[0]),...lin(DISH[0][0],DISH.at(-1)[0],24)]),rim=x+back*C.leaf,FL=-.019;
+  const rows=partition(DISH[0][0],DISH.at(-1)[0],[...bands,...DISH.map(d=>d[0]),DEEP,...lin(DISH[0][0],DISH.at(-1)[0],24)]),rim=x+back*C.leaf,depth=v=>-mix(.004,.019,clamp((v-1.70)/.06));
   for(let j=1;j<rows.length;j++){
-   const y=(rows[j-1]+rows[j])/2,mat=dim(paint(y),m),r=[rows[j-1],rows[j]];
-   form.grid(mat,[0,1],r,(t,v)=>leaf(mix(rim-back*dish(v),rim,t),v,FL*Math.min(1,t*4)),side*back,null,(t,v)=>N(x,v).map(q=>q*back));
+   const y=(rows[j-1]+rows[j])/2,mat=y>DEEP?dim(paint(y),m):paint(y),r=[rows[j-1],rows[j]];
+   form.grid(mat,[0,1],r,(t,v)=>leaf(mix(rim-back*dish(v),rim,t),v,depth(v)*Math.min(1,t*4)),side*back,null,(t,v)=>N(x,v).map(q=>q*back));
   }
  }
  const hx=x+back*(C.leaf-.030),hy=1.812;

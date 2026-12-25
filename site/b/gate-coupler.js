@@ -105,8 +105,9 @@ function head(g){
  // Upright pawl standing in the socket, its top cut on the slant.
  if(g.mid)slab(g,'rustGrey',[[.056,.776],[.100,.762],[.100,.896],[.056,.872]],X(.045),X(.190),.004);
  guide(g);
- // Body: a casting that keeps its square front, then rounds down into the shank.
- const n=g.near?36:g.mid?20:12,sec=[[.074,-.012,.828,.1500,.1310,10],[.090,-.012,.828,.1510,.1320,10],[.160,-.012,.829,.1500,.1320,9],[.215,-.011,.829,.1450,.1290,7],[.250,-.009,.828,.1350,.1220,5],[.275,-.006,.826,.1190,.1120,3.6],[.297,-.003,.824,.1040,.1020,2.6],[.318,0,.822,.0950,.0950,2.1],[.345,0,.822,.0900,.0900,2]];
+ // Body: an upright box right behind the face, closed by a chamfered back; the round neck starts
+ // from that back and carries a flat collar just inside the opening (A205 close up, A102, A8).
+ const n=g.near?36:g.mid?20:12,sec=[[.074,-.012,.829,.1500,.1450,14],[.090,-.012,.829,.1510,.1460,14],[.180,-.012,.829,.1500,.1460,14],[.252,-.011,.829,.1470,.1440,14],[.258,-.011,.829,.1440,.1410,14],[.270,-.010,.829,.1320,.1290,12],[.274,-.009,.828,.1270,.1240,11],[.277,-.002,.823,.1000,.1000,2.4],[.284,0,.822,.0925,.0925,2],[.300,0,.822,.0890,.0890,2],[.345,0,.822,.0885,.0885,2]];
  const at=([d,z,y,w,h,p])=>Array.from({length:n},(_,i)=>{const [c,s]=squircle((i+.5)/n*2*Math.PI,p);return [X(d),y+h*s,z+w*c];});
  skin(g,'castGrey',sec.map(at),([,y,z])=>[0,y-.825,z+.006]);
  g.face('castGrey',at(sec[0]),[-1,0,0]);
@@ -115,7 +116,7 @@ function head(g){
  slab(g,'rustGrey',[[-.206,.728],[-.170,.700],[-.170,.918],[-.206,.918]],X(.088),X(.200),.006);
  // Slim neck running into a flat bolted plate, then the draft gear (A205).
  g.rod('shankGrey',[X(.330),.822,0],[X(.434),.820,0],.0885,g.near?30:16,.066);
- slab(g,'shankGrey',[[-.084,.722],[.084,.722],[.084,.892],[-.084,.892]],X(.430),X(.454),.004);
+ slab(g,'shankGrey',rounded([[-.122,.708,.030],[.122,.708,.030],[.122,.934,.030],[-.122,.934,.030]],g.near?5:2),X(.418),X(.440),.004);
  g.rod('castGrey',[X(.450),.820,0],[X(.80),.820,0],.070,g.near?24:14);
  g.box('oiled',X(1.00),.800,0,.42,.20,.36,.02);
  if(!g.mid)return;

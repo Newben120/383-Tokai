@@ -24,6 +24,9 @@ export function laminated(base,name,tau,f0,veil,opacity){
      // The shared haze map is a brushed grain. On these large curved panes it drew the sun's glint out
      // into long streaks; the real screens mirror cleanly (A5, A9).
      .replace('vec3 dMicro=texture2D(dGrain,dUV).rgb-.5;','vec3 dMicro=(texture2D(dGrain,dUV).rgb-.5)*.10;');
+    // The upright side panes of the gangway end draw single treetops out into spikes. A slightly wider
+    // lobe leaves soft masses of light and dark, and the pane reads blue-green (A102, A205, A8).
+    if(name==='windscreen-side')sh.fragmentShader=sh.fragmentShader.replace('vec3(.97,1.,1.02),radiance,.34);','vec3(.88,1.,1.),radiance,.22);').replace('.053,.28);','.053,.28);roughnessFactor=max(roughnessFactor,.20);');
   };
   t.customProgramCacheKey=()=>prevKey+'|p21-nose-'+name;
   // Software renderer's existing angular HDR reflection field is retained.
@@ -112,7 +115,14 @@ function gateMap(kind){
    const n=9.5,y=v*n,row=Math.round(y/.866),x=u*n-(row&1?.5:0),dx=x-Math.round(x),dy=(y-row*.866),b=Math.exp(-(dx*dx+dy*dy)*11),w=.72+.42*hash(Math.round(x)+31,row+17),e=1-.55*Math.pow(r,5);
    return [Math.min(1,(.70+.34*b*w)*e),(.02+.20*b*w*(1-.7*r))*e,(.15+.22*b*w)*e,clamp((1-r)*45)];
   }
-  const ring=r<.34?0:r<.58?1:r<.80?2:3,K=[7,12,17,23][ring],sector=Math.floor(a*K+ring*.37),h=hash(sector,ring+3),tone=h>.60?[1,.93,.70,.94]:h>.30?[1,.75,.38,.86]:[.60,.38,.17,.70];
+  // Facets melt into one another behind the ribbed glass: brown, gold and pale gold by a smooth field.
+  const cell=k=>{const K=[7,12,17,23][k],w=a*K+k*.37,i=Math.floor(w),f=w-i,t=f*f*(3-2*f),at=j=>hash(((j%K)+K)%K,k+3);return mix(at(i),at(i+1),t);};
+  const rr=clamp((r-.17)/.235,0,3),lo=Math.min(2,Math.floor(rr)),fr=rr-lo,blend=fr*fr*(3-2*fr),h=mix(cell(lo),cell(lo+1),blend);
+  const ramp=[[.60,.38,.17,.70],[1,.75,.38,.86],[1,.93,.70,.94]],hh=clamp((h-.18)/.62)*2,j=Math.min(1,Math.floor(hh)),tone=ramp[j].map((v,i)=>mix(v,ramp[j+1][i],hh-j));
+  if(kind==='gate-upper'){ // rectangular roof lamp: burnt-out middle, amber broken reflections round it (A102, A8, A205)
+   const e=Math.pow(Math.pow(Math.abs(u),5)+Math.pow(Math.abs(v),5),.2),q=Math.hypot(u*1.02+.03,v*.90-.04)/(.62+.10*Math.cos(a*2*Math.PI*4+.9)+.06*Math.cos(a*2*Math.PI*7)),core=Math.exp(-Math.pow(q,4)),amb=ramp[0].map((v,i)=>mix(v*1.05,[1,.70,.30,.92][i],clamp(h*1.25)));
+   return [0,1,2].map(i=>mix(amb[i],[1,.985,.93][i],core)).concat(clamp((1-e)*12)*Math.max(core,amb[3]));
+  }
   const cx=u-.05,cy=v-.03,q=Math.hypot(cx,cy)/(.60+.085*Math.cos(a*2*Math.PI*5+.7)+.05*Math.cos(a*2*Math.PI*9)),core=Math.exp(-Math.pow(q,5)),rim=r>.93?.35:0;
   return [0,1,2].map(i=>mix(mix(tone[i],[1,.86,.60][i],rim),[1,.985,.93][i],core)).concat(fall*Math.max(core,tone[3]));
  };
@@ -151,7 +161,7 @@ export function noseFinishes(ctx){
   // B/C own the aperture outlines and matching surface normals. The dark
   // protective fascia is an opaque black backing with a smooth clear cover;
   // lamp and roll apertures receive separate optically transparent faces.
-  windshield:twoPass(laminated(b.windshield,'windscreen-panorama',.405,.045,.008,.62),dir<0?0x375c62:undefined),
+  windshield:dir<0?twoPass(laminated(b.windshield,'windscreen-side',.245,.045,.005,.74),0x2f5558):twoPass(laminated(b.windshield,'windscreen-panorama',.405,.045,.008,.62)),
   doorWindshield:twoPass(laminated(b.windshield,'windscreen-gangway',.300,.050,.011,.70)),
   // One large glazed cover over a black backing: it mirrors sky and wires sharply (A9, A5).
   fascia:calmSky(Object.assign(repaint(b.black,'fascia-black',0x1d1b19,.86),{roughness:.075,metalness:.02}),.45),
@@ -170,11 +180,12 @@ export function noseFinishes(ctx){
   mirror:P('silver-reflector',0xf5efe2,.205,.91,{clearcoat:.27,envMapIntensity:1.20}),
   upperMirror:ctx.car.no===1?P('upper-reflector',0xbfb8ab,.42,.34,{envMapIntensity:1.12}):P('upper-reflector',0xe3ddd0,.235,.86,{envMapIntensity:1.22}),
   filament:S('lamp-filament',0x7f6650,.44,.56,{emissive:0xffce82,emissiveIntensity:0}),
+  gateWell:S('gate-lamp-well',0x15171a,.62,.18,{emissive:0xff8a24,emissiveIntensity:0}),
   upperWell:S('upper-lamp-box',0xaaa296,.46,.12,{emissive:0xffab35,emissiveIntensity:0}),
   upperFilament:S('upper-filament',0xa29c85,.35,.5,{emissive:0xffdfaa,emissiveIntensity:0}),
   redMirror:S('tail-lamp-backing',0x2c0d13,.32,.65,{emissive:0xff102d,emissiveIntensity:0}),
-  clearTail:S('tail-lamp-clear-reflector',0x8d8f8d,.33,.62,{emissive:0xff2406,emissiveIntensity:0}),
-  redCup:P('tail-recessed-red-lens',0x552224,.34,.10,{clearcoat:.35,clearcoatRoughness:.14,envMapIntensity:.35,emissive:0xff6414,emissiveIntensity:0}),
+  clearTail:S('tail-lamp-clear-reflector',0x949691,.33,.62,{emissive:0xff2406,emissiveIntensity:0}),
+  redCup:P('tail-recessed-red-lens',0x5c4946,.34,.10,{clearcoat:.35,clearcoatRoughness:.14,envMapIntensity:.35,emissive:0xff6414,emissiveIntensity:0}),
   drumLens:P('head-recessed-drum-lens',0xc9ccc8,.16,.55,{clearcoat:.9,clearcoatRoughness:.05,envMapIntensity:1.1,emissive:0xffe0ac,emissiveIntensity:0}),
   carrier:S('lamp-housing-carrier',0x3a3b3a,.52,.16),
   redLens:P('tail-moulded-dark-red-lens',0x2a070c,.125,.045,{clearcoat:.9,clearcoatRoughness:.06,envMapIntensity:1.05,transparent:true,depthWrite:false,opacity:.55,emissive:0xe70812,emissiveIntensity:0}),
@@ -182,7 +193,7 @@ export function noseFinishes(ctx){
   wiperPaint:P('wiper-black-metal',0x303232,.37,.44,{clearcoat:.21,clearcoatRoughness:.18}),
   screw:S('weathered-fastener',0x5d605d,.45,.76),
   sealFilm:S('matte-internal-print-mask',0x1c2020,.64,.03),
-  headExit:exit(dir<0?'gate-head':'gate-round',dir),upperExit:exit('upper',dir),tailExit:exit(dir<0?'gate-tail':'tail',dir),
+  headExit:exit(dir<0?'gate-head':'gate-round',dir),upperExit:exit(dir<0?'gate-upper':'upper',dir),tailExit:exit(dir<0?'gate-tail':'tail',dir),
   headSpill:spill('head-spill',0xffb45c),tailSpill:spill('tail-spill',0xd8103c)
  };
  m.lampGlass.userData.lens=true;
@@ -199,7 +210,7 @@ export function noseFinishes(ctx){
 export function updateNoseLights(ctx,s){
  const m=noseFinishes(ctx),motion=s.motion??{},lead=s.reverse?ctx.car.no===6:ctx.car.no===1;
  const h=lead?(motion.head??Number(!!s.head)):0,t=!lead?(motion.tail??Number(!!s.tail)):0;
- m.mirror.emissiveIntensity=(ctx.car.no===6?1.15:3.25)*h;m.upperMirror.emissiveIntensity=2.35*h;m.upperWell.emissiveIntensity=1.05*h;
+ m.mirror.emissiveIntensity=(ctx.car.no===6?1.15:3.25)*h;m.upperMirror.emissiveIntensity=2.35*h;m.upperWell.emissiveIntensity=1.05*h;m.gateWell.emissiveIntensity=.065*h;
  m.filament.emissiveIntensity=7.3*h;m.upperFilament.emissiveIntensity=6.7*h;
  m.redMirror.emissiveIntensity=4.2*t;m.clearTail.emissiveIntensity=1.25*t;m.redCup.emissiveIntensity=9*t;m.drumLens.emissiveIntensity=8*h;m.redLens.emissiveIntensity=1.3*t;
  for(const [k,v,o] of [['headSpill',h,.80],['tailSpill',t,.80]]){m[k].opacity=o*v;m[k].visible=v>.001;}

@@ -30,9 +30,9 @@ function joint(ctx,f,pan){
   for(let i=1;i<=10;i++)edge.push(rim(-U,mix(Q[1],low(U),i/10)));
   detail.pipe(m.fasciaJoint,edge,.0040,6,false);
   // Washer nozzle in the middle of the cowl, seated on a small flange (A5, A9).
-  detail.pipe(m.gasket,[at(0,1.783,-.001),at(0,1.783,.0055)],.0165,16,true);
-  detail.pipe(m.dark,[at(0,1.783,.005),at(0,1.790,.017),at(0,1.797,.024)],.0098,12,true);
-  detail.pipe(m.iron,[at(0,1.797,.0235),at(0,1.812,.030)],.0055,10,true);
+  detail.pipe(m.gasket,[at(0,1.763,-.001),at(0,1.763,.0055)],.0165,16,true);
+  detail.pipe(m.dark,[at(0,1.763,.005),at(0,1.770,.017),at(0,1.777,.024)],.0098,12,true);
+  detail.pipe(m.iron,[at(0,1.777,.0235),at(0,1.792,.030)],.0055,10,true);
  }else{
   const at=(x,y,d=0)=>f(...f.place(x,y),d),{w,top,r,bottom}=PORTAL,T=-.040;
   // Returned edges of the coupler opening: doors, step, and the outer cheeks.
