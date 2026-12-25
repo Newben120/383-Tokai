@@ -23,6 +23,8 @@ const level=(tip,wide,m,n,W=WRAP)=>({b:wide,
  s:x=>wide*Math.pow(clamp(1-Math.pow(clamp((x-W)/(tip-W)),n)),1/m)
 });
 const wide=spline([[.14,.99],[.24,1.035],[.34,1.062],[.50,1.110],[.67,1.158],[SOLE,1.232]]);
+// The sides close in towards the front corners (far-side outlines of A9 head-on and A7).
+const close=spline([[.14,0,0],[.24,.010],[.30,.014],[.40,.021],[.50,.027],[.60,.032],[.70,.037],[SOLE,.040]]),wideAt=(x,y)=>wide(y)-close(y)*smooth(8.6,9.8,x);
 const kneeY=spline([[8.4,.42],[9.5,.392],[9.97,.364],[10.17,.340],[10.30,.322,0]]);
 const footY=spline([[TAIL,.838],[8.521,.752],[8.638,.662],[8.847,.543],[9.093,.425],[9.215,.348],[9.300,.293],[9.387,.253],[9.500,.236,-.04],[9.748,.232],[9.90,.230],[10.00,.219],[10.12,.198],[10.21,.177],[10.29,.157],[10.364,.140]]);
 const lip=spline([[9.16,.842],[9.35,.828],[9.60,.806],[10.07,.759],[10.32,.731],[10.49,.709],[10.62,.690]]),topY=x=>x>9.16?lip(x):SOLE;
@@ -34,12 +36,12 @@ export function kuroApron(u,v){
   const [xt,st]=row(T,a),[xk,sk]=row(K,a),[xf,sf]=row(F,a),yt=topY(xt)-.006,yk=kneeY(xk),yf=footY(xf);
   if(v<=KNEE){const t=v/KNEE;x=mix(xt,xk,t)-.010*Math.sin(Math.PI*t)*(1-smooth(.7,1,a));y=mix(yt,yk,t);k=mix(st,sk,t);}
   else{const t=(v-KNEE)/(1-KNEE);x=mix(xk,xf,t);y=mix(yk,yf,t);k=mix(sk,sf,t);}
-  return [x,y,-sign*k*wide(y)];
+  return [x,y,-sign*k*(k>.75?mix(wide(y),wideAt(x,y),smooth(.75,1,k)):wide(y))];
  }
  x=mix(WRAP,TAIL,a-1);
  const yt=topY(x)-.006,yf=Math.min(yt-.0005,footY(x)),low=kneeY(WRAP),knee=mix(yt,yf,mix(clamp((yt-low)/(yt-yf),.05,.95),KNEE,smooth(1,1.4,a)));
  y=v<=KNEE?mix(yt,knee,v/KNEE):mix(knee,yf,(v-KNEE)/(1-KNEE));
- return [x,y,-sign*wide(y)];
+ return [x,y,-sign*wideAt(x,y)];
 }
 /** Kumoha 383: the same construction, cut open for the coupler. Levels from A101
  * head-on (lower edge, crease, port), A205 (rear edge, plan) and A6/A7. */
@@ -131,7 +133,7 @@ export function apron(ctx,f,pan){
  if(pan){
   // The nose overhangs the fairing by some 7 cm: painted return under its lower edge.
   const ss=lin(-1.12,1.12,56);
-  ctx.form.grid(ctx.m.white,ss,lin(0,1,4),(s,t)=>{const a=f(s,SOLE),z=a[2]*mix(1,.985,t),x=T.x(Math.min(Math.abs(z),T.b*.9995))-.012;return [mix(a[0],Math.min(a[0],x),t),a[1]+.006*Math.sin(Math.PI*t),z];},-1);
+  ctx.form.grid(ctx.m.white,ss,lin(0,1,4),(s,t)=>{const a=f(s,SOLE),z=a[2]*mix(1,.985,t),x=T.x(Math.min(Math.abs(z),T.b*.9995))-.012;const w=t*(1-smooth(.96,1.12,Math.abs(s))),X=mix(a[0],Math.min(a[0],x),w);return [X,Math.max(a[1],mix(a[1],topY(X)+.003,w))+.006*Math.sin(Math.PI*t),mix(a[2],z,w)];},-1);
   // A wide shallow slot under the hatch as well (A7 twice, A2; not visible from higher up).
   fairing(ctx,kuroApron,{slots:[[uAt(-.175),uAt(.175),0,.098,.010],[uAt(.496),uAt(.612),.012,.165,.012],[uAt(.744),.642,.012,.200,.024]],backing:[[uAt(-.22),uAt(.22),.16],[uAt(.496)-.05,.80,.32]]});
  }

@@ -1,7 +1,7 @@
 import {layout} from '../a/layout.js';
 import {lin,smooth} from '../a/form.js';
 import {SHAPE,CAB6_TAPER,cabNarrow,partition} from '../a/profile.js';
-import {CAP0,JOIN_RIGHT,roofAt,liningGap as gap,liningAt} from '../a/kuro-section.js';
+import {CAP0,JOIN_RIGHT,sideAt,roofAt,liningGap as gap,liningAt} from '../a/kuro-section.js';
 const white=0xe9e8e1,edge=0xb6b6ae,metal=0x9d9c96,pvc=0xb2a394;
 function floor(ctx) {
  const {s,b,hi}=ctx;
@@ -31,7 +31,9 @@ function floor(ctx) {
   if(!g)for(let k=x0+.28;k<x1;k+=.42)hi.box('base',0x706c64,k,.0006,0,.002,.0008,2*edge-.016);
  }
  // The Nagoya cab narrows toward the nose: its floor runs 4 mm in under the lining all the way.
- if(s.no===6){const X=lin(s.left,s.cab.partition,5),edge=x=>lining6(s.car.floor,x,0)+.004;for(let i=1;i<X.length;i++)paving(X[i-1],X[i],false,edge(X[i-1]),edge(X[i]));paving(X.at(-1),s.aft,false);}else paving(s.left,s.aft,false);paving(s.aft,s.fore,true);paving(s.fore,s.right,false);
+ if(s.no===6){const X=lin(s.left,s.cab.partition,5),edge=x=>lining6(s.car.floor,x,0)+.004;for(let i=1;i<X.length;i++)paving(X[i-1],X[i],false,edge(X[i-1]),edge(X[i]));paving(X.at(-1),s.aft,false);}else paving(s.left,s.aft,false);paving(s.aft,s.fore,true);
+ // So does the panorama cab, below the waist: the slab stops 8 mm short of the skin.
+ if(s.no===1&&s.right>CAP0){const edge=x=>Math.min(1.327,sideAt(x,s.car.floor-.02)-.008),X=[Math.max(s.fore,CAP0),...lin(Math.max(s.fore,CAP0),s.right,6).slice(1)];if(s.fore<CAP0)paving(s.fore,CAP0,false);for(let i=1;i<X.length;i++)paving(X[i-1],X[i],false,edge(X[i-1]),edge(X[i]));}else paving(s.fore,s.right,false);
  for(const {x,w} of s.doors)for(const d of [-1,1]){
   b.box('metal',0xaaa7a0,x,.009,d*1.283,w,.018,.17);
   for(let k=0;k<5;k++)hi.box('base',0x5b5c5e,x,.0188,d*(1.218+.029*k),w,.002,.006);

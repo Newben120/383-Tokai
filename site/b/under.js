@@ -357,8 +357,8 @@ function chassis(g,car){
   const x0=-car.length/2+(car.no===6?1.325:.277), x1=car.length/2-(car.no===1?1.650:.277);
   const len=x1-x0,mid=(x1+x0)/2;
   // Deep edge beams, with a shallower central run above the steerable trucks.
-  // The Nagoya cab draws in below the waist, so its chassis edge does too.
-  const runs=car.no===6?[[-8.05,x1,1.202],[x0,-8.05,1.150]]:[[x0,x1,1.202]];
+  // Both cabs draw in below the waist, so the chassis edge does too.
+  const runs=car.no===6?[[-8.05,x1,1.202],[x0,-8.05,1.150]]:car.no===1?[[x0,7.6,1.202],[7.6,x1,1.170]]:[[x0,x1,1.202]];
   for(const [a,b,w] of runs)g.box('sole',(a+b)/2,1.001,0,b-a,.047,2*w+.042,.008);
   for(const s of pm){
     for(const [a,b,w] of runs){

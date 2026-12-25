@@ -31,10 +31,16 @@ const Ws=spline([[EAVES,1.376,-.203],[3.12,1.348],[3.22,1.3],[3.36,1.217],[3.55,
 const Hs=(()=>{const rows=[];for(let i=0;i<=160;i++){const s=1.376*Math.sin(i/160*Math.PI/2);rows.push([eta(highRoof(s)),s]);}rows.reverse();return spline(rows.filter((r,i)=>!i||r[0]>rows[i-1][0]+1e-7));})();
 export const centreX=y=>Xs(eta(y));
 const wall=y=>y>=SOLE?SHAPE(y):SHAPE(SOLE)+(y-SOLE)*.303;
+/** The cab is drawn in below the waist, as on the gangway end: far-side outlines of A9 head-on and
+ * A7, and the foot of the crew door on the same two photographs (within 1 cm of each other). */
+const drawn=spline([[.60,.018],[.70,.018],[.79,.020],[.90,.026],[1.05,.030],[1.17,.033],[1.28,.030],[1.43,.017],[1.56,.003],[1.64,0,0]]);
+export const tuck1=(x,y)=>y>=1.64?0:drawn(y)*smooth(CAP0,8.5,x);
+/** half width and corner exponent of the nose; the exponent keeps the section where |z| = 1 m */
+const noseW=y=>wall(y)-(y<1.64?drawn(y):0),noseM=(e,y)=>{const m=Ms(e);if(y>=1.64)return m;return m*Math.log(wall(y))/Math.log(noseW(y));};
 /** plan section at height y: distance off the centre line -> x */
 export function planX(s,y){
- const e=eta(y),W=y>EAVES?Ws(e):wall(y),R=Rs(e);
- return R+(Xs(e)-R)*Math.pow(clamp(1-Math.pow(clamp(s/W),Ms(e))),1/Ns(e));
+ const e=eta(y),W=y>EAVES?Ws(e):noseW(y),R=Rs(e);
+ return R+(Xs(e)-R)*Math.pow(clamp(1-Math.pow(clamp(s/W),noseM(e,y))),1/Ns(e));
 }
 // Tables against w = sqrt((TOP-y)/RISE), so that the roof height can be solved quickly.
 const K=1024,T=(()=>{const f=[Xs,Rs,Ns,Ms,Ws,Hs].map(()=>new Float64Array(K+1));for(let i=0;i<=K;i++){const e=EAVES+(1-i/K)*2*RISE;[Xs,Rs,Ns,Ms,Ws,Hs].forEach((g,j)=>f[j][i]=g(e));}return f;})();
@@ -47,8 +53,8 @@ function widthW(x,w,k){
 /** half width of the car at station x and height y */
 export function sideAt(x,y){
  if(y>EAVES)return widthW(x,Math.sqrt(clamp((TOP-y)/RISE)),smooth(CAP0,FULL,x));
- const W=wall(y),R=Rs(y);if(x<=R)return W;
- const X=Xs(y);return x>=X?0:W*Math.pow(1-Math.pow((x-R)/(X-R),Ns(y)),1/Ms(y));
+ const R=Rs(y);if(x<=R)return wall(y)-tuck1(x,y);const W=noseW(y);
+ const X=Xs(y);return x>=X?0:W*Math.pow(1-Math.pow((x-R)/(X-R),Ns(y)),1/noseM(y,y));
 }
 /** Edge between the side sheets and the face. Above the panes it follows the brow back,
  * since the level sections there are already turning in ahead of the crew door. */

@@ -78,7 +78,7 @@ function partition(ctx){
 }
 function floor(ctx){
  const {s,b,hi}=ctx,green=s.green;
- const edges=green?[[s.right,1.326],[9.48,1.31],[9.83,1.257],[10.29,1.067]]:[[-10.45,.75],[-10.35,.92],[-10.24,1.045],[-10.08,1.150],[-9.90,1.205],[s.left,1.238]];
+ const edges=green?[[s.right,1.314],[9.48,1.296],[9.83,1.240],[10.29,1.055]]:[[-10.45,.75],[-10.35,.92],[-10.24,1.045],[-10.08,1.150],[-9.90,1.205],[s.left,1.238]];
  // Low side boards; on the gangway car they step round the lamp housings.
  const boards=green?edges:[[-10.45,.53],[-10.262,.55],[-10.25,1.035],...edges.slice(3)];
  for(let i=1;i<edges.length;i++){const [a,l]=edges[i-1],[q,r]=edges[i];b.quad('base',0x6b6a64,[a,0,-l],[a,0,l],[q,0,r],[q,0,-r]);}
