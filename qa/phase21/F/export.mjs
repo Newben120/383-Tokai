@@ -15,6 +15,8 @@ for(const NO of (process.env.NO||'1,6').split(',').map(Number)){
   // Values that the live shaders compute per pixel, as fixed PBR numbers.
   const fixed={'D/glass':.42,'D/rollGlass':.07,'D/lens':.14};
   const plain=m=>{if(mats.has(m))return mats.get(m);const c=m.clone();c.name=m.name;c.onBeforeCompile=()=>{};
+   // Brushed steel: the grain direction needs tangents, which these parts do not carry. Plain viewers then show solid white or black.
+   if(c.anisotropy)c.anisotropy=0;
    if(fixed[m.name]!==undefined){c.transparent=true;c.opacity=fixed[m.name];c.depthWrite=false;}
    if(/apron-soiled/.test(m.name))c.color.multiplyScalar(.70);if(/apron-lip/.test(m.name))c.color.multiplyScalar(.93);
    if(m.isMeshBasicMaterial&&m.map&&/exit/.test(m.name)){const e=new T.MeshStandardMaterial({name:m.name,color:0,roughness:1,metalness:0,emissive:m.color.clone(),emissiveMap:m.map,emissiveIntensity:1.6,map:m.map,transparent:true,opacity:m.opacity,depthWrite:false});e.color.set(0xffffff);mats.set(m,e);return e;}

@@ -150,6 +150,7 @@ scene.camera=bpy.data.objects['レンダ quarter-left']
 scene.render.engine='CYCLES';scene.cycles.samples=int(opt('samples',96));scene.cycles.use_denoising=True;scene.cycles.max_bounces=10;scene.cycles.transparent_max_bounces=24;scene.cycles.device='CPU'
 W,H=map(int,opt('size','1600x1000').split('x'));scene.render.resolution_x=W;scene.render.resolution_y=H;scene.render.image_settings.file_format='PNG'
 scene.view_settings.view_transform='AgX';scene.view_settings.look=next((l for l in('AgX - High Contrast','High Contrast') if l in [i.identifier for i in scene.view_settings.bl_rna.properties['look'].enum_items]),'None')
+scene.view_settings.exposure=.45
 scene.unit_settings.system='METRIC';scene['車両']='JR東海383系 A4編成 '+('1号車 クロ383-4' if NO==1 else '6号車 クモハ383-4');scene['注意']='寸法は写真測量による推定で、図面値ではない。動く部分・方向幕はWeb版が正。'
 out=Path(opt('out',root));out.mkdir(parents=True,exist_ok=True)
 if not views or 'save' in views:
