@@ -96,7 +96,7 @@ function floor(ctx){
   for(const d of [-1,1]){
    b.box('base',0xaaa99f,-9.855,.39,d*.411,.828,.766,.061);
    b.box('base',0x686c68,-10.258,1.264,d*.389,.107,.978,.077);
-   b.box('base',0xaca999,-10.189,1.882,d*.405,.36,.233,.105)
+   b.box('base',0xaca999,-10.165,1.868,d*.405,.312,.205,.105)
   }
   // Passage behind the gangway doors (A101, A6, A1 through the glass): a pale rail
   // 20-25 cm in, 2.14-2.19 m above the rail, a grey board below it, cream side
