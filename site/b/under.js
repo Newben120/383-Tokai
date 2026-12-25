@@ -357,11 +357,14 @@ function chassis(g,car){
   const x0=-car.length/2+(car.no===6?1.325:.277), x1=car.length/2-(car.no===1?1.650:.277);
   const len=x1-x0,mid=(x1+x0)/2;
   // Deep edge beams, with a shallower central run above the steerable trucks.
-  g.box('sole',mid,1.001,0,len,.047,2.446,.008);
+  // The Nagoya cab draws in below the waist, so its chassis edge does too.
+  const runs=car.no===6?[[-8.05,x1,1.202],[x0,-8.05,1.150]]:[[x0,x1,1.202]];
+  for(const [a,b,w] of runs)g.box('sole',(a+b)/2,1.001,0,b-a,.047,2*w+.042,.008);
   for(const s of pm){
-    const z=s*1.202;
-    g.box('iron',mid,.956,z,len,.072,.044,.004);
-    g.box('plate',mid,.919,z,len,.021,.128,.003);
+    for(const [a,b,w] of runs){
+    g.box('iron',(a+b)/2,.956,s*w,b-a,.072,.044,.004);
+    g.box('plate',(a+b)/2,.919,s*w,b-a,.021,.128,.003);
+    }
     if(!g.mid)continue;
     g.box('sole',mid,.958,.305*s,len,.051,.095);
     g.rod('iron',[-5.515,.836,.058*s],[5.571,.836,.058*s],.025,7);

@@ -6,6 +6,7 @@
 import * as T from 'three';
 import {renderFrame,aspect,catalog} from './film.js';
 import {canvas,texture} from './print.js';
+import {roundSheet} from './nose-optics.js';
 import {ringXY,lin,clamp,mk,sub,add,scale,unit} from './form.js';
 const imageCache=new Map(), MAX_PAIRS=6;
 function pair(kind,base,W){
@@ -48,8 +49,8 @@ export function appliance(kind,no){
     `);
  };
  mat.customProgramCacheKey=()=>'383-printed-sheet-1';
- function install(ctx,f,w,h,id,open){
-  const {form,m,detail}=ctx,r=.014;
+ function install(ctx,f,w,h,id,open,slim){
+  const {form,m,detail}=ctx,r=slim?.026:.014;
   const loop=(width,height,rad,d)=>ringXY(0,0,width,height,rad,open?8:5).map(([x,y])=>f(x,y,d));
   // Behind the glazed fascia there is no black bezel: a light reveal runs back
   // from the opening to the print (A2 head-on, low sun).
@@ -57,6 +58,10 @@ export function appliance(kind,no){
   const rings=open?[
     [ow+.012,oh+.012,.034,-.004],[ow+.012,oh+.012,.034,.0008,m.gasket],[ow-.002,oh-.002,.030,.0008,m.gasket],
     [w+.020,h+.020,.022,-DEPTH+.003,m.signReveal],[w,h,r,-DEPTH+.001,m.dark],[w,h,r,-DEPTH,m.dark]
+  ]:slim?[
+    // Kumoha front: a plain narrow black surround (A101, A6), no broad bezel.
+    [w+.030,h+.030,r+.014,-.008],[w+.030,h+.030,r+.014,.0022,m.rubber],[w+.026,h+.026,r+.012,.0040,m.gasket],
+    [w+.004,h+.004,r+.001,.0040,m.gasket],[w,h,r,.0010,m.black],[w,h,r,-.013,m.dark]
   ]:[
     [w+.054,h+.049,r+.017,-.008],[w+.054,h+.049,r+.017,.004,m.rubber],
     [w+.043,h+.039,r+.014,.009,m.gasket],[w+.024,h+.023,r+.009,.012,m.black],
@@ -67,10 +72,12 @@ export function appliance(kind,no){
   let prev=seat(rings[0],0);
   for(let i=1;i<rings.length;i++){const a=rings[i],next=seat(a,i);form.link(a[4],prev,next);prev=next}
   const xy=ringXY(0,0,w,h,r,5),uv=xy.map(([x,y])=>[clamp(.5+x/w),clamp(.5+y/h)]);
-  form.fill(mat,xy.map(([x,y])=>f(x,y+LIFT,-DEPTH)),1,uv);
-  if(open)form.fill(m.rollGlass,loop(ow-.003,oh-.003,.029,.0010));
+  if(slim)roundSheet(form,mat,f,{w,h,corner:r},-.013,true,24);
+  else form.fill(mat,xy.map(([x,y])=>f(x,y+LIFT,-DEPTH)),1,uv);
+  if(slim)roundSheet(form,m.rollGlass,f,{w:w+.002,h:h+.002,corner:r},.0012,true,24);
+  else if(open)form.fill(m.rollGlass,loop(ow-.003,oh-.003,.029,.0010));
   else form.fill(m.rollGlass,loop(w+.007,h+.007,r+.002,.0106));
-  if(!open)for(const s of [-1,1]){
+  if(!open&&!slim)for(const s of [-1,1]){
    for(const t of [-1,1]){
     const p=s*(w*.5+.014),q=t*(h*.5+.010);
     detail.pipe(m.dark,[f(p,q,.008),f(p,q,.01)],.0026,6);

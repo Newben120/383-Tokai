@@ -3,9 +3,10 @@
  * node ../F/shoot.mjs --js qa/phase21/R/overlay.mjs --out DIR --size 960x720 ; needs CAMS=json */
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
-const cams=JSON.parse(readFileSync(process.env.CAMS)),out=resolve(process.argv[process.argv.indexOf('--out')+1]),W=960,H=720;
+const cams=JSON.parse(readFileSync(process.env.CAMS)),out=resolve(process.argv[process.argv.indexOf('--out')+1]);
 for(const [k,c] of Object.entries(cams)){
  if(process.env.ONLY&&!process.env.ONLY.split(',').includes(k))continue;
+ const [W,H]=c.size??[960,720];
  const b=await page.evaluate(async({c,time,W,H,crop,hide})=>{
   const a=unit,s=a.state,T=await import('three'),rig=a.ui.rig;
   a.setQuality('standard');s.time=time;Object.assign(s,{solo:true,forceDetail:true,head:false,tail:false});
@@ -19,6 +20,6 @@ for(const [k,c] of Object.entries(cams)){
   if(hide)car.body.traverse(o=>{if(o.isMesh&&o.visible&&new RegExp(hide).test(o.name||o.parent?.name)){off.push(o);o.visible=false}});
   a.renderer.setDrawingBufferSize(w,h,1);a.renderer.shadowMap.needsUpdate=true;
   a.renderer.render(a.scene,cam);const u=a.renderer.domElement.toDataURL('image/png').split(',')[1];for(const o of off)o.visible=true;a.scene.background=old;cam.clearViewOffset();return u;
- },{c,time:c.time||'day',W,H,crop:process.env.CROP?.split(',').map(Number),hide:process.env.HIDE});
+ },{c,time:c.time||'day',W,H,crop:process.env.CROP?.split(",").map(Number)??c.crop,hide:process.env.HIDE});
  writeFileSync(join(out,k+'.png'),Buffer.from(b,'base64'));console.log(k);
 }

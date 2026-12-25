@@ -7,7 +7,8 @@ import {Form,node,label,ringXY,lin,mix,clamp,frame,axis} from './form.js';
 import {layout} from './layout.js';
 import {pressings} from './pressing.js';
 import {DEST_X,RULE_X,PORT_SIDE} from './register.js';
-import {SHAPE,S,bandAt,capInset,CAP0,headEnd,endwall,sheet,roof,bottom,CAB_START,CAB_WHITE,EAVES,SOLE} from './profile.js';
+import {hull as hull6} from './nose-gangway.js';
+import {HEAD_JOIN,CAB6_TAPER,cabNarrow,SHAPE,S,bandAt,capInset,CAP0,headEnd,endwall,sheet,roof,bottom,CAB_START,CAB_WHITE,EAVES,SOLE} from './profile.js';
 
 // A rounded return consists of four rolled corners and straight gasket runs.
 // The long vertical runs pick up intermediate stations from the section;
@@ -113,7 +114,13 @@ function entry(ctx,s,sign,d,i){
   for(const y0 of [1.145,1.207,2.958])detail.pipe(m.brushed,[s(p,y0),s(p,y0,.005)],.0065,7);
  }
 }
-function vent(f,m,s,side,x){
+function vent(f,m,s,side,x,cab=false){
+ if(cab){
+  // Kumoha, ahead of the passenger door: a small dark louvre without a bright frame (A205).
+  f.slab(m.black,s,x,2.515,.292,.352,.012,-.004,.004,.002,3,side);
+  for(let k=0;k<8;k++){const y=2.371+k*.041;f.grid(m.iron,[x-.132,x+.132],[0,1,2],(u,v)=>s(u,y+[.016,-.007,-.010][v],[.004,.014,.013][v]),-side);}
+  return;
+ }
  f.slab(m.brushed,s,x,2.53,.391,.476,.011,-.004,.004,.002,3,side);
  f.slab(m.black,s,x,2.53,.361,.454,.005,.003,.006,.001,2,side);
  for(let k=0;k<8;k++){
@@ -124,11 +131,14 @@ function vent(f,m,s,side,x){
 }
 function wall(ctx,side,x0,x1){
  const {m,form,car,detail,marks}=ctx,n=car.no;
- const p=layout(n,side),base=S(side),s=n===1?(x,y,w=0)=>base(x,y,y>2.76&&x>CAP0?w-capInset(x,y):w):base;
+ const p=layout(n,side),base=S(side),s=n===1?(x,y,w=0)=>base(x,y,y>2.76&&x>CAP0?w-capInset(x,y):w):n===6?(x,y,w=0)=>base(x,y,x<-CAB6_TAPER[0]?w-cabNarrow(x,y):w):base;
  const holes=[{x:DEST_X[n],y:PORT_SIDE.y,w:PORT_SIDE.w+.014,h:PORT_SIDE.h+.010},...p.doors.map(d=>({...d,y:d.y+d.h/2})),...p.windows.flatMap(g=>g.kind==='crew'?crewHoles(g.x):[g])];
  const c=CAB_START[n];
  if(n===1){sheet(form,m,x0,c,SOLE,EAVES,holes,s,side);sheet(form,m,c,x1,SOLE,EAVES,holes,s,side,{cab:CAB_WHITE[1],fine:lin(CAP0,x1,32)})}
- else if(n===6){sheet(form,m,x0,-c,SOLE,EAVES,holes,s,side,{cab:CAB_WHITE[6]});sheet(form,m,-c,x1,SOLE,EAVES,holes,s,side)}
+ else if(n===6){sheet(form,m,x0,-c,SOLE,EAVES,holes,s,side,{cab:CAB_WHITE[6],fine:lin(x0,-c,16),fineFrom:0});sheet(form,m,-c,x1,SOLE,EAVES,holes,s,side,{fine:lin(-c,-CAB6_TAPER[0],6),fineFrom:0});
+  // The hull line starts to fall ahead of the crew door.
+  form.grid(m.white,lin(-HEAD_JOIN[6],-9.10,12),[0,1],(x,v)=>s(x,mix(SOLE,hull6(-x),v)),-side);
+ }
  else sheet(form,m,x0,x1,SOLE,EAVES,holes,s,side);
  const cabin=p.windows.filter(g=>g.kind==='saloon');
  for(let i=1;i<cabin.length;i++){
@@ -145,7 +155,7 @@ function wall(ctx,side,x0,x1){
    else glass(form,m,s,side,pane,{r:pane.kind==='saloon'?.056:.039,half:pane.kind==='saloon'?.022:.019});
  }
  p.doors.forEach((d,i)=>entry(ctx,s,side,d,i));
- for(let x of side>0?({2:[8.59],4:[8.72],6:[8.705,-8.19]}[n]||[]):({2:[-8.69],4:[-10.025],6:[-8.19]}[n]||[]))vent(detail,m,s,side,x);
+ for(let x of side>0?({2:[8.59],4:[8.72],6:[8.705,-8.19]}[n]||[]):({2:[-8.69],4:[-10.025],6:[-8.19]}[n]||[]))vent(detail,m,s,side,x,n===6&&x<-8);
  // Exterior call / door indicators between door groups. Fittings differ by car.
  const k=[0,.168,.926,.114,1.154,1.14,1.15][n];
  detail.slab(m.brushed,s,k,2.954,.127,.302,.012,-.002,.005,.002,3,side);

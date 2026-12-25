@@ -11,6 +11,7 @@ import {doorLaminate} from './door-laminate.js';
 import {S} from './profile.js';
 import {appliance} from './receiver.js';
 import {DEST_X,PORT_SIDE,PORT_FRONT} from './register.js';
+import {metricFace} from './nose-optics.js';
 const cache=new WeakMap();
 function finishes(materials,car){
  if(!cache.has(materials)){
@@ -43,11 +44,16 @@ export function build({car,body,materials,state}){
  }
  reels.push(sideReel);
  if(face){
-  const {u,q,w,h,open}=PORT_FRONT[car.no];
-  const center=face(u,q,open?.0012:.004),right=unit(sub(face(u+.001,q),face(u-.001,q)));
-  const vertical=unit(sub(face(u,q+.001),face(u,q-.001)));
+  const {u,q,w,h,open,slim,s,y}=PORT_FRONT[car.no];
+  // The Kuro's sign is a flat box in its fascia; the Kumoha's follows the nose.
+  let place;
+  if(slim)place=metricFace(face,s,y);
+  else{
+   const center=face(u,q,open?.0012:.004),right=unit(sub(face(u+.001,q),face(u-.001,q)));
+   place=frame(center,right,unit(sub(face(u,q+.001),face(u,q-.001))));
+  }
   const frontReel=appliance('front',car.no);
-  views.frontRoll=frontReel.install(ctx,frame(center,right,vertical),w,h,'frontRoll',open);
+  views.frontRoll=frontReel.install(ctx,place,w,h,'frontRoll',open,slim);
   reels.push(frontReel);
  }
  form.flush();detail.flush();

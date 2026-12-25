@@ -2,6 +2,7 @@
 // w/h/r are metric on the glass. Read from A9/A5 (Nagano end) and A101
 // (Nagoya end); the gangway lamp housings sit directly under the stripe.
 import {opening,lowerHole} from './nose-optics.js';
+import {PORT_FRONT} from './register.js';
 const both=(list)=>list.flatMap(p=>[1,-1].map(s=>({...p,u:p.u*s})));
 export function fittings(no){
  if(no===1)return {
@@ -11,21 +12,24 @@ export function fittings(no){
   wipers:[1,-1].map(s=>({pivot:[s*.545,1.790],blade:[[s*.955,1.915],[s*.900,2.440]],hand:s}))
  };
  return {
-  panels:[1,-1].map(s=>({u:s*.806,q:1.430,w:.476,h:.190,corner:.016,rake:s,bottomWidth:.432,depth:.060,bezel:true})),
-  lowers:both([{u:.706,q:1.430,r:.080,kind:'head',base:-.016},{u:.914,q:1.430,r:.068,kind:'tail',base:-.016}]),
-  uppers:both([{u:.752,q:3.158,w:.240,h:.156,corner:.014}]),
-  wipers:[{pivot:[-.885,2.032],blade:[[-.640,2.215],[-.632,2.690]],hand:1},{pivot:[.885,1.876],blade:[[.640,2.175],[.602,2.735]],hand:-1}]
+  // A101 head-on and A205/A7 oblique; the lamps look straight ahead from a well
+  // 11-14 cm behind the flush cover (triangulated, +-1 cm). Opening: trapezium 612-1077 mm from the centre line.
+  panels:[1,-1].map(s=>({u:s*.8445,q:1.331,w:.490,h:.214,corner:.014,rake:s,bottomWidth:.441,deep:true,split:s*.845,plates:[10.366,10.326],lamps:[{u:.733,q:1.326,r:.080},{u:.956,q:1.338,r:.064}]})),
+  lowers:both([{u:.733,q:1.326,r:.080,kind:'head',x:10.366},{u:.956,q:1.338,r:.064,kind:'tail',x:10.326}]),
+  uppers:both([{u:.767,q:3.040,w:.248,h:.186,corner:.018,upright:true}]),
+  wipers:[{pivot:[-.889,1.912],blade:[[-.643,2.094],[-.637,2.549]],hand:1},{pivot:[.953,1.728],blade:[[.664,2.056],[.637,2.610]],hand:-1}]
  };
 }
 /** Openings to be cut out of the painted shell: outline plus its (u,q) box. */
 export function apertures(f,no){
  const l=fittings(no),out=[];
- const put=loop=>{
-  const U=loop.map(p=>p[0]),Q=loop.map(p=>p[1]),g=.012,h=no===1?.006:.012;
+ const put=(loop,m)=>{
+  const U=loop.map(p=>p[0]),Q=loop.map(p=>p[1]),g=m??.012,h=m??(no===1?.006:.012);
   out.push({loop,box:[Math.min(...U)-g,Math.max(...U)+g,Math.min(...Q)-h,Math.max(...Q)+h]});
  };
  if(l.panels)for(const p of l.panels)put(opening(f,{...p,pad:.0004}));
  else for(const p of l.lowers)put(opening(f,{...lowerHole(p),pad:-.0006}));
+ if(no===6){const s=PORT_FRONT[6],g={u:s.s,q:s.y,w:s.w+.010,h:s.h+.010,corner:.030};put(opening(f,g),.003);}
  for(const p of l.uppers)put(opening(f,{...p,pad:.0004}));
  return out;
 }

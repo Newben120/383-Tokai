@@ -4,7 +4,7 @@
  * both the exterior/inside skins by its producer before installation.
  * No duplication of the old Phase1 light/wiper meshes.
  */
-import {lin,mix,clamp,ringXY,oval,add,sub,scale,dot,unit,surfNormal} from './form.js';
+import {frame,lin,mix,clamp,ringXY,oval,add,sub,scale,dot,unit,surfNormal} from './form.js';
 import {noseFinishes,updateNoseLights} from '../d/nose-materials.js';
 export {noseFinishes,updateNoseLights};
 function column(f,u,q){
@@ -100,7 +100,27 @@ function rectangularCavity(form,m,at,s,{depth=.045,bezel=true,base=0}={}){
  bottomWidth:s.bottomWidth?s.bottomWidth-.013:undefined};
  roundSheet(form,m.inner,at,back,base-depth-.002,false,16);
 }
-function bulb(ctx,at,r,ry,kind,z,depth,clear=false){
+/** Lamp well of the gangway nose: straight sides run back from the opening to two
+ * plates square to the track; the outboard one stands further back. */
+function deepWell(form,m,at,p){
+ const lip=ringAt(at,p,-.001),edge=ringAt(at,p,.0012,.0022),seat=ringAt(at,p,-.0035,-.0045),dir=Math.sign(at(0,0,1)[0]-at(0,0,0)[0]);
+ form.link(m.gasket,lip,edge);form.link(m.gasket,edge,seat);
+ const far=q=>dir*p.plates[Math.abs(q[2])>Math.abs(p.split)?1:0];
+ form.link(m.inner,seat,seat.map(q=>[far(q),q[1],q[2]]),1,true);
+ const side=Math.sign(p.u),Z=[.590,Math.abs(p.split),1.095],Y=[p.q-p.h*.5-.012,p.q+p.h*.5+.012],n=64;
+ p.lamps.forEach((l,i)=>{
+  // Face plate with the lamp set in it: outline and hole share the same rays.
+  const x=dir*p.plates[i],hole=[],edge=[];
+  for(let k=0;k<n;k++){
+   const t=k/n*2*Math.PI,c=Math.cos(t),v=Math.sin(t),z0=Z[i]-l.u,z1=Z[i+1]-l.u,y0=Y[0]-l.q,y1=Y[1]-l.q;
+   const reach=Math.min(c>1e-9?z1/c:c<-1e-9?z0/c:9,v>1e-9?y1/v:v<-1e-9?y0/v:9);
+   hole.push([x,l.q+(l.r+.0085)*v,side*(l.u+(l.r+.0085)*c)]);edge.push([x,l.q+reach*v,side*(l.u+reach*c)]);
+  }
+  form.link(i?m.inner:m.carrier,edge,hole,-side*dir);
+ });
+ for(const w of [-1,1])form.grid(m.carrier,p.plates.map(v=>dir*v),Y,(x,y)=>[x,y,p.split],w);
+}
+function bulb(ctx,at,r,ry,kind,z,depth,clear=false,plain=false){
  const {form,detail}=ctx, m=noseFinishes(ctx),tail=kind==='tail',upper=kind==='upper';
  // Gasket, machined edge, reflector dish, separate filament volume, and
  // transparent lens. The shell/chamber behind this loop must have real depth.
@@ -138,7 +158,7 @@ function bulb(ctx,at,r,ry,kind,z,depth,clear=false){
  form.fill(lens,first);
  // Tiny optical flutes are actual tilted strips at a radius of >5 mm,
  // not a printed photograph or opaque flat disk superimposed on the lens.
- for(let i=-4;i<=4;i++){
+ if(!plain)for(let i=-4;i<=4;i++){
    const x=r*i*.19,span=ry*Math.sqrt(Math.max(.0,.835-(i*.19)**2));
    if(span<.006)continue;
    const atline=t=>at(x,t*span,z+.0013-.0012*t*t);
@@ -199,9 +219,10 @@ export function noseOptics(ctx,f,opts={}){
  // sit independently behind the broad dark glazed fascia supplied by B.
  const panels=opts.panels||opts.panel||[];
  for(const p of panels){
-   const at=metricFace(f,p.u,p.q);rectangularCavity(form,m,at,p,{depth:p.depth??.055});
+   const at=metricFace(f,p.u,p.q);
+   if(p.deep)deepWell(form,m,at,p);else rectangularCavity(form,m,at,p,{depth:p.depth??.055});
    // Dark-grey reflector carrier that fills the housing behind both lamps.
-   roundSheet(form,m.carrier,at,{...p,w:p.w-.010,h:p.h-.010,corner:Math.max(.004,(p.corner??.018)-.005),bottomWidth:p.bottomWidth?p.bottomWidth-.010:undefined},-.0215,false,16);
+   if(!p.deep)roundSheet(form,m.carrier,at,{...p,w:p.w-.010,h:p.h-.010,corner:Math.max(.004,(p.corner??.018)-.005),bottomWidth:p.bottomWidth?p.bottomWidth-.010:undefined},-.0215,false,16);
    // Cover nests flush within the black gasket. Its slight curve shares
    // identical parameterization with body-edge cut, so does not cut paint.
    const plate={...p,w:p.w-.012,h:p.h-.012,corner:Math.max(.006,(p.corner??.02)-.006),
@@ -209,8 +230,8 @@ export function noseOptics(ctx,f,opts={}){
    if(p.cover!==false)roundSheet(form,m.lampGlass,at,plate,.0012,true,24);
  }
  for(const p of opts.lowers||[]){
-    bulb(ctx,metricFace(f,p.u,p.q),p.r,p.ry??p.r,p.kind,
-     p.base??(pan?0:-.006),p.depth??.042,p.clear);
+    const at=p.x?frame([f.dir*p.x,p.q,p.u],[0,0,-f.dir],[0,1,0],[f.dir,0,0]):metricFace(f,p.u,p.q);
+    bulb(ctx,at,p.r,p.ry??p.r,p.kind,p.base??(p.x?.003:pan?0:-.006),p.depth??(p.x?.055:.042),p.clear,!!p.x);
  }
  for(const p of opts.uppers||[]){
     const at=metricFace(f,p.u,p.q,p.upright);

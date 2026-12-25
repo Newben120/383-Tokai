@@ -2,7 +2,8 @@
  * The front apron is a loft with a separate underside, not a vehicle-scaled box.
  */
 import {lin,mix} from './form.js';
-import {frontLoft,PORTAL} from './head-loft.js';
+import {frontLoft,PORTAL,STEP} from './head-loft.js';
+import {SOLE} from './profile.js';
 import {apron} from './apron.js';
 import {noseOptics} from './nose-optics.js';
 import {fittings} from './nose-layout.js';
@@ -29,25 +30,24 @@ function joint(ctx,f,pan){
   for(let i=1;i<=10;i++)edge.push(rim(-U,mix(Q[1],Q[0],i/10)));
   detail.pipe(m.fasciaJoint,edge,.0026,5,false);
  }else{
+  const at=(x,y,d=0)=>f(...f.place(x,y),d),{w,top,r,bottom}=PORTAL,foot=f(STEP[2],SOLE)[1],T=-.040;
+  // Returned edges of the coupler opening: doors, step, and the outer cheeks.
+  form.grid(m.white,lin(-w,w,18),[T,0],(x,d)=>at(x,bottom,d),1);
   for(const s of [-1,1]){
-   // Centre cut at the base of the cab doors: retain the exposed sill above B's coupler.
-   form.grid(m.gasket,[.46,.61],[-.082,.002],(x,d)=>f(x*s,1.083,d),s);
-   form.grid(m.brushed,[1.083,1.193],[-.079,.002],(q,d)=>f(.46*s,q,d),-s);
-   const {w,top,r}=PORTAL;
-   const reveal=lin(1.198,top-r,28).map(q=>f(s*w,q,.0013));
-   for(let i=1;i<=8;i++){let a=i*Math.PI/16;reveal.push(f(s*(w-r+r*Math.cos(a)),top-r+r*Math.sin(a),.0013));}
-   for(let i=1;i<=8;i++)reveal.push(f(s*(w-r)*(1-i/8),top,.0013));
-   form.pipe(m.gasket,reveal,.003,7);
-   // The moving leaves meet around the central ridge beneath the windshield.
-
-   for(let q of [1.271,1.968,2.886]){
-     detail.pipe(m.gasket,[f(s*.408,q-.023,.001),f(s*.408,q+.023,.001)],.006,7);
-   }
-   detail.pipe(m.rubber,[f(s*.06,1.204,.001),f(s*.027,1.219,.01),f(s*.004,1.215,.003)],.008,7);
-   detail.pipe(m.dark,[f(s*.066,1.954,.001),f(s*.067,2.903,.002)],.006,5);
+   const y0=.858,o=STEP[2];
+   form.grid(m.white,lin(y0,bottom,5),[T,0],(y,d)=>at(s*w,y,d),-s);
+   form.grid(m.white,lin(w,o,3),[T,0],(x,d)=>at(s*x,y0,d),s);
+   form.grid(m.white,lin(foot,y0,5),[T,0],(y,d)=>at(s*o,Math.max(foot,y),d),-s);
+   // Shut line of the two leaves; it runs on up through the white brow.
+   const reveal=lin(bottom,top-r,44).map(y=>at(s*w,y,.0002));
+   for(let i=1;i<=8;i++){const t=i*Math.PI/16;reveal.push(at(s*(w-r+r*Math.cos(t)),top-r+r*Math.sin(t),.0002));}
+   for(let i=1;i<=8;i++)reveal.push(at(s*(w-r)*(1-i/8),top,.0002));
+   form.pipe(m.gasket,reveal,.0029,6);
+   // Bottom latches beside the meeting line (A101).
+   detail.slab(m.iron,(x,y,d)=>at(x,y,d),s*.066+.010,bottom+.007,.074,.020,.003,-.012,.004,.002,2,1);
+   for(const y of [1.30,3.02])detail.pipe(m.gasket,[at(s*(w-.004),y-.020,.0008),at(s*(w-.004),y+.020,.0008)],.0036,6);
   }
-  form.grid(m.gasket,lin(-.46,.46,8),[-.078,.001],(u,d)=>f(u,1.193,d));
-
+  form.pipe(m.gasket,lin(bottom,top,60).map(y=>at(0,y,.0002)),.0030,6);
  }
 }
 export function faces(ctx){

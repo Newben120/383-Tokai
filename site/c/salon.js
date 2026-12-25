@@ -2,10 +2,10 @@ import {layout} from '../a/layout.js';
 const white=0xe9e8e1,edge=0xb6b6ae,metal=0x9d9c96,pvc=0xb2a394;
 function floor(ctx) {
  const {s,b,hi}=ctx;
- function paving(x0,x1,g){
+ function paving(x0,x1,g,edge=1.327){
   if(x1<=x0)return;
   const L=x1-x0,mid=(x0+x1)*.5;
-  b.box('base',0x554f46,mid,-.011,0,L,.019,2.64);
+  b.box('base',0x554f46,mid,-.011,0,L,.019,2*edge-.014);
   const z=s.green&&g?.326:.347;
   function rug(y,z0,z1,key,tint){
    const scale=g?1.36:1.9;
@@ -18,11 +18,12 @@ function floor(ctx) {
   for(const d of [-1,1]){
    const band=.0018;
    rug(0,Math.min(d*z,d*(z+band)),Math.max(d*z,d*(z+band)),'base',g&&s.green?0x7c736b:0x777872);
-   rug(0,Math.min(d*(z+band),d*1.327),Math.max(d*(z+band),d*1.327),fm,g?(s.green?0xfbf7ef:0x85918b):0xaaa9a7);
+   rug(0,Math.min(d*(z+band),d*edge),Math.max(d*(z+band),d*edge),fm,g?(s.green?0xfbf7ef:0x85918b):0xaaa9a7);
   }
-  if(!g)for(let k=x0+.28;k<x1;k+=.42)hi.box('base',0x706c64,k,.0006,0,.002,.0008,2.638);
+  if(!g)for(let k=x0+.28;k<x1;k+=.42)hi.box('base',0x706c64,k,.0006,0,.002,.0008,2*edge-.016);
  }
- paving(s.left,s.aft,false);paving(s.aft,s.fore,true);paving(s.fore,s.right,false);
+ // The Nagoya cab narrows below the waist; keep its floor inside the shell.
+ if(s.no===6){paving(s.left,-8.05,false,1.268);paving(-8.05,s.aft,false);}else paving(s.left,s.aft,false);paving(s.aft,s.fore,true);paving(s.fore,s.right,false);
  for(const {x,w} of s.doors)for(const d of [-1,1]){
   b.box('metal',0xaaa7a0,x,.009,d*1.283,w,.018,.17);
   for(let k=0;k<5;k++)hi.box('base',0x5b5c5e,x,.0188,d*(1.218+.029*k),w,.002,.006);

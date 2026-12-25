@@ -4,12 +4,14 @@
  * smoothly. Not a kinematic model of gangway/coupling tolerances. */
 import * as T from 'three';
 import {label,stock,put,pm,clamp} from './shop.js';
+import {gateCoupler} from './gate-coupler.js';
 const GAP=.5;
 
 function endCoupler(g,no){
-  const cab=no===6,s=cab?-1:1;
+  if(no===6)return gateCoupler(g);
+  const s=1;
   // Drawbar and two-pin suspension behind the skirt.
-  const tip=cab?-10.725:10.452;
+  const tip=10.452;
   const x=u=>tip-s*u;
   g.box('sole',x(.917),.842,0,.724,.219,.412,.023);
   g.box('iron',x(.573),.875,0,.72,.147,.209,.016);
@@ -28,33 +30,6 @@ function endCoupler(g,no){
   g.box('plate',x(.128),.976,0,.193,.036,.337,.006);
   g.box('iron',x(.094),1.009,0,.127,.063,.089,.004);
   g.rod('sole',[x(.024),1.009,0],[x(.012),1.009,0],.023,9);
-  if(!cab)return;
-  // Lower electrical coupling: rolled bright shutter, dark guide casting.
-  g.box('iron',x(.276),.556,0,.464,.297,.448,.035);
-  g.box('sole',x(.202),.582,0,.29,.233,.386,.013);
-  g.box('flange',x(.181),.711,0,.318,.059,.41,.009);
-  g.box('stain',x(.281),.717,0,.096,.122,.353,.009);
-  g.rod('silver',[x(.113),.553,-.149],[x(.113),.553,.149],.111,g.near?26:14);
-  g.box('steel',x(.143),.466,0,.249,.034,.299,.005);
-  // Bottom edge of the round shutter has the same face as the jaw.
-  for(const d of pm){
-    g.plate('plate',[[x(.257),.678],[x(.083),.677],[x(.011),.62],[x(.008),.493],
-      [x(.059),.437],[x(.138),.428],[x(.284),.438]],.174*d,.056);
-    g.pin('oiled',d,x(.088),.57,.199*d,.035,.023,11);
-    if(g.mid){
-      g.box('sole',x(.405),.652,.313*d,.167,.229,.104,.016);
-      g.cable('rub',[[x(.198),.504,.175*d],[x(.394),.432,.245*d],[x(.698),.454,.261*d],
-        [x(.818),.612,.298*d],[x(.999),.68,.349*d]],.026,7);
-      g.rod('iron',[x(.489),.626,.187*d],[x(.633),.805,.359*d],.023,8);
-      g.rod('edge',[x(.032),.986,.103*d],[x(.021),.986,.103*d],.014,6);
-    }
-    if(g.near){
-      for(const y of [.477,.659])for(const q of [.073,.214])g.pin('flange',d,x(q),y,.197*d,.012,.011);
-      for(const y of [.802,.901])g.rod('oiled',[x(.016),y,d*.124],[x(.009),y,d*.124],.011,6);
-      g.turn('belt',[x(.113),.553,.148*d],[0,0,d],[[0,.096],[0,.118],[.02,.118],[.02,.096]],14);
-      g.cable('iron',[[x(.157),.96,d*.162],[x(.15),.924,d*.261],[x(.184),.838,d*.338],[x(.279),.816,d*.374]],.015,6);
-    }
-  }
 }
 
 function joint(g,wide,half){

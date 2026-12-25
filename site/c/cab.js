@@ -77,7 +77,7 @@ function partition(ctx){
 }
 function floor(ctx){
  const {s,b}=ctx,green=s.green;
- const edges=green?[[s.right,1.326],[9.48,1.31],[9.83,1.257],[10.29,1.067]]:[[-10.285,.927],[-10.16,1.031],[-10.012,1.184],[-9.905,1.248],[s.left,1.325]];
+ const edges=green?[[s.right,1.326],[9.48,1.31],[9.83,1.257],[10.29,1.067]]:[[-10.45,.75],[-10.35,.92],[-10.24,1.045],[-10.08,1.150],[-9.90,1.225],[s.left,1.268]];
  for(let i=1;i<edges.length;i++){
   const [a,l]=edges[i-1],[q,r]=edges[i];
   b.quad('base',0x6b6a64,[a,0,-l],[a,0,l],[q,0,r],[q,0,-r]);

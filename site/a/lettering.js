@@ -119,7 +119,7 @@ export function markings(m){
   // Small operator notice on the inside upper corner of the metal leaf.
   patch(form,back,'notice',-dir,x-.147*move,top-.064,.19,.072,.0021)
  }
- function code(form,f,no){patch(form,f,'fcode',1,no===1?-.76:-.61,no===1?2.050:2.151,.133,.055,.006,mat,true)}
+ function code(form,f,no){if(no===6){const g=(x,y,d)=>f(...f.place(x,y),d);patch(form,g,'fcode',1,-1.045,2.068,.160,.096,.0012,mat,true);return}patch(form,f,'fcode',1,-.76,2.050,.133,.055,.006,mat,true)}
  return{side,door,crew,code,update(state){sign.emissiveIntensity=(state.time==='night'?.44:.12)*(state.rollLight===false?0:1)}}
 }
 

@@ -5,18 +5,26 @@ export const EAVES=3.045,SOLE=.842;
 export const SHAPE=spline([[SOLE,1.269,.303],[.9,1.286],[1.028,1.326],[1.12,1.355],[1.24,1.389],[1.392,1.414],[1.551,1.424],[1.73,1.426],[2.04,1.426],[2.428,1.423],[2.68,1.413],[2.941,1.392],[EAVES,1.376,-.203]]);
 const lowRoof=spline([[0,3.37,0],[.51,3.357],[.85,3.335],[1.04,3.311],[1.12,3.288],[1.221,3.242],[1.282,3.196],[1.325,3.149],[1.358,3.105],[1.376,EAVES,-4.926]]);
 const highRoof=spline([[0,3.444,0],[.52,3.434],[.92,3.409],[1.073,3.385],[1.18,3.355],[1.246,3.32],[1.305,3.25],[1.343,3.157],[1.376,EAVES,-4.926]]);
-export const CAB_START={1:7.274,6:8.025},HEAD_JOIN={1:9.16,6:9.774},ROOF_TRIM={1:7.73,6:8.36};
+export const CAB_START={1:7.274,6:8.43},HEAD_JOIN={1:9.16,6:9.60},ROOF_TRIM={1:7.73,6:8.75};
 // Kuro only: the white dome narrows at the shoulders towards the windscreen, and
 // the cap above the window band leans in with it. Silhouette of A2 head-on:
 // half width 1.15 m at y=3.32, 1.20 at 3.27, 1.25 at 3.19, 1.30 at 3.11.
 const domeRoof=spline([[0,3.444,0],[.45,3.429],[.72,3.402],[.98,3.364],[1.09,3.340],[1.16,3.304],[1.213,3.243],[1.252,3.174],[1.290,3.095],[1.320,EAVES,-1.5]]);
 export const CAP0=7.30;
 export const capInset=(x,y)=>x<=CAP0?0:.056*smooth(CAP0,9.0,x)*Math.pow(clamp((y-2.76)/(EAVES-2.76)),2.6);
-export const capEdge=x=>1.376-capInset(x,EAVES);
+// Kumoha: the cab section draws in below the waist and a little at the cap
+// (pairs of points on A205 and A6; half widths of the finished front section).
+export const CAB_HALF=spline([[.60,1.200],[.673,1.222],[.75,1.238],[SOLE,1.250],[.9,1.262],[1.0,1.281],[1.12,1.310],[1.24,1.345],[1.34,1.377],[1.45,1.403],[1.551,1.418],[1.73,1.425],[2.04,1.426],[2.428,1.423],[2.68,1.412],[2.92,1.389],[EAVES,1.355,-.30]]);
+export const CAB6_TAPER=[8.0,9.30];
+export const cabNarrow=(x,y)=>(SHAPE(y)-CAB_HALF(y))*smooth(...CAB6_TAPER,Math.abs(x));
+export const capEdge=(x,no=1)=>no===6?1.376-cabNarrow(x,EAVES):1.376-capInset(x,EAVES);
+// White dome of the Kumoha from the four registered outlines.
+const gateRoof=spline([[0,3.440,0],[.36,3.430],[.72,3.410],[1.0,3.390],[1.11,3.376],[1.182,3.350],[1.235,3.294],[1.285,3.198],[1.325,3.112],[1.355,EAVES,-3.2]]);
 export function crown(x,z,no){
  const a=Math.abs(z);
  if(no===1&&x>CAP0){const e=capEdge(x);return mix(highRoof(a*1.376/e),domeRoof(a*1.320/e),smooth(CAP0,8.55,x));}
- let k=no===1?smooth(7.09,8.08,x):no===6?smooth(7.72,8.22,-x):0;
+ if(no===6&&x<-4.2){const e=capEdge(x,6);return mix(lowRoof(a*1.376/e),gateRoof(a*1.355/e),smooth(4.2,8.9,Math.abs(x)));}
+ let k=no===1?smooth(7.09,8.08,x):0;
  return mix(lowRoof(Math.abs(z)),highRoof(Math.abs(z)),k);
 }
 export const roofHalf=[0,.24,.5,.71,.85,.955,1.04,1.08,1.12,1.175,1.22,1.247,1.27,1.29,1.305,1.316,1.328,1.342,1.351,1.358,1.366,1.371,1.376];
@@ -25,7 +33,7 @@ export const S=side=>(x,y,w=0)=>[x,y,(SHAPE(y)+w)*side];
 export const headEnd=(no,ends)=>no===1?[ends[0],HEAD_JOIN[1]]:no===6?[-HEAD_JOIN[6],ends[1]]:ends.slice();
 export const BANDS={lowerWhite:1.505,thinLow:1.522,thinHigh:1.55,wideLow:1.571,wideHigh:1.701,brown:1.724,pinTop:2.753,pinTop2:2.774,steelBand:2.915,cabWhite:2.974};
 // Height at which the white cab roof starts (car 1: level all round the face).
-export const CAB_WHITE={1:2.905,6:2.974};
+export const CAB_WHITE={1:2.905,6:2.90};
 export const SEAMS=[1.017,1.228,1.404,1.822,1.996,2.17,2.344,2.518,2.692,2.998];
 export const SECTION=[SOLE,.869,.899,.976,1.031,1.09,1.12,1.178,1.213,1.265,1.32,1.38,1.447,1.48,...Object.values(BANDS),1.85,2.04,2.22,2.42,2.59,2.68,2.877,2.943,EAVES].sort((a,b)=>a-b);
 export function partition(lo,hi,values){
@@ -36,7 +44,7 @@ export function bandAt(y,m,cab=false){
  const b=BANDS;
  return y<b.lowerWhite?(cab?m.white:m.steel):y<b.thinLow?m.white:y<b.thinHigh?m.orange:y<b.wideLow?m.white:y<b.wideHigh?m.orange:y<b.brown?m.white:y<b.pinTop?m.warm:!cab&&y<b.pinTop2?m.white:y<(cab?(cab===true?b.cabWhite:cab):b.steelBand)?m.warm:cab?m.white:m.steel;
 }
-export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=null,inside=false,fine=null}={}){
+export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=null,inside=false,fine=null,fineFrom=2.76}={}){
  const seams=cab||flat?[]:SEAMS.filter(y=>y>bottom+.01&&y<top-.01);
  const CUTS=holes.flatMap(h=>[h.y-h.h*.5,h.y+h.h*.5]);
  const ys=partition(bottom,top,flat?CUTS:[...SECTION,...(typeof cab==='number'?[cab]:[]),...CUTS,...seams.flatMap(y=>[y-.0065,y,y+.0045])]);
@@ -49,7 +57,7 @@ export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=nu
   let x=lo;
   function span(x0,x1){
    if(x1-x0<.000005)return;
-   if(fine&&y>2.76){const xs=partition(x0,x1,fine);if(xs.length>2){for(let i=1;i<xs.length;i++)cell(xs[i-1],xs[i]);return;}}
+   if(fine&&y>fineFrom){const xs=partition(x0,x1,fine);if(xs.length>2){for(let i=1;i<xs.length;i++)cell(xs[i-1],xs[i]);return;}}
    cell(x0,x1);
   }
   function cell(x0,x1){
@@ -67,18 +75,20 @@ export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=nu
 }
 export function roof(form,m,x0,x1,no){
  if(no===1)x1=ROOF_TRIM[1];if(no===6)x0=-ROOF_TRIM[6];
- const edge=no===1?7.274:no===6?-8.025:null;
- const U=partition(x0,x1,edge!==null?[edge,...lin(edge-.34,edge+.84,20)]:[]);
+ const edge=no===1?7.274:no===6?-CAB_START[6]:null;
+ // Kumoha: the end of the white cap leans forward as it climbs (A205, A6).
+ const lean=(x,z)=>no===6?-.150*smooth(EAVES,3.36,crown(x,z,6))*Math.max(0,1-Math.abs(x-edge)/.32):0;
+ const U=partition(x0,x1,edge!==null?[edge,...lin(edge-.34,edge+.84,20),...(no===6?lin(-8.9,-4.2,32):[])]:[]);
  for(let i=1;i<U.length;i++){
    let x=U[i],prev=U[i-1],isCab=edge!==null&&(no===1?prev>=edge:x<=edge);
    for(let k=0;k<3;k++){
     const [a,b]=[[-1.376,-1.27],[-1.27,1.27],[1.27,1.376]][k];
     const norm=(x,z)=>{
       let u=(crown(x+.001,z,no)-crown(x-.001,z,no))*500,v=(crown(x,z+.001,no)-crown(x,z-.001,no))*500;
-      if(no===1&&x>CAP0){const e=capEdge(x)-.004,w=clamp(z,-e,e);u=(crown(x+.001,w,no)-crown(x-.001,w,no))*500;v=(crown(x,w+.001,no)-crown(x,w-.001,no))*500;}
+      if(no===1&&x>CAP0||no===6&&x<-7.9){const e=capEdge(x,no)-.004,w=clamp(z,-e,e);u=(crown(x+.001,w,no)-crown(x-.001,w,no))*500;v=(crown(x,w+.001,no)-crown(x,w-.001,no))*500;}
       let d=1/Math.hypot(u,1,v);return [u*d,-d,v*d];
     };
-    form.grid(isCab?m.white:k===1?m.roof:m.steel,[prev,x],roofZ.filter(t=>t>=a&&t<=b),(x,t)=>{const z=no===1&&x>CAP0?t*capEdge(x)/1.376:t;return [x,crown(x,z,no),z]},-1,null,norm);
+    form.grid(isCab?m.white:k===1?m.roof:m.steel,[prev,x],roofZ.filter(t=>t>=a&&t<=b),(x,t)=>{const z=no===1&&x>CAP0||no===6&&x<-7.9?t*capEdge(x,no)/1.376:t;x+=lean(x,z);return [x,crown(x,z,no),z]},-1,null,norm);
    }
  }
  const steelX=no===6?edge:x0,end=no===1?edge:x1;
