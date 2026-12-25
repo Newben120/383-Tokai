@@ -6,8 +6,8 @@
 import * as T from 'three';
 import {renderFrame,aspect,catalog} from './film.js';
 import {canvas,texture} from './print.js';
-import {roundSheet} from './nose-optics.js';
-import {ringXY,lin,clamp,mk,sub,add,scale,unit} from './form.js';
+import {roundSheet,noseFinishes} from './nose-optics.js';
+import {ringXY,lin,mix,clamp,mk,sub,add,scale,unit,cross} from './form.js';
 const imageCache=new Map(), MAX_PAIRS=6;
 function pair(kind,base,W,aged){
  const key=kind+base+'/'+W+(aged?'g':'');
@@ -49,15 +49,18 @@ export function appliance(kind,no){
     `);
  };
  mat.customProgramCacheKey=()=>'383-printed-sheet-1';
- function install(ctx,f,w,h,id,open,slim){
+ function install(ctx,f,w,h,id,open,slim,plate){
   const {form,m,detail}=ctx,r=slim?.026:.014;
   const loop=(width,height,rad,d)=>ringXY(0,0,width,height,rad,open?8:5).map(([x,y])=>f(x,y,d));
   // Behind the glazed fascia there is no black bezel: a light reveal runs back
   // from the opening to the print (A2 head-on, low sun).
-  const [ow,oh]=open??[],DEPTH=open?.036:.023,LIFT=open?.008:0;
+  const [ow,oh]=open??[],DEPTH=open?.036:.023;
+  // The Kuro's print hangs well back in its box, level with the opening: seen from five
+  // directions it lies at x = 10.75 m (A5, A7, A8, A9 twice), some 0.12 m behind the glass box edge.
+  const BACK=.085,back=open?(x,y,d)=>{const p=f(x,y,d);return [p[0]-Math.sign(p[0])*BACK,p[1],p[2]];}:f;
   const rings=open?[
-    [ow+.012,oh+.012,.034,-.004],[ow+.012,oh+.012,.034,.0008,m.gasket],[ow-.002,oh-.002,.030,.0008,m.gasket],
-    [w+.020,h+.020,.022,-DEPTH+.003,m.signReveal],[w,h,r,-DEPTH+.001,m.dark],[w,h,r,-DEPTH,m.dark]
+    [ow+.008,oh+.008,.030,-.004],[ow+.008,oh+.008,.030,.0022,m.gasket],[ow-.002,oh-.002,.025,.0022,m.gasket],
+    [w+.020,h+.020,.022,-DEPTH+.003,m.signReveal],[w,h,r,-DEPTH+.001,m.signReveal],[w,h,r,-DEPTH,m.dark]
   ]:slim?[
     // Kumoha front: a plain narrow black surround (A101, A6), no broad bezel.
     [w+.030,h+.030,r+.014,-.008],[w+.030,h+.030,r+.014,.0022,m.rubber],[w+.026,h+.026,r+.012,.0040,m.gasket],
@@ -68,14 +71,24 @@ export function appliance(kind,no){
     [w+.012,h+.012,r+.003,.009,m.rubber],[w+.004,h+.004,r,.002,m.gasket],
     [w,h,r,-.023,m.dark]
   ];
-  const seat=(a,i)=>{const g=open&&i>2?LIFT:0;return g?ringXY(0,g,a[0],a[1],a[2],8).map(([x,y])=>f(x,y,a[3])):loop(...a)};
+  // Every ring of the box carries the same stations, so that they can be linked.
+  const stations=([W,H,R])=>ringXY(0,0,W,H,R,8).flatMap((p,i,l)=>{const q=l[(i+1)%l.length],n=(i+1)%9?1:18;return lin(0,1,n).slice(0,-1).map(t=>[mix(p[0],q[0],t),mix(p[1],q[1],t)]);});
+  const seat=(a,i)=>open?stations(a).map(([x,y])=>(i>2?back:plate)(x,y,a[3])):loop(...a);
+  // The fascia is cut square; close its corners round the rolled opening, on its own curve.
+  if(open){
+   const fascia=noseFinishes(ctx).fascia,hw=ow/2,hh=oh/2,R=.026,h=1e-3;
+   for(const [sx,sy,q] of [[1,1,0],[-1,1,1],[-1,-1,2],[1,-1,3]]){
+    const X=sx*hw,Y=sy*hh,n=unit(cross(sub(plate(X+h,Y),plate(X-h,Y)),sub(plate(X,Y+h),plate(X,Y-h))));
+    form.grid(fascia,lin(0,1,8),[0,1],(t,k)=>{const a=(q+t)*Math.PI/2;return plate(mix(X,sx*(hw-R)+R*Math.cos(a),k),mix(Y,sy*(hh-R)+R*Math.sin(a),k));},1,null,()=>n);
+   }
+  }
   let prev=seat(rings[0],0);
   for(let i=1;i<rings.length;i++){const a=rings[i],next=seat(a,i);form.link(a[4],prev,next);prev=next}
   const xy=ringXY(0,0,w,h,r,5),uv=xy.map(([x,y])=>[clamp(.5+x/w),clamp(.5+y/h)]);
   if(slim)roundSheet(form,mat,f,{w,h,corner:r},-.013,true,24);
-  else form.fill(mat,xy.map(([x,y])=>f(x,y+LIFT,-DEPTH)),1,uv);
+  else form.fill(mat,xy.map(([x,y])=>back(x,y,-DEPTH)),1,uv);
   if(slim)roundSheet(form,m.rollGlass,f,{w:w+.002,h:h+.002,corner:r},.0012,true,24);
-  else if(open)form.fill(m.rollGlass,loop(ow-.003,oh-.003,.029,.0010));
+  else if(open)roundSheet(form,m.rollGlass,plate,{w:ow-.003,h:oh-.003,corner:.025},.0010,true,24);
   else form.fill(m.rollGlass,loop(w+.007,h+.007,r+.002,.0106));
   if(!open&&!slim)for(const s of [-1,1]){
    for(const t of [-1,1]){

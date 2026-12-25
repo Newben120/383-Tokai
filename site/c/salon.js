@@ -39,7 +39,8 @@ const gap=x=>.050+.040*smooth(8.7,9.1,x),shoulder=(fl,x,y)=>sideAt(x,Math.min(y+
 const under=(fl,x,y,z)=>{const top=w=>x>CAP0?roofAt(x,w)-fl-gap(x)*1.15:9,h=Math.min(y,top(0)),w=Math.max(0,Math.min(z,shoulder(fl,x,h)));return [Math.min(h,top(w)),w];};
 function brow(ctx,d,section){
  const {s,b}=ctx,fl=s.car.floor,xs=[...lin(s.fore,8.2,4),...lin(8.2,9.44,18).slice(1)];
- const at=(x,i)=>{const [y,z]=under(fl,x,...section[i]);return [x,y,z*d];};
+ // Housings of the roof lamps show as a pod in the lining at either corner.
+ const pod=(x,z)=>x>8.96&&z>.6&&z<1?2.915-fl:9,at=(x,i)=>{const [y,z]=under(fl,x,...section[i]);return [x,Math.min(y,pod(x,z)),z*d];};
  for(let j=1;j<xs.length;j++)for(let i=1;i<section.length;i++){
   const q=[at(xs[j-1],i-1),at(xs[j-1],i),at(xs[j],i),at(xs[j],i-1)];if(d>0)q.reverse();
   // Clipped points may coincide: start the quad at its widest corner, so that it has a normal.

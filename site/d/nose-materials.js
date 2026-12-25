@@ -68,7 +68,7 @@ function fieldMap(kind) {
    const fall=Math.max(0,Math.min(1,(1-h)*7));
    // A lit lamp burns out to white in daylight photographs, with a warm rim where the
    // bowl falls off (A9, A2 head-on). The flutes only just show there.
-   const flute=1+.03*Math.cos((u*10+v*.09)*Math.PI),glow=Math.exp(-Math.pow(r/(upper?.86:.80),5)),core=Math.exp(-r*r*(upper?5.2:1.8));
+   const flute=1+(upper?.010:.03)*Math.cos((u*10+v*.09)*Math.PI),edge=upper?Math.pow(Math.pow(Math.abs(u),4)+Math.pow(Math.abs(v),4),.25):r,glow=Math.exp(-Math.pow(edge/(upper?.93:.80),upper?9:5)),core=Math.exp(-r*r*(upper?1.6:1.8));
    const i=(y*size+x)*4,put=(k,x)=>{data[i+k]=Math.round(255*Math.max(0,Math.min(1,x)));};
    put(0,1);put(1,tail?.067+.125*core:(.66+.335*glow)*flute);put(2,tail?.07+.07*core:(.30+.64*glow)*flute);put(3,fall*(tail?.82+.18*core:.90+.10*glow)*flute);
  }
@@ -115,6 +115,7 @@ export function noseFinishes(ctx){
   mirror:P('silver-reflector',0xf5efe2,.205,.91,{clearcoat:.27,envMapIntensity:1.20}),
   upperMirror:P('upper-reflector',0xe3ddd0,.235,.86,{envMapIntensity:1.22}),
   filament:S('lamp-filament',0x7f6650,.44,.56,{emissive:0xffce82,emissiveIntensity:0}),
+  upperWell:S('upper-lamp-box',0xaaa296,.46,.12,{emissive:0xffab35,emissiveIntensity:0}),
   upperFilament:S('upper-filament',0xa29c85,.35,.5,{emissive:0xffdfaa,emissiveIntensity:0}),
   redMirror:S('tail-lamp-backing',0x421821,.32,.65,{emissive:0xff102d,emissiveIntensity:0}),
   clearTail:S('tail-lamp-clear-reflector',0x8d8f8d,.33,.62,{emissive:0xff2406,emissiveIntensity:0}),
@@ -132,7 +133,7 @@ export function noseFinishes(ctx){
  m.redLens.userData.lens=true;
  m.rollGlass.userData.lens=true;
  for(const x of [m.redLens,m.lampGlass,m.rollGlass])x.userData.outerShadow=false;
- for(const x of [m.mirror,m.upperMirror])x.userData.outerShadow=false;
+ for(const x of [m.mirror,m.upperMirror,m.upperWell])x.userData.outerShadow=false;
  // Small emitter fields on the reflector are visible when lit but retain facet
  // shading in the unlit mode. Scatter and bulb wattage are unmeasured.
  m.mirror.emissive=new T.Color(0xffd9a0);m.mirror.emissiveIntensity=0;
@@ -142,7 +143,7 @@ export function noseFinishes(ctx){
 export function updateNoseLights(ctx,s){
  const m=noseFinishes(ctx),motion=s.motion??{},lead=s.reverse?ctx.car.no===6:ctx.car.no===1;
  const h=lead?(motion.head??Number(!!s.head)):0,t=!lead?(motion.tail??Number(!!s.tail)):0;
- m.mirror.emissiveIntensity=3.25*h;m.upperMirror.emissiveIntensity=2.35*h;
+ m.mirror.emissiveIntensity=3.25*h;m.upperMirror.emissiveIntensity=2.35*h;m.upperWell.emissiveIntensity=1.05*h;
  m.filament.emissiveIntensity=7.3*h;m.upperFilament.emissiveIntensity=6.7*h;
  m.redMirror.emissiveIntensity=4.2*t;m.clearTail.emissiveIntensity=1.25*t;m.redCup.emissiveIntensity=9*t;m.drumLens.emissiveIntensity=8*h;m.redLens.emissiveIntensity=1.3*t;
  for(const [k,v] of [['headExit',h],['upperExit',h],['tailExit',t]]){

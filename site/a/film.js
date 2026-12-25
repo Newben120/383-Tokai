@@ -24,7 +24,7 @@ export function status(kind,frame){
 // Layout read from four real signs: A7 and A1 (Kumoha end), A7 and A9 (Kuro end).
 // Mint ground, seven slim brown trunks with a pale edge, thin upswept twigs.
 function trees(c){
- c.fillStyle='#86c8aa';c.fillRect(0,0,1500,600);
+ c.fillStyle='#82c8b0';c.fillRect(0,0,1500,600);
  const pale='#e9efdc';c.lineCap='round';
  for(const [i,[x,r]] of [[-34,13],[118,12],[352,14],[652,14],[898,13],[1226,13],[1368,10],[1530,13]].entries()){
   for(let j=0;j<7;j++)for(const s of [-1,1]){
@@ -51,10 +51,13 @@ function shinano(c,aged){
   'M849 176H926L902 242H865L843 302H899L876 364H820Q792 461 688 461Q587 461 629 362Q655 303 747 302H771L792 244H832ZM749 363H717Q685 363 684 381Q680 400 705 400Q734 400 749 363Z',
   'M1122 146C1260 140 1308 216 1261 330Q1219 440 1072 460L1097 393Q1166 380 1188 309Q1217 223 1153 217L1075 373C1031 454 965 481 911 437Q854 391 902 281Q960 150 1122 146ZM1078 218Q1008 225 972 310C954 352 955 390 976 385Q993 380 1004 355Z'
  ];
+ // The Kuro's lettering fills more of the box: 0.340 m wide on A7 and A9.
+ c.save();if(!aged){c.translate(787,305);c.scale(1.12,1.18);c.translate(-787,-313);}
  c.lineJoin='round';
  for(let t of chars){const p=new Path2D(t);c.strokeStyle=ivory;c.lineWidth=30;c.stroke(p)}
  c.fillStyle=ink;
  for(let t of chars)c.fill(new Path2D(t),'evenodd');
+ c.restore();
 }
 function chikuma(c){
  c.fillStyle='#d2a6cc';c.fillRect(0,0,1500,600);

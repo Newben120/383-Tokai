@@ -1,9 +1,8 @@
 // Analytic stainless body and enamel loft. Measurements / uncertainty: docs/A.
 import {DEST_X,RULE_X,PORT_SIDE} from './register.js';
 import {mix,clamp,spline,smooth,lin} from './form.js';
-import {EAVES,SOLE,SHAPE,highRoof,CAP0,capInset,edgeAt,roofAt} from './kuro-section.js';
+import {EAVES,SOLE,SHAPE,lowRoof,CAP0,capInset,edgeAt,roofAt} from './kuro-section.js';
 export {EAVES,SOLE,SHAPE,CAP0,capInset};
-const lowRoof=spline([[0,3.37,0],[.51,3.357],[.85,3.335],[1.04,3.311],[1.12,3.288],[1.221,3.242],[1.282,3.196],[1.325,3.149],[1.358,3.105],[1.376,EAVES,-4.926]]);
 export const CAB_START={1:7.274,6:8.43},HEAD_JOIN={1:9.16,6:9.60},ROOF_TRIM={1:7.73,6:8.75};
 // Kumoha: the cab section draws in below the waist and a little at the cap
 // (pairs of points on A205 and A6; half widths of the finished front section).
@@ -17,8 +16,7 @@ export function crown(x,z,no){
  const a=Math.abs(z);
  if(no===1&&x>CAP0)return roofAt(x,a); // one family with the face: kuro-section.js
  if(no===6&&x<-4.2){const e=capEdge(x,6);return mix(lowRoof(a*1.376/e),gateRoof(a*1.355/e),smooth(4.2,8.9,Math.abs(x)));}
- let k=no===1?smooth(7.09,8.08,x):0;
- return mix(lowRoof(Math.abs(z)),highRoof(Math.abs(z)),k);
+ return lowRoof(a);
 }
 export const roofHalf=[0,.24,.5,.71,.85,.955,1.04,1.08,1.12,1.175,1.22,1.247,1.27,1.29,1.305,1.316,1.328,1.342,1.351,1.358,1.366,1.371,1.376];
 export const roofZ=[...roofHalf.slice(1).reverse().map(q=>-q),...roofHalf];

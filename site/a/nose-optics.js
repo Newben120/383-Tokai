@@ -53,6 +53,8 @@ function roundRing(s,pad=0,n=8) {
   // `rake`: only the outboard edge slopes (A101 housings), otherwise both.
   a=a.map(([x,y])=>[s.rake&&x*s.rake<0?x:x*mix(s.rake?2*b-1:b,1,clamp(.5+y/h)),y]);
  }
+ // Long straight sides follow the curved skin and give the shell stitching enough points.
+ if(s.dense)a=a.flatMap((p,i)=>{const q=a[(i+1)%a.length],n=Math.max(1,Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/s.dense));return lin(0,1,n).slice(0,-1).map(t=>[mix(p[0],q[0],t),mix(p[1],q[1],t)]);});
  return a;
 }
 /** Shared exact outline for body cutters. The clear unit's base coincides
@@ -127,19 +129,39 @@ function deepWell(form,m,at,p){
 }
 /** Roof lamp of the gangway nose: a rectangular sealed beam that stands square to
  * the track 9 cm behind the opening (parallax between A101 and A6). */
+/** Upper lamp of the gangway end: beam unit in a dark well close behind the cover. */
 function sealedBeam(ctx,f,at,p){
  const {form,detail}=ctx,m=noseFinishes(ctx),{w,h,x}=p.beam,dir=f.dir;
  const lip=ringAt(at,p,-.001),edge=ringAt(at,p,.0012,.0022),seat=ringAt(at,p,-.0035,-.0045),far=dir*(x-.030);
  form.link(m.gasket,lip,edge);form.link(m.gasket,edge,seat);
  form.link(m.inner,seat,seat.map(q=>[Math.min(Math.abs(q[0]),Math.abs(far))*dir,q[1],q[2]]),1,true);
- const o=frame([dir*x,p.q,p.u],[0,0,-dir],[0,1,0],[dir,0,0]);
+ beamUnit(ctx,p,dir);
+ const top={...p,w:p.w-.010,h:p.h-.010,corner:Math.max(.005,(p.corner??.018)-.005)};
+ roundSheet(form,m.lampGlass,at,top,.0014,true,22);
+}
+/** Panoramic end: the same unit stands about 0.3 m back at the end of a satin metal box,
+ * so an oblique view meets the box wall, an even grey-brown (A7, A8, A9 unlit), and lit it
+ * glows amber beside the lens (parallax of the hot spot between A9 head-on and A7). */
+function boxedBeam(ctx,f,at,p){
+ const {form}=ctx,m=noseFinishes(ctx),{x}=p.beam,dir=f.dir;
+ const lip=ringAt(at,p,-.001),edge=ringAt(at,p,.0012,.0022),seat=ringAt(at,p,-.0030,-.0035);
+ form.link(m.gasket,lip,edge);form.link(m.gasket,edge,seat);
+ const far=k=>seat.map(q=>[mix(q[0],dir*x,k),q[1],q[2]]);
+ let prev=seat;for(const k of [.12,.4,.7,1]){const next=far(k);form.link(m.upperWell,prev,next);prev=next;}
+ form.fill(m.upperWell,prev);
+ beamUnit(ctx,p,dir,.010);
+ roundSheet(form,m.lampGlass,at,{...p,w:p.w-.008,h:p.h-.008,corner:Math.max(.005,(p.corner??.018)-.004)},.0010,true,22);
+}
+function beamUnit(ctx,p,dir,lift=0){
+ const {form,detail}=ctx,m=noseFinishes(ctx),{w,h}=p.beam,x=p.beam.x+lift;
+ const o=frame([dir*x,p.q+(p.beam.drop??0),-dir*p.u],[0,0,-dir],[0,1,0],[dir,0,0]);
  // One-piece bowl: barrel-sided rectangle at the rim, round at the bulb, so it reads
  // as a single lamp facing down the track (A7, A205, A6 close views).
  const N=64,turn=lin(0,2*Math.PI,N),at2=(k,t,z,d=0)=>{
   const n=mix(2,5,k**5),c=Math.cos(t),v=Math.sin(t),e=Math.pow(Math.pow(Math.abs(c),n)+Math.pow(Math.abs(v),n),-1/n)*k;
   return o((w/2+d)*e*c,(h/2+d)*e*v,z);
  },ring=(z,d=0)=>turn.slice(0,-1).map(t=>at2(1,t,z,d)),bowl=(k,t)=>at2(k,t,-.004-.036*(1-k*k),-.0055);
- roundSheet(form,m.inner,o,{w:w+.10,h:h+.10,corner:.01},-.042,false,8);
+ if(!p.beam.box)roundSheet(form,m.inner,o,{w:w+.10,h:h+.10,corner:.01},-.042,false,8);
  form.link(m.graphite,ring(-.042),ring(-.002),1,true);form.link(m.rimMetal,ring(-.002),ring(.002,-.0035),1,true);
  form.link(m.rimMetal,ring(.002,-.0035),ring(-.004,-.0055),1,true);
  form.grid(m.upperMirror,turn,lin(.05,1,14),(t,k)=>bowl(k,t),-1,null,(t,k)=>{
@@ -153,8 +175,6 @@ function sealedBeam(ctx,f,at,p){
  for(let i=-4;i<=4;i++)detail.pipe(m.lampGlass,lin(-1,1,6).map(t=>o(i*w*.104,t*h*.43,.0025+.006*(1-t*t)*(1-(i*.2)**2))),.0011,4);
  for(const v of [-.24,0,.24])detail.pipe(m.lampGlass,lin(-1,1,8).map(t=>o(t*w*.45,v*h,.0025+.006*(1-t*t)*(1-4*v*v))),.0011,4);
  roundSheet(form,m.upperExit,o,{w:w-.016,h:h-.016,corner:.038},.0092,true,16);
- const top={...p,w:p.w-.010,h:p.h-.010,corner:Math.max(.005,(p.corner??.018)-.005)};
- roundSheet(form,m.lampGlass,at,top,.0014,true,22);
 }
 function bulb(ctx,at,r,ry,kind,z,depth,clear=false,plain=false){
  const {form,detail}=ctx, m=noseFinishes(ctx),tail=kind==='tail',upper=kind==='upper';
@@ -289,7 +309,7 @@ export function noseOptics(ctx,f,opts={}){
  }
  for(const p of opts.uppers||[]){
     const at=metricFace(f,p.u,p.q,p.upright);
-    if(p.beam){sealedBeam(ctx,f,at,p);continue;}
+    if(p.beam){(p.beam.box?boxedBeam:sealedBeam)(ctx,f,at,p);continue;}
     rectangularCavity(form,m,at,p,{depth:p.depth??.042,base:0});
     const r=p.r??Math.min(p.w*.35,p.h*.408),ry=p.ry??r;
     bulb(ctx,at,r,ry,'upper',-.013,p.depth??.038);

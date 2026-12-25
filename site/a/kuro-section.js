@@ -10,18 +10,21 @@
  *
  * Source: seven registered photographs (A2, A5, A7 twice, A8, A9 twice) with the focal
  * lengths taken from their EXIF data. Outlines agree to 1.5-3 px (about 1-2 cm), paint
- * lines to about 1 px. See docs/phase21/REFERENCES.md and qa/phase21/R/face1_fit.py. */
+ * lines to about 1 px. The tables are then smoothed (3.6 mm rms, smooth_sections.md) so that
+ * reflections run without kinks. See docs/phase21/REFERENCES.md and qa/phase21/R/face1_fit.py. */
 import {mix,clamp,smooth,spline} from './form.js';
 export const EAVES=3.045,SOLE=.842,TOP=3.444,CAP0=7.30;
 export const SHAPE=spline([[SOLE,1.269,.303],[.9,1.286],[1.028,1.326],[1.12,1.355],[1.24,1.389],[1.392,1.414],[1.551,1.424],[1.73,1.426],[2.04,1.426],[2.428,1.423],[2.68,1.413],[2.941,1.392],[EAVES,1.376,-.203]]);
 export const highRoof=spline([[0,TOP,0],[.52,3.434],[.92,3.409],[1.073,3.385],[1.18,3.355],[1.246,3.32],[1.305,3.25],[1.343,3.157],[1.376,EAVES,-4.926]]);
+/** Ordinary body roof, 3.37 m on the centre line. */
+export const lowRoof=spline([[0,3.37,0],[.51,3.357],[.85,3.335],[1.04,3.311],[1.12,3.288],[1.221,3.242],[1.282,3.196],[1.325,3.149],[1.358,3.105],[1.376,EAVES,-4.926]]);
 const RISE=TOP-EAVES;
 /** Height made regular at the crown, where every section shrinks like a square root. */
 export const eta=y=>y<=EAVES?y:EAVES+(1-Math.sqrt(clamp((TOP-y)/RISE)))*2*RISE;
-const Xs=spline([[0.6,10.527],[0.7,10.637],[0.82,10.774],[0.96,10.886],[1.09,10.939],[1.2,10.937],[1.32,10.892],[1.48,10.812],[1.7,10.65],[1.95,10.423],[2.25,10.103],[2.52,9.861],[2.7,9.732],[2.82,9.637],[2.92,9.551],[EAVES,9.382],[3.12,9.278],[3.22,9.145],[3.36,8.964],[3.55,8.698],[3.7,8.447],[3.843,8.198]]);
-const Ms=spline([[0.7,4.621],[1,4.973],[1.3,4.221],[1.6,6.153],[2,6.815],[2.4,6.234],[2.7,4.605],[2.88,3.359],[EAVES,2.802],[3.22,2.164],[3.5,1.302],[3.843,1.032]]);
-const Ns=spline([[0.7,1.919],[1,2.417],[1.3,3.104],[1.6,1.881],[2,2.007],[2.4,2.087],[2.7,2.007],[2.88,1.931],[EAVES,1.987],[3.22,1.984],[3.5,2.005],[3.843,2.007]]);
-const Rs=spline([[2.35,9.16,0],[2.6,8.891],[2.75,8.829],[2.9,8.671],[EAVES,8.348],[3.22,7.971],[3.5,7.618],[3.843,7.432]]);
+const Xs=spline([[0.6,10.527],[0.7,10.637],[0.82,10.774],[0.96,10.886],[1.0,10.9083],[1.08,10.9377],[1.16,10.9409],[1.24,10.9237],[1.32,10.8924],[1.4,10.855],[1.48,10.811],[1.56,10.7592],[1.64,10.7004],[1.72,10.6355],[1.8,10.5648],[1.88,10.4888],[1.96,10.4083],[2.04,10.3248],[2.12,10.2402],[2.2,10.1569],[2.28,10.0769],[2.36,10.0016],[2.44,9.9316],[2.52,9.8665],[2.6,9.8049],[2.68,9.7442],[2.76,9.6811],[2.84,9.6122],[2.92,9.5349],[3.0,9.4483],[3.08,9.3528],[3.16,9.2496],[3.24,9.1398],[3.32,9.024],[3.55,8.698],[3.7,8.447],[3.843,8.198]]);
+const Ms=spline([[0.7,4.621],[1.0,4.973],[1.08,4.626],[1.16,4.466],[1.24,4.494],[1.32,4.674],[1.4,4.951],[1.48,5.268],[1.56,5.604],[1.64,5.942],[1.72,6.256],[1.8,6.524],[1.88,6.731],[1.96,6.864],[2.04,6.915],[2.12,6.881],[2.2,6.762],[2.28,6.558],[2.36,6.277],[2.44,5.928],[2.52,5.527],[2.6,5.092],[2.68,4.636],[2.76,4.167],[2.84,3.692],[2.92,3.218],[3.0,2.765],[3.08,2.36],[3.16,2.032],[3.24,1.802],[3.32,1.679],[3.5,1.302],[3.843,1.032]]);
+const Ns=spline([[0.7,1.919],[1.0,2.417],[1.08,2.74],[1.16,2.92],[1.24,2.948],[1.32,2.821],[1.4,2.584],[1.48,2.332],[1.56,2.148],[1.64,2.03],[1.72,1.966],[1.8,1.942],[1.88,1.947],[1.96,1.972],[2.04,2.008],[2.12,2.048],[2.2,2.086],[2.28,2.117],[2.36,2.138],[2.44,2.147],[2.52,2.147],[2.6,2.142],[2.68,2.135],[2.76,2.125],[2.84,2.111],[2.92,2.092],[3.0,2.068],[3.08,2.044],[3.16,2.022],[3.24,2.006],[3.32,1.996],[3.5,2.005],[3.843,2.007]]);
+const Rs=spline([[2.0,9.16,0],[2.12,9.1548],[2.2,9.1435],[2.28,9.1229],[2.36,9.0914],[2.44,9.0482],[2.52,8.994],[2.6,8.9303],[2.68,8.8575],[2.76,8.7749],[2.84,8.6805],[2.92,8.5727],[3.0,8.4512],[3.08,8.3168],[3.16,8.1713],[3.24,8.0158],[3.32,7.8511],[3.5,7.618],[3.843,7.432]]);
 const Ws=spline([[EAVES,1.376,-.203],[3.12,1.348],[3.22,1.3],[3.36,1.217],[3.55,0.901],[3.7,0.517],[3.843,0]]);
 // Half width of the steel-body roof section at the same heights, for the join at CAP0.
 const Hs=(()=>{const rows=[];for(let i=0;i<=160;i++){const s=1.376*Math.sin(i/160*Math.PI/2);rows.push([eta(highRoof(s)),s]);}rows.reverse();return spline(rows.filter((r,i)=>!i||r[0]>rows[i-1][0]+1e-7));})();
@@ -51,10 +54,15 @@ export function sideAt(x,y){
 export const JOIN=9.16,WARP=8.70,JOIN_RIGHT=8.690; // z>0: straight, just ahead of the crew door
 export const joinX=spline([[2.72,JOIN,0],[2.845,9.145],[2.90,9.115],[2.96,9.030],[EAVES,8.78]]);
 export const sheetX=(x,y)=>x<=WARP||y<=2.72?x:WARP+(x-WARP)*(joinX(y)-WARP)/(JOIN-WARP);
-export const capInset=(x,y)=>x<=CAP0||y<=2.351?0:SHAPE(Math.min(y,EAVES))-sideAt(x,Math.min(y,EAVES));
+export const capInset=(x,y)=>x<=CAP0||y<=2.001?0:SHAPE(Math.min(y,EAVES))-sideAt(x,Math.min(y,EAVES));
 export const edgeAt=x=>sideAt(x,EAVES);
+/** The dome is a local swelling above the cab: from about x = 8.5 back it sinks, shoulders
+ * first, into the ordinary body roof and meets it without a step (outlines of A2, A7 twice,
+ * A8 and A9; 1.3 cm rms). The level sections alone would carry it level to the joint. */
+const sink=(x,s)=>{const t=s*s;return 1-smooth(CAP0,8.494-.037*t-.185*t*t,x);};
 /** roof height at x ahead of CAP0, |z|=s; EAVES outside the edge of the roof */
-export function roofAt(x,s){
+export function roofAt(x,s){const k=sink(x,s),y=domeAt(x,s);return k<=0||y<=EAVES?y:mix(y,lowRoof(Math.min(1.376,s*1.376/edgeAt(x))),k);}
+function domeAt(x,s){
  const k=smooth(CAP0,FULL,x);s=Math.max(s,1e-4); // on the axis itself the sections have no width to solve for
  if(s>=widthW(x,1,k))return EAVES;
  let lo=0,hi=1,a=widthW(x,0,k)-s,b=widthW(x,1,k)-s;
