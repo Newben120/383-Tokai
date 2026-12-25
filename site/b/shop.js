@@ -65,6 +65,10 @@ function ring(n){
   if(!sineCache.has(n))sineCache.set(n,Array.from({length:n},(_,i)=>[Math.cos(i*ta/n),Math.sin(i*ta/n)]));
   return sineCache.get(n);
 }
+// Everything below the floor wears one coat of brake dust and rust-brown ballast dust in
+// every service photograph (Kuro383-2, Kuro383-5, Kumoha383-5); running surfaces stay bright.
+const SOILED=/-frame-|-wheels|yaw-damper-barrel|yaw-damper$|rocking-guide|track-guard|cable-leads|chassis-|floor-/;
+const DUST=new T.Color(0x63554a),CLEAN=new Set(['rim','pin','flange','gold','ochre','id','red']);
 export class Shop{
   constructor(lod=0){
     this.lod=lod;this.near=lod===0;this.mid=lod<=1;
@@ -72,14 +76,15 @@ export class Shop{
   }
   pt(p,n,c,t=1){
     const [x,y,z]=p,[a,b,d]=n,f=typeof c==='string'?palette[c]:c;
-    const k=(1+harm(x,y,z)+.068*b)*t;
+    const k=(1+harm(x,y,z)+.068*b)*t,w=this.soil&&!CLEAN.has(c)?this.soil*(.86+3.4*harm(x*1.7,y*2.3,z*1.3)+.10*b):0;
     const i=this.xyz.length/3;
     this.xyz.push(x,y,z);this.nrm.push(a,b,d);
     if(Math.abs(d)>.6)this.uv.push(x*.74,y*.74);
     else if(Math.abs(a)>.6)this.uv.push(z*.74,y*.74);
     else this.uv.push(x*.74,z*.74);
     this.orm.push(f[3],.5);
-    this.tint.push(f[0]*k,f[1]*k,f[2]*k);
+    if(w>0){const v=Math.min(.94,w);this.tint.push((f[0]+(DUST.r-f[0])*v)*k,(f[1]+(DUST.g-f[1])*v)*k,(f[2]+(DUST.b-f[2])*v)*k);}
+    else this.tint.push(f[0]*k,f[1]*k,f[2]*k);
     return i;
   }
   face(c,pts,desired,t=1){
@@ -227,7 +232,7 @@ const cache=new Map();
 export function stock(key,lod,build){
   const id=key+':'+lod;
   if(cache.has(id))return cache.get(id);
-  const shop=new Shop(lod);build(shop);
+  const shop=new Shop(lod);if(SOILED.test(key))shop.soil=.86;build(shop);
   const g=shop.geometry(key);cache.set(id,g);return g;
 }
 export function put(parent,name,g,x=0,y=0,z=0,cast=true){

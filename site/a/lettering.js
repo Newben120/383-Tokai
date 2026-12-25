@@ -70,7 +70,7 @@ function create(){
     text(c,k,x-22,84,74,104,'#85888a',{latin:true});text(c,'T',x+36,116,46,66,'#85888a',{latin:true});
    }
  });
- part('fcode',1280,711,280,154,()=>text(c,'A4',140,79,233,128,'#ededdb',{latin:true,tracking:38}));
+ part('fcode',1280,711,280,154,()=>text(c,'A4',140,79,250,128,'#e9e1c8',{latin:true,tracking:190}));
  part('crewSign',1294,884,150,70,()=>{
    text(c,'乗務員室',75,24,140,34,'#e9ebe8',{tracking:40});text(c,'Crew',75,55,62,24,'#e9ebe8',{latin:true});
  });
@@ -98,7 +98,7 @@ export function markings(m){
  }
  function side(form,s,dir,n,row) {
    patch(form,s,'number'+n,dir,n===1?-.046:0,1.262,.826,.139,.0046);
-   if(n===1)patch(form,s,'clover',dir,-6.265,2.327,.397,.444,.0045);
+   if(n===1)patch(form,s,'clover',dir,-6.375,2.327,.397,.444,.0045);
    if(n===1&&dir>0||n===6&&dir<0)patch(form,s,'jr',dir,n===1?-10.325:8.69,1.292,.213,.105,.0046);
    for(const x of res[n]){
     form.slab(m.black,s,x,2.952,.392,.147,.023,-.004,.004,.004,3,dir);
@@ -119,7 +119,7 @@ export function markings(m){
   // Small operator notice on the inside upper corner of the metal leaf.
   patch(form,back,'notice',-dir,x-.147*move,top-.064,.19,.072,.0021)
  }
- function code(form,f,no){if(no===6){const g=(x,y,d)=>f(...f.place(x,y),d);patch(form,g,'fcode',1,-1.045,2.068,.160,.096,.0012,mat,true);return}patch(form,f,'fcode',1,-.76,2.050,.133,.055,.006,mat,true)}
+ function code(form,f,no){if(no===6){const g=(x,y,d)=>f(...f.place(x,y),d);patch(form,g,'fcode',1,-1.045,2.068,.160,.096,.0012,mat,true);return}patch(form,f,'fcode',1,-.870,2.072,.146,.0640,.006,mat,true)}
  return{side,door,crew,code,update(state){sign.emissiveIntensity=(state.time==='night'?.44:.12)*(state.rollLight===false?0:1)}}
 }
 

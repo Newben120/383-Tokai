@@ -24,10 +24,14 @@ export const roofHalf=[0,.24,.5,.71,.85,.955,1.04,1.08,1.12,1.175,1.22,1.247,1.2
 export const roofZ=[...roofHalf.slice(1).reverse().map(q=>-q),...roofHalf];
 export const S=side=>(x,y,w=0)=>[x,y,(SHAPE(y)+w)*side];
 export const headEnd=(no,ends)=>no===1?[ends[0],HEAD_JOIN[1]]:no===6?[-HEAD_JOIN[6],ends[1]]:ends.slice();
-export const BANDS={lowerWhite:1.505,thinLow:1.522,thinHigh:1.55,wideLow:1.571,wideHigh:1.701,brown:1.724,pinTop:2.753,pinTop2:2.774,steelBand:2.915,cabWhite:2.974};
+export const BANDS={lowerWhite:1.505,thinLow:1.522,thinHigh:1.55,wideLow:1.571,wideHigh:1.701,brown:1.724,pinTop:2.740,pinTop2:2.762,steelBand:2.915,cabWhite:2.974};
 // Height at which the white cab roof starts (car 1: level all round the face).
 export const CAB_WHITE={1:2.898,6:2.90};
-export const SEAMS=[1.017,1.228,1.404,1.822,1.996,2.17,2.344,2.518,2.692,2.998];
+// Pressing lines, measured on Kuro383-2 (telephoto broadside) and Kuro383-7: three
+// fine steps below the stripes, five bare-steel ribs 2 cm wide across the brown band.
+export const SEAMS=[.955,1.131,1.304],RIBS=[1.884,2.052,2.223,2.397,2.567],RIB=.0100;
+// One black glazing strip runs from the first saloon window to the last.
+export const STRIP={low:1.727,high:2.713,beyond:.036};
 export const SECTION=[SOLE,.869,.899,.976,1.031,1.09,1.12,1.178,1.213,1.265,1.32,1.38,1.447,1.48,...Object.values(BANDS),1.85,2.04,2.22,2.42,2.59,2.68,2.877,2.943,EAVES].sort((a,b)=>a-b);
 export function partition(lo,hi,values){
  const splits=[lo,...values.filter(v=>v>lo+1e-6&&v<hi-1e-6),hi].sort((a,b)=>a-b);
@@ -37,15 +41,16 @@ export function bandAt(y,m,cab=false){
  const b=BANDS;
  return y<b.lowerWhite?(cab?m.white:m.steel):y<b.thinLow?m.white:y<b.thinHigh?m.orange:y<b.wideLow?m.white:y<b.wideHigh?m.orange:y<b.brown?m.white:y<b.pinTop?m.warm:!cab&&y<b.pinTop2?m.white:y<(cab?(cab===true?b.cabWhite:cab):b.steelBand)?m.warm:cab?m.white:m.steel;
 }
-export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=null,inside=false,fine=null,fineFrom=2.76,rows=[]}={}){
- const seams=cab||flat?[]:SEAMS.filter(y=>y>bottom+.01&&y<top-.01);
+export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=null,inside=false,fine=null,fineFrom=2.76,rows=[],strip=null}={}){
+ const plain=cab||flat,within=y=>y>bottom+.02&&y<top-.02,seams=plain?[]:SEAMS.filter(within),ribs=plain?[]:RIBS.filter(within);
  const CUTS=holes.flatMap(h=>[h.y-h.h*.5,h.y+h.h*.5]);
- const ys=partition(bottom,top,flat?CUTS:[...SECTION,...rows,...(typeof cab==='number'?[cab]:[]),...CUTS,...seams.flatMap(y=>[y-.0065,y,y+.0045])]);
- const bead=y=>seams.some(v=>Math.abs(v-y)<.000001)?.0022:0;
+ const ys=partition(bottom,top,flat?CUTS:[...SECTION,...rows,...(typeof cab==='number'?[cab]:[]),...CUTS,...seams.flatMap(y=>[y-.0048,y,y+.0070]),...ribs.flatMap(y=>[y-RIB-.002,y-RIB,y+RIB,y+RIB+.002]),...(strip?[STRIP.low,STRIP.high]:[])]);
+ const raised=y=>seams.some(v=>Math.abs(v-y)<1e-6)||ribs.some(v=>Math.abs(y-v)<RIB+1e-6)?.0022:0;
+ const onRib=y=>ribs.some(v=>Math.abs(y-v)<RIB+.0021),onStep=y=>seams.find(v=>y>v-.0049&&y<v+.0071);
  const sign=inside?-side:side;
  for(let j=1;j<ys.length;j++){
   const y0=ys[j-1],y1=ys[j],y=(y0+y1)*.5;
-  const mat=flat||(bead(y1)?(y>1.7?m.hair:m.brushed):bead(y0)?m.gasket:bandAt(y,m,cab));
+  const step=onStep(y),mat=flat||(onRib(y)?m.rib:step?(y>step?m.brushed:m.gasket):bandAt(y,m,cab)),glazed=strip&&y>STRIP.low&&y<STRIP.high;
   const row=holes.filter(h=>Math.abs(h.y-y)<h.h/2).sort((a,b)=>a.x-b.x);
   let x=lo;
   function span(x0,x1){
@@ -54,6 +59,8 @@ export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=nu
    cell(x0,x1);
   }
   function cell(x0,x1){
+   if(glazed){const [a,b]=strip;for(const c of [a,b])if(x0<c-1e-6&&x1>c+1e-6){cell(x0,c);cell(c,x1);return;}}
+   const black=glazed&&x0>strip[0]-1e-6&&x1<strip[1]+1e-6,bead=black?()=>0:raised;
    const curvature=(u,v)=>{
     let dy=(bead(y1)-bead(y0))/(y1-y0);
     const p=face(u,v-.0002),q=face(u,v+.0002);
@@ -63,7 +70,7 @@ export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=nu
     const a=face(u-.002,v),b=face(u+.002,v),ux=(b[0]-a[0])/.004,uz=(b[2]-a[2])/.004,dx=uz/(ux||1),vx=(q[0]-p[0])/.0004,gy=dz-dx*vx,ks=1/Math.hypot(1,gy,dx);
     return [-dx*ks,-gy*ks,ks];
    };
-   form.grid(mat,[x0,x1],[y0,y1],(x,y)=>face(x,y,bead(y)),sign,null,curvature);
+   form.grid(black?m.black:mat,[x0,x1],[y0,y1],(x,y)=>face(x,y,bead(y)),sign,null,curvature);
   }
   for(const h of row){span(x,Math.min(hi,h.x-h.w*.5));x=Math.max(x,h.x+h.w*.5)}
   span(x,hi);

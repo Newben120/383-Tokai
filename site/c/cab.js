@@ -1,4 +1,5 @@
 import {Batch,group} from './mesh.js';
+import {station} from '../a/stations.js';
 // Display cab only. Gauges and apparatus are approximated from exterior photographs.
 const lead=0x383e42,base=0x4b4d48,trim=0x77776a,edge=0xa09e8b,paint=0xd7d8ca,metal=0xbdbfb3;
 function partition(ctx){
@@ -259,7 +260,7 @@ function operator(ctx){
    const n=new Batch(mat);
    n.box('base',0x303331,0,0,-d*r*.346,.002,.005,r*.751);
    n.rod('base',0xe3ded4,-.003,0,0,.003,0,0,.011,12);
-   const needle=n.finish(inside,'speed-pointer');needle.position.set(station(no,x(.103)),y,z(u));
+   const needle=n.finish(inside,'speed-pointer');needle.position.set(station(s.no,x(.103)),y,z(u));
    slides.push(m=>{needle.rotation.x=d*(.5+((m.speed||0)/160*1.5-.75))*Math.PI});
   }
  }

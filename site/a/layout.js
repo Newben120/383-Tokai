@@ -1,6 +1,7 @@
 // A4: local X to Nagano; Y up; Z to the right of an observer facing Nagano.
 // Recovered from the 17 Dec 00:42 JST aperture register; see docs/A.md.
-export const WINDOW_BOTTOM=1.85,WINDOW_HEIGHT=.85,INNER_Z=1.325;
+// Saloon glass 1.80-2.64 m above rail: Kuro383-2 broadside, checked on Kuro383-7.
+export const WINDOW_BOTTOM=1.772,WINDOW_HEIGHT=.895,INNER_Z=1.325;
 export const CAB1={partition:7.17,desk:9.38,front:10.29,driver:8.95,door:8.33};
 export const CAB6={partition:-8.52,desk:-9.73,front:-10.31,driver:-9.43,door:-9.20};
 const all=[

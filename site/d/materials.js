@@ -64,8 +64,10 @@ export function vehicleMaterials(tex,lights) {
     return m[name];
   }
   // The cab is painted. The side panels are brushed steel, not chrome.
-  mat('steel',0xe2e1da,.70,.293);
-  mat('steelVertex',0xe2e1da,.70,.293,{vertexColors:true});
+  // In service it reflects about a third of what it faces: brown over ballast,
+  // slate blue under a clear sky (Kuro383-7, Kumoha383-5, Kumoha383-205).
+  mat('steel',0xa39f97,.74,.33);
+  mat('steelVertex',0xa39f97,.74,.33,{vertexColors:true});
   mat('brushed',0xd7d8d6,.74,.32);
   mat('white',0xf2f2eb,.059,.28);
   mat('orange',0xf4672a,.06,.36);
@@ -84,7 +86,7 @@ export function vehicleMaterials(tex,lights) {
   // Normal transmittance and two-surface effective F0 are visual fits, not measured
   // A4 glazing data. normalRGB blending only approximates wavelength absorption.
   for(const [key,color,tau0,rough,f0,veil] of [
-    ['glass',0x536966,.535,.090,.068,.010],
+    ['glass',0x49524f,.60,.090,.068,.010],
     ['windshield',0x405868,.385,.077,.047,.012],
     ['lens',0xe6edec,.89,.103,.047,.003],
     ['rollGlass',0xa7b2aa,.967,.095,.034,.0014]

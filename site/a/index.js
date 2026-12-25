@@ -21,12 +21,12 @@ function finishes(materials,car){
   // Coloured stripes on stainless steel: the black glazing joints are deliberately
   // darker than the weathered warm-grey printed window band.
   for(const [k,c,r,v] of [
-   ['warm',0x66625d,.46,.16],['hair',0x8a8883,.37,.61],['inner',0xc6b79e,.62,.05],
-   ['fasciaJoint',0x4b4e50,.42,.18],
+   ['warm',0x66625d,.46,.16],['hair',0x8a8883,.37,.61],['rib',0xb3b5b4,.36,.62],['inner',0xc6b79e,.62,.05],
+   ['fasciaJoint',0x4b4e50,.42,.18],['well',0x0d0e0f,.92,0],
    ['bowl',0xd5d2bf,.20,.84],['redBowl',0x602729,.35,.57],['ember',0x36191b,.29,.41],
    ['doorReveal',0xc5c6c0,.34,.45],['grab',0xb9bcbd,.30,.72],['pocketWarm',0x24221f,.62,.06],['pocketWhite',0x7d8181,.60,.04],['pocketOrange',0x7a2d10,.58,.04],['signReveal',0xa4a9ab,.46,.30],['hatchJoint',0x3a3d3f,.62,.05],['paneTrim',0x6f7578,.34,.55],['prism',0xb7b0a3,.25,.56],['redPrism',0x68222a,.28,.32]
   ])x[k]=mk(k,c,r,v);
-  x.apron=apronFinish(materials.dark,'apron-soiled',0x9b9b97,true);x.apronEdge=apronFinish(materials.dark,'apron-lip',0xb2b3b0,false);
+  x.apron=apronFinish(materials.dark,'apron-soiled',0xa4a5a2,true);x.apronEdge=apronFinish(materials.dark,'apron-lip',0xb2b3b0,false);
   x.entryInner=doorLaminate();
   cache.set(materials,x);
  }

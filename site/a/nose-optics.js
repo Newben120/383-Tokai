@@ -4,7 +4,7 @@
  * both the exterior/inside skins by its producer before installation.
  * No duplication of the old Phase1 light/wiper meshes.
  */
-import {frame,lin,mix,clamp,ringXY,oval,add,sub,scale,dot,unit,surfNormal} from './form.js';
+import {frame,lin,mix,clamp,ringXY,oval,add,sub,scale,dot,cross,unit,surfNormal} from './form.js';
 import {noseFinishes,updateNoseLights} from '../d/nose-materials.js';
 export {noseFinishes,updateNoseLights};
 function column(f,u,q){
@@ -132,19 +132,27 @@ function sealedBeam(ctx,f,at,p){
  const lip=ringAt(at,p,-.001),edge=ringAt(at,p,.0012,.0022),seat=ringAt(at,p,-.0035,-.0045),far=dir*(x-.030);
  form.link(m.gasket,lip,edge);form.link(m.gasket,edge,seat);
  form.link(m.inner,seat,seat.map(q=>[Math.min(Math.abs(q[0]),Math.abs(far))*dir,q[1],q[2]]),1,true);
- const o=frame([dir*x,p.q,p.u],[0,0,-dir],[0,1,0],[dir,0,0]),ring=(k,z,d=0)=>ringAt(o,{w:w*k,h:h*k,corner:.030*k},z,d);
- roundSheet(form,m.inner,o,{w:w+.10,h:h+.10,corner:.01},-.030,false,8);
- form.link(m.graphite,ring(1,-.030),ring(1,-.002),1,true);form.link(m.rimMetal,ring(1,-.002),ring(1,.002,-.0035),1,true);
- let prev=ring(1,-.002,-.0055);form.link(m.rimMetal,ring(1,.002,-.0035),prev,1,true);
- for(let i=1;i<=9;i++){const k=1-i*.095,next=ring(k,-.002-.026*(1-k*k),-.0055*k);form.link(m.upperMirror,prev,next,1,true);prev=next;}
- form.fill(m.upperMirror,prev);
- detail.pipe(m.screw,[o(0,0,-.027),o(0,0,-.016)],.010,12);detail.pipe(m.upperFilament,[o(0,0,-.016),o(0,0,-.008)],.011,14,true);
- const lens={w:w-.011,h:h-.011,corner:.026};
+ const o=frame([dir*x,p.q,p.u],[0,0,-dir],[0,1,0],[dir,0,0]);
+ // One-piece bowl: barrel-sided rectangle at the rim, round at the bulb, so it reads
+ // as a single lamp facing down the track (A7, A205, A6 close views).
+ const N=64,turn=lin(0,2*Math.PI,N),at2=(k,t,z,d=0)=>{
+  const n=mix(2,5,k**5),c=Math.cos(t),v=Math.sin(t),e=Math.pow(Math.pow(Math.abs(c),n)+Math.pow(Math.abs(v),n),-1/n)*k;
+  return o((w/2+d)*e*c,(h/2+d)*e*v,z);
+ },ring=(z,d=0)=>turn.slice(0,-1).map(t=>at2(1,t,z,d)),bowl=(k,t)=>at2(k,t,-.004-.036*(1-k*k),-.0055);
+ roundSheet(form,m.inner,o,{w:w+.10,h:h+.10,corner:.01},-.042,false,8);
+ form.link(m.graphite,ring(-.042),ring(-.002),1,true);form.link(m.rimMetal,ring(-.002),ring(.002,-.0035),1,true);
+ form.link(m.rimMetal,ring(.002,-.0035),ring(-.004,-.0055),1,true);
+ form.grid(m.upperMirror,turn,lin(.05,1,14),(t,k)=>bowl(k,t),-1,null,(t,k)=>{
+  const h=1e-3,K=Math.min(k,1-h),A=sub(bowl(K+h,t),bowl(K-h,t)),B=sub(bowl(K,t+h),bowl(K,t-h));let q=unit(cross(A,B));return dot(q,[dir,0,0])>0?scale(q,-1):q;
+ });
+ form.fill(m.upperMirror,turn.slice(0,-1).map(t=>bowl(.05,t)));
+ detail.pipe(m.screw,[o(0,0,-.040),o(0,0,-.024)],.010,16);detail.pipe(m.upperFilament,[o(0,0,-.024),o(0,0,-.013)],.011,16,true);
+ const lens={w:w-.011,h:h-.011,corner:.040};
  roundSheet(form,m.lampGlass,(a,b,z)=>o(a,b,z+.007*(1-(2*a/w)**2)*(1-(2*b/h)**2)),lens,.0005,true,20);
  // Moulded prism ribs of the lens: vertical columns and three cross bars.
  for(let i=-4;i<=4;i++)detail.pipe(m.lampGlass,lin(-1,1,6).map(t=>o(i*w*.104,t*h*.43,.0025+.006*(1-t*t)*(1-(i*.2)**2))),.0011,4);
  for(const v of [-.24,0,.24])detail.pipe(m.lampGlass,lin(-1,1,8).map(t=>o(t*w*.45,v*h,.0025+.006*(1-t*t)*(1-4*v*v))),.0011,4);
- roundSheet(form,m.upperExit,o,{w:w-.016,h:h-.016,corner:.024},.0092,true,16);
+ roundSheet(form,m.upperExit,o,{w:w-.016,h:h-.016,corner:.038},.0092,true,16);
  const top={...p,w:p.w-.010,h:p.h-.010,corner:Math.max(.005,(p.corner??.018)-.005)};
  roundSheet(form,m.lampGlass,at,top,.0014,true,22);
 }

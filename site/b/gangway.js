@@ -116,7 +116,7 @@ function joint(g,wide,half){
 // Separate crew steps: the panoramic cab has a short step adjacent to the
 // bogie, not the hanging open-frame stirrup visible on the other Mc.
 function steps(g,no){
-  const x=station(no,no===6?-9.172:8.196)-(no===6?headShift(6):0);
+  const x=no===6?-9.172:station(1,8.196); // the 6-car part is moved as a whole below
   for(const s of pm){
     if(no===1){
       g.box('iron',x,.624,s*1.052,.189,.06,.329,.006);
@@ -171,7 +171,7 @@ export function mountLink(ctx){
   const half=(dir,l)=>{const green=(dir>0?car.no===2:car.no===1);return stock(green?'GC-hose':'hose',l,g=>joint(g,green,true));};
   const cab=car.no===1||car.no===6;
   const head=l=>stock('coupler-'+car.no,l,g=>{endCoupler(g,car.no);steps(g,car.no);});
-  const nose=cab?put(body,label(car,'cab-coupler',car.no===1?'A':'B'),head(1)):null;
+  const nose=cab?put(body,label(car,'cab-coupler',car.no===1?'A':'B'),head(1),car.no===6?headShift(6)-.004:0):null; // coupling face at the published 10.725 m
   const loc=-(car.length-GAP)/2;
   const geometry=new Map();
   function dynamic(l){

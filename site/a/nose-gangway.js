@@ -12,12 +12,14 @@ import {mix,clamp,smooth,spline} from './form.js';
 import {SOLE,EAVES,HEAD_JOIN,CAB_HALF,crown,capEdge} from './profile.js';
 export const L=1.68,J=HEAD_JOIN[6],WRAP=9.793,TOP=3.44;
 // Centre line. Nearly upright from the lamps to the chin, then a soft fold.
-const X=spline([[.60,10.452],[.673,10.487],[.735,10.514],[.78,10.534],[.84,10.550],[.93,10.561],[1.05,10.565],[1.2,10.560],[1.55,10.545],[1.9,10.529],[2.4,10.487],[2.88,10.437],[EAVES,10.416,-.24]]);
+const X=spline([[.60,10.452],[.673,10.487],[.735,10.514],[.78,10.534],[.84,10.550],[.93,10.561],[1.05,10.565],[1.2,10.560],[1.55,10.545],[1.9,10.529],[2.4,10.487],[2.7,10.452],[2.88,10.427],[EAVES,10.401,-.165]]);
 const M=spline([[.60,3.35],[1.2,3.42],[1.7,3.12],[2.4,2.86],[EAVES,2.60]]);
 const N=spline([[.60,1.70],[.90,1.95],[1.2,2.13],[1.7,2.12],[2.4,1.96],[EAVES,1.72]]);
 const B=CAB_HALF;
+// The door joint stays straight right up to its head (z = 0 ray plane, A6 and A7
+// agree within 1 cm); the roof only turns over above it.
 // Brow: distance back from the eaves line against height, on the centre line.
-const back=spline([[EAVES,0,.24],[3.125,.024],[3.188,.049],[3.245,.074],[3.295,.121],[3.345,.206],[3.385,.309],[3.412,.44],[3.428,.70],[3.4365,1.06],[TOP,1.45,60]]);
+const back=spline([[EAVES,0,.165],[3.125,.0135],[3.188,.0245],[3.216,.031],[3.250,.048],[3.297,.103],[3.345,.206],[3.385,.309],[3.412,.44],[3.428,.70],[3.4365,1.06],[TOP,1.45,60]]);
 // White dome. Every level is the eaves outline, narrowed to the width of the roof
 // crown at that height and moved back by the brow. (A blend of two height fields,
 // tried first, left a mitre at the front corners that no photograph shows.)

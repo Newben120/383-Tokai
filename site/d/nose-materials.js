@@ -53,12 +53,12 @@ export function apronFinish(base,name,color,upper){
     sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_maps>',[
       'float dRun=vDLocal.z-sign(vDLocal.z)*abs(vDLocal.x);',
       'float dPatch=texture2D(dGrain,vec2(dRun*.11,vDLocal.y*.23)+.31).b-.5+.5*(texture2D(dGrain,vec2(dRun*.41,vDLocal.y*.55)).b-.5);',
-      'float dSoil=clamp('+(upper?'.52':'.12')+'+1.5*dPatch,0.,1.);',
+      'float dSoil=clamp('+(upper?'.46':'mix(.46,.12,smoothstep(9.45,10.05,abs(vDLocal.x)))')+'+1.5*dPatch,0.,1.);', // the clean toe dies out along the side
       'float dRear=1.-smoothstep(8.9,9.9,abs(vDLocal.x));',
-      'diffuseColor.rgb*=1.-.42*dSoil;',
+      'diffuseColor.rgb*=(1.-.42*dSoil)'+(upper?'':'*mix(.836,1.,smoothstep(9.45,10.05,abs(vDLocal.x)))')+';',
       'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.190,.128,.082),clamp((dSoil+.25)*dRear*.8,0.,.62));',
       '#include <normal_fragment_maps>'].join('\n'));};
-  t.customProgramCacheKey=()=>key()+'|apronB'+(upper?1:0);return t;
+  t.customProgramCacheKey=()=>key()+'|apronE'+(upper?1:0);return t;
 }
 function fieldMap(kind) {
  const upper=kind==='upper',tail=kind==='tail',size=256,data=new Uint8Array(size*size*4);

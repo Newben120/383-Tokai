@@ -17,7 +17,8 @@ export function fittings(no){
   // 11-14 cm behind the flush cover (triangulated, +-1 cm). Opening: trapezium 612-1077 mm from the centre line.
   panels:[1,-1].map(s=>({u:s*.8445,q:1.331,w:.490,h:.214,corner:.014,rake:s,bottomWidth:.441,deep:true,split:s*.845,plates:[10.366,10.326],lamps:[{u:.733,q:1.326,r:.080},{u:.956,q:1.338,r:.064}]})),
   lowers:both([{u:.733,q:1.326,r:.080,kind:'head',x:10.366},{u:.956,q:1.338,r:.064,kind:'tail',x:10.326}]),
-  uppers:both([{u:.767,q:3.040,w:.248,h:.186,corner:.018,upright:true,beam:{w:.206,h:.150,x:10.236}}]),
+  // Seen from ahead the openings are level rectangles, not turned with the roof (A101, A7, A6).
+  uppers:both([{u:.767,q:3.040,w:.248,h:.182,corner:.018,upright:'level',beam:{w:.204,h:.152,x:10.236}}]),
   wipers:[{pivot:[-.889,1.912],blade:[[-.643,2.094],[-.637,2.549]],hand:1},{pivot:[.953,1.728],blade:[[.664,2.056],[.637,2.610]],hand:-1}],
   hoses:[[[.955,1.728,.020],[.985,1.712,.034],[1.022,1.704,.036],[1.060,1.714,.030],[1.084,1.722,.018],[1.093,1.723,.008]]]
  };
