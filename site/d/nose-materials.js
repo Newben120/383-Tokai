@@ -81,7 +81,10 @@ function fieldMap(kind) {
    // bowl falls off (A9, A2 head-on). The flutes only just show there.
    const flute=1+(upper?.010:.03)*Math.cos((u*10+v*.09)*Math.PI),edge=upper?Math.pow(Math.pow(Math.abs(u),4)+Math.pow(Math.abs(v),4),.25):r,glow=Math.exp(-Math.pow(edge/(upper?.93:.80),upper?9:5)),core=Math.exp(-r*r*(upper?1.6:1.8));
    const i=(y*size+x)*4,put=(k,x)=>{data[i+k]=Math.round(255*Math.max(0,Math.min(1,x)));};
-   put(0,1);put(1,tail?.067+.125*core:(.66+.335*glow)*flute);put(2,tail?.07+.07*core:(.30+.64*glow)*flute);put(3,fall*(tail?.82+.18*core:.90+.10*glow)*flute);
+   
+   // Tail lens: crimson, broken up by the small prisms moulded into it (A205).
+   const prism=.5+.5*Math.cos(u*Math.PI*13)*Math.cos(v*Math.PI*13),bead=(.45+.55*core)*prism;
+   put(0,tail?.80+.20*bead:1);put(1,tail?.015+.17*bead*core:(.66+.335*glow)*flute);put(2,tail?.10+.17*bead:(.30+.64*glow)*flute);put(3,fall*(tail?.92+.08*core:.90+.10*glow)*(tail?1:flute));
  }
  const t=new T.DataTexture(data,size,size,T.RGBAFormat);t.colorSpace=T.SRGBColorSpace;t.name='P21/D/lamp-exit-'+kind;
  t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t;
@@ -130,12 +133,12 @@ export function noseFinishes(ctx){
   filament:S('lamp-filament',0x7f6650,.44,.56,{emissive:0xffce82,emissiveIntensity:0}),
   upperWell:S('upper-lamp-box',0xaaa296,.46,.12,{emissive:0xffab35,emissiveIntensity:0}),
   upperFilament:S('upper-filament',0xa29c85,.35,.5,{emissive:0xffdfaa,emissiveIntensity:0}),
-  redMirror:S('tail-lamp-backing',0x421821,.32,.65,{emissive:0xff102d,emissiveIntensity:0}),
+  redMirror:S('tail-lamp-backing',0x2c0d13,.32,.65,{emissive:0xff102d,emissiveIntensity:0}),
   clearTail:S('tail-lamp-clear-reflector',0x8d8f8d,.33,.62,{emissive:0xff2406,emissiveIntensity:0}),
   redCup:P('tail-recessed-red-lens',0x341416,.34,.10,{clearcoat:.35,clearcoatRoughness:.14,envMapIntensity:.35,emissive:0xff6414,emissiveIntensity:0}),
   drumLens:P('head-recessed-drum-lens',0xc9ccc8,.16,.55,{clearcoat:.9,clearcoatRoughness:.05,envMapIntensity:1.1,emissive:0xffe0ac,emissiveIntensity:0}),
   carrier:S('lamp-housing-carrier',0x3a3b3a,.52,.16),
-  redLens:P('tail-moulded-dark-red-lens',0x3c0a11,.125,.045,{clearcoat:.9,clearcoatRoughness:.06,envMapIntensity:1.05,transparent:true,depthWrite:false,opacity:.46,emissive:0xe70812,emissiveIntensity:0}),
+  redLens:P('tail-moulded-dark-red-lens',0x2a070c,.125,.045,{clearcoat:.9,clearcoatRoughness:.06,envMapIntensity:1.05,transparent:true,depthWrite:false,opacity:.55,emissive:0xe70812,emissiveIntensity:0}),
   blade:S('wiper-rubber',0x202222,.88,.02),
   wiperPaint:P('wiper-black-metal',0x303232,.37,.44,{clearcoat:.21,clearcoatRoughness:.18}),
   screw:S('weathered-fastener',0x5d605d,.45,.76),
@@ -160,6 +163,6 @@ export function updateNoseLights(ctx,s){
  m.filament.emissiveIntensity=7.3*h;m.upperFilament.emissiveIntensity=6.7*h;
  m.redMirror.emissiveIntensity=4.2*t;m.clearTail.emissiveIntensity=1.25*t;m.redCup.emissiveIntensity=9*t;m.drumLens.emissiveIntensity=8*h;m.redLens.emissiveIntensity=1.3*t;
  for(const [k,v] of [['headExit',h],['upperExit',h],['tailExit',t]]){
-  m[k].opacity=(k==='tailExit'?(ctx.car.no===1?.22:.86):k==='headExit'&&ctx.car.no===1?.80:.98)*v;m[k].visible=v>.001;
+  m[k].opacity=(k==='tailExit'?(ctx.car.no===1?.22:.96):k==='headExit'&&ctx.car.no===1?.80:.98)*v;m[k].visible=v>.001;
  }
 }

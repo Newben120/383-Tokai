@@ -64,11 +64,12 @@ export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=nu
    const black=glazed&&x0>strip[0]-1e-6&&x1<strip[1]+1e-6,bead=black?()=>0:raised;
    const curvature=(u,v)=>{
     let dy=(bead(y1)-bead(y0))/(y1-y0);
-    const p=face(u,v-.0002),q=face(u,v+.0002);
-    const dz=(q[2]-p[2])/.0004+dy*side;
+    // One-sided at the foot and the eaves: the section is not defined beyond them.
+    const va=Math.max(bottom,v-.0002),vb=Math.min(top,v+.0002),dv=vb-va,p=face(u,va),q=face(u,vb);
+    const dz=(q[2]-p[2])/dv+dy*side;
     if(!fine){const ks=1/Math.hypot(1,dz);return [0,-dz*ks,ks];}
     // Drawn-in cab sheets: their columns may lean, so take both directions.
-    const a=face(u-.002,v),b=face(u+.002,v),ux=(b[0]-a[0])/.004,uz=(b[2]-a[2])/.004,dx=uz/(ux||1),vx=(q[0]-p[0])/.0004,gy=dz-dx*vx,ks=1/Math.hypot(1,gy,dx);
+    const a=face(u-.002,v),b=face(u+.002,v),ux=(b[0]-a[0])/.004,uz=(b[2]-a[2])/.004,dx=uz/(ux||1),vx=(q[0]-p[0])/dv,gy=dz-dx*vx,ks=1/Math.hypot(1,gy,dx);
     return [-dx*ks,-gy*ks,ks];
    };
    form.grid(black?m.black:mat,[x0,x1],[y0,y1],(x,y)=>face(x,y,bead(y)),sign,null,curvature);

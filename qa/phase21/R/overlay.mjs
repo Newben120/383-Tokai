@@ -1,5 +1,5 @@
 /** Render the model through the recovered photo cameras.
- * LIT=head lights the leading lamps. CROP=x0,y0,x1,y1 enlarges part of the photo frame; HIDE=regex drops parts by mesh name.
+ * LIT=head|tail|off, or per camera (LIT=a5:tail,h9:head), sets the lamps as in the photo. CROP=x0,y0,x1,y1 enlarges part of the photo frame; HIDE=regex drops parts by mesh name.
  * node ../F/shoot.mjs --js qa/phase21/R/overlay.mjs --out DIR --size 960x720 ; needs CAMS=json */
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
@@ -9,7 +9,7 @@ for(const [k,c] of Object.entries(cams)){
  const [W,H]=c.size??[960,720];
  const b=await page.evaluate(async({c,time,W,H,crop,hide,lit})=>{
   const a=unit,s=a.state,T=await import('three'),rig=a.ui.rig;
-  a.setQuality('standard');s.time=time;Object.assign(s,{solo:true,forceDetail:true,head:lit==='head',tail:false,reverse:c.no===6});
+  a.setQuality('standard');s.time=time;Object.assign(s,{solo:true,forceDetail:true,head:lit==='head',tail:lit==='tail',reverse:lit==='tail'?c.no===1:c.no===6});
   rig.switchTo('front',c.no);for(let i=0;i<(lit?40:1);i++)a.update(1/15);a.update(0);
   const car=a.cars[c.no-1],cam=a.camera,L=new T.Matrix4().makeBasis(new T.Vector3(...c.right),new T.Vector3(...c.down).negate(),new T.Vector3(...c.ahead).negate());
   L.setPosition(...c.eye);L.premultiply(car.root.matrixWorld);
@@ -20,6 +20,6 @@ for(const [k,c] of Object.entries(cams)){
   if(hide)car.body.traverse(o=>{if(o.isMesh&&o.visible&&new RegExp(hide).test(o.name||o.parent?.name)){off.push(o);o.visible=false}});
   a.renderer.setDrawingBufferSize(w,h,1);a.renderer.shadowMap.needsUpdate=true;
   a.renderer.render(a.scene,cam);const u=a.renderer.domElement.toDataURL('image/png').split(',')[1];for(const o of off)o.visible=true;a.scene.background=old;cam.clearViewOffset();return u;
- },{c,time:c.time||'day',W,H,crop:process.env.CROP?.split(",").map(Number)??c.crop,hide:process.env.HIDE,lit:process.env.LIT});
+ },{c,time:c.time||'day',W,H,crop:process.env.CROP?.split(",").map(Number)??c.crop,hide:process.env.HIDE,lit:process.env.LIT?.includes(':')?process.env.LIT.match(new RegExp('(?:^|,)'+k+':(\\w+)'))?.[1]??'off':process.env.LIT});
  writeFileSync(join(out,k+'.png'),Buffer.from(b,'base64'));console.log(k);
 }

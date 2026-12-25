@@ -169,7 +169,9 @@ export function frontLoft(ctx){
  if(no===1)curtain.forEach((pane,i)=>paneFrame(nose,f,pane,i?.022:.030,i>0));
  else gateFrames(nose,f,curtain);
  // Lap behind the joint of the white cap and the body roof: two meshes of different pitch meet there.
- form.grid(m.white,lin(dir*seam-.03,dir*seam+.03,4),roofZ,(x,t)=>{const z=t*capEdge(Math.abs(x),no)/1.376;return [x,crown(x,z,no)-.0024,z];},-1,null,()=>[0,-1,0]);
+ // It lies 6 mm in along the normal, so that it cannot come through where the roof is steep.
+ const over=(x,t)=>{const z=t*capEdge(Math.abs(x),no)/1.376;return [x,crown(x,z,no),z];},upward=(x,t)=>{const h=.002,q=clamp(t,-1.374,1.374),n=unit(cross(sub(over(x,q+h),over(x,q-h)),sub(over(x+h,q),over(x-h,q))));return n[1]<0?scale(n,-1):n;};
+ form.grid(m.white,lin(dir*seam-.03,dir*seam+.03,4),roofZ,(x,t)=>add(over(x,t),scale(upward(x,t),-.006)),-1,null,(x,t)=>scale(upward(x,t),-1));
  if(no===1){
    // Lap behind the eaves joint, where long side sheets meet the finer roof mesh.
    for(const s of [-1,1])form.grid(m.white,lin(7.29,s>0?8.72:8.80,60),[EAVES-.004,EAVES,EAVES+.003],(x,y)=>[x,y,s*(capEdge(x)-.0016-Math.max(0,y-EAVES)*.75)],s);
@@ -184,6 +186,8 @@ export function frontLoft(ctx){
    const put=(x,y,d)=>{const p=at(x,y,d);return [p[0],p[1],side*p[2]];};
    for(let k=1;k<rows.length;k++)form.grid(bandAt((rows[k-1]+rows[k])/2,m,CAB_WHITE[6]),[HEAD_JOIN[6]-.03,HEAD_JOIN[6],HEAD_JOIN[6]+.03],[rows[k-1],rows[k]],(x,y)=>put(x,y,.0026),-side);
    form.grid(m.white,lin(9.10,HEAD_JOIN[6],12),[SOLE-.004,SOLE,SOLE+.004],(x,y)=>put(x,y,.0022),-side);
+   // Behind the eaves joint of the white cap and its side sheets.
+   form.grid(m.white,lin(8.46,HEAD_JOIN[6],36),[EAVES-.004,EAVES,EAVES+.003],(x,y)=>[-x,y,side*(capEdge(x,6)-.0016-Math.max(0,y-EAVES)*.75)],-side);
   }
  }
  return f;
