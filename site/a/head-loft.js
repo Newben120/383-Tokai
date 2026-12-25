@@ -6,6 +6,7 @@ import {mix,clamp,lin,add,scale,spline,smooth,surfNormal,ringXY,unit,sub,cross} 
 import {cutFront} from './register.js';
 import {apertures} from './nose-layout.js';
 import {crown,capEdge,EAVES,SOLE,HEAD_JOIN,ROOF_TRIM,SHAPE,BANDS,bandAt,partition,roofZ} from './profile.js';
+import {sideAt,JOIN_RIGHT} from './kuro-section.js';
 import * as PAN from './nose-panorama.js';
 import * as GAN from './nose-gangway.js';
 export const L=1.68;
@@ -149,14 +150,18 @@ export function frontLoft(ctx){
    [...ts.filter(t=>t>a-1e-9&&t<b-1e-9).map(t=>[t,c]),...qs.filter(q=>q>c-1e-9&&q<d-1e-9).map(q=>[b,q]),
     ...ts.filter(t=>t>a+1e-9&&t<b+1e-9).reverse().map(t=>[t,d]),...qs.filter(q=>q>c+1e-9&&q<d+1e-9).reverse().map(q=>[a,q])]);
  const seam=ROOF_TRIM[no];
- const cap=(u,v)=>{const end=f(u,TOP),x=mix(end[0],dir*seam,v),z=end[2]*capEdge(Math.abs(x),no)/capEdge(Math.abs(end[0]),no);return[x,crown(x,z,no),z]};
+ const cap=(u,v)=>{const end=f(u,TOP),x=mix(end[0],dir*seam,v),z=end[2]*capEdge(Math.abs(x),no)/capEdge(Math.abs(end[0]),no);
+  // The face loft ends a fraction of a millimetre off the roof surface; start there and ease in.
+  return[x,crown(x,z,no)+(end[1]-crown(end[0],end[2],no))*(1-v),z]};
  form.grid(m.white,ts,[0,.12,.5,1],cap);
  form.grid(m.gasket,ts,[0,1],(t,v)=>add(cap(t,v),[0,-.026,0]),-1);
  if(no===1)curtain.forEach((pane,i)=>paneFrame(nose,f,pane,i?.022:.030,i>0));
  else gateFrames(nose,f,curtain);
  if(no===1){
    // Lap behind the eaves joint, where long side sheets meet the finer roof mesh.
-   for(const s of [-1,1])form.grid(m.white,lin(7.29,s>0?8.72:8.80,60),[EAVES-.004,EAVES,EAVES+.003],(x,y)=>[x,y,s*(capEdge(x)-Math.max(0,y-EAVES)*.75)],s);
+   for(const s of [-1,1])form.grid(m.white,lin(7.29,s>0?8.72:8.80,60),[EAVES-.004,EAVES,EAVES+.003],(x,y)=>[x,y,s*(capEdge(x)-.0016-Math.max(0,y-EAVES)*.75)],s);
+   // The same behind the upright joint ahead of the right-hand crew door.
+   form.grid(m.white,lin(JOIN_RIGHT-.03,JOIN_RIGHT+.03,6),lin(2.902,EAVES+.002,12),(x,y)=>[x,y,sideAt(x,Math.min(y,EAVES))-.0022],1);
  }
  return f;
 }
