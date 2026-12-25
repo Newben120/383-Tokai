@@ -41,6 +41,11 @@ for m in bpy.data.materials:
     elif n.startswith('D/glass'):glass(m,(.36,.38,.37),.02)
     elif 'clear-lamp-cover' in n or n.startswith('D/lens') or 'rollGlass' in n:glass(m,(.93,.94,.94),0)
     elif re.search('C.glass|cabglass|shelfwindow',n):glass(m,(.90,.93,.92),0)
+    elif 'roll-film' in n:
+        # Backlit film: the print itself glows.
+        t=m.node_tree;b=t.nodes['Principled BSDF'];src=b.inputs['Base Color'].links
+        if src:t.links.new(src[0].from_socket,b.inputs['Emission Color'])
+        b.inputs['Emission Strength'].default_value=1.0
     elif 'apron-' in n:
         # Brake dust in patches, browner toward the bogie (A5, A7, A9).
         t=m.node_tree;N=t.nodes.new;L=t.links.new;b=t.nodes['Principled BSDF'];co=N('ShaderNodeTexCoord');no=N('ShaderNodeTexNoise');no.inputs['Scale'].default_value=2.1;no.inputs['Detail'].default_value=9;r=N('ShaderNodeValToRGB');c=b.inputs['Base Color'].default_value[:3];k=1 if 'soiled' in n else .35
@@ -106,19 +111,38 @@ def land():
     grass=natural('撮影用 草地',(.030,.045,.014),(.135,.140,.055),2.6,.12);wood=natural('撮影用 山林',(.012,.022,.010),(.055,.072,.034),.11,3.5)
     far=[4,7,12,20,34,60,100,170,300,520]
     for s in(-1,1):sheet('草地',[-520+i*13 for i in range(81)],[s*3.3]+[s*y for y in far],lambda x,y:-.98 if abs(y)<3.6 else -1.0+.35*noise.noise((x*.05,y*.05,0))*min(1,abs(y)/20),grass)
-    def ridge(r,h,seed):
-        A=[i*math.pi/90 for i in range(181)];sheet('山並み',A,[0,.12,.3,.5,.7,.85,1],lambda a,t:0,wood);o=tk.objects['山並み' if '山並み.001' not in tk.objects else '山並み.001']
-        for i,a in enumerate(A):
-            for j,t in enumerate((0,.12,.3,.5,.7,.85,1)):
-                q=noise.fractal((math.cos(a)*2.4,math.sin(a)*2.4,seed),1,2,6);o.data.vertices[i*7+j].co=((r+t*160)*math.cos(a),(r+t*160)*math.sin(a),-6+h*max(.18,.62+.75*q)*math.sin(t*math.pi/2)**1.2+3.0*noise.noise((a*40,t*5,seed)))
-    ridge(300,46,1.7);ridge(470,92,5.1)
+    def haze(m,reach):
+        # Air between the camera and the hills, so that they sit behind the train.
+        n=m.node_tree;N=n.nodes.new;L=n.links.new;o=next(q for q in n.nodes if q.type=='OUTPUT_MATERIAL');old=o.inputs[0].links[0].from_socket
+        c=N('ShaderNodeCameraData');q=N('ShaderNodeMath');q.operation='DIVIDE';q.inputs[1].default_value=-reach;e=N('ShaderNodeMath');e.operation='EXPONENT';em=N('ShaderNodeEmission');em.inputs[0].default_value=(.40,.50,.60,1);em.inputs[1].default_value=.62;mx=N('ShaderNodeMixShader')
+        L(c.outputs['View Distance'],q.inputs[0]);L(q.outputs[0],e.inputs[0]);L(e.outputs[0],mx.inputs[0]);L(em.outputs[0],mx.inputs[1]);L(old,mx.inputs[2]);L(mx.outputs[0],o.inputs[0])
+    haze(wood,620);haze(grass,900)
+    def ridge(name,r,h,seed):
+        na,nt=1080,44;V=[]
+        for i in range(na+1):
+            a=i*2*math.pi/na;ca,sa=math.cos(a),math.sin(a);tall=max(.20,.62+.75*noise.fractal((ca*2.4,sa*2.4,seed),1,2,6))
+            for j in range(nt+1):
+                t=j/nt;x,y=(r+t*170)*ca,(r+t*170)*sa;crown=noise.noise((x*.16,y*.16,seed))*2.6+noise.noise((x*.41,y*.41,seed))*1.1
+                V.append((x,y,-6+h*tall*math.sin(t*math.pi/2)**1.2*(1+.16*noise.noise((x*.012,y*.012,seed)))+crown*min(1,t*6)))
+        M=bpy.data.meshes.new(name);k=nt+1;M.from_pydata(V,[],[(i*k+j,(i+1)*k+j,(i+1)*k+j+1,i*k+j+1) for i in range(na) for j in range(nt)]);M.materials.append(wood);tk.objects.link(bpy.data.objects.new(name,M))
+    ridge('山並み 手前',300,40,1.7);ridge('山並み 奥',520,96,5.1)
+    def tufts(count):
+        # Trackside grass around the driving end only.
+        V=[];F=[]
+        for _ in range(count):
+            side=random.choice((-1,1));y=side*(3.7+abs(random.gauss(0,1))*5.5);x=sg*random.uniform(-6,34);g=-.99+.35*noise.noise((x*.05,y*.05,0))*min(1,abs(y)/20);size=random.uniform(.10,.30)*(1.5 if random.random()<.08 else 1)
+            for _ in range(7):
+                a=random.uniform(0,2*math.pi);b=random.uniform(.15,.75);w=size*.05;ox,oy=x+random.gauss(0,.05),y+random.gauss(0,.05);dx,dy=math.cos(a),math.sin(a);n=len(V)
+                V+=[(ox-dy*w,oy+dx*w,g),(ox+dy*w,oy-dx*w,g),(ox+dx*size*b*.45+dy*w*.7,oy+dy*size*b*.45-dx*w*.7,g+size*.62),(ox+dx*size*b*.45-dy*w*.7,oy+dy*size*b*.45+dx*w*.7,g+size*.62),(ox+dx*size*b,oy+dy*size*b,g+size*(1.05-.35*b))];F+=[(n,n+1,n+2,n+3),(n+3,n+2,n+4)]
+        blade,q=pbr('撮影用 草の葉',(.085,.115,.035),.8);M=bpy.data.meshes.new('線路脇の草');M.from_pydata(V,[],F);M.materials.append(blade);tk.objects.link(bpy.data.objects.new('線路脇の草',M))
+    tufts(9000)
 land()
 wd=bpy.data.worlds.new('撮影用の空');scene.world=wd;wd.use_nodes=True;wn=wd.node_tree;sky=wn.nodes.new('ShaderNodeTexSky')
 types=[t.identifier for t in sky.bl_rna.properties['sky_type'].enum_items];sky.sky_type=next(t for t in('MULTIPLE_SCATTERING','NISHITA','SINGLE_SCATTERING') if t in types)
-sky.sun_elevation=math.radians(38);sky.sun_rotation=math.radians(90+ (38 if NO==1 else 218));sky.sun_disc=False
-bg=wn.nodes['Background'];wn.links.new(sky.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=.105
-sun=bpy.data.lights.new('太陽','SUN');sun.energy=3.1;sun.angle=math.radians(.9);sun.color=(1,.955,.90);so=bpy.data.objects.new('太陽',sun);tk.objects.link(so);d=Vector((sg*.72,-.55 if NO==1 else .55,.80)).normalized();so.rotation_euler=d.to_track_quat('Z','Y').to_euler()
-V={'quarter-left':((sg*18.6,2.5,6.3),(sg*8.7,1.75,.05),24),'quarter-right':((sg*18.6,2.5,-6.3),(sg*8.7,1.75,-.05),24),'front':((sg*24,1.9,0),(sg*9.5,1.72,0),15),'side':((sg*8.4,1.9,16),(sg*8.4,1.78,0),18.5),'high':((sg*17.5,6.0,5.2),(sg*9.0,1.9,.1),25),'low':((sg*15.2,.55,3.9),(sg*10,1.45,.1),32),'lamps':((sg*13.9,1.9,2.4),(sg*10.45,1.42,.35),24),'door':((sg*12.4,2.0,-5.2 if NO==6 else 5.2),(sg*9.4,1.7,-1.4 if NO==6 else 1.4),26),'apron':((sg*14.2,1.0,2.3),(sg*10.3,.62,.1),24)}
+sky.sun_elevation=math.radians(38);sky.sun_rotation=math.atan2(sg*.72,-.55);sky.sun_disc=False
+bg=wn.nodes['Background'];wn.links.new(sky.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=.085
+sun=bpy.data.lights.new('太陽','SUN');sun.energy=4.6;sun.angle=math.radians(.9);sun.color=(1,.955,.90);so=bpy.data.objects.new('太陽',sun);tk.objects.link(so);d=Vector((sg*.72,-.55,.72)).normalized();so.rotation_euler=d.to_track_quat('Z','Y').to_euler()
+V={'quarter-left':((sg*18.6,2.5,6.3),(sg*8.7,1.75,.05),24),'quarter-right':((sg*18.6,2.5,-6.3),(sg*8.7,1.75,-.05),24),'front':((sg*24,1.9,0),(sg*9.5,1.72,0),15),'side':((sg*8.4,1.9,16),(sg*8.4,1.78,0),18.5),'high':((sg*17.5,6.0,5.2),(sg*9.0,1.9,.1),25),'low':((sg*15.2,.55,3.9),(sg*10,1.45,.1),32),'lamps':((sg*13.9,1.9,2.4),(sg*10.45,1.42,.35),24),'door':((sg*12.4,2.0,5.2),(sg*9.4,1.7,1.4),26),'apron':((sg*14.2,1.0,2.3),(sg*10.3,.62,.1),24)}
 rc=coll('21 レンダリング用カメラ')
 for k,(e,t,f) in V.items():
     c=bpy.data.cameras.new('レンダ '+k);c.sensor_fit='VERTICAL';c.sensor_height=24;c.lens=12/math.tan(math.radians(f/2));c.clip_end=2000;o=bpy.data.objects.new(c.name,c);rc.objects.link(o);E,T=v3(e),v3(t);o.location=E;o.rotation_euler=(T-E).to_track_quat('-Z','Y').to_euler()

@@ -8,7 +8,7 @@ const out=resolve(process.argv[process.argv.indexOf('--out')+1]);
 for(const NO of (process.env.NO||'1,6').split(',').map(Number)){
  const r=await page.evaluate(async NO=>{
   const T=await import('three'),{GLTFExporter}=await import('/vendor/addons/exporters/GLTFExporter.js'),{GLTFLoader}=await import('/vendor/addons/loaders/GLTFLoader.js');
-  const a=unit,s=a.state;a.setQuality('high');Object.assign(s,{solo:true,selected:NO,exportAll:true,forceDetail:true,time:'day',head:true,tail:true,reverse:false});
+  const a=unit,s=a.state;a.setQuality('high');Object.assign(s,{solo:true,selected:NO,exportAll:true,forceDetail:true,time:'day',head:true,tail:false,reverse:NO===6});
   a.ui.rig.switchTo('front',NO);for(let i=0;i<60;i++)a.update(1/15);a.update(0);
   const car=a.cars[NO-1],root=new T.Group();root.name=NO===1?'383-4_Kuro_Nagano':'383-4_Kumoha_Nagoya';
   car.root.updateMatrixWorld(true);const inv=car.root.matrixWorld.clone().invert(),mats=new Map(),skip=/contact-proxy/;let meshes=0,tri=0,inst=0;
@@ -34,9 +34,9 @@ for(const NO of (process.env.NO||'1,6').split(',').map(Number)){
   let t2=0,bad=0;back.scene.updateMatrixWorld(true);back.scene.traverse(o=>{if(o.isMesh){t2+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;if(!o.matrixWorld.elements.every(Number.isFinite))bad++}});
   const box=new T.Box3().setFromObject(back.scene,true);
   // Clean control grid of the face: s across, q up the paint station.
-  const S=await import(NO===1?'/a/nose-panorama.js':'/a/nose-gangway.js'),F=await import('/a/profile.js'),nu=64,nq=48,L=NO===1?(S.L??2):S.L,grid=[];
+  const S=await import(NO===1?'/a/nose-panorama.js':'/a/nose-gangway.js'),F=await import('/a/profile.js'),{station}=await import('/a/stations.js'),nu=64,nq=48,L=NO===1?(S.L??2):S.L,grid=[];
   const q0=.842,q1=NO===1?3.44:3.44;
-  for(let j=0;j<=nq;j++){const row=[];for(let i=0;i<=nu;i++){const u=-L+2*L*i/nu,p=S.point(Math.abs(u)<1e-6?1e-6:u,q0+(q1-q0)*j/nq);row.push(p.map(v=>+v.toFixed(5)))}grid.push(row)}
+  for(let j=0;j<=nq;j++){const row=[];for(let i=0;i<=nu;i++){const u=-L+2*L*i/nu,p=S.point(Math.abs(u)<1e-6?1e-6:u,q0+(q1-q0)*j/nq);p[0]=station(NO,p[0]);row.push(p.map(v=>+v.toFixed(5)))}grid.push(row)}
   const bytes=new Uint8Array(data);let b='';for(let i=0;i<bytes.length;i+=32768)b+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));
   return {b:btoa(b),info:{no:NO,meshes,instances:inst,triangles:tri,reloadTriangles:t2,badMatrices:bad,min:box.min.toArray(),max:box.max.toArray(),materials:mats.size,L},grid};
  },NO);
