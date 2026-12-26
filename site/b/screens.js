@@ -21,22 +21,22 @@ function material(){
       // Horizontal slats, dark gaps and a red-brown core showing between them (A5 2026: 17 slats in .44 m).
       const n=style===0?17:6,p=v*n-Math.floor(v*n);h=smooth(.30,.42,p)*(1-smooth(.90,.99,p));
       const core=.30+.55*(.5+.5*Math.cos(2*Math.PI*(u*3.1+.3)))**1.4,shade=.72+.28*smooth(.42,.88,p);
-      r=26+44*core;g=22+24*core;b=19+16*core;
-      r+=(158*shade-r)*h;g+=(131*shade-g)*h;b+=(98*shade-b)*h;
-      if(style===3&&Math.abs(u-.5)<.035){r=132;g=108;b=80;h=1;}
+      r=36+24*core;g=31+15*core;b=28+12*core;
+      // Dusty dark slats: a third of the brightness of the painted lids beside them, same hue (cars 2, 4 and 6 of A5).
+      r+=(108*shade-r)*h;g+=(99*shade-g)*h;b+=(90*shade-b)*h;
+      if(style===3&&Math.abs(u-.5)<.035){r=118;g=108;b=96;h=1;}
     }else if(style===1){
       // Punched ventilation sheet: alternating stagger and a shallow rolled
       // lip, backing louvers remain legible in oblique views.
       const u0=X+.5*(Math.floor(Y)%2),px=u0-Math.floor(u0)-.5,py=Y-Math.floor(Y)-.5;
       const radial=Math.sqrt((px/.442)**2+(py/.422)**2),hole=1-smooth(.74,1.16,radial);
       h=1-hole;const band=.5+.5*Math.sin(2*Math.PI*(v*3.1+.08));
-      base=(54+40*band)*(1-h)+(98+12*band+4*Math.sin(X*.4))*h;
-      r=base*1.035;g=base*.99;b=base*.925;
+      base=(38+16*band)*(1-h)+(84+8*band)*h;
+      r=base*1.05;g=base*.98;b=base*.91;
     }else{
-      // Narrow intake on the asymmetric dark cabinet; about a dozen slats.
-      h=1-smooth(.08,.33,Math.abs(dy+.066));
-      base=43+53*h+15*Math.max(0,Math.cos(2*Math.PI*Y))*Math.max(0,Math.cos(2*Math.PI*X))**8;
-      r=base*1.037;g=base;b=base*.935;
+      // Tall intake: thin wires close together, seen as a dark even field with fine cross lines (A5 2026).
+      const q=v*30-Math.floor(v*30);h=smooth(.22,.40,q)*(1-smooth(.62,.80,q));
+      base=52+30*h;r=base*1.06;g=base*.97;b=base*.90;
     }
     if(col){col[0]=r;col[1]=g;col[2]=b;}return h;
   }
@@ -53,7 +53,7 @@ function material(){
     t.anisotropy=4;if(srgb)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t;
   };
   mat=new T.MeshStandardMaterial({name:'B/pressed-screen-original',map:texture(data,'B/woven-guard-albedo',true),
-    normalMap:texture(normal,'B/woven-guard-normal'),normalScale:new T.Vector2(.63,.63),color:0xf0ede2,metalness:.29,roughness:.69});
+    normalMap:texture(normal,'B/woven-guard-normal'),normalScale:new T.Vector2(.63,.63),color:0xf0ede2,metalness:.06,roughness:.82});
   return mat;
 }
 /** All dimensions local metres. share this layout for supporting case and optics. */
@@ -65,8 +65,8 @@ export function screenLayout(type,x,w){
     ];
   }
   return [
-    {x:x-.35,y:.50,w:.19,h:.145,z:.992,style:1},
-    {x:x,y:.570,w:.225,h:.385,z:1.018,style:2}
+    {x:x-.35,y:.480,w:.185,h:.135,z:1.075,style:1},
+    {x:x,y:.525,w:.225,h:.375,z:.992,style:2,head:.030}
   ];
 }
 export function addScreens(body,name,inventory){
@@ -88,11 +88,12 @@ export function addScreens(body,name,inventory){
 }
 export function drawScreenRim(g,a){
   // At least 2mm separation; actual grille sits behind an overlapping folded flange.
-  const {x,y,w,h,z}=a,ew=.030,eh=.030;
+  const {x,y,w,h,z,head=0}=a,ew=.030,eh=.030;
   g.box('vent',x,y,z-.013,w+.018,h+.018,.02,.003);
   for(const s of pm){
-    g.box('box',x+s*(w/2+ew/2),y,z+.002,ew,h+2*eh,.034,.005);
-    g.box('box',x,y+s*(h/2+eh/2),z+.003,w,eh,.032,.003);
+    g.box('boxPale',x+s*(w/2+ew/2),y,z+.002,ew,h+2*eh,.034,.005);
+    g.box('boxPale',x,y+s*(h/2+eh/2),z+.003,w,eh,.032,.003);
+    if(head&&s>0){g.box('boxPale',x,y+h/2+eh+head/2,z+.001,w+2*ew,head,.030,.003);g.box('box',x,y+h/2+eh+head+.010,z-.008,w+2*ew,.020,.046,.002);}
     if(g.near)for(const d of pm)g.pin('pin',1,x+s*(w/2+ew*.47),y+d*h*.394,z+.019,.0045,.003,6);
   }
 }

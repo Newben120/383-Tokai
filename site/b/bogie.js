@@ -88,7 +88,7 @@ function axlebox(g,motor,dir,s,index,odd){
       g.box('sole',x-dir*.142,.228,s*1.012,.085,.075,.080,.012);g.rod('edge',[x-dir*.130,.222,s*1.03],[x-dir*.105,.180,s*1.052],.026,9);
     }
     // Sensor hose: down from the gland on the inner corner, under the box, up on its outer side.
-    g.cable('hoseGrey',[[x-dir*.105,.185,s*1.052],[x-dir*.060,.110,s*1.066],[x+dir*.045,.082,s*1.072],[x+dir*.165,.125,s*1.066],[x+dir*.265,.245,s*1.045],[x+dir*.292,.385,s*1.022],[x+dir*.262,.500,s*1.0],[x+dir*.215,.600,s*.985]],.0145,g.near?8:5);
+    g.cable('hoseDark',[[x-dir*.105,.185,s*1.052],[x-dir*.060,.110,s*1.066],[x+dir*.045,.082,s*1.072],[x+dir*.165,.125,s*1.066],[x+dir*.265,.245,s*1.045],[x+dir*.292,.385,s*1.022],[x+dir*.262,.500,s*1.0],[x+dir*.215,.600,s*.985]],.0125,g.near?8:5);
   }else if(plug){
     g.turn('plate',[x,RW,s*.94],ax,[[-.01,0],[-.01,.106],[.022,.100],[.044,.082],[.058,.078],[.058,0]],n);
     g.plate('castDark',[[-.052,.092],[.060,.072],[.088,.010],[.052,-.070],[-.040,-.076],[-.088,-.012],[-.090,.050]].map(([u,v])=>[x+u,RW+v]),s*1.010,.026,1.1);
@@ -100,13 +100,14 @@ function axlebox(g,motor,dir,s,index,odd){
       g.box('castDark',x+dir*.055,RW+.082,s*1.025,.060,.075,.055,.010,1.1);
     }
     // Short inboard return over the spring to a terminal inside the frame (both motor and trailer glands).
-    g.cable('hoseGrey',[[x-dir*.030,.440,s*1.040],[x-dir*.118,.530,s*1.050],[x-dir*.175,.610,s*1.040],[x-dir*.255,.625,s*1.030],
-      [x-dir*.345,.560,s*1.030],[x-dir*.455,.440,s*1.015],[x-dir*.590,.424,s*.995],[x-dir*.720,.446,s*.960],[x-dir*.800,.450,s*.900]],.0115,g.near?7:5);
+    g.cable('hoseDark',[[x-dir*.030,.440,s*1.040],[x-dir*.118,.530,s*1.050],[x-dir*.175,.610,s*1.040],[x-dir*.255,.625,s*1.030],
+      [x-dir*.345,.560,s*1.030],[x-dir*.455,.440,s*1.015],[x-dir*.590,.424,s*.995],[x-dir*.720,.446,s*.960],[x-dir*.800,.450,s*.900]],.0105,g.near?7:5);
   }else{
-    // Round cap, recessed in the bore with a dark clearance all round and three sockets.
-    g.turn('soot',[x,RW,s*.918],ax,[[0,.118],[0,.0]],n);
+    // Round cap, recessed in the bore with a dark clearance all round; three bolt heads on washers stand on it.
+    // The three marks and the clearance are read from Kuro383-2 (photo 74); the height of the heads is an estimate.
+    g.turn('spring',[x,RW,s*.906],ax,[[.036,.1165],[0,.1165],[0,.0]],n,.55);
     g.turn('castGrey',[x,RW,s*.916],ax,[[0,.095],[.026,.095],[.036,.090],[.036,.084],[.030,.082],[.030,.080],[.050,.079],[.056,.072],[.056,0]],n,1.08);
-    if(g.near)for(const i of [0,1,2]){const a=i*2.094+Math.PI/2;g.pin('soot',s,x+.043*Math.cos(a),RW+.043*Math.sin(a),s*.972,.0125,.001,12);g.turn('castGrey',[x+.043*Math.cos(a),RW+.043*Math.sin(a),s*.972],ax,[[0,.019],[.003,.018],[.003,.012]],12,1.12);}
+    if(g.near)for(const i of [0,1,2]){const a=i*2.094+Math.PI/2,c=[x+.043*Math.cos(a),RW+.043*Math.sin(a),s*.972];g.turn('castGrey',c,ax,[[0,.0205],[.0028,.0205],[.0036,.0195],[.0036,.0]],14,.86);g.pin('edge',s,c[0],c[1],s*.9756,.0125,.0085,6);}
   }
   for(const d of pm){
     // Conical rubber spring of the axle guide: bonded rings under a coat of dust, neck, seat plate and

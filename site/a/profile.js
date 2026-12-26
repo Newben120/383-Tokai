@@ -19,7 +19,7 @@ export const tuck6=(x,y)=>{
  if(x<=9.20)return 0;const t=fold6(x)-y,w=.006,s=t<=-w?0:t>=w?t:(t+w)*(t+w)/(4*w);
  return s&&s*mix(.30,.44,smooth(9.7,10.35,x));
 };
-export const capEdge=(x,no=1)=>no===6?EDGE-cabNarrow(x,EAVES):x<=CAP0?EDGE:edgeAt(x);
+export const capEdge=(x,no=1)=>no===6?EDGE-cabNarrow(x,EAVES):no===1&&x>CAP0?edgeAt(x):EDGE;
 // White dome of the Kumoha: least-squares fit to 140 outline points of the four registered
 // photographs (A6, A101, A7, A205), about 1 cm rms (qa/phase21/R/photogrammetry/dome6.py).
 const gateRoof=spline([[0,3.4285,0],[.36,3.4190],[.72,3.4055],[1.0,3.3885],[1.11,3.376],[1.194,3.348],[1.260,3.294],[1.3014,3.198],[1.3314,3.112],[1.355,EAVES,-3.2]]);
@@ -66,7 +66,7 @@ export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=nu
  const edges=[...holes.flatMap(h=>[h.x-h.w*.5,h.x+h.w*.5]),...STOPS];
  for(let j=1;j<ys.length;j++){
   const y0=ys[j-1],y1=ys[j],y=(y0+y1)*.5;
-  const step=onStep(y),plate=flat||(onRib(y)?m.rib:onSeam(y)?m.gasket:bandAt(y,m,cab)),glazed=strip&&y>STRIP.low&&y<STRIP.high;
+  const step=onStep(y),plate=flat||(onRib(y)?m.rib:onSeam(y)?m.stepShade:bandAt(y,m,cab)),glazed=strip&&y>STRIP.low&&y<STRIP.high;
   const row=holes.filter(h=>Math.abs(h.y-y)<h.h/2).sort((a,b)=>a.x-b.x);
   let x=lo;
   function span(x0,x1){
@@ -76,7 +76,7 @@ export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=nu
   }
   function cell(x0,x1){
    if(glazed){const [a,b]=strip;for(const c of [a,b])if(x0<c-1e-6&&x1>c+1e-6){cell(x0,c);cell(c,x1);return;}}
-   const black=glazed&&x0>strip[0]-1e-6&&x1<strip[1]+1e-6,press=step&&run((x0+x1)/2)>0,bead=black?()=>0:raised,mat=press?(y>step?m.brushed:m.gasket):plate,lift=press?(x,y)=>bump(y)*run(x):()=>0;
+   const black=glazed&&x0>strip[0]-1e-6&&x1<strip[1]+1e-6,press=step&&run((x0+x1)/2)>0,bead=black?()=>0:raised,mat=press?(y>step?m.stepEdge:m.stepShade):plate,lift=press?(x,y)=>bump(y)*run(x):()=>0;
    const curvature=(u,v)=>{
     let dy=(bead(y1)-bead(y0)+lift((x0+x1)/2,y1)-lift((x0+x1)/2,y0))/(y1-y0);
     // One-sided at the foot and the eaves: the section is not defined beyond them.

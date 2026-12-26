@@ -33,7 +33,7 @@ const driveLeft=[LB1(4.45),LB2(3.62),U('box',3.12,3.58,.25,.80,{z:.91,d:.45}),sl
 export const UNITS={
  1:[[U('box',4.42,4.73,.24,.77,{strap:[-.10,.10],latch:[0],small:1}),U('box',3.53,4.15,.26,.79,{strap:[-.19,.19]}),duct(.19),U('box',-.38,.17,.25,.74,{z:.95,d:.5}),
     slim(-.72,.74),U('inverter',-4.28,-.74,.26,.77,{z:1.05,d:.78}),F5(-5.08,{z:1.03,tag:.0}),LE(-5.55),G(-9.87)],
-   [U('hitch',-10.06,-9.35,.345,.725,{z:1.13}),E(-5.10),K(-4.78,-4.24),N(-4.20),X(-3.51),S(-2.86),U('box',-1.04,-.33,.25,.81,{step:1,flat:[-.20,.19],card:[0,-.03,.28,.05],latch:[-.27]}),
+   [U('hitch',-10.105,-9.405,.342,.742,{z:1.105}),E(-5.10),K(-4.78,-4.24),N(-4.20),X(-3.51),S(-2.86),U('box',-1.04,-.33,.25,.81,{step:1,flat:[-.20,.19],card:[0,-.03,.28,.05],latch:[-.27]}),
     U('air',-.05,1.62,.25,.85),J(1.72),M(3.40),U('tank',4.47,4.93,.36,.82),E(4.95)]],
  2:[[...driveLeft,G(9.03),U('box',9.80,10.14,.33,.78,{z:.88,d:.4,latch:[0]}),G(-9.54,{plate:0}),U('stirrup',-9.72,-9.48,.42,.86)],
    [X(-9.33,{cut:.09}),J(-4.52),U('valves',-3.12,-2.86,.45,.84),M(-2.78),U('blower',-1.98,-1.48,.30,.80),reactors(-1.46),fans(.92),fuse(2.85),cooler(3.31),E(5.22),
@@ -41,13 +41,13 @@ export const UNITS={
  3:[[U('box',5.08,5.42,.27,.79,{z:.9,d:.4,latch:[0]}),U('box',4.27,4.62,.25,.78,{bolts:1}),U('box',3.54,4.08,.31,.80,{z:1.04,strap:[-.17,.17],latch:[-.17,.17]}),duct(.24),
     U('vessel',-1.875,-.395,.52,.91,{z:.66}),U('waste',-3.73,-1.92,.31,.93,{z:1.0}),F5(-4.72,{z:1.0,tag:.05}),U('box',-5.03,-4.74,.28,.76,{z:.93,d:.45}),
     G(9.05),U('stirrup',9.56,9.80,.42,.86),U('cock',9.90,9.98,.55,.80),G(-9.41,{plate:0})],
-   [U('hitch',-9.60,-8.89,.345,.745,{z:1.12}),E(-4.77),K(-4.46,-3.66),U('waste',-2.0,-1.09,.28,.75,{seam:1}),X(-1.07),U('valves',-.36,-.04,.62,.86),J(.45),M(2.11),S(2.70),N(4.24),E(5.21),
+   [U('hitch',-9.655,-8.955,.342,.745,{z:1.105}),E(-4.77),K(-4.46,-3.66),U('waste',-2.0,-1.09,.28,.75,{seam:1}),X(-1.07),U('valves',-.36,-.04,.62,.86),J(.45),M(2.11),S(2.70),N(4.24),E(5.21),
     U('stirrup',9.62,9.86,.42,.86)]],
  4:[[...driveLeft,G(9.05),U('stirrup',9.56,9.80,.42,.86),U('box',9.84,10.16,.33,.78,{z:.88,d:.4,latch:[0]}),G(-9.47,{plate:0})],
    [J(-4.55),U('valves',-3.18,-2.90,.52,.84),M(-2.80),U('blower',-2.02,-1.52,.30,.80),reactors(-1.50),fans(.88),fuse(2.82),cooler(3.28),E(5.20),X(9.20,{cut:0}),U('stirrup',9.70,9.92,.42,.86)]],
  5:[[LE(4.74),U('box',4.17,4.72,.29,.74,{strap:[-.17,.17]}),slim(3.33,.76),U('inverter',-.64,2.90,.24,.77,{z:1.06,d:.78}),duct(-3.84),F5(-4.85,{tag:.20}),LE(-5.46),G(9.09),U('stirrup',9.56,9.80,.42,.86),
     G(-9.46),U('brakepipe',-10.2,-9.55,.27,.64)],
-   [U('hitch',-9.62,-8.91,.345,.745,{z:1.11}),E(-4.83),K(-4.50,-3.72),J(-3.55),M(-1.83),N(-.72,{flask:1}),X(.07),S(.71),U('air',2.72,4.40,.25,.85),U('tank',4.56,5.03,.36,.82),E(5.20),
+   [U('hitch',-9.660,-8.960,.342,.745,{z:1.105}),E(-4.83),K(-4.50,-3.72),J(-3.55),M(-1.83),N(-.72,{flask:1}),X(.07),S(.71),U('air',2.72,4.40,.25,.85),U('tank',4.56,5.03,.36,.82),E(5.20),
     U('box',9.05,9.37,.34,.82,{bolts:1,card:[0,.09,.26,.055]}),U('stirrup',9.44,9.66,.42,.86),U('box',9.66,10.15,.25,.725,{top:1,flat:[-.17,.15],strap:[-.17,.15],latch:[-.17,.15]})]],
  6:[[...driveLeft,G(9.08),U('box',9.84,10.16,.31,.75,{z:.88,d:.4,latch:[0]}),U('stirrup',-9.12,-8.90,.42,.86)],
    [J(-4.49),U('valves',-3.22,-2.92,.52,.84),M(-2.77,{cut:.07}),X(-2.12,{cut:.12}),reactors(-1.45),U('box',.29,.98,.29,.665,{z:1.09,pale:1,bolts:1,plate:[0,-.05,.10,.09],hat:1}),fans(.985),fuse(2.86),cooler(3.32),E(5.25),
@@ -171,11 +171,13 @@ const kinds={
  },
  fans(g,u,s){ // Deep case behind; the two framed intakes and their meshes come from screens.js.
   const x=(u.a+u.b)/2;g.box('sole',x,.555,s*.50,u.b-u.a,.52,.55,.012);if(!g.mid)return;
-  g.box('box',x-.35,.50,s*.86,.28,.24,.24,.008,.9);g.box('box',x,.575,s*.88,.31,.47,.25,.008,.9);
+  // Short duct with the small screen, standing about 9 cm proud of the tall one; wall with cut corners set back behind both.
+  g.box('box',x-.35,.480,s*.93,.235,.185,.27,.006,.82);g.box('box',x,.560,s*.855,.275,.46,.25,.006,.82);
+  g.plate('sole',[[u.a-.60,.30],[u.a-.60,.71],[u.a-.30,.80],[u.a+.02,.775],[u.a+.02,.30]],s*.70,.06,.9);g.box('soot',x-.185,.472,s*.835,.06,.145,.004);
   // Set-back wall with upright ribs and a field of light studs beside the fuse box.
   g.box('box',x+.40,.545,s*.80,.50,.50,.16,.006,.72);
   if(g.near){for(let i=0;i<5;i++)g.box('box',x+.19+i*.042,.545,s*.888,.012,.46,.018,0,.8);
-    for(let i=0;i<4;i++)for(let j=0;j<8;j++)g.pin('stud',s,x+.44+i*.052+(j%2)*.026,.40+j*.042,s*.88,.010,.010,5);}
+    for(let i=0;i<4;i++)for(let j=0;j<8;j++)g.pin('stud',s,x+.475+i*.052+(j%2)*.026,.40+j*.042,s*.88,.010,.010,5);}
  },
  cover(g,u,s){ // Smooth proud cover with a sloping underside; the case behind it is lower and set back.
   const z=u.z;prism(g,'box',[[s*.50,.80],[s*z,.80],[s*z,.40],[s*(z-.15),.255],[s*.50,.255]],u.a,u.b,1.02);
@@ -299,21 +301,29 @@ const kinds={
   if(g.near)handHole(g,u.b,1,.44,u.z-.09,s,.14);
  },
  hitch(g,u,s,Z,x,y,w,h){ // Tank with a round bolted hand-hole cover beside the Nagoya bogie, cars 1, 3 and 5 (lavatory cars).
-  g.box('box',x,y,s*(u.z-.24),w,h,.48,.010,1.02);
-  // The floor of the tank slopes down towards the middle of the car.
-  g.face('box',[[u.a+.03,u.lo,Z-.004*s],[u.b-.01,u.lo,Z-.004*s],[u.b-.01,u.lo-.082,s*(u.z-.12)],[u.a+.06,u.lo-.082,s*(u.z-.12)]],[0,-.6,s],.86);
-  g.box('box',x+.02,u.lo-.040,s*(u.z-.30),w-.08,.084,.36,.004,.82);if(!g.mid)return;
-  // Cover: flat ring held by eight clamps, a dished middle and an upright bar handle.
-  const cx=u.a+.340,cy=u.lo+.232,n=g.near?28:14;
-  g.turn('box',[cx,cy,Z],[0,0,s],[[0,.110],[.010,.110],[.016,.104],[.016,.074],[.006,.068],[.006,0]],n,1.05);
-  if(g.near)for(let i=0;i<8;i++){const a=(i+.5)*Math.PI/4;g.box('box',cx+.090*Math.cos(a),cy+.090*Math.sin(a),Z+.019*s,.030,.030,.010,.003,.9);g.pin('sole',s,cx+.090*Math.cos(a),cy+.090*Math.sin(a),Z+.023*s,.008,.008,6);}
-  g.box('soot',cx+.006,cy,Z+.009*s,.060,.108,.004,.002);g.box('box',cx,cy,Z+.026*s,.026,.116,.030,.004,1.1);
-  // Gusset at the outer end, post and pipes on the bogie side.
-  g.plate('box',[[u.a-.004,u.hi],[u.a-.075,u.hi],[u.a-.075,u.hi-.050],[u.a-.004,u.hi-.190]],Z-.05*s,.010);
-  g.box('sole',x+w/2+.17,.57,s*.80,.24,.42,.22,.010,.9);
-  g.rod('box',[u.b+.070,.300,s*1.05],[u.b+.070,.800,s*1.05],.030,g.near?12:7,.030,true,1.1);
-  g.wire('box',[[u.b+.070,.790,s*1.05],[u.b+.045,.815,s*1.05],[u.b-.290,.822,s*1.05]],.022,g.near?10:6);
-  if(g.near){for(const v of [.42,.72])g.pin('sole',s,u.b+.070,v,s*1.075,.018,.018,8);for(const i of pm)bolt(g,x+i*(w/2-.03),u.hi-.03,Z,s);}
+  // Position from two photographs of A5 taken from different sides of the joint (33 and 37, 35 and 38), about 3 cm.
+  const lo=u.lo-.088,zi=s*(u.z-.110),zb=s*(u.z-.46);
+  g.box('box',x,y,s*(u.z-.24),w,h,.48,.008,1.02);
+  // Hopper below: the outer and end faces lean inwards.
+  g.face('box',[[u.a+.004,u.lo,Z-.003*s],[u.b-.004,u.lo,Z-.003*s],[u.b-.075,lo,zi],[u.a+.060,lo,zi]],[0,-.6,s],.90);
+  g.face('box',[[u.a+.004,u.lo,Z-.003*s],[u.a+.060,lo,zi],[u.a+.060,lo,zb],[u.a+.004,u.lo,zb]],[-1,-.6,0],.90);
+  g.face('box',[[u.b-.004,u.lo,Z-.003*s],[u.b-.075,lo,zi],[u.b-.075,lo,zb],[u.b-.004,u.lo,zb]],[1,-.6,0],.84);
+  g.face('box',[[u.a+.060,lo,zi],[u.b-.075,lo,zi],[u.b-.075,lo,zb],[u.a+.060,lo,zb]],[0,-1,0],.76);
+  if(!g.mid)return;
+  // Cover: flat ring with eight clamping pieces, a dished middle and an upright bar.
+  const cx=u.a+.345,cy=u.lo+.248,n=g.near?32:14;
+  g.turn('box',[cx,cy,Z],[0,0,s],[[0,.112],[.012,.112],[.018,.106],[.018,.072],[.007,.066],[.007,0]],n,1.05);
+  if(g.near)for(let i=0;i<8;i++){const a=i*Math.PI/4,q=[-Math.sin(a)*.017,Math.cos(a)*.017],r=k=>[cx+k*Math.cos(a),cy+k*Math.sin(a)],[a0,a1]=r(.071),[b0,b1]=r(.107);
+   g.plate('box',[[a0-q[0],a1-q[1]],[b0-q[0],b1-q[1]],[b0+q[0],b1+q[1]],[a0+q[0],a1+q[1]]],Z+.021*s,.012,.80);g.pin('sole',s,cx+.090*Math.cos(a),cy+.090*Math.sin(a),Z+.027*s,.0075,.007,6);}
+  g.box('soot',cx,cy,Z+.009*s,.062,.112,.004,.002);g.box('box',cx,cy,Z+.024*s,.020,.112,.030,.004,.92);
+  // Upright plate in front of the outer end, reaching from the top of the tank to the foot of the hopper.
+  g.plate('box',[[u.a-.002,u.hi-.004],[u.a-.078,u.hi-.004],[u.a-.078,lo-.006],[u.a+.022,lo-.006],[u.a+.022,lo+.030],[u.a-.002,u.lo-.010]],Z-.012*s,.012,.98);
+  // Pipe over the lid with a short branch into it; two drops along the end face, the front one held by a clip.
+  const X=u.b+.015,y0=.806,k=g.near?12:7;
+  g.wire('box',[[u.a+.475,y0,Z-.018*s],[u.b-.045,y0,Z-.018*s],[X-.006,y0,Z-.050*s],[X-.003,y0,Z-.095*s],[X,y0-.032,Z-.135*s],[X,.275,Z-.135*s]],.018,k);
+  g.rod('box',[u.b-.063,u.hi-.004,Z-.018*s],[u.b-.063,y0,Z-.018*s],.018,k);g.rod('box',[X,u.lo-.018,Z-.014*s],[X,y0-.004,Z-.014*s],.0185,k);
+  g.rod('box',[u.a+.452,y0,Z-.018*s],[u.a+.480,y0,Z-.018*s],.026,k);
+  if(g.near){g.box('boxPale',X-.020,u.lo+.085,Z-.006*s,.062,.034,.044,.004);for(const i of [.03,w-.03])bolt(g,u.a+i,u.hi-.03,Z,s);}
  },
  /** Stirrup step below each passenger door beyond the bogies and below the crew door of car 6. */
  stirrup(g,u,s,Z,x){

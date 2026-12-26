@@ -91,9 +91,9 @@ function joint(g,wide,half,bus=false){
       // Right-hand side: the thin jumper cables of the next car (they hang over its shelf, see car-end.js) cross to this one,
       // the air hoses run low from the beam of this car. The course in the middle of the gap is hidden and assumed.
       const n=g.near?8:5;
-      for(let i=0;i<4;i++){const [x,y,z]=JUMPERS(i);g.cable('hoseGrey',[[-GAP+x,y,z],[-.385,y-.045,z-.055],[-.250,y-.066,z-.080],[-.110,y-.040,z-.062],[.040,y+.030,z-.020]],.0105,n,g.near?16:8);}
+      for(let i=0;i<4;i++){const [x,y,z]=JUMPERS(i);g.cable('sole',[[-GAP+x,y,z],[-.385,y-.045,z-.055],[-.250,y-.066,z-.080],[-.110,y-.040,z-.062],[.040,y+.030,z-.020]],.0082,n,g.near?16:8);}
       // x=0 is the end wall of the car with the round fitting or hoses, its body lies towards +x.
-      for(let i=0;i<3;i++)g.cable('hoseBrown',[[-RING[0]-.010+i*.028,RING[1]+.055+i*.012,RING[2]-.030-i*.012],[.480+i*.024,.420+i*.016,1.020-i*.020],[.330+i*.034,.545-i*.010,.985-i*.030],[.200+i*.030,.618-i*.010,.900-i*.034],[.030,.640-i*.014,.760-i*.034],[-.200,.600-i*.014,.640-i*.034],[-.420,.660,.560-i*.034],[-.520,.735,.540-i*.034]],.0165,n,g.near?26:12);
+      for(let i=0;i<3;i++)g.cable('rustGrey',[[-RING[0]-.036+i*.030,RING[1]+.052+i*.010,RING[2]-.012],[.225+i*.030,.372+i*.012,.955-i*.010],[.110+i*.034,.468+i*.004,.935-i*.022],[.010+i*.034,.588-i*.006,.900-i*.032],[-.120+i*.014,.636-i*.014,.780-i*.034],[-.290,.640-i*.014,.650-i*.034],[-.430,.680,.565-i*.034],[-.520,.735,.540-i*.034]],.0165,n,g.near?26:12);
     }
   }
   g.box('stain',-.238,.861,0,half?.024:.123,.227,.303,.019);

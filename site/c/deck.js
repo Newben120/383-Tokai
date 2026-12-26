@@ -239,7 +239,7 @@ export function deck(ctx) {
   const {x,w}=s.doors[i],p=x+(x>0?-1:1)*(w*.5+.104);
   hi.wire('metal',0xd2cec4,[[p,.586,d*1.316],[p,.652,d*1.239],[p,1.576,d*1.239],[p,1.636,d*1.316]],.016,9);
   // Cover of the door gear: over the doorway and on over the pocket, as far as the bulkhead.
-  const t=s.doors[i].slide,far=x+t*(w*1.5+.030),end=t>0?Math.min(far,x<s.aft?s.aft-.04:s.right):Math.max(far,x>s.fore?s.fore+.04:s.left),near0=x-t*(w*.5+.045);
+  const t=s.doors[i].slide,far=x+t*(w*1.5+.030),end=t>0?Math.min(far,x<s.aft?s.aft-.04:s.right):Math.max(far,x>s.fore?s.fore+.04:s.no===6?s.cab.partition+.020:s.left),near0=x-t*(w*.5+.045);
   hi.box('base',0xa39684,(near0+end)*.5,1.931,d*1.248,Math.abs(end-near0),.123,.12);
   hi.tag('caution',x,1.917,d*1.187,.263,.067,0,-d);
   if(i===0&&d>0){

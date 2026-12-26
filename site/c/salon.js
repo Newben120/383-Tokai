@@ -34,7 +34,7 @@ function floor(ctx) {
   if(!g)for(let k=x0+.28;k<x1;k+=.42)hi.box('base',0x706c64,k,.0006,0,.002,.0008,2*edge-.016);
  }
  // The Nagoya cab narrows toward the nose: its floor runs 4 mm in under the lining all the way.
- if(s.no===6){const X=lin(s.left,s.cab.partition,5),edge=x=>lining6(s.car.floor,x,0)+.004;for(let i=1;i<X.length;i++)paving(X[i-1],X[i],false,edge(X[i-1]),edge(X[i]));paving(X.at(-1),s.aft,false);}else paving(s.left,s.aft,false);paving(s.aft,s.fore,true);
+ if(s.no===6){const turn=-CAB6_TAPER[0],end=s.cab.partition,X=turn>s.left&&turn<end?[...lin(s.left,turn,8),...lin(turn,end,3).slice(1)]:lin(s.left,end,11),edge=x=>lining6(s.car.floor,x,0)+.004;for(let i=1;i<X.length;i++)paving(X[i-1],X[i],false,edge(X[i-1]),edge(X[i]));paving(X.at(-1),s.aft,false);}else paving(s.left,s.aft,false);paving(s.aft,s.fore,true);
  // So does the panorama cab, below the waist: the slab stops 8 mm short of the skin.
  if(s.no===1&&s.right>CAP0){const edge=x=>Math.min(1.327,sideAt(x,s.car.floor-.02)-.008),X=[Math.max(s.fore,CAP0),...lin(Math.max(s.fore,CAP0),s.right,6).slice(1)];if(s.fore<CAP0)paving(s.fore,CAP0,false);for(let i=1;i<X.length;i++)paving(X[i-1],X[i],false,edge(X[i-1]),edge(X[i]));}else paving(s.fore,s.right,false);
  for(const {x,w} of s.doors)for(const d of [-1,1]){
@@ -188,7 +188,7 @@ function windows(ctx,d) {
  }
  function pocket({x,w,slide}){
   const t=slide,a=x+t*w*.5,far=a+t*(w+.030);
-  for(const [x0,x1] of [[Math.max(left,Math.min(a,far)),Math.min(Math.max(a,far),s.aft)],[Math.max(Math.min(a,far),s.fore),Math.min(right,Math.max(a,far))]]){
+  for(const [x0,x1] of [[Math.max(left,s.no===6?s.cab.partition+.020:-1e3,Math.min(a,far)),Math.min(Math.max(a,far),s.aft)],[Math.max(Math.min(a,far),s.fore),Math.min(right,Math.max(a,far))]]){
    if(x1-x0<.02)continue;
    for(const [ys,paint] of [[FOOT,0xb9b6ad],[HEAD,wcolor]])for(let i=1;i<ys.length;i++){const u=ys[i-1],v=ys[i],z=q=>d*Math.min(1.3245,lean(q,1.325)-.003);if(Math.max(d*z(u),d*z(v))>1.3240)continue;
     const q=[[x0,u,z(u)],[x0,v,z(v)],[x1,v,z(v)],[x1,u,z(u)]];if(d<0)q.reverse();b.quad('base',paint,...q);

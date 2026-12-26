@@ -88,24 +88,28 @@ function discs(g){
 }
 const SHELF=1.19;
 /** Middle of the round fitting on the Nagoya ends of the trailers, local frame: x, y, |z|. */
-export const RING=[-.560,.282,1.06];
+export const RING=[-.350,.285,.976];
 /** Shelf bracket under the end sill: short post, wide foot with cut corners. c is its middle, s the side. */
 function shelf(g,c,s){
   g.soil=.66;const z=s*SHELF;
   g.plate('painted',[[c-.047,.874],[c+.047,.874],[c+.047,.822],[c+.092,.820],[c+.126,.806],[c+.126,.782],[c-.126,.782],[c-.126,.806],[c-.092,.820],[c-.047,.822]],z,.012);
-  g.box('painted',c,.788,z-s*.060,.246,.012,.118,.002);g.box('painted',c,.832,z-s*.058,.090,.084,.010,.001);
+  g.box('painted',c,.788,z-s*.026,.246,.012,.050,.002);g.box('painted',c,.832,z-s*.050,.090,.084,.010,.001);
 }
 /** Jumper cables of the Nagano end: hung over the shelf in a loop, then along the end sill towards the coupler.
  * Car 5 carries them straight across, without the loop. */
 export const JUMPERS=i=>[.012,.762-(i%2)*.030,.800-i*.024];
-function jumpers(g,flat){
+const LOW={2:.668,3:.655,4:.606,6:.606};
+function jumpers(g,no){
   shelf(g,-.083,1);
-  g.soil=.34;const n=g.near?8:5;
+  const n=g.near?8:5,low=LOW[no],wide=low?(.80-low)*.55:0;
   for(let i=0;i<4;i++){
-    const x=-.186+i*.026,low=.612+i*.017,end=JUMPERS(i);
-    g.cable('hoseGrey',flat?[[x,.795,SHELF-.03],[x+.06,.792,SHELF-.05],[-.045+i*.006,.788,1.05-i*.02],[.008,.772-(i%2)*.022,.92],end]
-      :[[x,.798,SHELF-.012],[x-.004,.742,SHELF-.004],[x+.026,low+.030,SHELF-.018],[x+.088-i*.012,low,SHELF-.050],[-.056+i*.008,low+.052,1.105-i*.010],[-.018,.748-(i%2)*.018,1.040-i*.012],[.010,.768-(i%2)*.024,.930],end],.0105,n,g.near?26:12);
-    if(g.mid)g.rod('iron',[.010,.768-(i%2)*.024,.955-i*.018],[.010,.767-(i%2)*.024,.895-i*.018],.0165,n);
+    const x=-.180+i*.024,end=JUMPERS(i);g.soil=.52;
+    // Hung in a U with both legs in front of the shelf; a union on the right leg, then dark cable along the end sill.
+    g.cable('hoseGrey',!low?[[x,.806,SHELF-.03],[x+.06,.796,SHELF-.05],[-.045+i*.006,.790,1.05-i*.02],[.008,.772-(i%2)*.022,.92]]
+      :[[x,.800,SHELF-.010],[x-wide*.35,(low+.80)/2+.030,SHELF-.004],[x+.014,low+.034+i*.012,SHELF-.010],[-.085+i*.004,low+i*.014,SHELF-.020],[.000-i*.014,low+.040+i*.010,SHELF-.036],[.034-i*.010,.735+(i%2)*.012,SHELF-.060],[.040-i*.004,.772-(i%2)*.018,1.050-i*.016]],.0082,n,g.near?26:12);
+    const p=low?[.040-i*.004,.772-(i%2)*.018,1.050-i*.016]:[.008,.772-(i%2)*.022,.92],q=[.018,.770-(i%2)*.024,low?.975-i*.016:.86];
+    if(g.mid)g.rod('iron',p,q,.0135,n);
+    g.cable('sole',[q,[.014,.768-(i%2)*.026,low?.90-i*.004:(.86+end[2])/2],end],.0082,5);
   }
 }
 /** Nagoya end; local -z is the right-hand side of the car. */
@@ -114,34 +118,43 @@ function hanger(g,no){
   shelf(g,-.182,s);
   g.box('painted',-.222,.735,z+.030,.044,.084,.040,.003);g.box('painted',-.226,.750,z,.140,.016,.060,.002);
   // Beam under the floor and the square plate at its end, a bolt in each corner.
-  g.box('painted',-.372,.676,z+.026,.350,.080,.052,.004);
-  g.box('painted',-.638,.616,z+.020,.216,.226,.052,.006);
-  if(g.near)for(const i of pm)for(const j of pm)g.pin('edge',s,-.638+i*.086,.616+j*.091,z-.006,.0095,.007,6);
-  if(no===3||no===5){g.rod('castDark',[-.668,.614,z-.012],[-.722,.614,z-.012],.024,n);g.rod('rub',[-.722,.614,z-.012],[-.812,.611,z-.008],.017,n);if(g.near)for(let i=0;i<4;i++)g.rod('rub',[-.740-i*.018,.614,z-.012],[-.746-i*.018,.614,z-.012],.0205,10);}
+  g.box('painted',-.378,.676,z+.026,.362,.080,.040,.004);
+  g.box('painted',-.652,.616,z+.012,.216,.226,.032,.005);
+  if(g.near)for(const i of pm)for(const j of pm)g.pin('edge',s,-.652+i*.086,.616+j*.091,z-.006,.0095,.007,6);
+  if(no===3||no===5){g.soil=.18;g.rod('castDark',[-.668,.614,z-.012],[-.722,.614,z-.012],.024,n);g.rod('rub',[-.722,.614,z-.012],[-.812,.611,z-.008],.017,n);if(g.near)for(let i=0;i<4;i++)g.rod('rub',[-.740-i*.018,.614,z-.012],[-.746-i*.018,.614,z-.012],.0205,10);g.soil=.66;}
   else if(no===1)g.pin('castDark',s,-.652,.624,z-.006,.020,.022,8);
   g.soil=.50;
-  if(g.mid&&no!==2)for(let i=0;i<3;i++)g.cable('hoseBrown',[[-.860,.812-i*.012,s*1.02],[-.760,.814-i*.010,s*1.060],[-.700+i*.020,.762,s*1.095],[-.740+i*.020,.712+i*.010,s*1.085],[-.860,.700+i*.012,s*1.01]],.0125,n);
+  if(g.mid&&no!==2)for(let i=0;i<3;i++)g.cable('rustGrey',[[-.860,.812-i*.012,s*1.02],[-.760,.814-i*.010,s*1.060],[-.700+i*.020,.762,s*1.095],[-.740+i*.020,.712+i*.010,s*1.085],[-.860,.700+i*.012,s*1.01]],.0125,n);
+  // Terminal box above the tank, cars 3 and 5.
+  if(g.mid&&(no===3||no===5)){g.box('painted',-.905,.812,s*1.075,.200,.062,.080,.004);g.box('painted',-.905,.848,s*1.075,.226,.008,.096,.001);if(g.near)for(let i=0;i<3;i++)g.box('soot',-.840-i*.064,.810,s*1.116,.034,.030,.004);}
   // Two thick hoses fall from the end of the beam and return in a flat bow, low above the rail; on the trailers 1, 3 and 5
   // they end in a round fitting with yellow marks, together with the three thinner ones (drawn with the joint).
+  // Depth from two photographs taken from different sides of joints 3-4 and 5-6 (fitting: about 5 cm; hoses follow from it).
   const ring=no%2===1;
   for(let i=0;i<2;i++){
-    const d=i*.034,tail=ring?[[-.470,.232+d*.5,s*1.050],[RING[0]+.050,RING[1]+.010+d*.6,s*RING[2]]]:[[-.480,.252+d,s*1.050],[-.640,.330+d,s*1.010],[-.730,.470+d*.5,s*.960],[-.760,.640,s*.900]];
-    g.cable('hoseBrown',[...(no===1?[[-.235,.440-d,s*1.070]]:[[-.085-d*.3,.648,s*1.165],[-.115-d*.5,.520,s*1.160]]),[-.170-d*1.6,.372+d*.2,s*1.130],[-.285-d,.268+d*.8,s*1.090],...tail],.0205,n,g.near?26:12);
+    const d=i*.034,
+      head=no===1?[[-.115,.440-d,s*1.010]]:[[-.030-d*.3,.650,s*1.165],[-.034-d*.3,.560,s*1.140]],
+      tail=ring?[[-.062-d,.440-d*.3,s*1.090],[-.125-d*.8,.290+d*.6,s*1.040],[-.225-d*.3,.222+d*.8,s*1.000],[RING[0]+.045,RING[1]-.012+d*.8,s*RING[2]]]
+        :[[-.060-d,.440-d*.3,s*1.100],[-.105-d*.9,.330+d*.4,s*1.070],[-.190-d*.6,.248+d*.8,s*1.000],[-.335,.258+d,s*.950],[-.470,.400+d*.8,s*.905],[-.545,.560,s*.880],[-.575,.720,s*.860]];
+    g.cable('rustGrey',[...head,...(no===1?tail.slice(1):tail)],.0205,n,g.near?28:12);
   }
   if(ring){
-    const [x,y,r]=[RING[0],RING[1],s*RING[2]];
-    g.turn('castDark',[x,y,r+.030],[0,0,s],[[0,.034],[0,.066],[.008,.072],[.030,.072],[.038,.064],[.038,.044],[.022,.038],[.022,0]],g.near?24:12);
-    if(g.near)for(const a of [.3,1.75,3.2,4.6])g.box('ochre',x+.070*Math.cos(a),y+.070*Math.sin(a),r-.006,.013,.010,.010,.002);
+    // Open round fitting, black inside, its rim marked yellow in four places.
+    const [x,y,r]=[RING[0],RING[1],s*RING[2]];g.soil=.22;
+    g.turn('castDark',[x,y,r+.030],[0,0,s],[[0,.030],[0,.066],[.008,.072],[.030,.072],[.038,.064],[.038,.048],[.014,.044]],g.near?24:12);
+    g.rod('vent',[x,y,r+.030-s*.002],[x,y,r+.030+s*.016],.046,g.near?20:10);
+    for(let i=0;i<4;i++){const a=i*Math.PI/2+.12;g.box('ochre',x+.069*Math.cos(a),y+.069*Math.sin(a),r+.030+s*.032,.020,.014,.018,.002);}
+    g.soil=.50;
   }
   if(no===1){
-    g.soil=.40;g.wire('painted',[[-.272,.872,s*1.150],[-.272,.812,s*1.150],[-.297,.788,s*1.150],[-.527,.786,s*1.150],[-.582,.764,s*1.152],[-.628,.660,s*1.156],[-.656,.540,s*1.160],[-.656,.370,s*1.160],[-.646,.300,s*1.150],[-.590,.266,s*1.120]],.0255,g.near?12:7);
+    g.soil=.40;g.wire('painted',[[-.396,.872,s*1.205],[-.396,.802,s*1.205],[-.421,.778,s*1.205],[-.610,.776,s*1.205],[-.662,.752,s*1.205],[-.702,.660,s*1.205],[-.732,.540,s*1.205],[-.734,.370,s*1.200],[-.716,.300,s*1.170],[-.620,.262,s*1.090],[-.480,.262,s*1.010]],.0255,g.near?12:7);
     g.soil=.66;g.box('painted',-.020,.732,z,.150,.012,.050,.002);g.plate('painted',[[.055,.728],[.055,.502],[.005,.502],[.005,.672],[-.037,.728]],z,.010);
     g.plate('painted',[[-.132,.720],[-.176,.720],[-.190,.505],[-.140,.505]],z,.012);
   }
 }
 function half(g,dir,no){
   for(const s of pm){fairing(g,s);wall(g,s);}
-  if(dir>0){nagano(g);jumpers(g,no===5);if(no%2===0)conduit(g);}else{discs(g);hanger(g,no);}
+  if(dir>0){nagano(g);jumpers(g,no);if(no%2===0)conduit(g);}else{discs(g);hanger(g,no);}
   g.soil=0;
 }
 /** Both ends in one mesh. The Nagoya end is built in the same frame and turned about the vertical axis. */

@@ -8,11 +8,11 @@ function build(g,motor,index,odd){
   for(const s of pm)for(const h of pm){
     const {shield,plug}=journal(motor,h,s,index,odd);
     if(!shield&&!plug)continue;
-    const p=(v,y,z)=>[h*(1.125+v),y,s*z],r=shield?.012:.013;
+    const p=(v,y,z)=>[h*(1.125+v),y,s*z],r=shield?.0115:.012;
     const route=[p(.102,.45,1.003),p(.151,.487,1.012),p(.156,.627,1.019),p(.209,.68,1.012),
       p(.291,.69,1.009),p(.361,.664,1.012),p(.442,.522,1.014),p(.528,.449,1.019),
       p(.62,.461,1.018),p(.683,.54,1.006),p(.704,.764,.991),p(.705,.889,.991)];
-    g.cable('hoseGrey',route,r,g.near?7:5,g.near?32:15);
+    g.cable('hoseDark',route,r,g.near?7:5,g.near?32:15);
     // Rubber terminal boot and metallic retaining nut/disc at upper shoulder.
     const up=[0,1,0],tip=p(.705,.86,.991);
     g.turn('belt',tip,up,[[0,r*.93],[.018,r*1.2],[.053,r*1.28],[.057,r]],g.near?9:6);

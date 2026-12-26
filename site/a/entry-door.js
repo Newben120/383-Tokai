@@ -75,13 +75,13 @@ function leaf(ctx,s,sign,d,i,{Z}){
  const x0=x-w/2-E.lap,x1=x+w/2+E.lap,lo=y+.004,hi=y+h+.012;
  const f=(a,b,q=0)=>s(a,b,q-E.recess),back=(a,b,q=0)=>[a,b,sign*(Z(b)+.004-q)];
  const slot={x:x-slide*(w/2-E.slot.in),y:E.slot.y,w:E.slot.w,h:E.slot.h},pane={x,y:P.y,w:P.w,h:P.h},wy0=P.y-P.h/2,wy1=P.y+P.h/2,wx0=x-P.w/2,wx1=x+P.w/2;
- sheet(g,m,x0,x1,lo,hi,[pane,slot],f,sign,{pressed:false});
+ sheet(g,{...m,steel:m.doorSteel},x0,x1,lo,hi,[pane,slot],f,sign,{pressed:false});
  sheet(room,m,x0,x1,lo,hi,[pane],back,sign,{flat:m.entryInner,inside:true,rows:[...lin(lo,1.44,8),...lin(1.44,wy0,4),...lin(wy0,wy1,7),...lin(wy1,hi,5)]});
  // Round corners of the pane opening, in the paint of the sheet.
  roundCorners(g,v=>bandAt(v,m),f,sign,wx0,wx1,wy0,wy1,P.r);roundCorners(room,()=>m.entryInner,back,-sign,wx0,wx1,wy0,wy1,P.r);
  // Finger slot: an upright pill-shaped bowl pressed into the sheet, and the screws along the head of the leaf.
  {const {x:a,y:b,w:p,h:q}=slot,bowl=[[0,0],[.0008,-.0012],[.0022,-.0065],[.0060,-.0105]].map(([e,d])=>ringXY(a,b,p-2*e,q-2*e,p/2-.0002-e,7).map(([u,v])=>f(u,v,d)));
-  roundCorners(g,()=>m.steel,f,sign,a-p/2,a+p/2,b-q/2,b+q/2,p/2-.0002);
+  roundCorners(g,()=>m.doorSteel,f,sign,a-p/2,a+p/2,b-q/2,b+q/2,p/2-.0002);
   for(let k=1;k<bowl.length;k++)g.link(m.brushed,bowl[k-1],bowl[k],sign,true);g.fill(m.brushed,bowl.at(-1),sign);
   for(const k of [-1.5,-.5,.5,1.5])if(Math.abs(k*.14)<w/2)g.slab(m.brushed,f,x+k*.14,2.907,.011,.011,.0054,-.0004,.0024,.0014,3,sign);}
  // Glazing: a slim light edge, rubber set in the sheet and one flat pane on the chord of the curved opening.
@@ -99,9 +99,9 @@ function leaf(ctx,s,sign,d,i,{Z}){
  room.link(m.rubber,a,ins(.004,.0015),sign,true);room.link(m.doorReveal,ins(.004,.0015),ins(-.006,.0032),sign,true);room.link(m.brushed,ins(-.006,.0032),ins(-.016,.0015),sign,true);room.link(m.doorReveal,ins(-.016,.0015),ins(-.018,-.001),sign,true);
  // Edges: rubber nosing on the closing side, plain folded sheet towards the pocket.
  for(const e of [x0,x1]){const t=e<x?-1:1,close=t!==slide;
-  g.grid(close?m.rubber:m.steel,[0,1],[...lin(lo,1.5,6),...lin(1.5,hi,9).slice(1)],(p,q)=>[e,q,mix(f(e,q)[2],back(e,q)[2],p)],t*sign);
+  g.grid(close?m.rubber:m.doorSteel,[0,1],[...lin(lo,1.5,6),...lin(1.5,hi,9).slice(1)],(p,q)=>[e,q,mix(f(e,q)[2],back(e,q)[2],p)],t*sign);
  }
- g.grid(m.steel,[x0,x1],[0,1],(a,t)=>[a,lo,mix(f(a,lo)[2],back(a,lo)[2],t)],sign);
+ g.grid(m.doorSteel,[x0,x1],[0,1],(a,t)=>[a,lo,mix(f(a,lo)[2],back(a,lo)[2],t)],sign);
  // Recessed pull on the closing side of the room face, kick strip, operator's notice.
  const lockX=x-slide*(.5*w-.087);
  room.slab(m.brushed,back,lockX,1.825,.076,.153,.016,.0001,.0024,.002,3,-sign);

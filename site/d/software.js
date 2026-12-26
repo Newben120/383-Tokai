@@ -18,7 +18,7 @@ const SW={
  overcast:{sky:0xc8d2d6,ground:0xb0ac9d,hemi:0xd9e3e6,far:0xa9b0aa,wood:0x647267,shade:.15}
 };
 const spectral=[
- ['steel',0x7b7873,.67,.34],['steelVertex',0x7b7873,.67,.34],['brushed',0xa9aba9,.72,.32],['warm',0x625c56,.40,.36],['cabPaint',0x6e6660,.05,.36],['bandBlack',0x14181b,.02,.22],
+ ['steel',0x7b7873,.67,.34],['steelVertex',0x7b7873,.67,.34],['brushed',0xa9aba9,.72,.32],['doorSteel',0x7b7873,.67,.34],['stepEdge',0xa9aba9,.72,.32],['stepShade',0x40423e,.021,.81],['warm',0x625c56,.40,.36],['cabPaint',0x6e6660,.05,.36],['bandBlack',0x14181b,.02,.22],
  ['white',0xf4f2eb,.059,.29],['orange',0xf36c19,.08,.34],['rubber',0x292c30,.016,.82],
  ['black',0x202224,.09,.30],['chrome',0xd5dadc,.82,.19],['iron',0x5e6161,.36,.59],
  ['dark',0x414649,.25,.71],['roof',0x7f7f80,.30,.64],['roofGroove',0x5f5d59,.30,.64],['gasket',0x40423e,.021,.81],

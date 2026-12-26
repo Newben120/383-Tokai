@@ -56,7 +56,7 @@ function addProgram(mat,key,uniforms,transform){
 export function vehicleMaterials(tex,lights) {
   const m={};
   function mat(name,color,metalness,roughness,extra={}){
-    const brushed=name==='steel'||name==='steelVertex'||name==='brushed'||name==='warm'||name==='roof';
+    const brushed=name==='steel'||name==='steelVertex'||name==='brushed'||name==='warm'||name==='roof'||name==='stepEdge'||name==='stepShade'||name==='doorSteel';
     const coat=name==='white'||name==='orange'||name==='cabPaint';
     const Type=brushed||coat?T.MeshPhysicalMaterial:T.MeshStandardMaterial;
     m[name]=new Type({name:'D/'+name,color,metalness,roughness,...(brushed?{anisotropy:name==='brushed'?.40:.46,anisotropyRotation:0}:{}),
@@ -71,6 +71,9 @@ export function vehicleMaterials(tex,lights) {
   mat('steel',0xa5a4a3,.74,.175);
   mat('steelVertex',0xa5a4a3,.74,.175,{vertexColors:true});
   mat('brushed',0xd7d8d6,.74,.22);
+  mat('doorSteel',0xa5a4a3,.74,.175); // lower half of the passenger doors
+  // The pressed steps of the lower panel, 9 mm bright over 4 mm dark, and the joint of the sill strip: see `hairline`.
+  mat('stepEdge',0xd7d8d6,.74,.22);mat('stepShade',0x434442,.10,.70);
   // Window band: thin brown-grey film on the same sheet, so it mirrors like the panels around it.
   mat('warm',0x827b74,.62,.20);
   // The cab is plain steel under paint: the same brown grey, but smooth and even, a fifth to a third as bright as the
@@ -94,7 +97,7 @@ export function vehicleMaterials(tex,lights) {
   mat('wheel',0x999b98,.72,.335);
   // The probe's meadow, woods and deep blue sky tint black far more than any photograph shows (A101, A102, A5, A205):
   // glossy black mirrors in shades of grey, and what little it scatters is neutral.
-  for(const k of ['bandBlack','black','rubber','gasket'])addProgram(m[k],'black2',{},sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <lights_fragment_end>',[
+  for(const k of ['bandBlack','black','rubber','gasket','dark','iron'])addProgram(m[k],'black2',{},sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <lights_fragment_end>',[
     '#if defined( RE_IndirectSpecular ) && defined( USE_ENVMAP )',
     'radiance=mix(radiance,vec3(dot(radiance,vec3(.2126,.7152,.0722)))*vec3(1.04,1.,.95),.75);',
     'iblIrradiance=mix(iblIrradiance,vec3(dot(iblIrradiance,vec3(.2126,.7152,.0722)))*vec3(1.03,1.,.96),.7);','#endif',
@@ -169,15 +172,15 @@ export function vehicleMaterials(tex,lights) {
     });
   }
   for(const [key,params] of Object.entries({
-    steel:[.040,.044,.012],steelVertex:[.040,.044,.012],warm:[.018,.020,.005],cabPaint:[.0025,.030,.005],brushed:[.059,.073,.02],
+    steel:[.040,.044,.012],steelVertex:[.040,.044,.012],doorSteel:[.030,.036,.010],warm:[.018,.020,.005],cabPaint:[.0025,.030,.005],brushed:[.059,.073,.02],stepEdge:[.059,.073,.02],stepShade:[.02,.03,.01],
     white:[.006,.075,.014],orange:[.016,.076,.016],roof:[.040,.110,.060],
     dark:[.004,.059,.11],iron:[.008,.087,.114],wheel:[.04,.042,.065]
   })) {
-    addProgram(m[key],'v11finish',{dGrain:{value:tex.grain},dFinish:{value:new T.Vector3(...params)}},sh=>{
+    addProgram(m[key],'v11finish'+(key==='doorSteel'?'door':''),{dGrain:{value:tex.grain},dFinish:{value:new T.Vector3(...params)},dKey:lights.dKey,dSunSlots:lights.dSunSlots},sh=>{
       // Spread the anisotropic lobe across the rolling direction, independent of an
       // atlas' UV rotation. Vertically oriented finish on an end face fades into
       // a stable fallback; dot product test avoids polar/surface-normal singularities.
-      const axis=['steel','steelVertex','brushed','warm','roof'].includes(key);
+      const axis=['steel','steelVertex','brushed','warm','roof','stepEdge','stepShade','doorSteel'].includes(key);
       const high=axis?'varying vec3 vDRollAxis,vDRollUp;\n':'';
       sh.vertexShader=high+'varying vec3 vDLocal;\n'+sh.vertexShader.replace('#include <begin_vertex>',
         '#include <begin_vertex>\nvDLocal=transformed;\n#ifdef USE_INSTANCING\nvDLocal=(instanceMatrix*vec4(vDLocal,1.)).xyz;\n#endif'+
@@ -203,7 +206,7 @@ export function vehicleMaterials(tex,lights) {
         ' }',
         ' #define getIBLAnisotropyRadiance dDrawn',
         '#endif'].join('\n'));
-      sh.fragmentShader=high+'varying vec3 vDLocal;\nuniform sampler2D dGrain;\nuniform vec3 dFinish;\n'+sh.fragmentShader
+      sh.fragmentShader=high+'varying vec3 vDLocal;\nuniform sampler2D dGrain;\nuniform vec3 dFinish,dKey;\nuniform vec4 dSunSlots;\n'+sh.fragmentShader
        .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+
         'vec2 dPlane=vec2(vDLocal.x+vDLocal.z*.37,vDLocal.y+vDLocal.z*.54);\n'+
         // Rain and washing brushes work downwards: the marks on a side sheet run upright, not in clouds (Kuro383-7, 2026).
@@ -228,9 +231,14 @@ export function vehicleMaterials(tex,lights) {
         ...(axis?['reflectedLight.directSpecular*=.45;']:[]),
         '#if defined( RE_IndirectSpecular ) && defined( USE_ENVMAP )',
         ' {float dRay=(reflect(-geometryViewDir,normal)*mat3(viewMatrix)).y,dBelow=1.-smoothstep(-.18,.10,dRay);',
-        // The lowest strip looks steeply down at the bed beside the rail, which stands in the shade of the car.
-        ...(axis?[' radiance*=1.-.55*smoothstep(.45,.85,-dRay);']:[]),
+        // The lowest strip and the drawn-in foot of a door look steeply down at the bed beside the rail. On the far
+        // side that lies in the shade of the car; on the sunny side it lies in full light. The plain sheet of a door
+        // turns golden there and is brightest over its last 10 cm (measured on Moha383-7, 2010: panel 96/86/70,
+        // door 105/85/59, foot of the door 149/122/84).
         ' radiance=mix(radiance,dot(radiance,vec3(.2126,.7152,.0722))*'+(axis?'vec3(1.98,1.82,1.65)':'vec3(1.10,1.,.87)')+',.88*dBelow);',
+        ...(axis?[' float dLit=(1.-smoothstep(.02,.12,dSunSlots.x))*smoothstep(-.05,.30,dot(normal*mat3(viewMatrix),dKey));',
+         ' radiance*=mix(vec3(1.-.55*smoothstep(.45,.85,-dRay)),vec3(1.06,1.,.86),dLit*dBelow);',
+         ...(key==='doorSteel'?[' radiance*=mix(vec3(1.),vec3(1.10,1.,.80)*(1.+3.4*(1.-smoothstep(1.13,1.28,vDLocal.y))),dBelow*(.25+.75*dLit));']:[])]:[]),
         ' #ifdef USE_CLEARCOAT',
         '  clearcoatRadiance=mix(clearcoatRadiance,dot(clearcoatRadiance,vec3(.2126,.7152,.0722))*vec3(1.10,1.,.87),.88*dBelow);',
         ' #endif',
@@ -239,7 +247,28 @@ export function vehicleMaterials(tex,lights) {
         '#endif'].join('\n'));
     });
   }
+  for(const k of ['stepEdge','stepShade'])hairline(m[k],m.steel);
   return m;
+}
+/** Lines a few millimetres wide fall between the samples of a pixel and break into dots some way off. They are
+ * drawn at least one pixel wide instead, and take on the colour of the sheet in the same measure. */
+function hairline(mat,sheet){
+  const view={value:1000},base={value:sheet.color},rough={value:new T.Vector2(sheet.metalness,sheet.roughness)},size=new T.Vector2();
+  mat.onBeforeRender=renderer=>{view.value=renderer.getRenderTarget()?.height||renderer.getDrawingBufferSize(size).y;};
+  addProgram(mat,'hairline',{dHigh:view,dSheet:base,dSheetMR:rough},sh=>{
+    sh.vertexShader='uniform float dHigh;\nvarying float vDTrue;\n'+sh.vertexShader.replace('#include <begin_vertex>',[
+     '#include <begin_vertex>',
+     '{float s=position.y<1.03?.947:position.y<1.21?1.1175:position.y<1.39?1.300:1.487,q=position.y-s;',
+     ' float w='+(mat.name==='D/stepEdge'?'.0088':'s<1.?.0032:.0042')+';',
+     ' float far=max(.1,-(modelViewMatrix*vec4(position,1.)).z),px=2.1*far/(projectionMatrix[1][1]*dHigh),more=clamp(px-w,0.,.05);',
+     ' vDTrue=w/(w+more);',
+     ' float go='+(mat.name==='D/stepEdge'?'q>.004?1.:0.':'s<1.?sign(q)*.5:q<-.002?-1.:0.')+';',
+     ' transformed.y+=go*more;transformed.z+=sign(position.z)*(min(more,.02)*.12+.0004*smoothstep(4.,12.,far));}'
+    ].join('\n'));
+    sh.fragmentShader='uniform vec3 dSheet;\nuniform vec2 dSheetMR;\nvarying float vDTrue;\n'+sh.fragmentShader
+     .replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=mix(dSheet,diffuseColor.rgb,vDTrue);')
+     .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(dSheetMR.x,metalnessFactor,vDTrue);roughnessFactor=mix(dSheetMR.y,roughnessFactor,vDTrue);');
+  });
 }
 
 // car-local analytical irradiance, with a discrete lookup of the solid angle of

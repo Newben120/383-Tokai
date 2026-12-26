@@ -2,10 +2,10 @@
  * profile changes. Color and packed ORM are generated locally. */
 import * as T from 'three';
 const finishes={
-  hoseGrey:[0x87867e,.83,.035], coolerLid:[0x9da2a6,.69,.22], rimwall:[0xa39276,.74,.16], cast:[0xa59c82,.75,.10], castLip:[0xaaa08e,.59,.18], painted:[0x938977,.73,.12], oxide:[0x655d50,.80,.10],
+  hoseGrey:[0x87867e,.83,.035], hoseDark:[0x35322d,.60,.03], coolerLid:[0x9da2a6,.69,.22], rimwall:[0xa39276,.74,.16], cast:[0xa59c82,.75,.10], castLip:[0xaaa08e,.59,.18], painted:[0x938977,.73,.12], oxide:[0x655d50,.80,.10],
   iron:[0x696963,.73,.18], edge:[0x777872,.56,.2], sole:[0x484741,.76,.16],
   flange:[0x7b7976,.65,.28], rim:[0x625f59,.50,.24], axle:[0x63615d,.52,.53],
-  spring:[0x383835,.88,.02], rub:[0x2d2f30,.82,.01], vent:[0x212326,.97,0],
+  spring:[0x383835,.88,.02], rub:[0x302e2b,.82,.01], vent:[0x212326,.97,0],
   alum:[0x9e9f9b,.59,.5], plate:[0x7c7770,.76,.24], case:[0x837e71,.74,.15],
   pin:[0xb7b2a5,.43,.55], stain:[0x62574d,.87,.06], oiled:[0x464441,.38,.36],
   inner:[0x8d8b85,.67,.04], silver:[0xbcbfbc,.43,.61], deck:[0x696a6e,.8,.02],
@@ -103,7 +103,7 @@ const SOILED=/-frame-|-wheels|yaw-damper-barrel|yaw-damper$|rocking-guide|track-
 /** Reflectance below the floor against the dust colour of a dry sample: boxes and bogies of A5 in the evening sun show
  * 0.11-0.22 of the orange stripe (six right-hand photographs of 2026-02-05, sampled through the solved cameras). */
 export const GRIME=.60;
-const DUST=new T.Color(0x7d705f),CLEAN=new Set(['rim','pin','flange','gold','ochre','id','red','porcelain','light','soot','stud','junction','beamDark','sleeve','barrel','hoseGrey']);
+const DUST=new T.Color(0x7d705f),CLEAN=new Set(['rim','pin','flange','gold','ochre','id','red','porcelain','light','soot','stud','junction','beamDark','sleeve','barrel','hoseGrey','hoseDark']);
 export class Shop{
   constructor(lod=0){
     this.lod=lod;this.near=lod===0;this.mid=lod<=1;

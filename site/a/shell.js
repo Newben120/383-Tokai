@@ -35,21 +35,21 @@ export function gasket(form,f,sign,x,y,w,h,spec,n=3,k=4){
   let b=spec[j],q=r(b);form.link(b[3],l,q,sign);l=q
  }return l;
 }
-function glass(form,m,f,side,p,{lining=null,r=.074,half=.021,back=1.323,metal=false,thick=false,entryInner=false,round=0,turned=0}={}){
+function glass(form,m,f,side,p,{lining=null,r=.074,half=.021,back=1.323,metal=false,thick=false,entryInner=false,round=0,turned=0,arc=4}={}){
  const {x,y,w,h}=p;
  const profile=turned?[[0,.0001,-.002],[.0002,.002,.0008,m.brushed],[.0016,.002,.0006,m.brushed],[.0022,.002,-.004,m.brushed],[.0026,.002,-turned,m.black],[half-.002,.002,-turned+.001,m.rubber],[half+.004,.002,-turned-.004,m.rubber]]
   :[[0,round||.0001,-.002],[.002,r+.008-(round?.002:0),.002,m.black],[.007,r+.003,.005,metal?m.brushed:m.black],[.012,r-.002,.009,m.rubber],[half-.008,r-.009,.006,m.black],[half,r-.017,-.005,m.rubber],[half+.004,r-.021,-.013,m.black]];
- const lip=gasket(form,f,side,x,y,w,h,profile,4,7);
+ const lip=gasket(form,f,side,x,y,w,h,profile,arc,7);
  const plane=Math.abs(f(x,y+h/2)[2])-.005-turned;
  const uv=(a,b,d=0)=>[a,b,(plane+d)*side];
  // Room side of the frame: flat, or on a lining that curves away from the plane.
  const room=lining?(a,b,d=0)=>[a,b,Math.min(plane+d,lining(a,b)-.002+plane+d-back)*side]:uv;
  const pad=half+.005;
  // Pane inset is planar, not an alpha texture on top of uncut steel.
- const pane=rim(uv,x,y,w-pad*2,h-pad*2,r-.022,-.012,4,7);
+ const pane=rim(uv,x,y,w-pad*2,h-pad*2,r-.022,-.012,arc,7);
  form.link(m.rubber,lip,pane,side);
  form.fill(m.glass,pane,side);
- const inner=rim(room,x,y,w-pad*2+.013,h-pad*2+.013,r-.018,back-plane,4,7);
+ const inner=rim(room,x,y,w-pad*2+.013,h-pad*2+.013,r-.018,back-plane,arc,7);
  form.link(m.rubber,pane,inner,side);
  if(entryInner){
    // Visible vestibule face: radiused slim metal reveal, dark seal immediately
@@ -63,7 +63,7 @@ function glass(form,m,f,side,p,{lining=null,r=.074,half=.021,back=1.323,metal=fa
    form.link(m.doorReveal,outer,flange,side);
    return;
  }
- const cap=rim(room,x,y,w+(thick?.075:.018),h+(thick?.05:.018),lining?.026:r+.002,back-plane,4,7);
+ const cap=rim(room,x,y,w+(thick?.075:.018),h+(thick?.05:.018),lining?.026:r+.002,back-plane,arc,7);
  form.link(m.gasket,inner,cap,side);
  if(thick){
   const ring=rim(room,x,y,w+.056,h+.036,r-.002,back-plane-.006,4,7);
@@ -108,9 +108,15 @@ function wall(ctx,side,x0,x1){
      const {x,y,w,h}=pane;roundCorners(form,v=>bandAt(v,m,CAB_WHITE[n]),s,side,x-w/2,x+w/2,y-h/2,y+h/2,.060);
      glass(form,m,s,side,pane,{r:.052,half:.015,round:.060,lining:liningAt});
    }
-   else if(pane.kind==='saloon')glass(form,m,s,side,pane,{r:.056,half:.022});
+   else if(pane.kind==='saloon')glass(form,m,s,side,pane,{r:.056,half:.022,arc:8});
    // Crew-room window: square corners, the sheet turned in and a pane set well back (Moha383-7 left, 2010).
-   else glass(form,m,s,side,pane,{r:.004,half:.010,turned:.026});
+   else{
+    glass(form,m,s,side,pane,{r:.004,half:.010,turned:.026});
+    // A yellow blind hangs close behind it, a hand short of the head and of one jamb (Moha383-7, 2010). How far it is
+    // drawn changes from day to day; car 1 has the same window and gets the same blind by analogy.
+    const {x,y,w,h}=pane,z=y=>SHAPE(y)-.050,at=(X,Y,q)=>[X,Y,(z(Y)+q)*side],lo=y-h/2+.012,hi=y+h/2-.012;
+    form.patch(m.roomBlind,at,x-w/2+.012,x+w/2-.040,lo,hi-.075,0,side,1,5);form.box(m.cabTrim,x-.014,hi-.066,(z(hi)-.004)*side,w-.052,.018,.012);
+   }
  }
  p.doors.forEach((d,i)=>entry(ctx,s,side,d,i));
  louvre(form,m,s,side,n); // always drawn: the skin is open behind it

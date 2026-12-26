@@ -52,7 +52,7 @@ export function laminated(base,name,tau,f0,veil,opacity){
 // The large panes of the gangway end are greener than its door panes (A101, A6, A7).
 function twoPass(t,tint=0x4b5152){t.forceSinglePass=false;t.color.setHex(tint);return t;}
 /** Keeps the strength of the mirrored sky but only part `k` of its colour. */
-function calmSky(t,k){
+export function calmSky(t,k){
   const prev=t.onBeforeCompile,key=t.customProgramCacheKey.bind(t);
   t.onBeforeCompile=function(sh,r){prev.call(this,sh,r);sh.fragmentShader=sh.fragmentShader.replace('#include <lights_fragment_end>','#ifdef RE_IndirectSpecular\nradiance=mix(vec3(dot(radiance,vec3(.21,.72,.07))),radiance,'+k.toFixed(2)+');\niblIrradiance=mix(vec3(dot(iblIrradiance,vec3(.21,.72,.07)))*vec3(1.03,1.,.96),iblIrradiance,.3);\n#endif\n#ifdef RE_IndirectDiffuse\nirradiance=mix(vec3(dot(irradiance,vec3(.21,.72,.07)))*vec3(1.03,1.,.96),irradiance,.3);\n#endif\n#include <lights_fragment_end>');};
   t.customProgramCacheKey=()=>key()+'|calm2'+k;return t;
@@ -189,8 +189,8 @@ export function noseFinishes(ctx){
   drumLens:P('head-recessed-drum-lens',0xc9ccc8,.16,.55,{clearcoat:.9,clearcoatRoughness:.05,envMapIntensity:1.1,emissive:0xffe0ac,emissiveIntensity:0}),
   carrier:S('lamp-housing-carrier',0x3a3b3a,.52,.16),
   redLens:P('tail-moulded-dark-red-lens',0x2a070c,.125,.045,{clearcoat:.9,clearcoatRoughness:.06,envMapIntensity:1.05,transparent:true,depthWrite:false,opacity:.55,emissive:0xe70812,emissiveIntensity:0}),
-  blade:S('wiper-rubber',0x202222,.88,.02),
-  wiperPaint:P('wiper-black-metal',0x303232,.37,.44,{clearcoat:.21,clearcoatRoughness:.18}),
+  blade:calmSky(S('wiper-rubber',0x232221,.88,.02),.15),
+  wiperPaint:calmSky(P('wiper-black-metal',0x31302f,.37,.44,{clearcoat:.21,clearcoatRoughness:.18}),.15),
   screw:S('weathered-fastener',0x5d605d,.45,.76),
   sealFilm:S('matte-internal-print-mask',0x1c2020,.64,.03),
   headExit:exit(dir<0?'gate-head':'gate-round',dir),upperExit:exit(dir<0?'gate-upper':'upper',dir),tailExit:exit(dir<0?'gate-tail':'tail',dir),
