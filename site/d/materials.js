@@ -77,8 +77,9 @@ export function vehicleMaterials(tex,lights) {
   // Window band: thin brown-grey film on the same sheet, so it mirrors like the panels around it.
   mat('warm',0x827b74,.62,.20);
   // The cab is plain steel under paint: the same brown grey, but smooth and even, a fifth to a third as bright as the
-  // white beside it (Kuro383-102 and Kumoha383 of 2024, Kuro383-2, Kuro383-7).
-  mat('cabPaint',0x776f68,.04,.33);
+  // white beside it (Kuro383-102 and Kumoha383 of 2024, Kuro383-2, Kuro383-7); in
+  // even shade .16 to .19 of the white and a quarter brighter than the window band beside it (photo 74).
+  mat('cabPaint',0x8a8178,.04,.33);
   // Printed black between and around the saloon panes; as glossy as the glass it continues.
   mat('bandBlack',0x101316,.0,.13);
   mat('white',0xf2f2eb,.059,.28);
@@ -241,7 +242,7 @@ export function vehicleMaterials(tex,lights) {
         ' radiance=mix(radiance,dot(radiance,vec3(.2126,.7152,.0722))*'+(axis?'vec3(1.98,1.82,1.65)':'vec3(1.10,1.,.87)')+',.88*dBelow);',
         ...(axis?[' float dLit=(1.-smoothstep(.02,.12,dSunSlots.x))*smoothstep(-.05,.30,dot(normal*mat3(viewMatrix),dKey));',
          ' radiance*=mix(vec3(1.-.55*smoothstep(.45,.85,-dRay)),vec3(1.06,1.,.86),dLit*dBelow);',
-         ...(key==='doorSteel'?[' radiance*=mix(vec3(1.),vec3(1.10,1.,.80)*(1.+3.4*(1.-smoothstep(1.13,1.28,vDLocal.y))),dBelow*(.25+.75*dLit));']:[])]:[]),
+         ...(key==='doorSteel'?[' radiance*=mix(vec3(1.),vec3(1.10,1.,.80)*(1.+3.4*(1.-smoothstep(1.09,1.40,vDLocal.y))),dBelow*(.25+.75*dLit));']:[])]:[]),
         ' #ifdef USE_CLEARCOAT',
         '  clearcoatRadiance=mix(clearcoatRadiance,dot(clearcoatRadiance,vec3(.2126,.7152,.0722))*vec3(1.10,1.,.87),.88*dBelow);',
         ' #endif',

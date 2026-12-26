@@ -9,7 +9,7 @@
  * Under the sill, right-hand side only, read off the five joints of set A5 through solved cameras (2026-02-05, CC0): the
  * shelf bracket with its hanging jumper cables on the Nagano ends; bracket, beam, bolted square plate and hoses on the
  * Nagoya ends; the pipe of car 1. How deep they lie is estimated. The left side shows nothing there but the hanging bracket. */
-import {label,stock,put,pm} from './shop.js';
+import {label,stock,put,pm,tone} from './shop.js';
 import {SHAPE} from '../a/profile.js';
 
 /** Gap fairing: plain grey since the repaints seen on A5 (2026), A103, A202 and A205; striped on A7 in 2010. */
@@ -92,7 +92,7 @@ export const RING=[-.350,.285,.976];
 /** Shelf bracket under the end sill: short post, wide foot with cut corners. c is its middle, s the side. */
 function shelf(g,c,s){
   g.soil=.66;const z=s*SHELF;
-  g.plate('painted',[[c-.047,.874],[c+.047,.874],[c+.047,.822],[c+.092,.820],[c+.126,.806],[c+.126,.782],[c-.126,.782],[c-.126,.806],[c-.092,.820],[c-.047,.822]],z,.012);
+  g.plate('painted',[[c-.047,.899],[c+.047,.899],[c+.047,.822],[c+.092,.820],[c+.126,.806],[c+.126,.782],[c-.126,.782],[c-.126,.806],[c-.092,.820],[c-.047,.822]],z,.012);
   g.box('painted',c,.788,z-s*.026,.246,.012,.050,.002);g.box('painted',c,.832,z-s*.050,.090,.084,.010,.001);
 }
 /** Jumper cables of the Nagano end: hung over the shelf in a loop, then along the end sill towards the coupler.
@@ -105,8 +105,8 @@ function jumpers(g,no){
   for(let i=0;i<4;i++){
     const x=-.180+i*.024,end=JUMPERS(i);g.soil=.52;
     // Hung in a U with both legs in front of the shelf; a union on the right leg, then dark cable along the end sill.
-    g.cable('hoseGrey',!low?[[x,.806,SHELF-.03],[x+.06,.796,SHELF-.05],[-.045+i*.006,.790,1.05-i*.02],[.008,.772-(i%2)*.022,.92]]
-      :[[x,.800,SHELF-.010],[x-wide*.35,(low+.80)/2+.030,SHELF-.004],[x+.014,low+.034+i*.012,SHELF-.010],[-.085+i*.004,low+i*.014,SHELF-.020],[.000-i*.014,low+.040+i*.010,SHELF-.036],[.034-i*.010,.735+(i%2)*.012,SHELF-.060],[.040-i*.004,.772-(i%2)*.018,1.050-i*.016]],.0082,n,g.near?26:12);
+    g.cable(tone('hoseGrey',0x6d6a62,.80),!low?[[x,.806,SHELF-.03],[x+.06,.796,SHELF-.05],[-.045+i*.006,.790,1.05-i*.02],[.008,.772-(i%2)*.022,.92]]
+      :[[x,.800,SHELF-.010],[x-wide*.35,(low+.80)/2+.030,SHELF-.004],[x+.014,low+.034+i*.012,SHELF-.010],[-.085+i*.004,low+i*.014,SHELF-.020],[.000-i*.014,low+.040+i*.010,SHELF-.036],[.034-i*.010,.735+(i%2)*.012,SHELF-.060],[.040-i*.004,.772-(i%2)*.018,1.050-i*.016]],.0082,n,g.near?44:22);
     const p=low?[.040-i*.004,.772-(i%2)*.018,1.050-i*.016]:[.008,.772-(i%2)*.022,.92],q=[.018,.770-(i%2)*.024,low?.975-i*.016:.86];
     if(g.mid)g.rod('iron',p,q,.0135,n);
     g.cable('sole',[q,[.014,.768-(i%2)*.026,low?.90-i*.004:(.86+end[2])/2],end],.0082,5);
@@ -127,16 +127,22 @@ function hanger(g,no){
   if(g.mid&&no!==2)for(let i=0;i<3;i++)g.cable('rustGrey',[[-.860,.812-i*.012,s*1.02],[-.760,.814-i*.010,s*1.060],[-.700+i*.020,.762,s*1.095],[-.740+i*.020,.712+i*.010,s*1.085],[-.860,.700+i*.012,s*1.01]],.0125,n);
   // Terminal box above the tank, cars 3 and 5.
   if(g.mid&&(no===3||no===5)){g.box('painted',-.905,.812,s*1.075,.200,.062,.080,.004);g.box('painted',-.905,.848,s*1.075,.226,.008,.096,.001);if(g.near)for(let i=0;i<3;i++)g.box('soot',-.840-i*.064,.810,s*1.116,.034,.030,.004);}
-  // Two thick hoses fall from the end of the beam and return in a flat bow, low above the rail; on the trailers 1, 3 and 5
-  // they end in a round fitting with yellow marks, together with the three thinner ones (drawn with the joint).
-  // Depth from two photographs taken from different sides of joints 3-4 and 5-6 (fitting: about 5 cm; hoses follow from it).
-  const ring=no%2===1;
+  // Two hoses hang side by side from a clamp on the end of the beam, in thick sleeves as far as y .38, and return in a flat
+  // bow low above the rail; on the trailers 1, 3 and 5 they end in a round fitting with yellow marks, together with the
+  // thinner ones (drawn with the joint), on cars 2 and 4 they run on behind the square plate.
+  // Course read from photos 33, 35, 36, 37 and 38 of set A5, put onto the plane |z| = 1.19 (seen); how far each point lies
+  // behind that plane follows from the fitting, whose depth is known from two photographs (about 5 cm).
+  const ring=no%2===1,seen=(x,y,Z)=>[x+1.17*(SHELF-Z),y,s*Z],e=no===1?-.040:0;
+  g.box('painted',-.128+e,.652,z+.026,.150,.042,.046,.003);
+  if(g.mid){g.box('castDark',-.110+e,.682,z+.024,.075,.020,.034,.003);if(g.near)for(const i of pm)g.pin('edge',s,-.110+e+i*.026,.652,z+.002,.009,.007,6);}
   for(let i=0;i<2;i++){
-    const d=i*.034,
-      head=no===1?[[-.115,.440-d,s*1.010]]:[[-.030-d*.3,.650,s*1.165],[-.034-d*.3,.560,s*1.140]],
-      tail=ring?[[-.062-d,.440-d*.3,s*1.090],[-.125-d*.8,.290+d*.6,s*1.040],[-.225-d*.3,.222+d*.8,s*1.000],[RING[0]+.045,RING[1]-.012+d*.8,s*RING[2]]]
-        :[[-.060-d,.440-d*.3,s*1.100],[-.105-d*.9,.330+d*.4,s*1.070],[-.190-d*.6,.248+d*.8,s*1.000],[-.335,.258+d,s*.950],[-.470,.400+d*.8,s*.905],[-.545,.560,s*.880],[-.575,.720,s*.860]];
-    g.cable('rustGrey',[...head,...(no===1?tail.slice(1):tail)],.0205,n,g.near?28:12);
+    const h=i*.048,top=[seen(-.128+h+e,.640,1.166),seen(-.150+h*.9+e,.520,1.162),seen(-.185+h*.5+e*1.4,.400,1.150)],
+      bow=ring?(i?[[-.225+e,.310,1.128],[-.270+e*.9,.250,1.108],[-.345+e*.8,.204,1.076],[-.430+e*.5,.190,1.042],[-.515,.208,1.010]]
+          :[[-.232+e,.332,1.126],[-.285+e*.9,.284,1.104],[-.360+e*.8,.243,1.072],[-.450+e*.5,.226,1.035],[-.530,.236,1.004]])
+        :(i?[[-.160,.310,1.132],[-.235,.252,1.105],[-.320,.227,1.078],[-.410,.224,1.040],[-.505,.252,1.004],[-.610,.302,.962],[-.735,.385,.915]]
+          :[[-.165,.345,1.130],[-.225,.302,1.106],[-.320,.274,1.076],[-.415,.268,1.040],[-.520,.291,1.000],[-.640,.345,.952],[-.760,.425,.906]]),
+      tail=ring?[[RING[0]+.030-i*.020,RING[1]-.022-i*.020,s*(RING[2]+.006)]]:[[-.535-i*.02,.560,s*.880],[-.575-i*.02,.720,s*.860],[-.582-i*.02,.905,s*.852]];
+    g.cable('rustGrey',top,.0225,n,g.near?12:6);g.cable('rustGrey',[top[2],...bow.map(q=>seen(...q)),...tail],.0150,n,g.near?30:16);
   }
   if(ring){
     // Open round fitting, black inside, its rim marked yellow in four places.

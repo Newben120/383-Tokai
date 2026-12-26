@@ -91,9 +91,10 @@ function joint(g,wide,half,bus=false){
       // Right-hand side: the thin jumper cables of the next car (they hang over its shelf, see car-end.js) cross to this one,
       // the air hoses run low from the beam of this car. The course in the middle of the gap is hidden and assumed.
       const n=g.near?8:5;
-      for(let i=0;i<4;i++){const [x,y,z]=JUMPERS(i);g.cable('sole',[[-GAP+x,y,z],[-.385,y-.045,z-.055],[-.250,y-.066,z-.080],[-.110,y-.040,z-.062],[.040,y+.030,z-.020]],.0082,n,g.near?16:8);}
-      // x=0 is the end wall of the car with the round fitting or hoses, its body lies towards +x.
-      for(let i=0;i<3;i++)g.cable('rustGrey',[[-RING[0]-.036+i*.030,RING[1]+.052+i*.010,RING[2]-.012],[.225+i*.030,.372+i*.012,.955-i*.010],[.110+i*.034,.468+i*.004,.935-i*.022],[.010+i*.034,.588-i*.006,.900-i*.032],[-.120+i*.014,.636-i*.014,.780-i*.034],[-.290,.640-i*.014,.650-i*.034],[-.430,.680,.565-i*.034],[-.520,.735,.540-i*.034]],.0165,n,g.near?26:12);
+      for(let i=0;i<4;i++){const [x,y,z]=JUMPERS(i);g.cable('sole',[[-GAP+x,y,z],[-.385,y-.045,z-.055],[-.250,y-.066,z-.080],[-.110,y-.040,z-.062],[.040,y+.030,z-.020],[.085,.905,z-.004]],.0082,n,g.near?18:9);}
+      // x=0 is the end wall of the car with the round fitting or hoses, its body lies towards +x. On cars 2 and 4 (no fitting)
+      // the hoses run on beside the two thick ones, up behind the square plate (photos 37 and 38). Both ends go up into the floor.
+      for(let i=0;i<3;i++)g.cable('rustGrey',[...(bus?[[-RING[0]-.036+i*.030,RING[1]+.052+i*.010,RING[2]-.012]]:[[.590+i*.026,.905,.830],[.572+i*.026,.700,.836],[.470+i*.030,.505+i*.008,.862],[.330+i*.030,.385+i*.010,.905]]),[.225+i*.030,.372+i*.012,.955-i*.010],[.110+i*.034,.468+i*.004,.935-i*.022],[.010+i*.034,.588-i*.006,.900-i*.032],[-.120+i*.014,.636-i*.014,.780-i*.034],[-.290,.640-i*.014,.650-i*.034],[-.430,.680,.565-i*.034],[-.520,.760,.540-i*.034],[-.560,.905,.525-i*.034]],.0165,n,g.near?34:15);
     }
   }
   g.box('stain',-.238,.861,0,half?.024:.123,.227,.303,.019);

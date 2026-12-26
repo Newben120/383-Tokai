@@ -309,6 +309,7 @@ const kinds={
   g.face('box',[[u.a+.004,u.lo,Z-.003*s],[u.a+.060,lo,zi],[u.a+.060,lo,zb],[u.a+.004,u.lo,zb]],[-1,-.6,0],.90);
   g.face('box',[[u.b-.004,u.lo,Z-.003*s],[u.b-.075,lo,zi],[u.b-.075,lo,zb],[u.b-.004,u.lo,zb]],[1,-.6,0],.84);
   g.face('box',[[u.a+.060,lo,zi],[u.b-.075,lo,zi],[u.b-.075,lo,zb],[u.a+.060,lo,zb]],[0,-1,0],.76);
+  g.face('box',[[u.a+.004,u.lo,zb],[u.b-.004,u.lo,zb],[u.b-.075,lo,zb],[u.a+.060,lo,zb]],[0,0,-s],.72);
   if(!g.mid)return;
   // Cover: flat ring with eight clamping pieces, a dished middle and an upright bar.
   const cx=u.a+.345,cy=u.lo+.248,n=g.near?32:14;

@@ -87,8 +87,9 @@ function axlebox(g,motor,dir,s,index,odd){
       for(const [u,v] of [[-.120,-.092],[.104,-.092],[.104,.084],[-.120,.084]])g.pin('edge',s,x+dir*u,RW+v,s*1.041,.011,.007);
       g.box('sole',x-dir*.142,.228,s*1.012,.085,.075,.080,.012);g.rod('edge',[x-dir*.130,.222,s*1.03],[x-dir*.105,.180,s*1.052],.026,9);
     }
-    // Sensor hose: down from the gland on the inner corner, under the box, up on its outer side.
-    g.cable('hoseDark',[[x-dir*.105,.185,s*1.052],[x-dir*.060,.110,s*1.066],[x+dir*.045,.082,s*1.072],[x+dir*.165,.125,s*1.066],[x+dir*.265,.245,s*1.045],[x+dir*.292,.385,s*1.022],[x+dir*.262,.500,s*1.0],[x+dir*.215,.600,s*.985]],.0125,g.near?8:5);
+    // Sensor hose: down from the gland on the inner corner, under the box, up on its outer side and round to the foot of
+    // the arch that leads to the body (leads.js), which it joins (photo 38).
+    g.cable('hoseDark',[[x-dir*.105,.185,s*1.052],[x-dir*.060,.110,s*1.066],[x+dir*.045,.082,s*1.072],[x+dir*.165,.125,s*1.066],[x+dir*.262,.240,s*1.052],[x+dir*.264,.310,s*1.050],[x+dir*.222,.372,s*1.046],[x+dir*.172,.418,s*1.042],[x+dir*.150,.470,s*1.034]],.0115,g.near?8:5,g.near?34:0);
   }else if(plug){
     g.turn('plate',[x,RW,s*.94],ax,[[-.01,0],[-.01,.106],[.022,.100],[.044,.082],[.058,.078],[.058,0]],n);
     g.plate('castDark',[[-.052,.092],[.060,.072],[.088,.010],[.052,-.070],[-.040,-.076],[-.088,-.012],[-.090,.050]].map(([u,v])=>[x+u,RW+v]),s*1.010,.026,1.1);

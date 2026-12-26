@@ -33,7 +33,7 @@ export function louvre(form,m,s,side,no){
  // Flat border on the skin: it covers the ribs, which stop just short of the blades.
  const border=[at(w+.016,h+.014,.004,-.001),at(w+.016,h+.014,.004,.0026),at(w+.012,h+.010,.003,.0032),at(W,H,.0015,.0032),at(W,H,.0015,-.004)];
  for(let i=1;i<border.length;i++)form.link(m.warm,border[i-1],border[i],side);
- const well=[border.at(-1),at(W,H,.0015,deep)];form.link(m.well,well[0],well[1],side);form.fill(m.well,well[1],side);
+ const well=[border.at(-1),at(W,H,.0015,deep)];form.link(m.louvreWell,well[0],well[1],side);form.fill(m.louvreWell,well[1],side);
  const p=H/n,x0=x-W/2,x1=x+W/2,bottom=y-H/2;
  // Section of one blade: lip, sloping face, back edge and underside.
  const blade=level?[[-.0010,-.026],[.0034,-.024],[.0060,.0004],[.0060,.0020],[-.0020,.0020],[-.0020,-.024]]:[[.60*p,-.0265],[.56*p,-.0245],[.05*p,.0010],[.02*p,.0022],[-.05*p,.0020],[-.05*p,.0002],[.53*p,-.0265]];

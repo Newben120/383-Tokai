@@ -55,7 +55,8 @@ export function presets(s) {
  }
  return out;
 }
-export const doorTravel=w=>Math.min(w+.022,1.307-w*.5);
+// Open, a leaf stands in its pocket; its foot must stay behind the skin, which draws in towards the sill.
+export const doorTravel=w=>Math.min(w+.022,1.282-w*.5);
 function rect(boxes,x0,x1,z0,z1){boxes.push([Math.min(x0,x1),Math.max(x0,x1),Math.min(z0,z1),Math.max(z0,z1)])}
 export function walkVolume(s,readMotion) {
  const {car,no,aft,fore,row1,last,lo,hi,wc,green,baggage}=s;

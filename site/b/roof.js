@@ -53,7 +53,7 @@ function roofPanAux(g,end){
 export const AERIAL_SEAL_OVERLAP_M=.015; // reaches the floor of the roof grooves (.013)
 export function aerialMount(no,secondary=false){
   const dir=no===1?1:-1,x0=no===1?7.610:-8.212;
-  const x=secondary?x0+dir*(no===1?.254:.105):x0,z=secondary?(no===1?-.427:.48):.004,r=secondary?.064:.082;
+  const x=secondary?x0+dir*(no===1?.254:.105):x0,z=secondary?(no===1?-.427:.48):.004,r=secondary?.052:.104;
   const corners=Array.from({length:32},(_,i)=>[x+r*Math.cos(i*Math.PI/16),z+r*Math.sin(i*Math.PI/16)]);
   const upper=Math.max(...corners.map(([xx,zz])=>crown(xx,zz,no)))+.006;
   return {x,z,r,upper};
@@ -72,19 +72,22 @@ function socket(g,no,{x,z,r,upper}){
   g.face('painted',ring.map(h=>h[2]),[0,1,0],.88);
 }
 // Radio aerials of the cabs (photos 14, 16, 58, 80, 81): a plain tapered mast on a bolted flange and, on the
-// second position, a short cast base with a clamped cap, a stud and a thin wire looping back to the roof.
+// second position, a drum on a narrow foot with a clamped cap, an eye and a thin wire looping back to the roof.
+// Sizes from photos 16 and 81 on cameras solved from the four headlamps (about 1 cm); car 6 has the same two (80).
 function cabAerial(g,no){
-  const a=aerialMount(no),b=aerialMount(no,true),{x,z}=a,y=a.upper,s=Math.sign(b.z),mast=tone('castGrey',0x9a958a,.45);
+  const a=aerialMount(no),b=aerialMount(no,true),{x,z}=a,y=a.upper,s=Math.sign(b.z),mast=tone('castGrey',0x75726a,.45);
   socket(g,no,a);socket(g,no,b);
-  g.turn(mast,[x,y,z],[0,1,0],[[0,.074],[.010,.074],[.012,.070],[.013,.054],[.060,.050],[.176,.042],[.188,.039],[.194,.030],[.196,0]],g.near?28:g.mid?14:8);
-  if(g.mid)for(let i=0;i<6;i++){const t=(i+.5)*Math.PI/3;g.rod('iron',[x+.063*Math.cos(t),y+.010,z+.063*Math.sin(t)],[x+.063*Math.cos(t),y+.019,z+.063*Math.sin(t)],.008,6);}
+  g.turn(mast,[x,y,z],[0,1,0],[[0,.095],[.011,.095],[.013,.091],[.014,.068],[.050,.066],[.210,.0575],[.213,.0555],[.222,.038],[.228,.018],[.230,0]],g.near?28:g.mid?14:8);
+  if(g.mid)for(let i=0;i<6;i++){const t=(i+.5)*Math.PI/3;g.rod('iron',[x+.081*Math.cos(t),y+.011,z+.081*Math.sin(t)],[x+.081*Math.cos(t),y+.021,z+.081*Math.sin(t)],.009,6);}
   const Y=b.upper,n=g.near?24:g.mid?12:7;
-  g.turn(tone('castGrey',0xa89f8b,.50),[b.x,Y,b.z],[0,1,0],[[0,.057],[.004,.060],[.040,.060],[.044,.056],[.045,.030]],n);
-  g.turn('castDark',[b.x,Y+.045,b.z],[0,1,0],[[0,.030],[.010,.030],[.010,.045],[.032,.045],[.034,.040],[.034,.016],[.062,.015],[.064,0]],n);
+  g.turn('castDark',[b.x,Y,b.z],[0,1,0],[[0,.040],[.024,.040]],n);
+  g.turn(tone('castGrey',0x8d877b,.50),[b.x,Y+.022,b.z],[0,1,0],[[0,.030],[0,.068],[.004,.072],[.046,.072],[.050,.068],[.050,.030]],n);
+  g.turn('castDark',[b.x,Y+.072,b.z],[0,1,0],[[0,.036],[.036,.036],[.037,.038],[.066,.038],[.070,.034],[.070,0]],n);
   if(!g.mid)return;
-  for(let i=0;i<4;i++){const t=(i+.5)*Math.PI/2,c=Math.cos(t),d=Math.sin(t);g.rod('castDark',[b.x+.037*c,Y+.075,b.z+.037*d],[b.x+.037*c,Y+.093,b.z+.037*d],.009,6);}
-  const foot=[b.x-Math.sign(b.x)*.030,0,b.z+s*.115];foot[1]=crown(foot[0],foot[2],no)+.004;
-  g.cable('hoseGrey',[[b.x,Y+.098,b.z],[b.x-.004,Y+.106,b.z+s*.030],[b.x-.010*Math.sign(b.x),Y+.092,b.z+s*.074],[foot[0],foot[1]+.045,foot[2]],foot],.0045,g.near?6:4,g.near?16:7);
+  for(let i=0;i<4;i++){const t=(i+.5)*Math.PI/2,c=b.x+.056*Math.cos(t),d=b.z+.056*Math.sin(t);g.rod('castDark',[c,Y+.072,d],[c,Y+.103,d],.0085,g.near?8:6);}
+  g.rod('castDark',[b.x-.010,Y+.150,b.z],[b.x+.010,Y+.150,b.z],.009,g.near?10:6);
+  const foot=[b.x-Math.sign(b.x)*.030,0,b.z+s*.125];foot[1]=crown(foot[0],foot[2],no)+.004;
+  g.cable('hoseGrey',[[b.x,Y+.152,b.z],[b.x-.004,Y+.156,b.z+s*.035],[b.x-.010*Math.sign(b.x),Y+.148,b.z+s*.090],[foot[0],foot[1]+.090,foot[2]],foot],.0045,g.near?6:4,g.near?16:7);
 }
 
 export function mountRoof({body,car}){
