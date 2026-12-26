@@ -101,7 +101,7 @@ function axlebox(g,motor,dir,s,index,odd){
       g.box('castDark',x+dir*.055,RW+.082,s*1.025,.060,.075,.055,.010,1.1);
     }
     // Short inboard return over the spring to a terminal inside the frame (both motor and trailer glands).
-    g.cable('hoseDark',[[x-dir*.030,.440,s*1.040],[x-dir*.118,.530,s*1.050],[x-dir*.175,.610,s*1.040],[x-dir*.255,.625,s*1.030],
+    g.cable('hoseDark',[[x-dir*.030,.405,s*1.036],[x-dir*.066,.462,s*1.046],[x-dir*.118,.530,s*1.050],[x-dir*.175,.610,s*1.040],[x-dir*.255,.625,s*1.030],
       [x-dir*.345,.560,s*1.030],[x-dir*.455,.440,s*1.015],[x-dir*.590,.424,s*.995],[x-dir*.720,.446,s*.960],[x-dir*.800,.450,s*.900]],.0105,g.near?7:5);
   }else{
     // Round cap, recessed in the bore with a dark clearance all round; three bolt heads on washers stand on it.

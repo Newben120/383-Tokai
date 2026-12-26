@@ -7,7 +7,7 @@ import * as T from 'three';
 import {pm,stock,put} from './shop.js';
 import {journal} from './bogie.js';
 const UP=.889,
-// Cover journals. c, l: places of crest and bow, counted with the first point put in front; w: from where to where a hose
+// Cover journals. c, l: places of crest and bow, counted with one point put in front (the fitting on the journal); w: from where to where a hose
 // goes over from bogie to body, else from the bow to the last point but one.
 ONE={
  '3NR':{c:3,l:7,w:[7,9],p:[[.048,.583],[.075,.656],[.135,.685],[.240,.651],[.325,.564],[.405,.477],[.495,.440],[.570,.463],[.625,.546],[.675,.637],[.725,.729],[.765,.812],[.790,UP]],boot:1},
@@ -48,11 +48,11 @@ export function routes(motor,index,odd,no){
       const p=[[.150,.470,1.034],[.147,.522,1.033],[.166,.561,1.031],[.214,.575,1.027],[.275,.561,1.023],[.340,.528,1.021],[.400,.490,1.021],[.475,.451,1.022],[.553,.435,1.022],[.630,.465,1.019],[.682,.527,1.013],[.722,.605,1.007],[.744,.690,1.003],[.755,.780,1.000],[.760,UP,.998]];
       out.push({h,s,r:.0115,boot:11,pts:p.map(([v,y,z])=>[X(v),y,s*z,y>.70&&v>.62?Math.min(1,(y-.70)/.16):0])});continue;
     }
-    const R=shield?ONE[key]??ONE.L:TWO[key]??TWO.L,first=shield?[.152,.462]:[.095,.440],P=[first,...R.p],zl=R.z??1.075,n=P.length,w=R.w??[R.l,n-2],lean=P[n-1][0]<.6?(zl<1.08?.065:.045):0;
+    const R=shield?ONE[key]??ONE.L:TWO[key]??TWO.L,P=[...(shield?[[.152,.462]]:[[.005,.392],[.072,.402]]),...R.p],e=shield?0:1,c=R.c+e,l=R.l+e,zl=R.z??1.075,n=P.length,w=R.w?.map(i=>i+e)??[l,n-2],lean=P[n-1][0]<.6?(zl<1.08?.065:.045):0;
     for(const o of shield?[0]:[0,1]){
       // Depth: the pair lies close down to the bow and parts on its way up.
-      const zs=(shield?1.036:1.040)+o*.030,zc=(shield?1.056:1.062)+o*.034,ze=zl+o*APART*.5;
-      out.push({h,s,r:shield?.0115:.012,boot:R.boot?n-4:0,pts:P.map(([v,y],i)=>{const a=clamp(i/R.c),b=clamp((i-R.c)/(R.l-R.c));return [X(v),y,s*(zs+(zc-zs)*a+(ze-zc)*b+(lean+o*APART*.5)*soft((i-R.l)/(n-3-R.l))),soft((i-w[0])/(w[1]-w[0]))];})});
+      const zs=shield?1.036:1.024+o*.018,zc=(shield?1.056:1.062)+o*.034,ze=zl+o*APART*.5;
+      out.push({h,s,r:shield?.0115:.012,boot:R.boot?n-4:0,pts:P.map(([v,y],i)=>{const a=clamp(i/c),b=clamp((i-c)/(l-c));return [X(v),y,s*(zs+(zc-zs)*a+(ze-zc)*b+(lean+o*APART*.5)*soft((i-l)/(n-3-l))),soft((i-w[0])/(w[1]-w[0]))];})});
     }
     // Nagoya bogie of car 1, right (photo 34): a second hose comes over from inside the bogie frame and hangs beside the first.
     if(key==='1GR')out.push({h,s,r:.0115,boot:0,pts:[[-.370,.330,.950],[-.325,.410,1.000],[-.250,.520,1.022],[-.140,.620,1.036],[-.020,.672,1.050],[.120,.655,1.070],[.250,.575,1.095],[.380,.495,1.115],[.520,.455,1.127],[.640,.480,1.132],[.740,.563,1.132],[.840,.653,1.132],[.940,.750,1.132],[1.01,.830,1.132],[1.04,UP,1.132]].map(([v,y,z],i)=>[X(v),y,s*z,soft((i-8)/2)])});
