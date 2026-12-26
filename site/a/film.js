@@ -4,8 +4,10 @@
  * "実物資料確認済み" means a view of the actual sign, not a scan of the A4 roll.
  */
 import {FRONT,SIDE} from '../rolls.js';
-import {shape,text,canvas,line} from './print.js';
-const paper='#fbfaf0',navy='#122b5a',black='#16191c',red='#bc3b25';
+import {shape,text,glyph,advance,canvas,line} from './print.js';
+const paper='#fbfaf0',navy='#122b5a',black='#16191c';
+// Inks of the side films against their paper, the same in daylight (白馬) and lit at night (長野): black .15, red 1.05 / .23 / .13.
+const inkBlack='#5a5a55',inkRed='#ec6241';
 const station={
  '大阪':'Osaka','長野':'Nagano','松本':'Matsumoto','名古屋':'Nagoya','白馬':'Hakuba',
  '妙高高原':'Myoko-kogen','南小谷':'Minami-Otari','信濃森上':'Shinano-Moriue','木曽福島':'Kiso-Fukushima','中津川':'Nakatsugawa'
@@ -94,17 +96,19 @@ function spur(c,mode,isFront){
   text(c,s,isFront?1075:1103,isFront?329:379,isFront?644:751,isFront?172:179,navy,{stroke:28,tracking:mode===2?-40:65});
  }
 }
-function stationBlock(c,word,color=black,center=951,max=925){
+/** Letters measured on those two films: middle, width, top and foot. The others follow the same scale in a full cell. */
+const SIGN={'白':[632.5,285,102,333],'馬':[1270,298,112,336],'長':[638,296,109,327],'野':[1269,286,115,332]};
+function stationBlock(c,word,color=inkBlack,center=951,max=925){
  const n=word.length;
- const w=n===2?306:n===3?318:n===4?239:197;
- const gap=n===2?618:max/n;
- for(let i=0;i<n;i++)text(c,word[i],center+(i-(n-1)*.5)*gap,219,w,240,color,{stroke:11});
- const latin=station[word];if(latin)text(c,latin,center,396,Math.min(865,latin.length*54+49),93,color,{latin:true,tracking:-12});
+ const w=n===2?312:n===3?318:n===4?239:197;
+ const gap=n===2?632:max/n;
+ for(let i=0;i<n;i++){const b=n===2&&SIGN[word[i]];if(b)glyph(c,word[i],b[0],(b[2]+b[3])/2,b[1],b[3]-b[2],color,8);else text(c,word[i],center+(i-(n-1)*.5)*gap,219,w,n===2?232:240,color,{stroke:11});}
+ const latin=station[word];if(latin)text(c,latin,center,394,Math.min(865,advance(latin)*.0967),74,color,{latin:true,thin:28,ground:paper,tracking:-24});
 }
 function side(c,lineSpec) {
  const {no,service,destination}=lineSpec;
  if(no===14){
-    text(c,service,750,266,1282,200,black,{tracking:8,stroke:19});return
+    text(c,service,750,266,1282,200,inkBlack,{tracking:8,stroke:19});return
  }
  if(no>=16&&no<=18){
    c.scale(1,.875);spur(c,no-16,false);return
@@ -118,21 +122,23 @@ function side(c,lineSpec) {
     c.fillStyle='#eeeeda';c.fillRect(0,41,474,10);
     text(c,'セントラル',240,207,426,136,'#f5f4df',{tracking:-27,slant:.24,stroke:30});
     text(c,'ライナー',237,353,403,143,'#f5f4df',{tracking:4,slant:.24,stroke:30});
-    text(c,destination,981,264,869,225,black,{tracking:74,stroke:17});return;
+    text(c,destination,981,264,869,225,inkBlack,{tracking:74,stroke:17});return;
  }
  if(!destination){
    const n=service.length,w=n===2?358:314,gap=n===2?764:434;
-   for(let k=0;k<n;k++)text(c,service[k],750+(k-(n-1)*.5)*gap,263,w,300,black,{stroke:13});
+   for(let k=0;k<n;k++)text(c,service[k],750+(k-(n-1)*.5)*gap,263,w,300,inkBlack,{stroke:13});
    return
  }
- const type=service==='しなの'?'特急':'急行',express=type==='特急'?'Limited Express':'Express';
+ const type=service==='しなの'?'特急':'急行';
  const label={しなの:'Shinano',ちくま:'Chikuma',つがいけ:'Tsugaike'}[service];
- const ink=type==='特急'?red:'#a33e30';
+ const ink=inkRed;
  line(c,36,101,420,101,10,ink);line(c,36,430,420,430,10,ink);
- text(c,type,227,150,322,74,ink,{stroke:10,tracking:518});
- text(c,express,228,207,type==='特急'?306:178,34,ink,{latin:true,tracking:-14});
- text(c,service,227,291,407,136,ink,{stroke:2,tracking:-69,slant:service==='しなの'?.06:0});
- text(c,label,226,388,label.length*29+19,54,ink,{latin:true,tracking:3});
+ glyph(c,type[0],134,149,136,68,ink,6);glyph(c,type[1],316,149,136,68,ink,6);
+ // Latin letters measured on two films, 白馬 (A102, 2025) and 長野 (2022): natural width, capitals 71, 43 and 26 high.
+ const word=(s,x)=>text(c,s,x,208.5,advance(s)*.0366,26.3,ink,{latin:true,thin:12,ground:paper});
+ if(type==='特急'){word('Limited',141.5);word('Express',307);}else word('Express',228);
+ text(c,service,224,295,service==='しなの'?425:407,137,ink,{thin:14,ground:paper,tracking:-69,slant:service==='しなの'?.06:0});
+ text(c,label,226,394,advance(label)*.0570,43.5,ink,{latin:true,thin:32,ground:paper,tracking:-22});
  stationBlock(c,destination)
 }
 function front(c,{no,service},aged){

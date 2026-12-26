@@ -18,10 +18,11 @@ if(only!=='compare')for(const {file} of JSON.parse(readFileSync(join(site,'album
  save('album-'+file.replace('.webp',''),b);log.album.push({file,at,saved:jst()});console.log(file);
 }
 if(only!=='album')for(const e of JSON.parse(readFileSync(join(site,'compare/manifest.json')))){
- const set={end:['front',1],nose:['front',1],tail:['front',6],green:['salon',1],regular:['salon',2],cab:['cab',1]}[e.id];if(!set)continue; // the roll and lavatory pictures show parts this phase left alone
+ const set={end:['front',1],nose:['front',1],tail:['front',6],green:['salon',1],regular:['salon',2],cab:['cab',1],blind:['sideRoll',2]}[e.id];if(!set)continue; // the lavatory picture shows a part left alone since Phase 1
  const q=e.model.camera,at=jst(),[view,no]=set;
  const b=await page.evaluate(async({q,view,no})=>{
   const a=unit,s=a.state,c=a.camera;a.setQuality('high');Object.assign(s,{time:'day',head:true,tail:false,reverse:no===6,solo:false,forceDetail:view==='front'});
+  if(view==='sideRoll'){a.lab.setBlind('side',11);for(let i=0;i<200&&s.motion.blinds.side[1].moving;i++)a.update(.25);}
   a.ui.rig.switchTo(view,no);for(let i=0;i<45;i++)a.update(1/15);
   c.matrixAutoUpdate=true;c.up.set(0,1,0);c.position.fromArray(q.position);c.quaternion.fromArray(q.quaternion);c.clearViewOffset();c.aspect=1.5;c.fov=q.vfov;c.near=.05;c.updateProjectionMatrix();c.updateMatrixWorld(true);
   a.renderer.setDrawingBufferSize(1296,864,1);a.renderer.shadowMap.needsUpdate=true;a.renderer.render(a.scene,c);

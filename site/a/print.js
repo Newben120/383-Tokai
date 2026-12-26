@@ -17,10 +17,13 @@ export function texture(im,name){
  t.anisotropy=4;
  return t;
 }
+/** Natural width of a line of latin letters, font units. */
+export const advance=s=>[...s].reduce((t,ch)=>t+(OUTLINES[ch]?.[4]??315),0);
+/** `thin`: weight taken off every stroke, font units, by a line in the colour of the plain ground `ground`. */
 export function text(c,s,x,y,w,h,ink='#211f22',opt={}){
  const chars=[...s];
  if(chars.length===0)return;
- const {slant=0,tracking=0,outline=0,stroke=0,edge='#f6fff3',latin=false}=opt;
+ const {slant=0,tracking=0,outline=0,stroke=0,edge='#f6fff3',latin=false,thin=0,ground}=opt;
  const em=latin?737:944;
  let cells=chars.map(ch=>ch===' '?null:OUTLINES[ch]);
  const metric=(_,i)=>latin?cells[i]?.[4]??315:1000;
@@ -40,7 +43,7 @@ export function text(c,s,x,y,w,h,ink='#211f22',opt={}){
      c.lineWidth=extrude?2*outline/sy+stroke:stroke;
      c.strokeStyle=extrude?edge:ink;c.stroke(p)
     }
-    if(!extrude){c.fillStyle=ink;c.fill(p)}
+    if(!extrude){c.fillStyle=ink;c.fill(p);if(thin){c.lineWidth=thin;c.strokeStyle=ground;c.stroke(p)}}
     c.restore()
    }
    start+=metric(cell,i)+tracking;
