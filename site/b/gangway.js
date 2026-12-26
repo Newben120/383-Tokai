@@ -112,12 +112,8 @@ function joint(g,wide,half,bus=false){
 function steps(g,no){
   const x=no===6?-9.172:station(1,8.196); // the 6-car part is moved as a whole below
   for(const s of pm){
-    if(no===1){
-      g.box('iron',x,.624,s*1.052,.189,.06,.329,.006);
-      g.box('plate',x,.606,s*1.183,.219,.018,.112,.004);
-      g.box('sole',x,.711,s*1.031,.087,.251,.104,.005);
-      if(g.near)for(let i=-3;i<=3;i++)g.box('flange',x+.021*i,.655,s*1.121,.007,.006,.17);
-    }else{
+    if(no===1)continue; // The step of car 1 sits on the bogie frame (Kuro 383-2 broadside, A5 and A7), see bogie.js.
+    else{
       const z=s*1.131;
       for(const u of pm){
         const x0=x+u*.089;

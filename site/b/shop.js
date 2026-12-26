@@ -2,9 +2,9 @@
  * profile changes. Color and packed ORM are generated locally. */
 import * as T from 'three';
 const finishes={
-  hoseGrey:[0x87867e,.83,.035], coolerLid:[0x9da2a6,.69,.22], rimwall:[0x797a72,.67,.30], cast:[0xa59c82,.75,.10], castLip:[0xaaa08e,.59,.18], painted:[0x938977,.73,.12], oxide:[0x655d50,.80,.10],
+  hoseGrey:[0x87867e,.83,.035], coolerLid:[0x9da2a6,.69,.22], rimwall:[0xa39276,.74,.16], cast:[0xa59c82,.75,.10], castLip:[0xaaa08e,.59,.18], painted:[0x938977,.73,.12], oxide:[0x655d50,.80,.10],
   iron:[0x696963,.73,.18], edge:[0x777872,.56,.2], sole:[0x484741,.76,.16],
-  flange:[0x858584,.65,.46], rim:[0xc8c7bc,.28,.91], axle:[0x63615d,.52,.53],
+  flange:[0x7b7976,.65,.28], rim:[0x625f59,.50,.24], axle:[0x63615d,.52,.53],
   spring:[0x383835,.88,.02], rub:[0x2d2f30,.82,.01], vent:[0x212326,.97,0],
   alum:[0x9e9f9b,.59,.5], plate:[0x7c7770,.76,.24], case:[0x837e71,.74,.15],
   pin:[0xb7b2a5,.43,.55], stain:[0x62574d,.87,.06], oiled:[0x464441,.38,.36],
@@ -17,6 +17,8 @@ const finishes={
   // Nagoya-end coupler (A101, A7): rust-brown face, khaki castings, grey roller cover.
   rust:[0x6f5847,.88,.06], rustGrey:[0x6a6056,.84,.08], castDark:[0x5c5853,.60,.22], caseSide:[0x7e776c,.72,.16], khaki:[0x857a69,.74,.12], castGrey:[0x6f6c67,.66,.24], cover:[0x9d9c99,.56,.10],
   skirt:[0x61625f,.82,.03], soot:[0x24221f,.93,.02], beamGrey:[0xaaa79d,.60,.10], shankGrey:[0x94938f,.50,.30], rustbox:[0x6b5b4b,.90,.03], hoseBrown:[0x6d5848,.84,.02],
+  // Bogie fittings: rubber under dust, damper sleeve and cylinder, sill hanger, white junction box.
+  springDust:[0x8a7d6b,.90,.01], sleeve:[0x56565a,.80,.02], barrel:[0xc9b693,.62,.12], hanger:[0xc4b79e,.70,.08], beamDark:[0x56565a,.72,.12], junction:[0xe2e2dc,.44,.03],
   // Painted equipment boxes below the floor and what is set into them (A5 2026, A7 2010).
   box:[0xa29682,.80,.04], boxPale:[0xbdb39f,.76,.05], cardGrey:[0x6f665c,.84,.03], copperDust:[0x8c6650,.82,.10], porcelain:[0xe6e4dc,.30,.02], dryer:[0xb9b6ae,.46,.30], stud:[0xd2c2a4,.62,.10]
 };
@@ -74,7 +76,7 @@ function ring(n){
 // Everything below the floor wears one coat of brake dust and rust-brown ballast dust in
 // every service photograph (Kuro383-2, Kuro383-5, Kumoha383-5); running surfaces stay bright.
 const SOILED=/-frame-|-wheels|yaw-damper-barrel|yaw-damper$|rocking-guide|track-guard|cable-leads|chassis-|floor-/;
-const DUST=new T.Color(0x63554a),CLEAN=new Set(['rim','pin','flange','gold','ochre','id','red','porcelain','light','soot','stud']);
+const DUST=new T.Color(0x816a50),CLEAN=new Set(['rim','pin','flange','gold','ochre','id','red','porcelain','light','soot','stud','junction','beamDark','sleeve','barrel','hoseGrey']);
 export class Shop{
   constructor(lod=0){
     this.lod=lod;this.near=lod===0;this.mid=lod<=1;
@@ -233,14 +235,22 @@ export class Shop{
     // arrays directly. Do not silently introduce unhandled packed colours.
     const um=Uint8Array.from(this.orm,v=>Math.round(v*255));
     g.setAttribute('uv1',new T.Uint8BufferAttribute(um,2,true));
-    g.setIndex(this.ix);g.computeBoundingBox();g.computeBoundingSphere();return g;
+    // Leave out triangles without an area (rings that close in a point).
+    const P=g.attributes.position.array,ix=[];
+    for(let j=0;j<this.ix.length;j+=3){
+      const a=this.ix[j]*3,b=this.ix[j+1]*3,c=this.ix[j+2]*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2];
+      if(Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)>1e-12)ix.push(this.ix[j],this.ix[j+1],this.ix[j+2]);
+    }
+    g.setIndex(ix);g.computeBoundingBox();g.computeBoundingSphere();return g;
   }
 }
 const cache=new Map();
 export function stock(key,lod,build){
   const id=key+':'+lod;
   if(cache.has(id))return cache.get(id);
-  const shop=new Shop(lod);if(SOILED.test(key))shop.soil=.86;build(shop);
+  const shop=new Shop(lod);if(SOILED.test(key))shop.soil=.86;
+  // Side frames and fittings are painted and evenly dusted; the cast grain only suits the rough parts under them.
+  if(/-frame-|rocking-guide|track-guard/.test(key))shop.plain=true;build(shop);
   const g=shop.geometry(key);cache.set(id,g);return g;
 }
 export function put(parent,name,g,x=0,y=0,z=0,cast=true){

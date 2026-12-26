@@ -1,17 +1,17 @@
 {
   "test": "B analytic + mesh audit",
   "author": "B / train383_b_ultra",
-  "date": "2026-12-26T07:12:50.654Z",
+  "date": "2026-12-26T07:29:36.432Z",
   "poseCombinations": 252,
   "comparisons": 50148,
   "meas": {
     "damper_body_eye_m": {
-      "maxAbs": 2.9439547617137774e-14,
+      "maxAbs": 3.9283700765566935e-14,
       "limit": 1e-8,
       "observations": 6048
     },
     "damper_truck_eye_m": {
-      "maxAbs": 7.670186907578314e-15,
+      "maxAbs": 8.881784197001252e-15,
       "limit": 1e-8,
       "observations": 6048
     },
@@ -155,66 +155,38 @@
       {
         "lod": 0,
         "draw": 172,
-        "triangles": 694472,
-        "uniqueMeshGeometries": 62,
-        "uniqueTriangles": 267702,
-        "geometryBytes": 17436272,
+        "triangles": 776235,
+        "uniqueMeshGeometries": 65,
+        "uniqueTriangles": 374273,
+        "geometryBytes": 23819120,
         "invertedNormalTriangles": 0,
-        "degenerateTriangles": 29,
-        "byGeo": [
-          {
-            "name": "B/coupler-6-0",
-            "bad": 0,
-            "zero": 29
-          }
-        ]
+        "degenerateTriangles": 0,
+        "byGeo": []
       },
       {
         "lod": 1,
         "draw": 148,
-        "triangles": 257517,
-        "uniqueMeshGeometries": 61,
-        "uniqueTriangles": 93197,
-        "geometryBytes": 5906670,
+        "triangles": 280077,
+        "uniqueMeshGeometries": 64,
+        "uniqueTriangles": 128156,
+        "geometryBytes": 7914748,
         "invertedNormalTriangles": 0,
-        "degenerateTriangles": 12,
-        "byGeo": [
-          {
-            "name": "B/coupler-6-1",
-            "bad": 0,
-            "zero": 12
-          }
-        ]
+        "degenerateTriangles": 0,
+        "byGeo": []
       },
       {
         "lod": 2,
         "draw": 109,
-        "triangles": 43545,
-        "uniqueMeshGeometries": 45,
-        "uniqueTriangles": 22983,
-        "geometryBytes": 1543152,
+        "triangles": 40693,
+        "uniqueMeshGeometries": 48,
+        "uniqueTriangles": 23903,
+        "geometryBytes": 1641408,
         "invertedNormalTriangles": 0,
-        "degenerateTriangles": 12,
-        "byGeo": [
-          {
-            "name": "B/coupler-6-2",
-            "bad": 0,
-            "zero": 12
-          }
-        ]
+        "degenerateTriangles": 0,
+        "byGeo": []
       }
     ]
   },
-  "bugs": [
-    {
-      "name": "mesh_topology_lod0"
-    },
-    {
-      "name": "mesh_topology_lod1"
-    },
-    {
-      "name": "mesh_topology_lod2"
-    }
-  ],
+  "bugs": [],
   "note": "Stress combinations include non-service bank/roll signs. Spatial rig, not a real vehicle test. Mesh orientation counts use summed vertex normals, not all-model scene visual approval."
 }

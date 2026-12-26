@@ -4,6 +4,7 @@ import {writeFileSync} from 'node:fs';
 import {FORMATION} from '../../site/spec.js';
 import {build} from '../../site/b/index.js';
 import {inventory} from '../../site/b/under.js';
+import {TRUCK_EYE,BODY_EYE,EYE_A,EYE_B} from '../../site/b/bogie.js';
 import {poseCar,sampleTrack} from '../../site/e/track.js';
 import {solveCollector,LOWER,UPPER,DELTA_X,DELTA_Y} from '../../site/b/collector.js';
 const S=new T.Scene(),V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),M=Math, r=M.PI/180;
@@ -33,8 +34,8 @@ function verify(m){
   const {car,body}=c,pose=m.cars[car.no-1],{trucks,pan}=c.parts;
   for(let i=0;i<2;i++)for(const {s,ax,soft,damperNode,piston,rotating} of trucks[i].bogiePairs){
     const truck=trucks[i].truck,b=pose.bogies[i],loc=(u,node=damperNode)=>node.localToWorld(V(u,0,0)), towardEnd=i===0?1:-1;
-    measure('damper_body_eye_m',loc(.898,piston?.visible?piston:damperNode).distanceTo(body.localToWorld(V(car.bogies[i]-.597*towardEnd,.687,s*.994))),1e-8);
-    measure('damper_truck_eye_m',loc(.103).distanceTo(truck.localToWorld(V(.305*towardEnd,.676,.991*s))),1e-8);
+    measure('damper_body_eye_m',loc(EYE_B,piston?.visible?piston:damperNode).distanceTo(body.localToWorld(V(car.bogies[i]-BODY_EYE.x*towardEnd,BODY_EYE.y,s*BODY_EYE.z))),1e-8);
+    measure('damper_truck_eye_m',loc(EYE_A).distanceTo(truck.localToWorld(V(TRUCK_EYE.x*towardEnd,TRUCK_EYE.y,TRUCK_EYE.z*s))),1e-8);
     measure('wheel_rotation_rad',rotating.rotation.z-m.wheel,1e-12);
     for(const side of [-1,1]){
       // z=.574 m is on the constant-R running band, between .550 and .608,
@@ -116,6 +117,7 @@ for(const x of stats.lod)if(x.invertedNormalTriangles||x.degenerateTriangles)bug
 if(cars.filter(e=>e.parts.pan).length!==3)bugs.push({name:'collector_count'});
 const result={test:'B analytic + mesh audit',author:'B / train383_b_ultra',date:new Date().toISOString(),poseCombinations:n-3,
  comparisons:tests,meas,stats,bugs,note:'Stress combinations include non-service bank/roll signs. Spatial rig, not a real vehicle test. Mesh orientation counts use summed vertex normals, not all-model scene visual approval.'};
-writeFileSync(new URL('./mechanical-qa.json',import.meta.url),JSON.stringify(result,null,2));
+// OUT=path keeps the Phase 2.1 record next to this script untouched.
+writeFileSync(process.env.OUT||new URL('./mechanical-qa.json',import.meta.url),JSON.stringify(result,null,2));
 console.log(JSON.stringify({poseCombinations:n-3,measurements:tests,bugs,meas,lod:stats.lod.map(x=>({...x,byGeo:undefined}))},null,2));
 if(bugs.length)process.exitCode=1;

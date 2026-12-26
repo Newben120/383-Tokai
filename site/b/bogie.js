@@ -47,78 +47,73 @@ function wheel(g,motor){
     }
   }
 }
-function axlebox(g,motor,dir,s,index){
-  const x=dir*HALF_WB,z=s*.883,first=index===0;
-  // A4 2025, both sides: outer cover families differ on M and T; the
-  // inner/outer journals are not mirrored copies. This is visual identity,
-  // not a claim about sensors or instrumentation behind a cover.
-  const flat=dir*s===1,shield=!motor&&flat,plug=motor?!flat:!flat&&(s>0)===first;
-
-  const n=g.near?20:g.mid?11:7;
-  const o=[x,RW,z],ax=[0,0,s];
-  g.turn('sole',o,ax,[[-.232,0],[-.232,.152],[-.098,.192],[.065,.187],[.089,.172],[.089,0]],n);
-  g.plate('iron',[[-.30,-.173],[-.136,-.154],[-.12,-.094],[-.126,.113],[-.083,.164],
-    [.086,.164],[.129,.11],[.135,-.102],[.151,-.15],[.296,-.158],[.33,-.216],[.129,-.212],
-    [.109,-.187],[-.109,-.188],[-.169,-.211],[-.336,-.197]].map(([a,b])=>[x+a,RW+b]),z-s*.037,.193,1.08);
-  g.pin('edge',s,x,RW,z+s*.067,shield?.157:.131,.049,n);
-  if(!g.mid)return;
+/** Which cover a journal carries. Read from all twelve sides: on the diagonal dir*s=1 the trailer
+ * cars and the right side of car 6 have a flat eight-sided cover with a hose, the other motor
+ * bogies a round cap with three sockets; the opposite diagonal has cable glands or plain caps. */
+export function journal(motor,dir,s,index,odd=false){
+  const flat=dir*s===1,shield=flat&&(!motor||(odd&&s>0)),plug=motor?!flat:!flat&&(s>0)===(index===0);
+  return {flat,shield,plug};
+}
+const bridge=[[-.052,.138],[-.054,.166],[-.066,.178],[-.096,.178],[-.112,.166],[-.121,.120],[-.124,.030],[-.138,-.010],[-.166,-.070],[-.205,-.112],[-.243,-.120],[-.243,-.146],[-.286,-.146],[-.286,-.120],[-.408,-.120],[-.408,-.160],[-.360,-.200],[-.270,-.219],[-.130,-.219],[-.070,-.202],[0,-.194]];
+function axlebox(g,motor,dir,s,index,odd){
+  const x=dir*HALF_WB,{shield,plug}=journal(motor,dir,s,index,odd);
+  // Cap and frame face lie in one plane, |z| = .95 (their spacing is the same from both ends
+  // of the car); the eight-sided cover stands at 1.04 and the cable glands at 1.07.
+  const n=g.near?28:g.mid?14:7,ax=[0,0,s];
+  g.turn('sole',[x,RW,s*.883],ax,[[-.232,0],[-.232,.152],[-.098,.150],[.030,.120],[.030,0]],n);
+  if(!g.mid){g.box('painted',x,.236,s*.86,.80,.095,.17);for(const d of pm)g.box('springDust',x+d*.275,.42,s*.84,.25,.30,.24);return;}
+  // Axlebox casting: bridge under both springs, eared flange around the bore.
+  const outline=bridge.concat(bridge.slice(0,-1).reverse().map(([a,b])=>[-a,b])).map(([a,b])=>[x+a,RW+b]);
+  g.plate('painted',outline,s*.878,.112,1.03);
+  for(const i of pm)g.box('painted',x+i*.275,.262,s*.842,.262,.060,.235,.008);
+  g.turn('painted',[x,RW,s*.934],ax,[[-.01,.128],[.006,.127],[.010,.122],[.010,.117],[-.030,.116]],n,1.06);
+  if(g.near)for(const i of pm){
+    for(const v of [.0965,-.118])g.pin('edge',s,x+i*.106,RW+v,s*.934,.0105,.009);
+    g.pin('soot',s,x+i*.0815,RW+.152,s*.9342,.0095,.0012,10);
+  }
   if(shield){
-    const profile=[[-.132,-.116],[-.093,-.162],[.067,-.166],[.144,-.095],[.148,.08],
-      [.077,.154],[-.079,.157],[-.146,.085]].map(([u,v])=>[x+u,RW+v]);
-    g.plate('iron',profile,z+s*.125,.08,.98);
-    g.pin('castLip',s,x,RW,z+s*.163,.129,.009,g.near?22:11);
-  }else if(plug){
-    g.turn('plate',o,ax,[[.109,0],[.109,.102],[.121,.105],[.14,.080],[.155,.065],[.16,0]],n);
-  }else{
-    g.turn('rub',o,ax,[[.099,0],[.099,.107],[.112,.115],[.141,.114],[.151,.104],[.151,.078]],n);
-    g.turn('painted',o,ax,[[.144,0],[.144,.087],[.154,.09],[.161,.082],[.161,0]],n);
+    const P=[[-.150,-.098],[-.106,-.142],[.092,-.142],[.134,-.094],[.134,.086],[.094,.130],[-.102,.130],[-.150,.088]];
+    g.plate('iron',P.map(([u,v])=>[x+dir*(u*1.05-.012),RW+v*1.05]),s*.968,.045,.94);
+    g.plate('castLip',P.map(([u,v])=>[x+dir*u,RW+v]),s*1.014,.054,1.0);
     if(g.near){
-      g.pin('ochre',s,x,RW,z+s*.161,.025,.005,13);
-      for(const i of pm)g.pin('pin',s,x+i*.052,RW+.018,z+s*.160,.017,.007,7);
-      for(const d of pm)g.pin('oxide',s,x+d*.059,RW-.043,z+s*.162,.012,.006,7);
+      for(const [u,v] of [[-.120,-.092],[.104,-.092],[.104,.084],[-.120,.084]])g.pin('edge',s,x+dir*u,RW+v,s*1.041,.011,.007);
+      g.box('sole',x-dir*.142,.228,s*1.012,.085,.075,.080,.012);g.rod('edge',[x-dir*.130,.222,s*1.03],[x-dir*.105,.180,s*1.052],.026,9);
     }
-    
+    // Sensor hose: down from the gland on the inner corner, under the box, up on its outer side.
+    g.cable('hoseGrey',[[x-dir*.105,.185,s*1.052],[x-dir*.060,.110,s*1.066],[x+dir*.045,.082,s*1.072],[x+dir*.165,.125,s*1.066],[x+dir*.265,.245,s*1.045],[x+dir*.292,.385,s*1.022],[x+dir*.262,.500,s*1.0],[x+dir*.215,.600,s*.985]],.0145,g.near?8:5);
+  }else if(plug){
+    g.turn('plate',[x,RW,s*.94],ax,[[-.01,0],[-.01,.106],[.022,.100],[.044,.082],[.058,.078],[.058,0]],n);
+    g.plate('castDark',[[-.052,.092],[.060,.072],[.088,.010],[.052,-.070],[-.040,-.076],[-.088,-.012],[-.090,.050]].map(([u,v])=>[x+u,RW+v]),s*1.010,.026,1.1);
+    g.box('castDark',x-dir*.036,RW-.018,s*1.034,.105,.074,.040,.012,1.15);
+    g.turn('oiled',[x-dir*.020,RW-.016,s*1.050],ax,[[0,.040],[.012,.044],[.030,.042],[.032,.030],[.032,0]],g.near?14:8);
+    g.turn('gold',[x-dir*.020,RW-.016,s*1.076],ax,[[0,.028],[.012,.028],[.016,.020],[.016,0]],g.near?12:7,.9);
+    if(g.near){
+      for(const i of [0,1,2]){const a=i*2.094+.5;g.pin('pin',s,x+.064*Math.cos(a),RW+.058*Math.sin(a),s*1.022,.011,.010,6);}
+      g.box('castDark',x+dir*.055,RW+.082,s*1.025,.060,.075,.055,.010,1.1);
+    }
+    // Short inboard return over the spring to a terminal inside the frame (both motor and trailer glands).
+    g.cable('hoseGrey',[[x-dir*.030,.440,s*1.040],[x-dir*.118,.530,s*1.050],[x-dir*.175,.610,s*1.040],[x-dir*.255,.625,s*1.030],
+      [x-dir*.345,.560,s*1.030],[x-dir*.455,.440,s*1.015],[x-dir*.590,.424,s*.995],[x-dir*.720,.446,s*.960],[x-dir*.800,.450,s*.900]],.0115,g.near?7:5);
+  }else{
+    // Round cap, recessed in the bore with a dark clearance all round and three sockets.
+    g.turn('soot',[x,RW,s*.918],ax,[[0,.118],[0,.0]],n);
+    g.turn('castGrey',[x,RW,s*.916],ax,[[0,.095],[.026,.095],[.036,.090],[.036,.084],[.030,.082],[.030,.080],[.050,.079],[.056,.072],[.056,0]],n,1.08);
+    if(g.near)for(const i of [0,1,2]){const a=i*2.094+Math.PI/2;g.pin('soot',s,x+.043*Math.cos(a),RW+.043*Math.sin(a),s*.972,.0125,.001,12);g.turn('castGrey',[x+.043*Math.cos(a),RW+.043*Math.sin(a),s*.972],ax,[[0,.019],[.003,.018],[.003,.012]],12,1.12);}
   }
   for(const d of pm){
-    // Annular laminated rubber pads, not conventional helical coil springs.
-    const X=x+d*.269;
-    g.turn('painted',[X,.223,z-.043*s],up,[[0,0],[0,.100],[.017,.121],[.043,.124],[.084,.119],[.141,.123],[.153,.131],[.157,0]],g.near?20:10);
-    g.turn('spring',[X,.377,z-.043*s],up,[[0,0],[0,.128],[.028,.124],[.06,.115],[.078,.126],[.096,.126],[.097,0]],g.near?18:10);
-    g.rod('plate',[X,.224,z-.043*s],[X,.26,z-.043*s],.131,9);
-    g.rod('plate',[X,.465,z-.043*s],[X,.493,z-.043*s],.151,9);
-    if(g.near){
-      for(let i=0;i<3;i++){
-        const y=.259+i*.045,r=.123+i*.0017;
-        g.turn('castLip',[X,y,z-.043*s],up,[[0,r-.006],[.003,r+.003],[.008,r+.002],[.013,r-.005]],16);
-      }
-      g.box('painted',X,.518,z-.028*s,.25,.064,.25,.011);
-      for(const j of pm)g.pin('pin',s,X+j*.083,.521,z+s*.098,.013,.015);
-    }
+    // Conical rubber spring of the axle guide: bonded rings under a coat of dust, neck, seat plate and
+    // the clamp block below the arm; the end of the centre bolt hangs under the casting.
+    const X=x+d*.275,z=s*.842,m=g.near?24:12,L=[[0,0],[0,.124]];
+    [[.002,.048],[.052,.040],[.094,.046]].forEach(([y,h],i)=>{const r=.127-i*.002;if(g.near)L.push([y,r-.004],[y+.003,r],[y+h-.003,r],[y+h,r-.004]);else L.push([y,r],[y+h,r]);});
+    L.push([.144,.098],[.158,.092],[.182,.092],[.182,0]);g.turn('springDust',[X,.284,z],up,L,m);
+    g.box('painted',X,.480,z+s*.012,.285,.026,.250,.005);g.box('iron',X,.532,z+s*.014,.252,.078,.246,.007,1.06);
+    g.turn('plate',[X,.186,z],[0,-1,0],[[0,.072],[.010,.072],[.014,.046],[.040,.044],[.044,.034],[.044,0]],g.near?14:8);
+    if(g.near){g.box('castDark',X,.536,z+s*.139,.120,.052,.008,.002,1.2);g.box('soot',X,.557,z+s*.1435,.104,.007,.002);for(const j of pm){g.pin('edge',s,X+j*.043,.530,z+s*.143,.009,.006,6);g.pin('edge',s,X+j*.108,.545,z+s*.138,.010,.006,6);}}
+    // Shallow dome on the arm above the spring.
+    if(g.near)g.turn('painted',[X,.723,z],up,[[0,.150],[.012,.150],[.030,.128],[.042,.080],[.046,0]],18);
   }
-  if(g.near){
-    const n=shield?4:6;
-    for(let i=0;i<n;i++){
-      const ang=(i+(shield?.5:0))*2*Math.PI/n,r=shield?.161:.118;
-      g.pin('edge',s,x+r*Math.cos(ang),RW+r*Math.sin(ang),z+(shield?.138:.095)*s,.016,.020);
-    }
-    if(shield){
-      g.box('sole',x+dir*.139,.46,z+s*.125,.088,.087,.06,.012);
-      // The pronounced U return is apparent on the trailing-cap cover.
-      g.cable('belt',[[x+dir*.164,.466,z+s*.135],[x+dir*.246,.365,s*1.021],
-        [x+dir*.216,.158,s*1.046],[x+dir*.072,.115,s*1.049],[x-dir*.110,.145,s*1.026],
-        [x-dir*.272,.292,s*.983],[x-dir*.286,.508,s*.935]],.0165,7);
-    }else if(plug){
-      g.pin('oiled',s,x,RW,z+s*.16,.043,.015,10);
-      g.plate('plate',[[x-.04,.454],[x+.073,.452],[x+.097,.402],[x-.039,.38]],z+s*.173,.040);
-      // The short inboard return crosses to a frame terminal; the long
-      // flexible body jumper is modelled separately and follows body roll.
-      g.cable('hoseGrey',[[x+.018*dir,.434,z+s*.176],[x-.124*dir,.488,s*1.040],
-        [x-.178*dir,.592,s*1.029],[x-.257*dir,.605,s*1.024],
-        [x-.352*dir,.551,s*1.025],[x-.489*dir,.425,s*1.010],[x-.596*dir,.426,s*.99],
-        [x-.691*dir,.450,s*.968]],.010,6);
-    }
-  }
-
+  // Stop between arm and box, in the gap between the two ears.
+  g.box('soot',x,.566,s*.912,.100,.040,.08);if(g.near)g.box('iron',x+dir*.012,.628,s*.968,.024,.036,.014,.003);
 }
 function motorBlock(g,dir){
   const x=dir*HALF_WB,xi=x-dir*.458,z=.387*dir;
@@ -190,66 +185,59 @@ function braking(g,dir,s,motor){
   }
 }
 
-function carrier(g,motor,index){
-  g.box('sole',0,.245,0,.508,.187,1.701,.029);
+function carrier(g,motor,index,odd,lead){
+  g.box('sole',0,.232,0,.508,.187,1.701,.029);
   for(const s of pm){
-    const z=.86*s;
+    const z=.86*s,F=s*.965;
     castFrame(g,s,z);
-    if(g.mid){
-      g.box('painted',0,.152,.93*s,.49,.024,.044,.006);
-      // Raised curved sill, axle guard stops and casing bolts.
-      for(const a of pm){
-        // Recessed cast plugs are broad, almost flush circles, not raised bolt heads.
-        const xo=a*.258;
-        g.turn('painted',[xo,.222,s*.963],[0,0,s],[[0,0],[0,.067],[.008,.068],[.010,.061],[.010,0]],g.near?20:12);
-        if(g.near)g.turn('castLip',[xo,.222,s*.966],[0,0,s],[[0,.051],[.007,.060],[.007,.069],[0,.073]],20);
-        g.rod('cast',[a*.375,.531,z],[a*.375,.565,-.039*s],.076,8);
-        g.box('painted',a*.51,.748,z,.114,.054,.213,.009);
-        if(g.near){
-          for(const [X,Y,S] of [[.421,.266,.030],[.489,.359,.032],[.572,.473,.031],[1.474,.593,.022]]){
-            g.pin('castLip',s,a*X,Y,s*.962,S+.011,.008,12);
-            g.pin('painted',s,a*X,Y,s*.97,S,.012,6);
-          }
-          // Replace the old, wide free-floating cap by a narrow casting lip.
-          g.box('castLip',a*1.068,.742,s*.868,.798,.013,.182,.003);
-          g.box('sole',a*.508,.778,s*.844,.157,.044,.185,.004);
-          g.box('flange',a*.508,.806,s*.831,.106,.024,.147,.003);
-          g.rod('painted',[a*.145,.291,s*.948],[a*.102,.205,s*.951],.013,8);
-        }
+    if(!g.mid){g.box('sole',0,.42,z,.40,.18,.156);continue;}
+    for(const a of pm){
+      // Round plug welds: two in the web of every bogie, one on each arm of the trailer bogies.
+      g.turn('castLip',[a*.261,.220,F],[0,0,s],[[0,.072],[.004,.070],[.005,.064],[.002,.061],[.002,0]],g.near?26:12,1.02);
+      if(!motor)g.turn('castLip',[a*.480,.531,F],[0,0,s],[[0,.052],[.003,.050],[.004,.045],[.0015,.042],[.0015,0]],g.near?20:10);
+      else if(g.near)for(const [X,Y] of [[.512,.496],[.386,.394],[.490,.338],[.440,.244]]){
+        // Motor bogies: four bolts through each arm where the motor and brake brackets sit behind it.
+        g.pin('castLip',s,a*X,Y,F,.027,.005,12);g.pin('edge',s,a*X,Y,F+s*.004,.019,.014,6);g.pin('pin',s,a*X,Y,F+s*.016,.009,.009,6);
       }
-    }
-    if(!g.mid){g.box('sole',0,.474,z,.39,.177,.156);continue;}
-    // Registered 006/007 views: two dark bridged stacks can be seen BELOW
-    // the damper and one broad bellows ABOVE it. Their hidden attachments are
-    // approximations; do not equate this visible outline to a mechanism diagram.
-    for(const k of pm){
-      const xx=k*.117,zz=s*.84;
-      g.turn('spring',[xx,.39,zz],up,[[0,0],[0,.069],[.029,.083],[.068,.083],
-        [.085,.073],[.126,.076],[.161,.08],[.178,.071],[.179,0]],g.near?16:9);
-      g.rod('castLip',[xx,.384,zz],[xx,.406,zz],.091,g.near?14:8);
+      g.rod('cast',[a*.375,.52,z],[a*.375,.555,-.039*s],.076,8);
       if(g.near){
-        for(const yy of [.418,.443,.471,.524,.554])g.rod('rub',[xx,yy,zz],[xx,yy+.008,zz],.084,12);
-        g.pin('pin',s,xx,.402,s*.939,.024,.016);
+        // End of the side frame: oblique weld seam and the thickened lug around the eye.
+        g.wire('castLip',[[a*1.475,.722,F],[a*1.545,.578,F]],.0045,5);
+        g.turn('cast',[a*1.577,.652,F],[0,0,s],[[-.004,.060],[.010,.058],[.012,.052],[.012,.037],[-.01,.036]],20,1.05);
+        // Pipe laid along the arm.
+        g.wire('hoseBrown',[[a*.76,.730,s*.93],[a*.90,.746,s*.92],[a*1.14,.750,s*.915],[a*1.36,.734,s*.90]],.010,6);
       }
     }
-    g.box('painted',0,.394,z,.434,.034,.203,.009);
-    g.box('sole',0,.518,z,.139,.204,.155,.016);
-    g.box('plate',0,.6,.91*s,.167,.058,.096,.011);
-    if(g.near)g.box('vent',0,.601,.963*s,.095,.021,.018,.005);
-    const nearEnd=index===0?1:-1, x=nearEnd*.305;
-    // Bogie-end clevis and crosspin on the black, gaitered end of the damper.
-    for(const q of pm){
-      g.plate('painted',[[x-.066,.496],[x+.052,.502],[x+.067,.667],[x+.048,.714],
-        [x-.036,.715],[x-.059,.684]],s*.991+q*.055,.038);
-      if(g.near)g.pin('stain',s,x,.676,s*(1.059+q*.009),.023,.008);
+    if(lead){ // Foot step on the outer end of the leading bogie, below the crew door of car 1.
+      const X=1.554;g.box('plate',X,.630,s*1.085,.208,.016,.235,.003,1.25);g.plate('cast',[[X-.125,.638],[X+.125,.638],[X+.095,.690],[X-.075,.690]],s*.975,.022);
+      if(g.near){for(let i=-4;i<=4;i++)g.box('castLip',X+i*.021,.6405,s*1.085,.006,.005,.215);for(const i of pm)g.face('cast',[[X+i*.085,.622,s*.975],[X+i*.085,.622,s*1.17],[X+i*.085,.565,s*.975]],[i,0,0],.9);}
+    }
+    // Bolster end behind the web: rubber blocks between two brackets on a pan with four oblong pockets.
+    g.box('castDark',0,.394,s*.852,.545,.094,.140,.010,1.25);g.box('castDark',0,.357,s*.850,.44,.040,.120,.008,1.1);
+    for(const k of pm)for(const [q,w] of [[.060,.098],[.170,.078]])if(g.near)g.plate('soot',Array.from({length:12},(_,i)=>{const a=(i+.5)*Math.PI/6;return [k*q+Math.sign(Math.cos(a))*(w/2-.022)+.022*Math.cos(a),.394+.023*Math.sin(a)];}),s*.922,.0012);
+    for(const k of pm){g.box('rub',k*.148,.515,s*.862,.112,.155,.100,.006,1.25);g.box('castDark',k*.232,.590,s*.868,.085,.090,.130,.006,1.35);g.box('castDark',k*.262,.500,s*.840,.045,.130,.100,.005,1.2);}
+    g.plate('castDark',[[-.098,.440],[.098,.440],[.074,.655],[-.074,.655]],s*.880,.070,.95);
+    if(g.near)g.box('soot',0,.596,s*.9155,.070,.014,.002);
+    g.box('box',0,.52,s*.62,.86,.24,.03,.006,.62);
+    // Fork that takes the yaw damper, on an arm out of the bolster; its eye stands .24 m proud of the frame.
+    const e=index===0?1:-1,q=TRUCK_EYE,D=s*q.z,Y=q.y;
+    g.box('castDark',e*.150,.640,s*1.02,.30,.050,.30,.012,1.35);g.box('castGrey',e*.120,Y-.002,D,.070,.105,.115,.008);
+    for(const k of pm)g.plate('castGrey',[[-e*.036,Y-.022],[-e*.020,Y-.038],[e*.092,Y-.042],[e*.092,Y+.046],[-e*.020,Y+.040],[-e*.036,Y+.022]],s*(q.z+k*.052),.022,1.1);
+    if(g.near){
+      g.rod('edge',[0,Y,s*(q.z-.068)],[0,Y,s*(q.z+.070)],.020,12);
+      g.box('castGrey',e*.172,Y-.004,D,.036,.112,.135,.004,1.12);g.box('soot',e*.172,Y,s*(q.z+.0685),.014,.070,.001);
+      for(const i of pm)g.pin('pin',s,e*.120,Y+i*.030,s*(q.z+.0575),.009,.008,6);
+      g.plate('castGrey',[[e*.190,Y+.012],[e*.305,Y+.012],[e*.305,Y-.050],[e*.190,Y-.062]],D,.016,1.05);g.plate('soot',Array.from({length:10},(_,i)=>[e*.245+.028*Math.cos(i*.628),Y-.018+.014*Math.sin(i*.628)]),s*(q.z+.0085),.001);
+      // Cross-shaped clip that ties the cable to the frame: left side, outer end of the motor bogies next to the gland.
+      if(motor&&s*e<0){const c=e*.375;for(const k of pm)g.wire('rub',[[c-k*.075,.360,s*.985],[c,.265,s*.992],[c+k*.075,.170,s*.985]],.013,5);}
     }
   }
   for(const dir of pm){
-    g.box('sole',dir*1.549,.605,0,.114,.129,1.698,.016);
-    g.box('iron',dir*.55,.531,0,.147,.104,1.715,.016);
+    g.box('sole',dir*1.549,.605,0,.114,.115,1.60,.016);
+    g.box('iron',dir*.55,.520,0,.147,.104,1.66,.016);
     if(motor&&g.mid)motorBlock(g,dir);
     for(const s of pm){
-      axlebox(g,motor,dir,s,index);
+      axlebox(g,motor,dir,s,index,odd);
       if(g.mid)braking(g,dir,s,motor);
     }
   }
@@ -263,16 +251,22 @@ function cradle(g,index){
     // above the damper; do not mount them at wheel-centre height.
     g.turn('spring',[0,.762,s*.748],up,[[0,0],[0,.18],[.024,.227],[.048,.249],[.087,.252],[.127,.229],[.133,.192],[.134,0]],g.near?24:g.mid?15:9);
     g.rod('painted',[0,.744,s*.748],[0,.773,s*.748],.23,g.near?18:9);
-    const xx=(index===0?-1:1)*.597, outer=s*.994;
-    // Body-side triangular hanger, on the bright piston end; two ears and
-    // their pin follow the tilting shell rather than the truck casting.
-    for(const zz of [-.052,.052]){
-      g.plate('painted',[[xx-.122,.915],[xx+.122,.915],[xx+.09,.874],[xx+.048,.66],[xx+.032,.637],
-        [xx-.035,.637],[xx-.051,.659],[xx-.083,.862]],outer+zz,.028);
-    }
-    g.box('plate',xx,.928,outer,.295,.037,.184,.008);
-    g.pin('castLip',s,xx,.687,outer+s*.055,.046,.025,12);
-    if(g.near)for(const k of pm){g.rod('steel',[xx+k*.10,.928,outer-.041],[xx+k*.10,.957,outer-.041],.013,7);}
+    const xx=(index===0?-1:1)*BODY_EYE.x,outer=s*BODY_EYE.z,ey=BODY_EYE.y;
+    // Hanger under the sill: .30 m wide at its bolted head, tapering to the damper pin.
+    for(const zz of [-.052,.052])
+      g.plate('hanger',[[xx-.118,.905],[xx+.118,.905],[xx+.100,.868],[xx+.050,ey+.055],[xx+.040,ey-.040],[xx+.022,ey-.058],[xx-.022,ey-.058],[xx-.040,ey-.040],[xx-.050,ey+.055],[xx-.100,.868]],outer+zz,.022);
+    g.box('hanger',xx,(.86+ey+.075)/2,outer,.085,.105,.090,.006,.94);g.box('hanger',xx,.912,outer,.310,.020,.170,.004,1.04);
+    g.box('sole',xx,.955,outer-s*.10,.26,.07,.30,.006);
+    g.pin('castGrey',s,xx,ey,outer+s*.060,.034,.024,12);
+    if(g.near)for(const k of pm)for(const j of pm)g.rod('steel',[xx+k*.132,.900,outer+j*.055],[xx+k*.132,.886,outer+j*.055],.013,6);
+    // White junction box under the sill, outboard of the bogie centre, on its pale back plate, and the
+    // rod with two ball ends that follows the height of the bolster.
+    const w=(index===0?1:-1);
+    g.box('boxPale',w*.432,.826,s*1.238,.190,.112,.016,.004,.95);g.box('junction',w*.425,.842,s*1.262,.143,.080,.034,.010);
+    g.box('boxPale',w*.432,.888,s*1.19,.21,.012,.11,.003,.8);
+    if(g.near){for(const i of pm)g.pin('edge',s,w*.425+i*.048,.815,s*1.279,.007,.005,6);g.rod('pin',[w*.520,.772,s*1.238],[w*.520,.735,s*1.238],.008,6);
+      g.rod('pin',[w*.308,.690,s*1.19],[w*.308,.835,s*1.17],.0065,6);for(const [y,d] of [[.690,1.19],[.832,1.17]])g.pin('castGrey',s,w*.308,y,s*(d-.014),.015,.028,10);
+      g.cable('light',[[w*.335,.846,s*1.262],[w*.290,.858,s*1.25],[w*.235,.862,s*1.22]],.006,5);}
     g.box('edge',0,.912,s*.817,.373,.067,.191,.012);
     if(!g.mid)continue;
     // Half-leaves of the rocking guide. Their arc centres are on the vehicle
@@ -293,57 +287,48 @@ function cradle(g,index){
     g.box('edge',0,.672,s*.407,.381,.142,.147,.012);
   }
 }
-const EYE_A=.103,EYE_B=.898;
-// Derived with the registered 2008 still + A4 side checks, not factory data.
-export const TRUCK_EYE={x:.305,y:.676,z:.991}, BODY_EYE={x:.597,y:.687,z:.994};
+export const EYE_A=.103,EYE_B=.773;
+// Eyes triangulated from right-side (2026) and left-side (2010, 2008) photographs and read off the broadside
+// of Kuro 383-2: the damper hangs straight below the sill, |z| = 1.19, .67 m between pins, bracket towards the car centre.
+export const TRUCK_EYE={x:0,y:.698,z:1.190},BODY_EYE={x:.670,y:.698,z:1.190};
 function bearingEye(g,x){
-  g.plate('edge',[[x-.079,-.043],[x-.051,-.069],[x+.047,-.070],[x+.076,-.046],
-    [x+.076,.047],[x+.05,.068],[x-.047,.069],[x-.077,.044]],0,.083);
-  g.rod('sole',[x,0,-.054],[x,0,.054],.049,g.near?15:8);
-  if(g.near)for(const s of pm){
-    g.pin('steel',s,x,0,.054*s,.035,.013,12);g.pin('edge',s,x,0,.066*s,.022,.006,6);
-  }
+  g.plate('castGrey',[[x-.055,-.032],[x-.036,-.050],[x+.036,-.050],[x+.055,-.032],[x+.055,.034],[x+.036,.050],[x-.036,.050],[x-.055,.034]],0,.074);
+  g.rod('sole',[x,0,-.042],[x,0,.042],.032,g.near?15:8);
 }
+const Xa=X.toArray();
 function damperBody(g){
   bearingEye(g,EYE_A);
-  g.turn('sole',[0,0,0],X.toArray(),[[.135,0],[.135,.031],[.187,.045],
-    [.203,.067],[.269,.067],[.295,.057],[.544,.056],[.549,.067],[.568,.067],[.578,.055],[.578,0]],g.near?20:11);
-  // Flexible corrugated protective gaiter between the union and cylinder.
-  const pleats=[];
-  const n=g.near?16:4;
-  for(let i=0;i<=n;i++){
-    const x=.305+i*.239/n;pleats.push([x,.060]);
-    if(i<n)pleats.push([x+.239/n*.51,.071]);
-  }
-  g.turn('rub',[0,0,0],X.toArray(),pleats,g.near?14:8);
-  if(g.near){
-    for(const d of [.199,.242,.297,.549])g.rod('painted',[d,0,0],[d+.014,0,0],.071,16);
-    g.box('plate',.376,.05,-.043,.10,.025,.055,.006);
-    g.box('iron',.371,.057,-.071,.074,.024,.027,.006);
-    for(const i of pm){g.rod('pin',[.376+i*.037,.061,-.046],[.376+i*.037,.071,-.046],.009,6);}
-  }
+  g.turn('barrel',[0,0,0],Xa,[[.140,0],[.140,.030],[.162,.034],[.166,.050],[.204,.050],[.208,.042],[.208,0]],g.near?20:11,.9);
+  // Dust bellows with fine even pleats, .19 m long and .112 m across.
+  const L=[[.206,.040]],k=g.near?22:3;for(let i=0;i<k;i++){const x=.210+i*.192/k,h=.192/k;if(g.near)L.push([x,.0525],[x+h*.5,.056]);else L.push([x,.0545],[x+h*.9,.0545]);}
+  L.push([.402,.0525],[.404,.040]);g.turn('sleeve',[0,0,0],Xa,L,g.near?22:11);
 }
 function damperRod(g){
-  // The polished section translates into the gland; it does not scale its
-  // diameter, eyes or gaiter at close LOD. Nominal overlap allows overtravel.
-  g.turn('flange',[0,0,0],X.toArray(),[[.201,0],[.201,.039],[.669,.039],[.686,.047],
-    [.805,.047],[.832,.04],[.872,.037],[.872,0]],g.near?16:9);
-  g.rod('silver',[.491,0,0],[.788,0,0],.056,g.near?19:9);
-  g.rod('iron',[.810,0,0],[.848,0,0],.063,g.near?16:8);bearingEye(g,EYE_B);
+  // Cylinder end: keeps its size and slides under the bellows as the body tilts.
+  g.turn('barrel',[0,0,0],Xa,[[.300,0],[.300,.0465],[.716,.0465],[.726,.041],[.728,.028],[.742,.026],[.742,0]],g.near?22:10);
+  if(g.near)g.turn('barrel',[0,0,0],Xa,[[.700,.0465],[.702,.049],[.716,.049],[.718,.044]],20,.92);
+  bearingEye(g,EYE_B);
 }
 function damper(g){damperBody(g);damperRod(g);}
 function guard(g){
+  // V-shaped blade ahead of the leading axle, hung on two boxed legs, with a rubber flap over each rail.
+  // Side elevation from the broadside of Kuro 383-2; the depth of the V is estimated.
   for(const s of pm){
-    g.plate('iron',[[1.537,.71],[1.683,.729],[1.782,.172],[1.727,.071],[1.62,.075],[1.593,.287]],.854*s,.14);
-    const quad=(a,b,c,d,v,t)=>g.face('case',[a,b,c,d],v,t);
-    const a=[1.706,.061,s*1.076],b=[2.163,.073,0],c=[2.143,.278,0],d=[1.702,.234,s*1.076];
-    const [A,B,C,D]=[a,b,c,d].map(([x,y,z])=>[x-.017,y,z]);
-    quad(a,b,c,d,[1,0,s],.78);quad(A,B,C,D,[-1,0,-s],.61);
-    quad(a,b,B,A,[0,-1,0],.66);quad(d,c,C,D,[0,1,0],.93);quad(a,d,D,A,[0,0,s],.72);
-    g.rod('edge',a,b,.016,6);
-    g.rod('edge',c,d,.018,6);
-    g.rod('sole',[1.61,.489,s*.739],[1.92,.15,s*.529],.036,7);
-    if(g.near)for(const y of [.54,.612])g.pin('pin',s,1.622,y,s*.924,.016,.018);
+    g.plate('castDark',[[1.700,.722],[1.790,.722],[1.850,.548],[1.924,.252],[1.700,.252]],.905*s,.105,1.35);
+    if(g.near)g.box('castDark',1.702,.487,s*.955,.014,.470,.030,.002,1.5);
+    const P=[[1.690,1.050],[1.80,.955],[2.325,0]],lo=[.112,.108,.139],hi=[.246,.250,.284];
+    for(let i=1;i<3;i++){
+      const [a,b]=[P[i-1],P[i]],q=(p,y,o=0)=>[p[0]-o,y,s*p[1]];
+      g.face('beamDark',[q(a,lo[i-1]),q(b,lo[i]),q(b,hi[i]),q(a,hi[i-1])],[1,0,s],1);g.face('beamDark',[q(a,lo[i-1],.018),q(b,lo[i],.018),q(b,hi[i],.018),q(a,hi[i-1],.018)],[-1,0,-s],.7);
+      g.face('beamDark',[q(a,hi[i-1]),q(b,hi[i]),q(b,hi[i],.10),q(a,hi[i-1],.10)],[0,1,0],1.2);g.face('beamDark',[q(a,lo[i-1]),q(b,lo[i]),q(b,lo[i],.10),q(a,lo[i-1],.10)],[0,-1,0],.7);
+    }
+    // Rounded rear end of the blade.
+    const E=Array.from({length:g.near?9:5},(_,i,)=>{const a=-Math.PI/2+Math.PI*i/(g.near?8:4);return [1.690-.034*Math.cos(a),.179+.067*Math.sin(a)];}),zE=x=>s*(1.050+(1.690-x)*.864);
+    g.face('beamDark',E.map(([x,y])=>[x,y,zE(x)]),[1,0,s],1);g.face('beamDark',E.map(([x,y])=>[x-.018,y,zE(x)]),[-1,0,-s],.7);
+    for(let i=1;i<E.length;i++){const [a,b]=[E[i-1],E[i]];g.face('beamDark',[[a[0],a[1],zE(a[0])],[b[0],b[1],zE(b[0])],[b[0]-.018,b[1],zE(b[0])],[a[0]-.018,a[1],zE(a[0])]],[-1,(a[1]+b[1])/2-.179,.8*s],.9);}
+    g.box('rub',1.870,.072,s*.745,.100,.095,.028,.003);g.box('castDark',1.870,.118,s*.745,.130,.028,.050,.003);
+    g.rod('sole',[1.61,.505,s*.739],[2.02,.20,s*.40],.032,7);
+    if(g.near)for(const y of [.60,.67])g.pin('pin',s,1.735,y,s*.957,.014,.014);
   }
 }
 // A4 series-production asymmetric passive steering (vehicle outer axles
@@ -361,7 +346,7 @@ export function mountTruck({body,root,car},index){
     model=motor?'C-DT61A':'C-TR245A';
   const id=(part,side='C',n=1)=>label(car,part,end,side,n);
   const truck=frame(root,id(model),longitudinal);
-  const carrierFor=l=>stock(model+'-frame-'+end,l,g=>carrier(g,motor,index));
+  const odd=car.no===6,lead=car.no===1&&!index,carrierFor=l=>stock(model+(odd?'-6':lead?'-1':'')+'-frame-'+end,l,g=>carrier(g,motor,index,odd,lead));
   const wheelFor=l=>stock(model+'-wheels',l,g=>wheel(g,motor));
   const damperFor=l=>l===0?stock('yaw-damper-barrel',0,damperBody):stock('yaw-damper',l,damper);
   const pistonFor=()=>stock('yaw-damper-piston',0,damperRod);
@@ -409,7 +394,7 @@ export function mountTruck({body,root,car},index){
       joint.set(towardEnd*TRUCK_EYE.x,TRUCK_EYE.y,s*TRUCK_EYE.z);
       target.set(longitudinal-towardEnd*BODY_EYE.x,BODY_EYE.y-car.pivotY,s*BODY_EYE.z).applyAxisAngle(X,roll);
       target.y+=car.pivotY;target.sub(truck.position).applyQuaternion(qInv).sub(joint);
-      // The authored bearing eyes are at 0.103 and 0.898 m, not at mesh x=0/1.
+      // The authored bearing eyes are at EYE_A and EYE_B, not at mesh x=0/1.
       // Align the two eyes with their moving mount pins on both sides and on curves.
       const distance=target.length();target.normalize();
       dam.scale.x=lod===0?1:distance/(EYE_B-EYE_A);

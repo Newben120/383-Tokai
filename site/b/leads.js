@@ -3,9 +3,10 @@
  * a moving upper bracket. Wiring functions, clamp spacing & diameters estimated. */
 import * as T from 'three';
 import {pm,stock,put} from './shop.js';
-function build(g,motor,first){
+import {journal} from './bogie.js';
+function build(g,motor,index,odd){
   for(const s of pm)for(const h of pm){
-    const flat=h*s===1,shield=!motor&&flat,plug=motor?!flat:!flat&&(s>0)===first;
+    const {shield,plug}=journal(motor,h,s,index,odd);
     if(!shield&&!plug)continue;
     const p=(v,y,z)=>[h*(1.125+v),y,s*z],r=shield?.012:.013;
     const route=[p(.102,.45,1.003),p(.151,.487,1.012),p(.156,.627,1.019),p(.209,.68,1.012),
@@ -21,7 +22,7 @@ function build(g,motor,first){
 }
 const range=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a)));
 export function jumper(truck,id,car,index,longitudinal){
-  const baseFor=l=>stock('cable-leads-'+(car.powered?'M':'T')+'-'+index,l,g=>build(g,car.powered,index===0));
+  const baseFor=l=>stock('cable-leads-'+(car.no===6?'6':car.powered?'M':'T')+'-'+index,l,g=>build(g,car.powered,index,car.no===6));
   const own=new Map();let mesh=null;
   const rot=new T.Quaternion(),rel=new T.Quaternion(),delta=new T.Vector3(),qa=new T.Vector3(1,0,0);
   function geometry(lod){
