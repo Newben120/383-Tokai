@@ -19,9 +19,9 @@
       "use": "Licensed photo for visual comparison only. Separate from vehicle textures. Resolution may be reduced; original scenery/subject retained."
     },
     "model": {
-      "author": "Phase 2.1",
-      "captured": "2026-12-26T05:57:54.322+09:00",
-      "saved": "2026-12-26T05:57:56.097+09:00",
+      "author": "Phase 2.5",
+      "captured": "2026-12-27T02:08:44.243+09:00",
+      "saved": "2026-12-27T02:08:46.273+09:00",
       "original": "gallery.mjs/compare-end.png",
       "environment": "Three.js r183 / Chromium WebGL2 / SwiftShader",
       "camera": {
@@ -60,9 +60,9 @@
       "use": "Licensed photo for visual comparison only. Separate from vehicle textures. Resolution may be reduced; original scenery/subject retained."
     },
     "model": {
-      "author": "Phase 2.1",
-      "captured": "2026-12-26T05:57:56.098+09:00",
-      "saved": "2026-12-26T05:57:58.825+09:00",
+      "author": "Phase 2.5",
+      "captured": "2026-12-27T02:08:46.273+09:00",
+      "saved": "2026-12-27T02:08:49.131+09:00",
       "original": "gallery.mjs/compare-tail.png",
       "environment": "Three.js r183 / Chromium WebGL2 / SwiftShader",
       "camera": {
@@ -101,9 +101,9 @@
       "use": "Licensed photo for visual comparison only. Separate from vehicle textures. Resolution may be reduced; original scenery/subject retained."
     },
     "model": {
-      "author": "Phase 2.1",
-      "captured": "2026-12-26T05:57:58.825+09:00",
-      "saved": "2026-12-26T05:57:59.955+09:00",
+      "author": "Phase 2.5",
+      "captured": "2026-12-27T02:08:49.132+09:00",
+      "saved": "2026-12-27T02:08:50.055+09:00",
       "original": "gallery.mjs/compare-nose.png",
       "environment": "Three.js r183 / Chromium WebGL2 / SwiftShader",
       "camera": {
@@ -142,9 +142,9 @@
       "use": "Licensed photo for visual comparison only. Separate from vehicle textures. Resolution may be reduced; original scenery/subject retained."
     },
     "model": {
-      "author": "Phase 2.1",
-      "captured": "2026-12-26T05:57:59.955+09:00",
-      "saved": "2026-12-26T05:58:01.483+09:00",
+      "author": "Phase 2.5",
+      "captured": "2026-12-27T02:08:50.055+09:00",
+      "saved": "2026-12-27T02:08:51.747+09:00",
       "original": "gallery.mjs/compare-green.png",
       "environment": "Three.js r183 / Chromium WebGL2 / SwiftShader",
       "camera": {
@@ -183,9 +183,9 @@
       "use": "Licensed photo for visual comparison only. Separate from vehicle textures. Resolution may be reduced; original scenery/subject retained."
     },
     "model": {
-      "author": "Phase 2.1",
-      "captured": "2026-12-26T05:58:01.483+09:00",
-      "saved": "2026-12-26T05:58:02.781+09:00",
+      "author": "Phase 2.5",
+      "captured": "2026-12-27T02:08:51.747+09:00",
+      "saved": "2026-12-27T02:08:52.847+09:00",
       "original": "gallery.mjs/compare-regular.png",
       "environment": "Three.js r183 / Chromium WebGL2 / SwiftShader",
       "camera": {
@@ -224,11 +224,11 @@
       "use": "Licensed photo for visual comparison only. Separate from vehicle textures. Resolution may be reduced; original scenery/subject retained."
     },
     "model": {
-      "author": "A–E 車両・環境／F 統合・撮影・検証",
-      "captured": "2026-12-24T16:27:01.378+09:00",
-      "saved": "2026-12-24T16:27:17.375+09:00",
-      "original": "blind.png",
-      "environment": "Three.js r183 / Chromium 158 WebGL2 / SwiftShader",
+      "author": "Phase 2.5",
+      "captured": "2026-12-27T02:08:52.847+09:00",
+      "saved": "2026-12-27T02:08:53.675+09:00",
+      "original": "gallery.mjs/compare-blind.png",
+      "environment": "Three.js r183 / Chromium WebGL2 / SwiftShader",
       "camera": {
         "position": [
           25.0375,
@@ -265,9 +265,9 @@
       "use": "Licensed photo for visual comparison only. Separate from vehicle textures. Resolution may be reduced; original scenery/subject retained."
     },
     "model": {
-      "author": "Phase 2.1",
-      "captured": "2026-12-26T05:58:02.782+09:00",
-      "saved": "2026-12-26T05:58:04.057+09:00",
+      "author": "Phase 2.5",
+      "captured": "2026-12-27T02:08:53.676+09:00",
+      "saved": "2026-12-27T02:08:54.712+09:00",
       "original": "gallery.mjs/compare-cab.png",
       "environment": "Three.js r183 / Chromium WebGL2 / SwiftShader",
       "camera": {

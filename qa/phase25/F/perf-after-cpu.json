@@ -1,12 +1,12 @@
 {
  "backend": "Canvas2D CPU",
- "first": 9322,
+ "first": 5638,
  "views": {
   "front1": {
-   "draw": 1778,
-   "tri": 883399,
-   "update": 0.6,
-   "render": 205,
+   "draw": 1779,
+   "tri": 889241,
+   "update": 0.4,
+   "render": 128,
    "buffer": [
     586,
     419
@@ -14,10 +14,10 @@
    "lod": "122222"
   },
   "front6": {
-   "draw": 784,
-   "tri": 550031,
-   "update": 0.5,
-   "render": 157,
+   "draw": 783,
+   "tri": 553859,
+   "update": 0.4,
+   "render": 89.6,
    "buffer": [
     586,
     419
@@ -26,9 +26,9 @@
   },
   "side1": {
    "draw": 552,
-   "tri": 503916,
-   "update": 0.5,
-   "render": 174.5,
+   "tri": 505346,
+   "update": 0.4,
+   "render": 92.6,
    "buffer": [
     586,
     419
@@ -37,9 +37,9 @@
   },
   "side2": {
    "draw": 552,
-   "tri": 503916,
+   "tri": 505346,
    "update": 0.4,
-   "render": 178.2,
+   "render": 95.8,
    "buffer": [
     586,
     419
@@ -48,9 +48,9 @@
   },
   "side3": {
    "draw": 552,
-   "tri": 503916,
-   "update": 0.5,
-   "render": 173.5,
+   "tri": 505346,
+   "update": 0.4,
+   "render": 95.1,
    "buffer": [
     586,
     419
@@ -59,9 +59,9 @@
   },
   "side4": {
    "draw": 552,
-   "tri": 503916,
-   "update": 0.5,
-   "render": 171.7,
+   "tri": 505346,
+   "update": 0.4,
+   "render": 96.3,
    "buffer": [
     586,
     419
@@ -70,9 +70,9 @@
   },
   "side5": {
    "draw": 552,
-   "tri": 503916,
+   "tri": 505346,
    "update": 0.4,
-   "render": 134.8,
+   "render": 97.9,
    "buffer": [
     586,
     419
@@ -81,9 +81,9 @@
   },
   "side6": {
    "draw": 552,
-   "tri": 503916,
-   "update": 0.4,
-   "render": 161.5,
+   "tri": 505346,
+   "update": 0.3,
+   "render": 103.6,
    "buffer": [
     586,
     419
@@ -91,10 +91,10 @@
    "lod": "122222"
   },
   "bogie2": {
-   "draw": 165,
-   "tri": 201975,
-   "update": 0.5,
-   "render": 115.3,
+   "draw": 166,
+   "tri": 204630,
+   "update": 0.4,
+   "render": 71.5,
    "buffer": [
     586,
     419
@@ -103,9 +103,9 @@
   },
   "under4": {
    "draw": 279,
-   "tri": 366612,
+   "tri": 369458,
    "update": 0.4,
-   "render": 409.1,
+   "render": 250.2,
    "buffer": [
     586,
     419
@@ -113,10 +113,10 @@
    "lod": "222022"
   },
   "panto2": {
-   "draw": 129,
-   "tri": 158503,
-   "update": 0.3,
-   "render": 285.7,
+   "draw": 130,
+   "tri": 160764,
+   "update": 0.4,
+   "render": 203.9,
    "buffer": [
     586,
     419
@@ -125,9 +125,9 @@
   },
   "door3": {
    "draw": 175,
-   "tri": 138243,
-   "update": 0.3,
-   "render": 117,
+   "tri": 140053,
+   "update": 0.4,
+   "render": 87.6,
    "buffer": [
     586,
     419
@@ -136,9 +136,9 @@
   },
   "salon3": {
    "draw": 1007,
-   "tri": 552729,
+   "tri": 557137,
    "update": 0.4,
-   "render": 231.6,
+   "render": 174.1,
    "buffer": [
     586,
     419
@@ -146,10 +146,10 @@
    "lod": "220222"
   },
   "hero1-low": {
-   "draw": 556,
-   "tri": 504422,
+   "draw": 557,
+   "tri": 507544,
    "update": 0.3,
-   "render": 104.7,
+   "render": 62.9,
    "buffer": [
     420,
     300
@@ -158,9 +158,9 @@
   },
   "hero1-high": {
    "draw": 553,
-   "tri": 504388,
+   "tri": 505818,
    "update": 0.3,
-   "render": 181.3,
+   "render": 116.9,
    "buffer": [
     738,
     527
@@ -169,9 +169,9 @@
   },
   "night1": {
    "draw": 552,
-   "tri": 503916,
-   "update": 0.4,
-   "render": 145.3,
+   "tri": 505346,
+   "update": 0.3,
+   "render": 88.4,
    "buffer": [
     586,
     419
@@ -180,44 +180,44 @@
   }
  },
  "textures": 34,
- "geometries": 767,
+ "geometries": 768,
  "programs": 0,
  "cars": [
   {
    "no": 1,
    "mesh": 230,
-   "tri": 544492,
-   "verts": 384275
+   "tri": 545846,
+   "verts": 385208
   },
   {
    "no": 2,
    "mesh": 205,
-   "tri": 278426,
-   "verts": 199880
+   "tri": 281117,
+   "verts": 201423
   },
   {
    "no": 3,
    "mesh": 148,
-   "tri": 197756,
-   "verts": 158061
+   "tri": 199760,
+   "verts": 159198
   },
   {
    "no": 4,
    "mesh": 146,
-   "tri": 365522,
-   "verts": 168289
+   "tri": 368129,
+   "verts": 169790
   },
   {
    "no": 5,
    "mesh": 177,
-   "tri": 347570,
-   "verts": 184620
+   "tri": 348352,
+   "verts": 185052
   },
   {
    "no": 6,
-   "mesh": 251,
-   "tri": 541255,
-   "verts": 376636
+   "mesh": 252,
+   "tri": 542887,
+   "verts": 377547
   }
  ]
 }

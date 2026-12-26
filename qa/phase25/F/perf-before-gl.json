@@ -1,12 +1,12 @@
 {
  "backend": "WebGL 2",
- "first": 20106,
+ "first": 8006,
  "views": {
   "front1": {
    "draw": 709,
    "tri": 1023553,
-   "update": 0.7,
-   "render": 852.5,
+   "update": 0.5,
+   "render": 435.1,
    "buffer": [
     896,
     640
@@ -16,8 +16,8 @@
   "front6": {
    "draw": 677,
    "tri": 971421,
-   "update": 0.6,
-   "render": 790.9,
+   "update": 0.5,
+   "render": 435.2,
    "buffer": [
     896,
     640
@@ -27,8 +27,8 @@
   "side1": {
    "draw": 378,
    "tri": 709801,
-   "update": 0.5,
-   "render": 841.6,
+   "update": 0.6,
+   "render": 424.3,
    "buffer": [
     896,
     640
@@ -38,8 +38,8 @@
   "side2": {
    "draw": 378,
    "tri": 709801,
-   "update": 0.5,
-   "render": 822.9,
+   "update": 0.4,
+   "render": 417.9,
    "buffer": [
     896,
     640
@@ -49,8 +49,8 @@
   "side3": {
    "draw": 378,
    "tri": 709801,
-   "update": 0.5,
-   "render": 789.9,
+   "update": 0.4,
+   "render": 421.6,
    "buffer": [
     896,
     640
@@ -60,8 +60,8 @@
   "side4": {
    "draw": 378,
    "tri": 709801,
-   "update": 0.5,
-   "render": 781.9,
+   "update": 0.3,
+   "render": 420.6,
    "buffer": [
     896,
     640
@@ -71,8 +71,8 @@
   "side5": {
    "draw": 378,
    "tri": 709801,
-   "update": 0.5,
-   "render": 802.6,
+   "update": 0.4,
+   "render": 423.1,
    "buffer": [
     896,
     640
@@ -83,7 +83,7 @@
    "draw": 378,
    "tri": 709801,
    "update": 0.4,
-   "render": 722.7,
+   "render": 422.3,
    "buffer": [
     896,
     640
@@ -93,8 +93,8 @@
   "bogie2": {
    "draw": 137,
    "tri": 483455,
-   "update": 0.4,
-   "render": 436.3,
+   "update": 0.5,
+   "render": 264,
    "buffer": [
     896,
     640
@@ -105,7 +105,7 @@
    "draw": 160,
    "tri": 722711,
    "update": 0.4,
-   "render": 520.4,
+   "render": 299.3,
    "buffer": [
     896,
     640
@@ -115,8 +115,8 @@
   "panto2": {
    "draw": 123,
    "tri": 436464,
-   "update": 0.4,
-   "render": 428.9,
+   "update": 0.5,
+   "render": 270,
    "buffer": [
     896,
     640
@@ -127,7 +127,7 @@
    "draw": 218,
    "tri": 641762,
    "update": 0.4,
-   "render": 592.5,
+   "render": 356.6,
    "buffer": [
     896,
     640
@@ -138,7 +138,7 @@
    "draw": 353,
    "tri": 613772,
    "update": 0.4,
-   "render": 840.7,
+   "render": 494,
    "buffer": [
     896,
     640
@@ -149,7 +149,7 @@
    "draw": 379,
    "tri": 474057,
    "update": 0.4,
-   "render": 261.4,
+   "render": 142.9,
    "buffer": [
     698,
     499
@@ -160,7 +160,7 @@
    "draw": 397,
    "tri": 831431,
    "update": 0.4,
-   "render": 773.8,
+   "render": 451.9,
    "buffer": [
     896,
     640
@@ -170,8 +170,8 @@
   "night1": {
    "draw": 396,
    "tri": 729565,
-   "update": 0.5,
-   "render": 735.3,
+   "update": 0.3,
+   "render": 435,
    "buffer": [
     896,
     640
