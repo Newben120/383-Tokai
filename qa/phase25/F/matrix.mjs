@@ -2,7 +2,7 @@
  *   node --import ./qa/phase25/F/three.mjs qa/phase25/F/matrix.mjs */
 const at=p=>import(new URL('../../../site/'+p,import.meta.url).href);
 const {UNITS}=await at('b/units.js'),{layout}=await at('a/layout.js'),{DEST_X,RULE_X,LAMP_X}=await at('a/register.js'),{LOUVRE,lampRows}=await at('a/side-fittings.js');
-const NAME={box:'機器箱',duct:'長い箱（羽根窓つき）',slim:'羽根窓の細い箱',inverter:'補助電源装置（SIV）とみられる長い箱',hitch:'連結側の箱と吊り金具',air:'空気圧縮機まわり',tank:'横置き元空気だめ',cover:'大型カバー',bay:'奥まった区画',stirrup:'扉下の踏段',valves:'弁まわり',blower:'送風機まわり',reactors:'リアクトル3基と碍子',fans:'吸気口・冷却ファン部',cooler:'主変換装置（VVVF）の吸気口部',desk:'車端の箱',vessel:'円筒の水タンク',waste:'汚物処理装置とみられる箱',cock:'コック',brakepipe:'配管'};
+const NAME={box:'機器箱',duct:'長い箱（羽根窓つき）',slim:'羽根窓の細い箱',inverter:'補助電源装置（SIV）とみられる長い箱',hitch:'汚物タンクとみられる箱（丸い蓋）',air:'空気圧縮機まわり',tank:'横置き元空気だめ',cover:'大型カバー',bay:'奥まった区画',stirrup:'扉下の踏段',valves:'弁まわり',blower:'送風機まわり',reactors:'リアクトル3基と碍子',fans:'吸気口・冷却ファン部',cooler:'主変換装置（VVVF）の吸気口部',desk:'車端の箱',vessel:'円筒の水タンク',waste:'汚物処理装置とみられる箱',cock:'コック',brakepipe:'配管'};
 const f=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2),out=[];
 out.push('| 号車 | 側 | 客用扉の中心（戸袋の向き・有効幅） | 小窓・乗務員扉 | 通風口 | 方向幕 | 座席表示 | 側灯 |','|---|---|---|---|---|---|---|---|');
 for(let n=1;n<=6;n++)for(const s of [-1,1]){const l=layout(n,s),w=k=>l.windows.filter(p=>p.kind===k).map(p=>f(p.x)),v=LOUVRE[n]?.[s];

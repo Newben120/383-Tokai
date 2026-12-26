@@ -1,0 +1,276 @@
+{
+ "straight": {
+  "car 1 Nagano bogie | end fittings": 0.06,
+  "car 1 Nagano hose  | boxes and tank": 0.06,
+  "car 1 Nagano bogie | boxes and tank": 0.06,
+  "car 1 Nagoya bogie | end fittings": 0.06,
+  "car 1 Nagoya hose  | boxes and tank": 0.06,
+  "car 1 Nagoya bogie | boxes and tank": 0.030768782952193843,
+  "joint 1-2 | fittings of either car": 0.06,
+  "car 2 Nagano bogie | end fittings": 0.06,
+  "car 2 Nagano hose  | boxes and tank": 0.06,
+  "car 2 Nagano bogie | boxes and tank": 0.06,
+  "car 2 Nagoya bogie | end fittings": 0.06,
+  "car 2 Nagoya hose  | boxes and tank": 0.06,
+  "car 2 Nagoya bogie | boxes and tank": 0.03914351229953539,
+  "joint 2-3 | fittings of either car": 0.06,
+  "car 3 Nagano bogie | end fittings": 0.06,
+  "car 3 Nagano hose  | boxes and tank": 0.06,
+  "car 3 Nagano bogie | boxes and tank": 0.06,
+  "car 3 Nagoya bogie | end fittings": 0.06,
+  "car 3 Nagoya hose  | boxes and tank": 0.06,
+  "car 3 Nagoya bogie | boxes and tank": 0.037982142678438684,
+  "joint 3-4 | fittings of either car": 2.0454254973971926,
+  "car 4 Nagano bogie | end fittings": 0.06,
+  "car 4 Nagano hose  | boxes and tank": 0.06,
+  "car 4 Nagano bogie | boxes and tank": 0.06,
+  "car 4 Nagoya bogie | end fittings": 0.06,
+  "car 4 Nagoya hose  | boxes and tank": 0.06,
+  "car 4 Nagoya bogie | boxes and tank": 0.06,
+  "joint 4-5 | fittings of either car": 0.06,
+  "car 5 Nagano bogie | end fittings": 0.06,
+  "car 5 Nagano hose  | boxes and tank": 0.06,
+  "car 5 Nagano bogie | boxes and tank": 0.06,
+  "car 5 Nagoya bogie | end fittings": 0.06,
+  "car 5 Nagoya hose  | boxes and tank": 0.06,
+  "car 5 Nagoya bogie | boxes and tank": 0.04284579384428804,
+  "joint 5-6 | fittings of either car": 0.06,
+  "car 6 Nagano bogie | end fittings": 0.06,
+  "car 6 Nagano hose  | boxes and tank": 0.06,
+  "car 6 Nagano bogie | boxes and tank": 0.06,
+  "car 6 Nagoya bogie | end fittings": 0.06,
+  "car 6 Nagoya hose  | boxes and tank": 0.06,
+  "car 6 Nagoya bogie | boxes and tank": 0.06
+ },
+ "worst": {
+  "car 1 Nagano bogie | end fittings": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 1 Nagano hose  | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 1 Nagano bogie | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 1 Nagoya bogie | end fittings": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 1 Nagoya hose  | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 1 Nagoya bogie | boxes and tank": {
+   "gap": 0.0103,
+   "at": [
+    -9.373,
+    0.758,
+    0.965
+   ],
+   "pose": "k=-1/300 bank=-5.6 roll=5"
+  },
+  "joint 1-2 | fittings of either car": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 2 Nagano bogie | end fittings": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 2 Nagano hose  | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 2 Nagano bogie | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 2 Nagoya bogie | end fittings": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 2 Nagoya hose  | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 2 Nagoya bogie | boxes and tank": {
+   "gap": 0.0263,
+   "at": [
+    -8.925,
+    0.714,
+    1
+   ],
+   "pose": "k=-1/300 bank=0.0 roll=5"
+  },
+  "joint 2-3 | fittings of either car": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 3 Nagano bogie | end fittings": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 3 Nagano hose  | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 3 Nagano bogie | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 3 Nagoya bogie | end fittings": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 3 Nagoya hose  | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 3 Nagoya bogie | boxes and tank": {
+   "gap": 0.017,
+   "at": [
+    -8.923,
+    0.758,
+    0.965
+   ],
+   "pose": "k=-1/300 bank=0.0 roll=5"
+  },
+  "joint 3-4 | fittings of either car": {
+   "gap": 1.7823,
+   "at": [
+    10.424,
+    1.06,
+    -0.63
+   ],
+   "pose": "k=-1/300 bank=-5.6 roll=-5"
+  },
+  "car 4 Nagano bogie | end fittings": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 4 Nagano hose  | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 4 Nagano bogie | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 4 Nagoya bogie | end fittings": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 4 Nagoya hose  | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 4 Nagoya bogie | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "joint 4-5 | fittings of either car": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 5 Nagano bogie | end fittings": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 5 Nagano hose  | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 5 Nagano bogie | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 5 Nagoya bogie | end fittings": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 5 Nagoya hose  | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 5 Nagoya bogie | boxes and tank": {
+   "gap": 0.0217,
+   "at": [
+    -8.928,
+    0.758,
+    0.965
+   ],
+   "pose": "k=-1/300 bank=0.0 roll=5"
+  },
+  "joint 5-6 | fittings of either car": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 6 Nagano bogie | end fittings": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 6 Nagano hose  | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 6 Nagano bogie | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 6 Nagoya bogie | end fittings": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 6 Nagoya hose  | boxes and tank": {
+   "gap": 0.06,
+   "at": null,
+   "pose": "straight"
+  },
+  "car 6 Nagoya bogie | boxes and tank": {
+   "gap": 0.0084,
+   "at": [
+    -8.982,
+    0.419,
+    -1.153
+   ],
+   "pose": "k=-1/300 bank=-5.6 roll=-5"
+  }
+ }
+}

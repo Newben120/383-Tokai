@@ -9,12 +9,13 @@ function build(g,motor,index,odd){
     const {shield,plug}=journal(motor,h,s,index,odd);
     if(!shield&&!plug)continue;
     const p=(v,y,z)=>[h*(1.125+v),y,s*z],r=shield?.0115:.012;
-    const route=[p(.102,.45,1.003),p(.151,.487,1.012),p(.156,.627,1.019),p(.209,.68,1.012),
-      p(.291,.69,1.009),p(.361,.664,1.012),p(.442,.522,1.014),p(.528,.449,1.019),
-      p(.62,.461,1.018),p(.683,.54,1.006),p(.704,.764,.991),p(.705,.889,.991)];
+    // Read from Saha383-5 (photo 38, 2026): over the end of the axlebox, down to a bow beside the spring, then up close
+    // to the end of the bogie frame, its last part in a thick sleeve. The other leads are taken to run the same way.
+    const route=[p(.102,.45,1.003),p(.138,.495,1.012),p(.146,.605,1.019),p(.176,.668,1.016),p(.222,.660,1.012),p(.255,.575,1.014),
+      p(.279,.455,1.018),p(.304,.404,1.020),p(.334,.426,1.020),p(.362,.520,1.018),p(.392,.655,1.012),p(.424,.790,1.004),p(.440,.889,.998)];
     g.cable('hoseDark',route,r,g.near?7:5,g.near?32:15);
     // Rubber terminal boot and metallic retaining nut/disc at upper shoulder.
-    const up=[0,1,0],tip=p(.705,.86,.991);
+    const up=[0,1,0],tip=p(.440,.86,.998);if(g.mid)g.cable('sole',[p(.385,.625,1.014),p(.398,.680,1.011),p(.424,.790,1.004),p(.437,.868,.999)],.0255,g.near?10:6,g.near?10:4);
     g.turn('belt',tip,up,[[0,r*.93],[.018,r*1.2],[.053,r*1.28],[.057,r]],g.near?9:6);
     g.box('cast',tip[0],.918,tip[2],.087,.058,.080,.005,.83);
     if(g.near)g.pin('pin',s,tip[0],.921,s*1.033,.010,.008,7);
@@ -34,7 +35,7 @@ export function jumper(truck,id,car,index,longitudinal){
       for(const k of ['position','normal'])g.attributes[k].setUsage(T.DynamicDrawUsage);
       const p=src.attributes.position,weight=new Float32Array(p.count);
       for(let n=0;n<p.count;n++){
-        const u=range(Math.abs(p.getX(n))-1.125,.108,.678);
+        const u=range(Math.abs(p.getX(n))-1.125,.108,.430);
         weight[n]=u*u*(3-2*u);
       }
       own.set(lod,{src,g,weight});
