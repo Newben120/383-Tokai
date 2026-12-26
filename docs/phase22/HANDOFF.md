@@ -1,5 +1,7 @@
 # Phase 2.2 への引き継ぎ
 
+> **追記（2026-12-26）**：この段階は制作範囲が広がり、正式名称が **Phase 2.5** に変わった（旧2.2〜2.4を統合）。新しい引き継ぎは [`docs/phase25/HANDOFF.md`](../phase25/HANDOFF.md)。以下はPhase 2.1終了時点の記録としてそのまま残す。なお下の「空調装置が文献より約13cm低い」は、測り直すと2.5 cm（本体で5.1 cm）だった。
+
 ## 新しいチャットで最初に貼る文面
 > リポジトリ 383-Tokai のブランチ `claude/upbeat-edison-721by5` で作業を続けてください。
 > 最初に `docs/phase22/HANDOFF.md`、`docs/phase21/QA_REPORT.md`、`docs/phase21/KNOWN_ISSUES.md`、`docs/phase21/CONTRACT.md` を読んでください。

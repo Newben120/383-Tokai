@@ -1,4 +1,4 @@
-"""STATUS.json for Phase 2.1: hashes of every tracked file.
+"""STATUS.json: hashes of every tracked file (written for Phase 2.1, still in use).
    python3 tools/status21.py           refresh the list
    python3 tools/status21.py --check   compare the working copy with it"""
 import datetime,hashlib,json,subprocess,sys
