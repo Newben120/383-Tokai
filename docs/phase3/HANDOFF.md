@@ -64,7 +64,16 @@
 ## 資料
 - Wikimedia Commonsの内装の写真（`docs/phase25/references.csv` の番号）：67 運転台、72 グリーン車、73 普通車、75 洋式便所、76 男子小用室。どれも CC BY-SA 4.0。まず分類ページから、ほかの内装写真を探し直す。
 - 個人の記事（写真は見て確かめるだけ。転載・素材化しない）：`docs/C-20261224.md` に、グリーン車・普通車・便所・荷棚の写真番号つきの記録がある。
-- 見るには、作業環境の通信許可が要る：`nukezo.sakura.ne.jp`、`www.fuk-traveler.com`、`www.toremor.work`、`www.sonicrailgarden.sakura.ne.jp`、`railway.jr-central.co.jp`。Phase 2.5では許可がなく、読めなかった。
+- 通信許可は、依頼者の承認で追加済み（2026-12-27 JST、作業環境「Default」）。同じ環境で始めれば、次のとおり読める。
+
+| サイト | 確かめた結果 |
+|---|---|
+| `nukezo.sakura.ne.jp`（[グリーン車](https://nukezo.sakura.ne.jp/2026/05/15/383/)・[普通車](https://nukezo.sakura.ne.jp/2026/05/15/383_1/)、2026年4月撮影） | 読める。いちばん新しく、点数も多い |
+| `www.toremor.work`（2020年、1号車の展望席） | 読める |
+| `railway.jr-central.co.jp`（公式の車両案内） | 読める |
+| `www.fuk-traveler.com`（2024年、グリーン車） | サイト側が自動の読み込みを断る（403） |
+| `www.sonicrailgarden.sakura.ne.jp`（座席の記事） | 証明書のエラーで開けない |
+
 - Phase 2.5では、チャットに添付された画像が作業環境に届かなかった。最初に、届いているかを確かめる。
 
 ## 必ず守ること（依頼者の指示）
