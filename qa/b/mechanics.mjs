@@ -6,7 +6,7 @@ import {build} from '../../site/b/index.js';
 import {inventory} from '../../site/b/under.js';
 import {TRUCK_EYE,BODY_EYE,EYE_A,EYE_B} from '../../site/b/bogie.js';
 import {poseCar,sampleTrack} from '../../site/e/track.js';
-import {solveCollector,LOWER,UPPER,DELTA_X,DELTA_Y} from '../../site/b/collector.js';
+import {solveCollector,LOWER,UPPER,LUG,LUG_ANGLE,TIE,TIE_Z,LEVEL,LEVEL_ROD,STRIP_HALF} from '../../site/b/collector.js';
 const S=new T.Scene(),V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),M=Math, r=M.PI/180;
 const state={selected:0,quality:'standard',view:'qa',forceDetail:true,lodByCar:Array(6).fill(1),solo:false};
 const cars=FORMATION.map(car=>{const root=new T.Group(),pivot=new T.Group(),body=new T.Group();
@@ -67,13 +67,15 @@ function verify(m){
       inBase=(node,x,y,z)=>body.worldToLocal(node.localToWorld(V(x,y,z)));
     measure('lower_arm_to_elbow_m',inBase(parts.lower,LOWER,0,0).distanceTo(V(a.ex,a.ey,0)),1e-8);
     measure('upper_arm_to_head_m',inBase(parts.upper,UPPER,0,0).distanceTo(V(a.hx,a.hy,0)),1e-8);
-    measure('parallelogram_tie_to_crank_m',inBase(parts.tie,LOWER,0,0).distanceTo(V(a.ex+DELTA_X,a.ey+DELTA_Y,-.218)),1e-8);
-    measure('crank_end_m',inBase(parts.crank,M.hypot(DELTA_X,DELTA_Y),0,0).distanceTo(V(a.ex+DELTA_X,a.ey+DELTA_Y,-.217)),1e-8);
+    // Real four-bar: the free end of the tie rod must meet the lug of the upper arm; the levelling rod its pin on the head.
+    measure('tie_rod_to_lug_m',inBase(parts.tie,TIE,0,0).distanceTo(inBase(parts.upper,LUG*M.cos(LUG_ANGLE),LUG*M.sin(LUG_ANGLE),TIE_Z)),1e-8);
+    measure('levelling_rod_to_head_m',inBase(parts.level,LEVEL_ROD,0,0).distanceTo(inBase(parts.shoe,...LEVEL.b,LEVEL.z)),.004);
+    if(m.panto===0)measure('folded_height_from_3850mm_m',M.abs(inBase(parts.shoe,0,.111,0).y-3.85),1e-6);
     if(m.panto===1){
       for(const w of [a.wireA,a.wireB]){
         const y=a.hy+(w.x-a.hx)*M.tan(a.pitch)+.111/M.cos(a.pitch);
         measure('raised_strip_to_wire_vertical_m',w.y-y,1e-5);
-        measure('wire_lateral_outside_flat_strip_m',M.max(0,M.abs(w.z)-.654),0);
+        measure('wire_lateral_outside_flat_strip_m',M.max(0,M.abs(w.z)-STRIP_HALF),0);
       }
     }
   }

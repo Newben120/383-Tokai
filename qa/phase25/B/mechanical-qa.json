@@ -1,9 +1,9 @@
 {
   "test": "B analytic + mesh audit",
   "author": "B / train383_b_ultra",
-  "date": "2026-12-26T07:29:36.432Z",
+  "date": "2026-12-26T08:00:27.735Z",
   "poseCombinations": 252,
-  "comparisons": 50148,
+  "comparisons": 50337,
   "meas": {
     "damper_body_eye_m": {
       "maxAbs": 3.9283700765566935e-14,
@@ -46,27 +46,32 @@
       "observations": 2016
     },
     "lower_arm_to_elbow_m": {
-      "maxAbs": 2.1334795820079966e-14,
+      "maxAbs": 1.776495611857741e-14,
       "limit": 1e-8,
       "observations": 756
     },
     "upper_arm_to_head_m": {
-      "maxAbs": 2.1317438523750435e-14,
+      "maxAbs": 1.776359007803272e-14,
       "limit": 1e-8,
       "observations": 756
     },
-    "parallelogram_tie_to_crank_m": {
-      "maxAbs": 2.1316300142831554e-14,
+    "tie_rod_to_lug_m": {
+      "maxAbs": 1.432833034877994e-14,
       "limit": 1e-8,
       "observations": 756
     },
-    "crank_end_m": {
-      "maxAbs": 1.7771741398186568e-14,
-      "limit": 1e-8,
+    "levelling_rod_to_head_m": {
+      "maxAbs": 0.000338204725365841,
+      "limit": 0.004,
       "observations": 756
+    },
+    "folded_height_from_3850mm_m": {
+      "maxAbs": 4.884981308350689e-15,
+      "limit": 0.000001,
+      "observations": 189
     },
     "raised_strip_to_wire_vertical_m": {
-      "maxAbs": 1.0409451078885468e-12,
+      "maxAbs": 3.426592343203083e-12,
       "limit": 0.00001,
       "observations": 378
     },
@@ -155,10 +160,10 @@
       {
         "lod": 0,
         "draw": 172,
-        "triangles": 776235,
+        "triangles": 783902,
         "uniqueMeshGeometries": 65,
-        "uniqueTriangles": 374273,
-        "geometryBytes": 23819120,
+        "uniqueTriangles": 377872,
+        "geometryBytes": 23747656,
         "invertedNormalTriangles": 0,
         "degenerateTriangles": 0,
         "byGeo": []
@@ -166,10 +171,10 @@
       {
         "lod": 1,
         "draw": 148,
-        "triangles": 280077,
+        "triangles": 278765,
         "uniqueMeshGeometries": 64,
-        "uniqueTriangles": 128156,
-        "geometryBytes": 7914748,
+        "uniqueTriangles": 128187,
+        "geometryBytes": 7859504,
         "invertedNormalTriangles": 0,
         "degenerateTriangles": 0,
         "byGeo": []
@@ -177,10 +182,10 @@
       {
         "lod": 2,
         "draw": 109,
-        "triangles": 40693,
+        "triangles": 39830,
         "uniqueMeshGeometries": 48,
-        "uniqueTriangles": 23903,
-        "geometryBytes": 1641408,
+        "uniqueTriangles": 23206,
+        "geometryBytes": 1623288,
         "invertedNormalTriangles": 0,
         "degenerateTriangles": 0,
         "byGeo": []

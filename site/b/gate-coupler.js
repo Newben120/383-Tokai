@@ -39,7 +39,7 @@ function between(g,c,A,xa,B,xb,want){
   const mz=(A[i][0]+A[j][0])/2,my=(A[i][1]+A[j][1])/2;g.face(c,p,want(mz,my,A[j][0]-A[i][0],A[j][1]-A[i][1]));}
 }
 /** Smooth skin through rings of points; normals follow the finished surface. */
-function skin(g,c,P,out,{ring=true,t}={}){
+export function skin(g,c,P,out,{ring=true,t}={}){
  const n=P[0].length,m=P.length,D=(a,b)=>a.map((v,i)=>v-b[i]),f=g.xyz.length/3;let flip=null;
  for(let i=0;i<m;i++)for(let j=0;j<n;j++){
   const u=D(P[Math.min(m-1,i+1)][j],P[Math.max(0,i-1)][j]),v=ring?D(P[i][(j+1)%n],P[i][(j+n-1)%n]):D(P[i][Math.min(n-1,j+1)],P[i][Math.max(0,j-1)]);

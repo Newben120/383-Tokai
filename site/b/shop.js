@@ -19,6 +19,8 @@ const finishes={
   skirt:[0x61625f,.82,.03], soot:[0x24221f,.93,.02], beamGrey:[0xaaa79d,.60,.10], shankGrey:[0x94938f,.50,.30], rustbox:[0x6b5b4b,.90,.03], hoseBrown:[0x6d5848,.84,.02],
   // Bogie fittings: rubber under dust, damper sleeve and cylinder, sill hanger, white junction box.
   springDust:[0x8a7d6b,.90,.01], sleeve:[0x56565a,.80,.02], barrel:[0xc9b693,.62,.12], hanger:[0xc4b79e,.70,.08], beamDark:[0x56565a,.72,.12], junction:[0xe2e2dc,.44,.03],
+  // Roof unit of the air conditioner: white moulded casing.
+  acWhite:[0xe2e2dc,.50,.02], mat:[0x868884,.82,.03],
   // Painted equipment boxes below the floor and what is set into them (A5 2026, A7 2010).
   box:[0xa29682,.80,.04], boxPale:[0xbdb39f,.76,.05], cardGrey:[0x6f665c,.84,.03], copperDust:[0x8c6650,.82,.10], porcelain:[0xe6e4dc,.30,.02], dryer:[0xb9b6ae,.46,.30], stud:[0xd2c2a4,.62,.10]
 };
@@ -28,6 +30,8 @@ Object.entries(finishes).forEach(([id,[rgb,r,m]],i)=>{
   palette[id]=[c.r,c.g,c.b,(i+.5)*4/orm.length];
   orm.set([255,Math.round(r*255),Math.round(m*255),255],i*4);
 });
+/** A finish whose colour leans towards another one (same roughness and metalness), for soiling per vertex. */
+export const tone=(id,hex,w)=>{const f=palette[id],c=new T.Color(hex);return [f[0]+(c.r-f[0])*w,f[1]+(c.g-f[1])*w,f[2]+(c.b-f[2])*w,f[3]];};
 let commonMaterial;
 export function coating(){
   if(commonMaterial)return commonMaterial;
