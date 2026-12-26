@@ -16,7 +16,9 @@ const finishes={
   blue:[0x577782,.5,.07], washed:[0xd3d6d4,.57,.28],
   // Nagoya-end coupler (A101, A7): rust-brown face, khaki castings, grey roller cover.
   rust:[0x6f5847,.88,.06], rustGrey:[0x6a6056,.84,.08], castDark:[0x5c5853,.60,.22], caseSide:[0x7e776c,.72,.16], khaki:[0x857a69,.74,.12], castGrey:[0x6f6c67,.66,.24], cover:[0x9d9c99,.56,.10],
-  skirt:[0x61625f,.82,.03], soot:[0x24221f,.93,.02], beamGrey:[0xaaa79d,.60,.10], shankGrey:[0x94938f,.50,.30], rustbox:[0x6b5b4b,.90,.03], hoseBrown:[0x6d5848,.84,.02]
+  skirt:[0x61625f,.82,.03], soot:[0x24221f,.93,.02], beamGrey:[0xaaa79d,.60,.10], shankGrey:[0x94938f,.50,.30], rustbox:[0x6b5b4b,.90,.03], hoseBrown:[0x6d5848,.84,.02],
+  // Painted equipment boxes below the floor and what is set into them (A5 2026, A7 2010).
+  box:[0xa29682,.80,.04], boxPale:[0xbdb39f,.76,.05], cardGrey:[0x6f665c,.84,.03], copperDust:[0x8c6650,.82,.10], porcelain:[0xe6e4dc,.30,.02], dryer:[0xb9b6ae,.46,.30], stud:[0xd2c2a4,.62,.10]
 };
 const palette={}, orm=new Uint8Array(4*Object.keys(finishes).length);
 Object.entries(finishes).forEach(([id,[rgb,r,m]],i)=>{
@@ -60,6 +62,10 @@ export const pm=[-1,1],V=(x,y,z)=>new T.Vector3(x,y,z);
 const vec=p=>new T.Vector3(...p),sub=(p,q)=>vec(p).sub(vec(q)),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const rank=[0,1,2],point=(o,x,y,z)=>[o[0]+x,o[1]+y,o[2]+z];
 const harm=(x,y,z)=>Math.sin(x*4.7+y*3.5-z*1.5)*.037+Math.sin(x*14-y+z*7)*.026;
+/** Sky seen from a box front below the sill: open near the rails, closed towards the floor and the middle
+ * of the car. The shadow map (14 cm texels, 12 cm normal offset) cannot hold this strip by itself. */
+const shelter=(y,z,up)=>{const h=Math.min(1,Math.max(0,(y-.42)/.44)),d=Math.min(1,Math.max(0,(1.02-Math.abs(z))/.40));
+  return (1-.44*h*h*(3-2*h))*(1-.34*d)*(up>.5?.62:up<-.5?.80:1);};
 const ta=Math.PI*2,sineCache=new Map();
 function ring(n){
   if(!sineCache.has(n))sineCache.set(n,Array.from({length:n},(_,i)=>[Math.cos(i*ta/n),Math.sin(i*ta/n)]));
@@ -68,7 +74,7 @@ function ring(n){
 // Everything below the floor wears one coat of brake dust and rust-brown ballast dust in
 // every service photograph (Kuro383-2, Kuro383-5, Kumoha383-5); running surfaces stay bright.
 const SOILED=/-frame-|-wheels|yaw-damper-barrel|yaw-damper$|rocking-guide|track-guard|cable-leads|chassis-|floor-/;
-const DUST=new T.Color(0x63554a),CLEAN=new Set(['rim','pin','flange','gold','ochre','id','red']);
+const DUST=new T.Color(0x63554a),CLEAN=new Set(['rim','pin','flange','gold','ochre','id','red','porcelain','light','soot','stud']);
 export class Shop{
   constructor(lod=0){
     this.lod=lod;this.near=lod===0;this.mid=lod<=1;
@@ -76,7 +82,7 @@ export class Shop{
   }
   pt(p,n,c,t=1){
     const [x,y,z]=p,[a,b,d]=n,f=typeof c==='string'?palette[c]:c;
-    const k=(1+harm(x,y,z)+.068*b)*t,w=this.soil&&!CLEAN.has(c)?this.soil*(.86+3.4*harm(x*1.7,y*2.3,z*1.3)+.10*b):0;
+    const k=(1+harm(x,y,z)+.068*b)*t*(this.shade?shelter(y,z,b):1),w=this.soil&&!CLEAN.has(c)?this.soil*(.86+3.4*harm(x*1.7,y*2.3,z*1.3)+.10*b+(this.plain?.55*(.56-y):0)):0;
     const i=this.xyz.length/3;
     this.xyz.push(x,y,z);this.nrm.push(a,b,d);
     // Sheet metal and fabric without the cast grain: one texel of the shared relief and dust maps.
@@ -85,7 +91,7 @@ export class Shop{
     else if(Math.abs(a)>.6)this.uv.push(z*.74,y*.74);
     else this.uv.push(x*.74,z*.74);
     this.orm.push(f[3],.5);
-    if(w>0){const v=Math.min(.94,w);this.tint.push((f[0]+(DUST.r-f[0])*v)*k,(f[1]+(DUST.g-f[1])*v)*k,(f[2]+(DUST.b-f[2])*v)*k);}
+    if(w>0){const v=Math.min(.94,w),q=this.dust||DUST;this.tint.push((f[0]+(q.r-f[0])*v)*k,(f[1]+(q.g-f[1])*v)*k,(f[2]+(q.b-f[2])*v)*k);}
     else this.tint.push(f[0]*k,f[1]*k,f[2]*k);
     return i;
   }

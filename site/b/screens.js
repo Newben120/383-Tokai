@@ -18,15 +18,12 @@ function material(){
     const X=u*scale[0],Y=v*scale[1],dx=X-Math.round(X),dy=Y-Math.round(Y);
     let h,base,r,g,b;
     if(style===0||style===3){
-      const warp=1-smooth(.050,.127,Math.abs(dx)),weft=1-smooth(.060,.142,Math.abs(dy-.038*Math.sin(Math.PI*X)));
-      h=Math.max(warp*(.82+.14*Math.cos(Math.PI*Y)),weft*(.83-.14*Math.cos(Math.PI*X)));
-      const core=.27+.65*(.5+.5*Math.cos(2*Math.PI*(u*4.3+v*.11)))**.6;
-      const odd=.87+.13*Math.cos(2*Math.PI*(u*43+v*.12));
-      r=28+66*core*odd;g=26+25*core*odd;b=27+15*core*odd;
-      // A subdued dark rib behind the woven cover. No actual core composition claimed.
-      const cross=(Math.abs(((v*6+.23)%1)-.5)<.095)?.72:1;r*=cross;g*=cross;b*=cross;
-      const top=118+10*Math.cos(.84*X+1.12*Y);
-      r+=(top-r)*h;g+=(top*.99-g)*h;b+=(top*.915-b)*h;
+      // Horizontal slats, dark gaps and a red-brown core showing between them (A5 2026: 17 slats in .44 m).
+      const n=style===0?17:6,p=v*n-Math.floor(v*n);h=smooth(.30,.42,p)*(1-smooth(.90,.99,p));
+      const core=.30+.55*(.5+.5*Math.cos(2*Math.PI*(u*3.1+.3)))**1.4,shade=.72+.28*smooth(.42,.88,p);
+      r=26+44*core;g=22+24*core;b=19+16*core;
+      r+=(158*shade-r)*h;g+=(131*shade-g)*h;b+=(98*shade-b)*h;
+      if(style===3&&Math.abs(u-.5)<.035){r=132;g=108;b=80;h=1;}
     }else if(style===1){
       // Punched ventilation sheet: alternating stagger and a shallow rolled
       // lip, backing louvers remain legible in oblique views.
@@ -61,23 +58,20 @@ function material(){
 }
 /** All dimensions local metres. share this layout for supporting case and optics. */
 export function screenLayout(type,x,w){
-  if(type==='L'){
-    return [-1,0,1].map(i=>({x:x+i*w*.341,y:.475,w:w*.221,h:.215,z:1.109,style:1}));
-  }
-  if(type==='H2'){
+  if(type==='cooler'){
     return [
-      ...pm.map(s=>({x:x+s*w*.313,y:.568,w:w*.252,h:.517,z:1.102,style:0})),
-      {x:x,y:.382,w:w*.264,h:.188,z:1.111,style:3}
+      ...pm.map(s=>({x:x+s*.502,y:.520,w:.41,h:.44,z:1.090,style:0})),
+      {x:x-.005,y:.378,w:.375,h:.155,z:1.090,style:3}
     ];
   }
   return [
-    {x:x-w*.280,y:.526,w:w*.250,h:.244,z:1.037,style:1},
-    {x:x-w*.006,y:.608,w:w*.173,h:.481,z:1.071,style:2}
+    {x:x-.35,y:.50,w:.19,h:.145,z:.992,style:1},
+    {x:x,y:.570,w:.225,h:.385,z:1.018,style:2}
   ];
 }
 export function addScreens(body,name,inventory){
   const xs=[],uv=[],idx=[],nor=[];
-  for(const [k,x,w] of inventory)if(['L','F','H2'].includes(k)){
+  for(const [k,x,w] of inventory)if(k==='cooler'||k==='fans'){
     for(const a of screenLayout(k,x,w)){
       const j=xs.length/3;
       for(const [dx,dy] of [[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]){
@@ -94,11 +88,11 @@ export function addScreens(body,name,inventory){
 }
 export function drawScreenRim(g,a){
   // At least 2mm separation; actual grille sits behind an overlapping folded flange.
-  const {x,y,w,h,z}=a,ew=.014,eh=.015;
+  const {x,y,w,h,z}=a,ew=.030,eh=.030;
   g.box('vent',x,y,z-.013,w+.018,h+.018,.02,.003);
   for(const s of pm){
-    g.box('alum',x+s*(w/2+ew/2),y,z+.002,ew,h+2*eh,.034,.005);
-    g.box('edge',x,y+s*(h/2+eh/2),z+.003,w,eh,.032,.003);
+    g.box('box',x+s*(w/2+ew/2),y,z+.002,ew,h+2*eh,.034,.005);
+    g.box('box',x,y+s*(h/2+eh/2),z+.003,w,eh,.032,.003);
     if(g.near)for(const d of pm)g.pin('pin',1,x+s*(w/2+ew*.47),y+d*h*.394,z+.019,.0045,.003,6);
   }
 }

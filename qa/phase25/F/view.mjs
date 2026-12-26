@@ -12,7 +12,7 @@ for(const s of process.env.VIEW.split(';').filter(Boolean)){
  const [tag,no,e,t,fov,time,scene]=s.split('|'),n=v=>v.split(',').map(Number);
  const b=await page.evaluate(async({no,e,t,fov,time,scene,W,H,hide,lit,tweak,q,far,set})=>{
   const a=unit,s=a.state,T=await import('three');a.setQuality(q);s.time=time;Object.assign(s,{solo:!scene,forceDetail:!far,head:lit?lit.includes('head'):time==='night',tail:lit?lit.includes('tail'):false,...(/head|tail/.test(lit||'')?{reverse:lit.includes('tail')===(no===1)}:{})});
-  const inner=scene==='in';if(inner)scene='';a.ui.rig.switchTo(inner?'salon':'front',no);s.solo=!scene;s.selected=no;for(const k in set)s[k]=set[k];for(let i=0;i<(lit||Object.keys(set).length?40:1);i++)a.update(1/15);a.update(0);
+  Object.defineProperty(s.lodByCar,no-1,far?{value:1,writable:true,configurable:true,enumerable:true}:{get:()=>0,set(){},configurable:true,enumerable:true});const inner=scene==='in';if(inner)scene='';a.ui.rig.switchTo(inner?'salon':'front',no);s.solo=!scene;s.selected=no;for(const k in set)s[k]=set[k];for(let i=0;i<(lit||Object.keys(set).length?40:1);i++)a.update(1/15);a.update(0);
   const car=a.cars[no-1],cam=a.camera,m=car.root.matrixWorld;
   cam.matrixAutoUpdate=true;cam.position.set(...e).applyMatrix4(m);cam.up.set(0,1,0);cam.lookAt(new T.Vector3(...t).applyMatrix4(m));
   cam.clearViewOffset();cam.aspect=W/H;cam.fov=fov;cam.near=.05;cam.updateProjectionMatrix();cam.updateMatrixWorld(true);
