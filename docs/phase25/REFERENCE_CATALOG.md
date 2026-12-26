@@ -26,7 +26,8 @@
 | 43 | [JRCkumoha383-10.jpg](https://commons.wikimedia.org/wiki/File:JRCkumoha383-10.jpg) | Rsa | 2008-10-19 | CC BY-SA 3.0 | 6号車 左側 | クモハ383-10 | 床下・扉・通風口（水平羽根） |
 | 48 | [JRCmoha383-10.jpg](https://commons.wikimedia.org/wiki/File:JRCmoha383-10.jpg) | Rsa | 2008-10-19 | CC BY-SA 3.0 | 2号車形 左側 | モハ383-10 | 床下の照合 |
 | 74 | [Series383 Kuro383-2 cab body.jpg](https://commons.wikimedia.org/wiki/File:Series383_Kuro383-2_cab_body.jpg) | 快速踊り子 | 2024-01-16 | CC BY-SA 4.0 | 1号車 左前 | A2 | 台車の真横（652.7 px/m）・乗務員扉・足掛け |
-| 77 | [Series383-A102 Destination display.jpg](https://commons.wikimedia.org/wiki/File:Series383-A102_Destination_display.jpg) | D.Rapid | 2025-02-11 | CC BY-SA 4.0 | 側面方向幕 | A102 | 方向幕の開口・縁・字幕の奥行き |
+| 77 | [Series383-A102 Destination display.jpg](https://commons.wikimedia.org/wiki/File:Series383-A102_Destination_display.jpg) | D.Rapid | 2025-02-11 | CC BY-SA 4.0 | 側面方向幕 | A102 | 方向幕の開口・縁・字幕の奥行き・「白馬」の字幅と字高・インクの濃さ |
+| 62 | [Nakamura 20220407-02.jpg](https://commons.wikimedia.org/wiki/File:Nakamura_20220407-02.jpg) | 円周率３パーセント | 2022-04-07 | CC BY-SA 4.0 | 側面方向幕（夜） | 不明（しなの23号） | 「長野」の字幅・字高・夜の点灯時のインクの濃さ |
 | 5 | [383系だよ.jpg](https://commons.wikimedia.org/wiki/File:383%E7%B3%BB%E3%81%A0%E3%82%88.jpg) | 寝台特急あけぼの | 2021-02-19 | CC BY-SA 4.0 | 全体・屋根 | 不明 | 屋根の波板・電動車の平らな台座面・缶 |
 | 88 | [姨捨駅＆しなの ２.JPG](https://commons.wikimedia.org/wiki/File:%E5%A7%A8%E6%8D%A8%E9%A7%85%EF%BC%86%E3%81%97%E3%81%AA%E3%81%AE_%EF%BC%92.JPG) | Ksaaaaaaaaaaaaaa | 2011-08-09 | CC BY-SA 3.0 | 屋根を見下ろす | 不明 | 空調装置の蓋・屋根の台座面 |
 | 55 | [Limited Express Shinano at Nezame no Toko.jpg](https://commons.wikimedia.org/wiki/File:Limited_Express_Shinano_at_Nezame_no_Toko.jpg) | Saigen Jiro | 2017-07-17 | CC0 | 屋根 | 不明 | 空調装置・波板 |
@@ -40,7 +41,7 @@
 | 14 | [JR 383-0 しなの Shinano, 聖高原-冠着 (20260406a) (55209124753).jpg](https://commons.wikimedia.org/wiki/File:JR_383-0_%E3%81%97%E3%81%AA%E3%81%AE_Shinano,_%E8%81%96%E9%AB%98%E5%8E%9F-%E5%86%A0%E7%9D%80_(20260406a)_(55209124753).jpg) | Takeshi Aida | 2026-04-06 | CC BY-SA 4.0 | 斜め前 | A7 | 鋼板の映り込みの向き・雨筋・日中の明るさ（2026年） |
 | 81 | [Series383-A2 Shinano 20240311.jpg](https://commons.wikimedia.org/wiki/File:Series383-A2_Shinano_20240311.jpg) | 快速踊り子 | 2024-03-11 | CC BY-SA 4.0 | 斜め前 | A2 | 鋼板の映り込み・色 |
 | 54 | [Limited Express Shinano and Rapid Service at Tajimi Stati…](https://commons.wikimedia.org/wiki/File:Limited_Express_Shinano_and_Rapid_Service_at_Tajimi_Station.jpg) | Hironoyama | 2016-09-10 | CC BY-SA 4.0 | 斜め前 | A9 | 側面の色・断面 |
-| 69 | [Series 383 sub sign.jpg](https://commons.wikimedia.org/wiki/File:Series_383_sub_sign.jpg) | 快速踊り子 | 2023-06-27 | CC BY-SA 4.0 | 座席表示・号車表示 | 不明（名古屋駅） | 座席表示の開口・角・図柄 |
+| 69 | [Series 383 sub sign.jpg](https://commons.wikimedia.org/wiki/File:Series_383_sub_sign.jpg) | 快速踊り子 | 2023-06-27 | CC BY-SA 4.0 | 座席表示・号車表示 | 不明（名古屋駅） | 座席表示の開口・角・図柄・号車の「1」と英字の形 |
 | 68 | [Series 383 main sign.jpg](https://commons.wikimedia.org/wiki/File:Series_383_main_sign.jpg) | 快速踊り子 | 2023-06-27 | CC BY-SA 4.0 | 正面方向幕 | 不明 | Phase 2.1から継続 |
 | 23 | [JR Central 383 series EMU 006.jpg](https://commons.wikimedia.org/wiki/File:JR_Central_383_series_EMU_006.jpg) | Tennen-Gas | 2008-04-05 | CC BY-SA 3.0 | 電動台車 C-DT61 | 展示車・編成不明 | 側枠・軸箱 |
 | 24 | [JR Central 383 series EMU 007.jpg](https://commons.wikimedia.org/wiki/File:JR_Central_383_series_EMU_007.jpg) | Tennen-Gas | 2008-04-05 | CC BY-SA 3.0 | 付随台車 C-TR245 | 展示車・編成不明 | 側枠・軸箱 |
