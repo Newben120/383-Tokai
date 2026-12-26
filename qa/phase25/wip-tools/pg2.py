@@ -1,0 +1,10 @@
+import sys;sys.path.insert(0,'/tmp/claude-0/s/801663201691/scratchpad/tools')
+from inv import at
+# crop 5 of pg7 (photo 33, origin 1355,320, 9.737 px/px; y offset 1078) and crop 3 of pg3 (photo 33 origin 1260,300, 3.72; y offset 900)
+A=lambda a,b:(1355+a/9.737,320+(b-1078)/9.737);B=lambda a,b:(1260+a/3.72,300+(b-900)/3.72)
+C=lambda a,b:(355+a/9.737,505+(b-539)/9.737);D=lambda a,b:(425+a/9.737,515+b/9.737)
+def s(n,c,p,zs):print(n,' '.join('z%+.2f:%.3f,%.3f'%(z,*at(c,*p,2,z)[:2]) for z in zs))
+Z=(.1,.2,.3)
+for n,p in dict(slopeL=A(0,1310),slopeT=A(660,1110),slopeB=A(20,1420),recessC=A(750,1180),slotL=A(440,1200),capL=A(200,1330),capR=A(420,1330),shedU=A(150,1440),bar=A(620,1310),barplateB=A(610,1490),plateTL=B(655,985),plateTR=B(712,990),plateBR=B(712,1110),casB=B(600,1110),tieknob=B(700,1000),pipe0=B(745,1035),pipe0b=B(745,1060),pipe1=B(805,1010),pipe1b=B(805,1065),pipe2=B(838,1010),hook=B(897,1025),hookb=B(897,1075),box0=B(330,1040),box0b=B(330,1120),beamL=B(165,1180),beamLb=B(165,1210)).items():s('R '+n,'6',p,Z+(.5,) if 'cap' in n or 'shed' in n else Z)
+Z=(-.1,-.2,-.3)
+for n,p in dict(silTL=C(320,620),silBL=C(420,760),silR=C(650,740),clampT=C(240,640),bolt=C(110,700),hose1=C(180,770),hose2=C(80,1060),boxL=C(150,900),boxLT=C(200,790),boxR=C(450,790),boxRB=C(440,880),pipeT=C(860,590),ang0=D(245,170),ang0b=D(245,245),ang1=D(480,190),ang1b=D(480,240),angE=D(925,215),angEb=D(925,275),cyl0=D(340,90),cyl0b=D(340,165),cyl1=D(700,110),cable0=D(620,225),cable1=D(510,470),brT=D(790,20),hole=D(850,110)).items():s('L '+n,'f50',p,Z)

@@ -4,6 +4,7 @@
  * smoothly. Not a kinematic model of gangway/coupling tolerances. */
 import * as T from 'three';
 import {label,stock,put,pm,clamp} from './shop.js';
+import {JUMPERS,RING} from './car-end.js';
 import {gateCoupler} from './gate-coupler.js';
 import {headShift,station} from '../a/stations.js';
 const GAP=.5;
@@ -81,19 +82,18 @@ function joint(g,wide,half,bus=false){
       if(s===1)g.rod('oiled',[x(.078),.901,0],[x(.248),.901,0],.085,8);
       if(g.mid){
         g.box('iron',x(.022),2.126,s*(h+.098),.034,2.128,.041,.006);
-        g.box('spring',x(.024),1.095,s*.925,.037,.185,.192,.002);
-        g.box('iron',x(.05),.722,s*.691,.147,.116,.119,.008);
         if(g.near){
           for(let j=0;j<5;j++)g.pin('flange',s,x(.019),1.176+j*.462,s*(h+.104),.014,.024);
         }
       }
     }
-    if(!half){
-      for(let j=0;j<(g.near?3:1);j++){
-        const z=s*(.674+j*.081);
-        g.cable(j===2?'plate':'rub',[[.21,.839,z],[.079,.718,z],[-.022,.565,z],[-.156,.423-j*.035,z*1.051],
-          [-.27,.399-j*.03,z*1.088],[-.406,.503,z*1.076],[-.555,.751,z*1.045],[-.706,.821,z]],j===1?.018:.026,7);
-      }
+    if(!half&&s>0&&g.mid){
+      // Right-hand side: the thin jumper cables of the next car (they hang over its shelf, see car-end.js) cross to this one,
+      // the air hoses run low from the beam of this car. The course in the middle of the gap is hidden and assumed.
+      const n=g.near?8:5;
+      for(let i=0;i<4;i++){const [x,y,z]=JUMPERS(i);g.cable('hoseGrey',[[-GAP+x,y,z],[-.385,y-.045,z-.055],[-.250,y-.066,z-.080],[-.110,y-.040,z-.062],[.040,y+.030,z-.020]],.0105,n,g.near?16:8);}
+      // x=0 is the end wall of the car with the round fitting or hoses, its body lies towards +x.
+      for(let i=0;i<3;i++)g.cable('hoseBrown',[[-RING[0]-.010+i*.028,RING[1]+.055+i*.012,RING[2]-.030-i*.012],[.480+i*.024,.420+i*.016,1.020-i*.020],[.330+i*.034,.545-i*.010,.985-i*.030],[.200+i*.030,.618-i*.010,.900-i*.034],[.030,.640-i*.014,.760-i*.034],[-.200,.600-i*.014,.640-i*.034],[-.420,.660,.560-i*.034],[-.520,.735,.540-i*.034]],.0165,n,g.near?26:12);
     }
   }
   g.box('stain',-.238,.861,0,half?.024:.123,.227,.303,.019);

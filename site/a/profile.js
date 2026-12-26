@@ -51,7 +51,7 @@ export function partition(lo,hi,values){
 }
 export function bandAt(y,m,cab=false){
  const b=BANDS;
- return y<b.lowerWhite?(cab?m.white:m.steel):y<b.thinLow?m.white:y<b.thinHigh?m.orange:y<b.wideLow?m.white:y<b.wideHigh?m.orange:y<b.brown?m.white:y<b.film||cab&&y<b.pinTop?m.warm:!cab&&y<b.pinTop?m.steel:!cab&&y<b.pinTop2?m.white:y<(cab?(cab===true?b.cabWhite:cab):b.steelBand)?m.warm:cab?m.white:m.steel;
+ return y<b.lowerWhite?(cab?m.white:m.steel):y<b.thinLow?m.white:y<b.thinHigh?m.orange:y<b.wideLow?m.white:y<b.wideHigh?m.orange:y<b.brown?m.white:y<b.film||cab&&y<b.pinTop?(cab?m.cabPaint:m.warm):!cab&&y<b.pinTop?m.steel:!cab&&y<b.pinTop2?m.white:y<(cab?(cab===true?b.cabWhite:cab):b.steelBand)?(cab?m.cabPaint:m.warm):cab?m.white:m.steel;
 }
 export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=null,inside=false,fine=null,fineFrom=2.76,rows=[],strip=null,pressed=true,steps=[],sill=false}={}){
  const plain=cab||flat,within=y=>y>bottom+.02&&y<top-.02,seams=plain||!steps.length?[]:STEPS.filter(within),groove=sill?[SEAM]:[],ribs=plain?[]:RIBS.filter(within);

@@ -1,5 +1,5 @@
 /** Hand indexed physical paint and recessed reservation legends. */
-import {canvas,text,glyph,texture,line,rounded} from './print.js';
+import {canvas,text,glyph,line,rounded} from './print.js';
 import {FORMATION} from '../spec.js';
 import {mk,lin,clamp,frame,unit,sub} from './form.js';
 import {DataTexture,RGBAFormat,SRGBColorSpace,LinearFilter,LinearMipmapLinearFilter} from 'three';
@@ -12,8 +12,19 @@ const ink='#252525',milk='#f7f5de';
 const NUMBER={px:775,at:[0,0,748,122],y:1.209,x:[0,-.14,-.165,.17,.255,.265,.27]};
 /** Company mark: 184 x 100 mm, middle x of car 1 (right) and car 6 (left), and height. */
 const MARK={w:.1844,h:.1000,y:1.204,x:{1:-10.310,6:8.607},px:1909};
+/** The atlas as a texture whose empty parts carry the colour of the print beside them, so that the small levels of the
+ * texture fade out in that colour and not toward black. */
+function printed(c,parts){
+ const W=c.canvas.width,H=c.canvas.height,s=c.getImageData(0,0,W,H).data,d=new Uint8Array(W*H*4);
+ for(const [u,v,w,h] of Object.values(parts)){
+  const x0=Math.max(0,Math.floor(u)-1),x1=Math.min(W,Math.ceil(u+w)+1),y0=Math.max(0,Math.floor(v)-1),y1=Math.min(H,Math.ceil(v+h)+1),sum=[0,0,0];let n=0;
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=(y*W+x)*4,a=s[i+3];if(a>200){for(let k=0;k<3;k++)sum[k]+=s[i+k];n++;}}
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=(y*W+x)*4,o=((H-1-y)*W+x)*4,a=s[i+3];for(let k=0;k<3;k++)d[o+k]=a>60?s[i+k]:n?sum[k]/n:0;d[o+3]=a;}
+ }
+ const t=new DataTexture(d,W,H,RGBAFormat);t.colorSpace=SRGBColorSpace;t.magFilter=LinearFilter;t.minFilter=LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.name='A/exterior-print-atlas';t.needsUpdate=true;return t;
+}
 function create(){
- const board=canvas(2048,1024),c=board.getContext('2d');
+ const board=canvas(2048,1024),c=board.getContext('2d',{willReadFrequently:true});
  const parts={};
  function part(name,u,v,w,h,paint){
    parts[name]=[u,v,w,h];c.save();c.translate(u,v);c.beginPath();c.rect(0,0,w,h);c.clip();paint();c.restore()
@@ -78,11 +89,14 @@ function create(){
    text(c,'ご注意',176,28,125,35,'#fff',{tracking:170});
    text(c,'ドアにご注意ください',176,101,324,38,ink);
  });
- const map=texture(board,'exterior-print-atlas');
- const mat=mk('decal',0xffffff,.42,.08,{map,alphaTest:.24,alphaToCoverage:true,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+ const map=printed(c,parts);
+ // Blended, not cut out: from the broadside view a number is a few dozen pixels long and a cut edge breaks it into dots.
+ const mat=mk('decal',0xffffff,.42,.08,{map,transparent:true,opacity:.985,depthWrite:false,alphaTest:.01,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+ // Prints on glass are cut out as before: they have to be in the depth buffer before the pane is drawn.
+ const pane=mk('decal-pane',0xffffff,.42,.08,{map,alphaTest:.24,alphaToCoverage:true,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
  const sign=mk('reservation',0xf8f6e3,.42,.1,{map,emissiveMap:map,emissive:0xf1eacc,emissiveIntensity:.1,alphaTest:.4});
- mat.userData.outerShadow=sign.userData.outerShadow=false;
- return {parts,map,mat,sign}
+ mat.userData.outerShadow=pane.userData.outerShadow=sign.userData.outerShadow=false;
+ return {parts,map,mat,pane,sign}
 }
 const corner1=(c,k)=>{c.strokeStyle='#2b2b2a';c.lineWidth=4;c.beginPath();c.arc(30,30,26,0,Math.PI*2);c.stroke();glyph(c,k,30,30,k==='1'?11:18,29,'#2b2b2a',0);};
 /** Boxed train-protection marks beside the crew door (ST = ATS-ST, PT = ATS-PT). Letter shapes, the
@@ -111,7 +125,7 @@ function stencil(){
 }
 let atlas,boxes;
 export function markings(m){
- const {parts,mat,sign}=atlas??(atlas=create());boxes??=stencil();
+ const {parts,mat,pane:cut,sign}=atlas??(atlas=create());boxes??=stencil();
  function patch(form,f,name,face,x,y,w,h,dep,material=mat,divide=false){
    const [a,b,c,d]=parts[name];
    const u=x-w/2,v=y-h/2;
@@ -148,13 +162,13 @@ export function markings(m){
  function crew(form,s,dir,x,pane,leaf=form){
   const [off,y]=x>0?[.461,1.353]:[-.438,dir>0?1.380:1.428],w=PLATE.w+8/6115,h=PLATE.h+8/6115,[u,v,du,dv]=boxes.at,l=x+off-w/2;
   form.patch(boxes.mat,s,l,l+w,y-h/2,y+h/2,.0014,dir,4,4,(i,j)=>[u+du*(dir===1?(i-l)/w:1-(i-l)/w),v+dv*(j-y+h/2)/h]);
-  patch(leaf,pane.at,'crewSign',dir,pane.x,2.516,.118,.055,0);patch(leaf,pane.at,'crewNo',dir,pane.x,2.142,.069,.040,0);
+  patch(leaf,pane.at,'crewSign',dir,pane.x,2.516,.118,.055,0,cut);patch(leaf,pane.at,'crewNo',dir,pane.x,2.142,.069,.040,0,cut);
  }
  function door(form,back,dir,x,top,move,w){
   // Small operator notice on the inside upper corner of the metal leaf.
   patch(form,back,'notice',-dir,x-.147*move,top-.064,.19,.072,.0021)
  }
- function code(form,f,no){if(no===6){const g=(x,y,d)=>f(...f.place(x,y),d);patch(form,g,'fcode',1,-1.045,2.068,.160,.096,.0012,mat,true);return}patch(form,f,'fcode',1,-.870,2.072,.146,.0640,.006,mat,true)}
+ function code(form,f,no){if(no===6){const g=(x,y,d)=>f(...f.place(x,y),d);patch(form,g,'fcode',1,-1.045,2.068,.160,.096,.0012,cut,true);return}patch(form,f,'fcode',1,-.870,2.072,.146,.0640,.006,cut,true)}
  return{side,door,crew,code,update(state){sign.emissiveIntensity=(state.time==='night'?.44:.12)*(state.rollLight===false?0:1)}}
 }
 

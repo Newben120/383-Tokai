@@ -38,10 +38,10 @@ function where(t,q,no,m){
  if(q>=(no===6?GAN.PANE.cap:BANDS.cabWhite))return m.white;
  if(no===1){
    if(q>=BANDS.brown&&u<PAN.U_POST)return m.black;
-   if(q>=BANDS.brown)return m.warm;
+   if(q>=BANDS.brown)return m.cabPaint;
  }else{
    if(q<GAN.PANE.top&&q>(t<-GAN.PORTAL.w?FRAME_L:GAN.PANE.frame)&&u<GAN.U_POST)return m.black;
-   if(q>=BANDS.brown)return m.warm;
+   if(q>=BANDS.brown)return m.cabPaint;
  }
  if(q<=BANDS.thinHigh&&u<(no===1?PAN.U_THIN(t):GAN.U_THIN))return m.white;
  return bandAt(q,m,true);

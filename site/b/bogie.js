@@ -61,7 +61,15 @@ function axlebox(g,motor,dir,s,index,odd){
   // of the car); the eight-sided cover stands at 1.04 and the cable glands at 1.07.
   const n=g.near?28:g.mid?14:7,ax=[0,0,s];
   g.turn('sole',[x,RW,s*.883],ax,[[-.232,0],[-.232,.152],[-.098,.150],[.030,.120],[.030,0]],n);
-  if(!g.mid){g.box('painted',x,.236,s*.86,.80,.095,.17);for(const d of pm)g.box('springDust',x+d*.275,.42,s*.84,.25,.30,.24);return;}
+  if(!g.mid){
+    // From afar: two round springs on the low cradle, the bridge over the bore and the round journal cover, with the wheel seen between them.
+    g.box('painted',x,.244,s*.842,.80,.055,.235);
+    for(const d of pm){g.turn('springDust',[x+d*.275,.272,s*.842],up,[[0,0],[0,.125],[.150,.121],[.158,.092],[.185,.092]],9);g.box('painted',x+d*.275,.510,s*.852,.285,.110,.25);}
+    g.plate('painted',[[-.27,-.215],[.27,-.215],[.165,-.07],[.122,.12],[.066,.178],[-.066,.178],[-.122,.12],[-.165,-.07]].map(([a,b])=>[x+a,RW+b]),s*.878,.112,1.03);
+    if(shield)g.turn('castLip',[x,RW,s*.985],ax,[[0,.150],[.056,.146],[.056,0]],8,1);
+    else{g.turn('soot',[x,RW,s*.936],ax,[[0,.127],[.004,0]],12);g.turn('castGrey',[x,RW,s*.938],ax,[[0,.098],[.036,.092],[.046,.076],[.046,0]],12,1.08);}
+    return;
+  }
   // Axlebox casting: bridge under both springs, eared flange around the bore.
   const outline=bridge.concat(bridge.slice(0,-1).reverse().map(([a,b])=>[-a,b])).map(([a,b])=>[x+a,RW+b]);
   g.plate('painted',outline,s*.878,.112,1.03);

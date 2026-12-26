@@ -113,7 +113,7 @@ function wall(ctx,side,x0,x1){
    else glass(form,m,s,side,pane,{r:.004,half:.010,turned:.026});
  }
  p.doors.forEach((d,i)=>entry(ctx,s,side,d,i));
- louvre(detail,m,s,side,n);
+ louvre(form,m,s,side,n); // always drawn: the skin is open behind it
  lamps(detail,m,n,side);
  for(const [xe,dir] of [[n!==6?x0:null,-1],[n!==1?x1:null,1]])if(xe!==null)corner(form,m,s,xe,dir,side);
  for(const d of p.doors)frameJoints(detail,m,s,side,d.x,d.w/2+ENTRY.roll+.006);

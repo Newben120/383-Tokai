@@ -54,8 +54,8 @@ function twoPass(t,tint=0x4b5152){t.forceSinglePass=false;t.color.setHex(tint);r
 /** Keeps the strength of the mirrored sky but only part `k` of its colour. */
 function calmSky(t,k){
   const prev=t.onBeforeCompile,key=t.customProgramCacheKey.bind(t);
-  t.onBeforeCompile=function(sh,r){prev.call(this,sh,r);sh.fragmentShader=sh.fragmentShader.replace('#include <lights_fragment_end>','#ifdef RE_IndirectSpecular\nradiance=mix(vec3(dot(radiance,vec3(.21,.72,.07))),radiance,'+k.toFixed(2)+');\n#endif\n#include <lights_fragment_end>');};
-  t.customProgramCacheKey=()=>key()+'|calm'+k;return t;
+  t.onBeforeCompile=function(sh,r){prev.call(this,sh,r);sh.fragmentShader=sh.fragmentShader.replace('#include <lights_fragment_end>','#ifdef RE_IndirectSpecular\nradiance=mix(vec3(dot(radiance,vec3(.21,.72,.07))),radiance,'+k.toFixed(2)+');\niblIrradiance=mix(vec3(dot(iblIrradiance,vec3(.21,.72,.07)))*vec3(1.03,1.,.96),iblIrradiance,.3);\n#endif\n#ifdef RE_IndirectDiffuse\nirradiance=mix(vec3(dot(irradiance,vec3(.21,.72,.07)))*vec3(1.03,1.,.96),irradiance,.3);\n#endif\n#include <lights_fragment_end>');};
+  t.customProgramCacheKey=()=>key()+'|calm2'+k;return t;
 }
 function repaint(base,name,color,env){
   const t=base.clone();t.name='P21/D/'+name;t.color.setHex(color);t.envMapIntensity=env;
@@ -172,7 +172,7 @@ export function noseFinishes(ctx){
   lampGlass:laminated(b.lens,'clear-lamp-cover',.943,.031,.002,.12),
   rollGlass:laminated(b.rollGlass,'print-protective-glass',.972,.026,.0015,.08),
   lowerPanel:P('black-glazed-fascia',0x181a1a,.105,.13,{clearcoat:.93,clearcoatRoughness:.075,envMapIntensity:1.18}),
-  charcoalBand:b.warm||P('dark-warm-front-enamel',0x64605d,.34,.09,{clearcoat:.36}),
+  charcoalBand:b.cabPaint||P('dark-warm-front-enamel',0x64605d,.34,.09,{clearcoat:.36}),
   gasket:S('dense-black-window-seal',0x27292a,.72,.025),
   rim:S('compressed-dark-neoprene',0x151717,.53,.025),
   inner:S('deep-lamp-interior',0x131619,.65,.18),

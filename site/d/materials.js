@@ -57,7 +57,7 @@ export function vehicleMaterials(tex,lights) {
   const m={};
   function mat(name,color,metalness,roughness,extra={}){
     const brushed=name==='steel'||name==='steelVertex'||name==='brushed'||name==='warm'||name==='roof';
-    const coat=name==='white'||name==='orange';
+    const coat=name==='white'||name==='orange'||name==='cabPaint';
     const Type=brushed||coat?T.MeshPhysicalMaterial:T.MeshStandardMaterial;
     m[name]=new Type({name:'D/'+name,color,metalness,roughness,...(brushed?{anisotropy:name==='brushed'?.40:.46,anisotropyRotation:0}:{}),
       ...(coat?{clearcoat:name==='white'?.21:.16,clearcoatRoughness:name==='white'?.285:.315}:{}),...extra});
@@ -73,12 +73,15 @@ export function vehicleMaterials(tex,lights) {
   mat('brushed',0xd7d8d6,.74,.22);
   // Window band: thin brown-grey film on the same sheet, so it mirrors like the panels around it.
   mat('warm',0x827b74,.62,.20);
+  // The cab is plain steel under paint: the same brown grey, but smooth and even, a fifth to a third as bright as the
+  // white beside it (Kuro383-102 and Kumoha383 of 2024, Kuro383-2, Kuro383-7).
+  mat('cabPaint',0x776f68,.04,.33);
   // Printed black between and around the saloon panes; as glossy as the glass it continues.
   mat('bandBlack',0x101316,.0,.13);
   mat('white',0xf2f2eb,.059,.28);
   mat('orange',0xf4672a,.06,.36);
   mat('rubber',0x25272a,.025,.81);
-  mat('black',0x181c20,.11,.29);
+  mat('black',0x1b1c1d,.11,.29);
   mat('chrome',0xe2e3df,.89,.155);
   mat('iron',0x646461,.39,.62);
   mat('dark',0x414749,.29,.71);
@@ -89,10 +92,14 @@ export function vehicleMaterials(tex,lights) {
   mat('ceramic',0xdeddd4,.015,.29);
   mat('copper',0xaa764f,.65,.51);
   mat('wheel',0x999b98,.72,.335);
-  // The probe's meadow and woods are greener than anything a black pane shows in photographs.
-  addProgram(m.bandBlack,'band1',{},sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <lights_fragment_maps>',[
-    '#include <lights_fragment_maps>','#if defined( RE_IndirectSpecular ) && defined( USE_ENVMAP )',
-    'radiance=mix(radiance,vec3(dot(radiance,vec3(.2126,.7152,.0722)))*vec3(1.04,1.,.95),.75);','#endif'].join('\n'));});
+  // The probe's meadow, woods and deep blue sky tint black far more than any photograph shows (A101, A102, A5, A205):
+  // glossy black mirrors in shades of grey, and what little it scatters is neutral.
+  for(const k of ['bandBlack','black','rubber','gasket'])addProgram(m[k],'black2',{},sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <lights_fragment_end>',[
+    '#if defined( RE_IndirectSpecular ) && defined( USE_ENVMAP )',
+    'radiance=mix(radiance,vec3(dot(radiance,vec3(.2126,.7152,.0722)))*vec3(1.04,1.,.95),.75);',
+    'iblIrradiance=mix(iblIrradiance,vec3(dot(iblIrradiance,vec3(.2126,.7152,.0722)))*vec3(1.03,1.,.96),.7);','#endif',
+    '#ifdef RE_IndirectDiffuse','irradiance=mix(irradiance,vec3(dot(irradiance,vec3(.2126,.7152,.0722)))*vec3(1.03,1.,.96),.7);','#endif',
+    '#include <lights_fragment_end>'].join('\n'));});
   // Thin laminated sheet; one environment sample already evaluated by the r183
   // Standard lighting chunk serves the complete reflected component (not SSR).
   // Normal transmittance and two-surface effective F0 are visual fits, not measured
@@ -162,7 +169,7 @@ export function vehicleMaterials(tex,lights) {
     });
   }
   for(const [key,params] of Object.entries({
-    steel:[.040,.044,.012],steelVertex:[.040,.044,.012],warm:[.018,.020,.005],brushed:[.059,.073,.02],
+    steel:[.040,.044,.012],steelVertex:[.040,.044,.012],warm:[.018,.020,.005],cabPaint:[.0025,.030,.005],brushed:[.059,.073,.02],
     white:[.006,.075,.014],orange:[.016,.076,.016],roof:[.040,.110,.060],
     dark:[.004,.059,.11],iron:[.008,.087,.114],wheel:[.04,.042,.065]
   })) {

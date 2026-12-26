@@ -37,7 +37,9 @@ export function build(ctx){
       return levels[i]=d>f?2:!coarseInside&&master===0&&d<n?0:1;
     }
     const selected=state.selected===car.no;
-    for(let i=0;i<2;i++)trucks[i].update(m,p,selected&&state.view==='bogie'&&!i?0:level(i,car.bogies[i],.515,0,1.12,1.2));
+    // The chosen car keeps its springs, dampers and hoses in the broadside views.
+    const near=selected&&!state.inside&&!state.exportAll&&master<2?1:2;
+    for(let i=0;i<2;i++)trucks[i].update(m,p,selected&&state.view==='bogie'&&!i?0:Math.min(near,level(i,car.bogies[i],.515,0,1.12,1.2)));
     under.update(level(2,0,.58,-1,1,5.4),level(3,0,.58,1,1,5.4));
     const rl=selected&&state.view==='roof'?0:level(4,0,3.54,0,1,2.44);
     const pl=selected&&(state.view==='panto'||state.view==='roof')?0:level(5,7.6,4.11,0,1.39,1.63);
