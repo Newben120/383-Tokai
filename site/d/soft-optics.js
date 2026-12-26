@@ -7,7 +7,9 @@ import {SUN} from './sky.js';
 const times=['morning','day','evening','night','overcast'],st=Object.fromEntries(times.map((t,i)=>[t,i])),W=256,H=128,size=W*H*4;
 const clamp=(x,a,b)=>x<a?a:x>b?b:x;
 const srgb=x=>255*clamp(x<=.0031308?x*12.92:1.055*Math.pow(x,1/2.4)-.055,0,1);
-const config={glass:[.535,.068,.009,.072,.086,.068],windshield:[.385,.047,.011,.047,.074,.103],lens:[.89,.047,.003,.35,.36,.38],rollGlass:[.967,.034,.0014,.32,.31,.29]};
+// Saloon panes: dark by day, metered on the lit cabin after dusk, as in the WebGL optics (materials.js).
+const DUSK={glass:.35},ease=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const config={glass:[.25,.070,.004,.050,.058,.054],windshield:[.385,.047,.011,.047,.074,.103],lens:[.89,.047,.003,.35,.36,.38],rollGlass:[.967,.034,.0014,.32,.31,.29]};
 const cs={morning:.73,day:1,evening:.56,night:.059,overcast:.86};
 export function attachSoftwareGlass(materials){
  let field=null,inside=0,gone=false;const missing=[],col=new Float32Array(3);
@@ -33,17 +35,20 @@ export function attachSoftwareGlass(materials){
   const peak=Math.max(r,g,b);if(peak>.76){const np=1-.24*.24/(peak-.52),f=np/peak,des=1-1/(.15*(peak-np)+1);r=(1-des)*r*f+np*des;g=(1-des)*g*f+np*des;b=(1-des)*b*f+np*des}
   out[0]=srgb(r);out[1]=srgb(g);out[2]=srgb(b);
  }
- for(const [key,[tau0,f0,veil,r,g,b]] of Object.entries(config)){
+ for(const [key,[tauDay,f0,veil,r,g,b]] of Object.entries(config)){
   const tint=[r,g,b];if(!materials[key])continue;
+  const tauAt=time=>tauDay+(DUSK[key]||0)*(1-ease(.10,.45,cs[time]??1));materials[key].userData.cpuTau=tauAt;
   materials[key].userData.cpuGlassSample=(nx,ny,nz,vx,vy,vz,time,out)=>{
    const t=Object.hasOwn(st,time)?time:'day',p=SUN[t],sun=cs[t],dot=nx*vx+ny*vy+nz*vz,n=clamp(Math.abs(dot),.008,1);
    const F=f0+(1-f0)*Math.pow(1-n,5),inv=1/Math.sqrt(1-.434*(1-n*n));
-   const insideRay=key==='rollGlass'?0:inside,tau=tau0+(1-.20*(1-tau0)-tau0)*insideRay*(.4+.60*clamp(sun*1.24,0,1));
+   const insideRay=key==='rollGlass'?0:inside,tau0=tauAt(t),tau=tau0+(1-.20*(1-tau0)-tau0)*insideRay*(.4+.60*clamp(sun*1.24,0,1));
    const trans=Math.pow(tau,inv),a2=trans*trans,series=1/Math.max(.05,1-F*F*a2),laminated=key==='windshield';
    const ref=laminated?Math.min(.985,F+F*(1-F)*(1-F)*a2*series):Math.min(.955,2*F/(1+F));
    const net=laminated?(1-F)*(1-F)*trans*series:(1-ref)*trans;
    const alpha=clamp(1-net+veil*.74,.018,.994);
    sample(t,2*dot*nx-vx,2*dot*ny-vy,2*dot*nz-vz,col,key==='lens');
+   // Side panes mirror ballast and grey hillside, not the green of the probe (materials.js, same weights).
+   if(key==='glass'){const l=.2126*col[0]+.7152*col[1]+.0722*col[2],k=2*dot*ny-vy<0?.85:.78;col[0]+=(l*1.06-col[0])*k;col[1]+=(l-col[1])*k;col[2]+=(l*.90-col[2])*k}
    // A passenger looking out sees the interior, not a second reflected sky.
    const interior=insideRay*.89;for(let j=0;j<3;j++)col[j]=(ref*((1-interior)*col[j]+interior*(col[j]*.09+.087*(.31+.67*sun)))+(.002+veil)*tint[j]*(.13+.87*sun))/alpha;
    neutral(col,p.exposure*(1+inside*(.085+.19*sun)),out);out[3]=alpha;

@@ -9,7 +9,7 @@ const finishes={
   alum:[0x9e9f9b,.59,.5], plate:[0x7c7770,.76,.24], case:[0x837e71,.74,.15],
   pin:[0xb7b2a5,.43,.55], stain:[0x62574d,.87,.06], oiled:[0x464441,.38,.36],
   inner:[0x8d8b85,.67,.04], silver:[0xbcbfbc,.43,.61], deck:[0x696a6e,.8,.02],
-  light:[0xdeddd2,.52,.08], enamel:[0xedece2,.35,.05], roof:[0x9da19f,.66,.28],
+  light:[0xdeddd2,.52,.08], enamel:[0xedece2,.35,.05], roof:[0x918f8a,.46,.62],
   carbon:[0x3b3b3c,.48,.25], pot:[0xb2b6ae,.31,.05], gold:[0xb7905d,.46,.57],
   id:[0xc2bda6,.65,.04], red:[0xb24830,.54,.16], ochre:[0xd5a63e,.59,.05],
   copper:[0x947966,.57,.54], steel:[0x818583,.48,.61], belt:[0x575751,.68,.2],
@@ -62,6 +62,24 @@ export function coating(){
   dirt.needsUpdate=true;
   commonMaterial=new T.MeshStandardMaterial({name:'B/383-mechanism-PBR',vertexColors:true,
     roughness:1,metalness:1,metalnessMap:alloy,roughnessMap:alloy,map:dirt,normalMap:bump,normalScale:new T.Vector2(.18,.18)});
+  commonMaterial.userData.cpuMetal=.16; // the metalness of 1 above only scales the map, which the CPU path does not read
+  // Under the floor nothing faces the open sky: a surface sees ballast, and above it the dark underside of
+  // the car. The environment probe knows no car, so its blue sky is kept off everything below floor level.
+  commonMaterial.onBeforeCompile=sh=>{
+    sh.vertexShader='varying float vBRail;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvBRail=(cameraPosition+mvPosition.xyz*mat3(viewMatrix)).y;');
+    sh.fragmentShader='varying float vBRail;\n'+sh.fragmentShader.replace('#include <lights_fragment_maps>',[
+      '#include <lights_fragment_maps>',
+      '#if defined( RE_IndirectSpecular ) && defined( USE_ENVMAP )',
+      ' {float bIn=(1.-smoothstep(.98,1.14,vBRail))*step(.4,vMetalnessMapUv.y);',
+      '  float bUp=(normal*mat3(viewMatrix)).y,bRay=(reflect(-geometryViewDir,normal)*mat3(viewMatrix)).y;',
+      '  vec3 bL=vec3(.2126,.7152,.0722),bT=vec3(.95,1.,1.11);',
+      '  float bS=1.45*(1.-.30*smoothstep(.30,.95,vBRail))*mix(1.,.42,smoothstep(-.1,.9,bUp));',
+      '  iblIrradiance=mix(iblIrradiance,dot(iblIrradiance,bL)*bT*bS,bIn);',
+      '  irradiance=mix(irradiance,dot(irradiance,bL)*bT*bS,bIn);',
+      '  radiance=mix(radiance,dot(radiance,bL)*bT*mix(1.,.22,smoothstep(-.15,.45,bRay)),bIn);}',
+      '#endif'].join('\n'));
+  };
+  commonMaterial.customProgramCacheKey=()=>'383b:underfloor4';
   return commonMaterial;
 }
 export const pm=[-1,1],V=(x,y,z)=>new T.Vector3(x,y,z);
@@ -72,6 +90,8 @@ const harm=(x,y,z)=>Math.sin(x*4.7+y*3.5-z*1.5)*.037+Math.sin(x*14-y+z*7)*.026;
  * of the car. The shadow map (14 cm texels, 12 cm normal offset) cannot hold this strip by itself. */
 const shelter=(y,z,up)=>{const h=Math.min(1,Math.max(0,(y-.42)/.44)),d=Math.min(1,Math.max(0,(1.02-Math.abs(z))/.40));
   return (1-.44*h*h*(3-2*h))*(1-.34*d)*(up>.5?.62:up<-.5?.80:1);};
+/** Bogies and frames: what lies behind the outer face stands in the shade of its neighbours. */
+const recess=z=>1-.58*Math.min(1,Math.max(0,(1.0-Math.abs(z))/.50));
 const ta=Math.PI*2,sineCache=new Map();
 function ring(n){
   if(!sineCache.has(n))sineCache.set(n,Array.from({length:n},(_,i)=>[Math.cos(i*ta/n),Math.sin(i*ta/n)]));
@@ -80,7 +100,10 @@ function ring(n){
 // Everything below the floor wears one coat of brake dust and rust-brown ballast dust in
 // every service photograph (Kuro383-2, Kuro383-5, Kumoha383-5); running surfaces stay bright.
 const SOILED=/-frame-|-wheels|yaw-damper-barrel|yaw-damper$|rocking-guide|track-guard|cable-leads|chassis-|floor-/;
-const DUST=new T.Color(0x816a50),CLEAN=new Set(['rim','pin','flange','gold','ochre','id','red','porcelain','light','soot','stud','junction','beamDark','sleeve','barrel','hoseGrey']);
+/** Reflectance below the floor against the dust colour of a dry sample: boxes and bogies of A5 in the evening sun show
+ * 0.11-0.22 of the orange stripe (six right-hand photographs of 2026-02-05, sampled through the solved cameras). */
+export const GRIME=.60;
+const DUST=new T.Color(0x7d705f),CLEAN=new Set(['rim','pin','flange','gold','ochre','id','red','porcelain','light','soot','stud','junction','beamDark','sleeve','barrel','hoseGrey']);
 export class Shop{
   constructor(lod=0){
     this.lod=lod;this.near=lod===0;this.mid=lod<=1;
@@ -88,7 +111,7 @@ export class Shop{
   }
   pt(p,n,c,t=1){
     const [x,y,z]=p,[a,b,d]=n,f=typeof c==='string'?palette[c]:c;
-    const k=(1+harm(x,y,z)+.068*b)*t*(this.shade?shelter(y,z,b):1),w=this.soil&&!CLEAN.has(c)?this.soil*(.86+3.4*harm(x*1.7,y*2.3,z*1.3)+.10*b+(this.plain?.55*(.56-y):0)):0;
+    const k=(1+harm(x,y,z)+.068*b)*t*(this.shade?shelter(y,z,b):1)*(this.grime&&!CLEAN.has(c)?this.grime:1)*(this.deep?recess(z):1),w=this.soil&&!CLEAN.has(c)?this.soil*(.86+3.4*harm(x*1.7,y*2.3,z*1.3)+.10*b+(this.plain?.55*(.56-y):0)):0;
     const i=this.xyz.length/3;
     this.xyz.push(x,y,z);this.nrm.push(a,b,d);
     // Sheet metal and fabric without the cast grain: one texel of the shared relief and dust maps.
@@ -96,8 +119,11 @@ export class Shop{
     else if(Math.abs(d)>.6)this.uv.push(x*.74,y*.74);
     else if(Math.abs(a)>.6)this.uv.push(z*.74,y*.74);
     else this.uv.push(x*.74,z*.74);
-    this.orm.push(f[3],.5);
-    if(w>0){const v=Math.min(.94,w),q=this.dust||DUST;this.tint.push((f[0]+(q.r-f[0])*v)*k,(f[1]+(q.g-f[1])*v)*k,(f[2]+(q.b-f[2])*v)*k);}
+    this.orm.push(f[3],this.open?.25:.5); // one row of texels: the second value only tells the shader what stands clear of the car
+    if(w>0){
+      const v=Math.min(.94,w),q=this.dust||DUST,r=f[0]+(q.r-f[0])*v,g=f[1]+(q.g-f[1])*v,e=f[2]+(q.b-f[2])*v,l=this.grime?.34*(.2126*r+.7152*g+.0722*e):0,m=this.grime?.66:1;
+      this.tint.push((r*m+l)*k,(g*m+l)*k,(e*m+l)*k);
+    }
     else this.tint.push(f[0]*k,f[1]*k,f[2]*k);
     return i;
   }
@@ -252,7 +278,7 @@ const cache=new Map();
 export function stock(key,lod,build){
   const id=key+':'+lod;
   if(cache.has(id))return cache.get(id);
-  const shop=new Shop(lod);if(SOILED.test(key))shop.soil=.86;
+  const shop=new Shop(lod);if(SOILED.test(key)){shop.soil=.86;shop.grime=GRIME;shop.deep=true;}
   // Side frames and fittings are painted and evenly dusted; the cast grain only suits the rough parts under them.
   if(/-frame-|rocking-guide|track-guard/.test(key))shop.plain=true;build(shop);
   const g=shop.geometry(key);cache.set(id,g);return g;

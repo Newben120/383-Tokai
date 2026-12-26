@@ -190,4 +190,5 @@ function surroundings(g){
  g.rod('khaki',[-10.395,.668,-.395],[-10.395,.668,-.335],.0150,8);g.rod('khaki',[-10.394,.560,-.375],[-10.394,.530,-.375],.0070,6);
  for(const z of [.37,.40])for(const y of [.70,.86])g.rod('khaki',[-10.222,y,z],[-10.230,y,z],.0070,6);
 }
-export function gateCoupler(g){head(g);electric(g);surroundings(g);}
+/** Stands in the open mouth of the apron, not under the floor: it keeps the sky and the light from ahead. */
+export function gateCoupler(g){g.open=true;head(g);electric(g);surroundings(g);g.open=false;}

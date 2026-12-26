@@ -56,19 +56,25 @@ function addProgram(mat,key,uniforms,transform){
 export function vehicleMaterials(tex,lights) {
   const m={};
   function mat(name,color,metalness,roughness,extra={}){
-    const brushed=name==='steel'||name==='steelVertex'||name==='brushed';
+    const brushed=name==='steel'||name==='steelVertex'||name==='brushed'||name==='warm'||name==='roof';
     const coat=name==='white'||name==='orange';
     const Type=brushed||coat?T.MeshPhysicalMaterial:T.MeshStandardMaterial;
-    m[name]=new Type({name:'D/'+name,color,metalness,roughness,...(brushed?{anisotropy:name==='brushed'?.48:.59,anisotropyRotation:0}:{}),
+    m[name]=new Type({name:'D/'+name,color,metalness,roughness,...(brushed?{anisotropy:name==='brushed'?.40:.46,anisotropyRotation:0}:{}),
       ...(coat?{clearcoat:name==='white'?.21:.16,clearcoatRoughness:name==='white'?.285:.315}:{}),...extra});
     return m[name];
   }
   // The cab is painted. The side panels are brushed steel, not chrome.
   // In service it reflects about a third of what it faces: brown over ballast,
   // slate blue under a clear sky (Kuro383-7, Kumoha383-5, Kumoha383-205).
-  mat('steel',0xa5a4a3,.74,.33);
-  mat('steelVertex',0xa5a4a3,.74,.33,{vertexColors:true});
-  mat('brushed',0xd7d8d6,.74,.32);
+  // Low sun and open shade show a half-mirror that draws the scenery out vertically (Kuro383-7, Kuro383-3
+  // 2026, Saha383-5 2026): smooth sheet, narrow lobe along the car, wide one across the rolling direction.
+  mat('steel',0xa5a4a3,.74,.175);
+  mat('steelVertex',0xa5a4a3,.74,.175,{vertexColors:true});
+  mat('brushed',0xd7d8d6,.74,.22);
+  // Window band: thin brown-grey film on the same sheet, so it mirrors like the panels around it.
+  mat('warm',0x827b74,.62,.20);
+  // Printed black between and around the saloon panes; as glossy as the glass it continues.
+  mat('bandBlack',0x101316,.0,.13);
   mat('white',0xf2f2eb,.059,.28);
   mat('orange',0xf4672a,.06,.36);
   mat('rubber',0x25272a,.025,.81);
@@ -76,17 +82,23 @@ export function vehicleMaterials(tex,lights) {
   mat('chrome',0xe2e3df,.89,.155);
   mat('iron',0x646461,.39,.62);
   mat('dark',0x414749,.29,.71);
-  mat('roof',0x938f86,.37,.63);
+  // The roof is the same bare sheet under more dirt: slate blue under a clear sky and dark in low sun, never
+  // a lit grey paint (Kuro383-3 and 383-7 2026, Saha383-7 2010, Saha383-5 2026).
+  mat('roof',0x918f8a,.68,.34);
   mat('gasket',0x434442,.03,.81);
   mat('ceramic',0xdeddd4,.015,.29);
   mat('copper',0xaa764f,.65,.51);
   mat('wheel',0x999b98,.72,.335);
+  // The probe's meadow and woods are greener than anything a black pane shows in photographs.
+  addProgram(m.bandBlack,'band1',{},sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <lights_fragment_maps>',[
+    '#include <lights_fragment_maps>','#if defined( RE_IndirectSpecular ) && defined( USE_ENVMAP )',
+    'radiance=mix(radiance,vec3(dot(radiance,vec3(.2126,.7152,.0722)))*vec3(1.04,1.,.95),.75);','#endif'].join('\n'));});
   // Thin laminated sheet; one environment sample already evaluated by the r183
   // Standard lighting chunk serves the complete reflected component (not SSR).
   // Normal transmittance and two-surface effective F0 are visual fits, not measured
   // A4 glazing data. normalRGB blending only approximates wavelength absorption.
   for(const [key,color,tau0,rough,f0,veil] of [
-    ['glass',0x49524f,.60,.090,.068,.010],
+    ['glass',0x3d4644,.25,.080,.070,.004],
     ['windshield',0x405868,.385,.077,.047,.012],
     ['lens',0xe6edec,.89,.103,.047,.003],
     ['rollGlass',0xa7b2aa,.967,.095,.034,.0014]
@@ -94,10 +106,10 @@ export function vehicleMaterials(tex,lights) {
     const optic=new T.Vector4(tau0,f0,veil,key==='rollGlass'?1:0);
     const t=mat(key,color,0,rough,{transparent:true,depthWrite:false,
       side:T.DoubleSide,opacity:1,forceSinglePass:true,envMapIntensity:1});
-    addProgram(t,'d2.optics.v3',{dPly:{value:key==='windshield'?1:0},dGrain:{value:tex.grain},dPrism:lights.dPrism,dOptic:{value:optic}},sh=>{
+    addProgram(t,'d2.optics.v7',{dPly:{value:key==='windshield'?1:0},dDusk:{value:key==='glass'?.35:0},dGrain:{value:tex.grain},dPrism:lights.dPrism,dOptic:{value:optic}},sh=>{
       sh.vertexShader='varying vec3 vDLocal;\n'+sh.vertexShader.replace('#include <begin_vertex>',
         '#include <begin_vertex>\nvDLocal=transformed;');
-      sh.fragmentShader='varying vec3 vDLocal;\nuniform sampler2D dGrain;\nuniform vec2 dPrism;\nuniform vec4 dOptic;uniform float dPly;\n'+sh.fragmentShader
+      sh.fragmentShader='varying vec3 vDLocal;\nuniform sampler2D dGrain;\nuniform vec2 dPrism;\nuniform vec4 dOptic;uniform float dPly,dDusk;\n'+sh.fragmentShader
         .replace('#include <roughnessmap_fragment>',[
          '#include <roughnessmap_fragment>',
          'vec2 dUV=vec2(vDLocal.x*.88+vDLocal.z*.83,vDLocal.y*.96+vDLocal.x*.014);',
@@ -117,7 +129,9 @@ export function vehicleMaterials(tex,lights) {
          // View-dependent display compensation; not a claim of asymmetric glazing.
          'float dInterior=dPrism.y*(1.-dOptic.w);',
          'float dPhotopic=clamp(dPrism.x*1.24,0.,1.);',
-         'float dTau=mix(dOptic.x,1.-.20*(1.-dOptic.x),dInterior*(.4+.60*dPhotopic));',
+         // By day the lit panes mirror and the cabin stays dark; after dusk the eye meters the lit cabin instead.
+         'float dTau0=dOptic.x+dDusk*(1.-smoothstep(.10,.45,dPrism.x));',
+         'float dTau=mix(dTau0,1.-.20*(1.-dTau0),dInterior*(.4+.60*dPhotopic));',
          'float dTrans=pow(dTau,dRefract);',
          // In the deeply tinted front laminate the second surface is attenuated
          // twice by the interlayer before it can reflect back out to the viewer.
@@ -136,6 +150,9 @@ export function vehicleMaterials(tex,lights) {
          // own interior, not another view of the sky. A diffuse approximation.
          'float dCabinField=max((gl_FrontFacing?0.:1.),dPrism.y)*(1.-dOptic.w);',
          'dEnv=mix(dEnv,dEnv*.09+vec3(.087,.084,.076)*(.31+.67*dPrism.x),dCabinField*.89);',
+         // Below the horizon a side window mirrors ballast, like the sheet beside it, not the meadow of the probe.
+         'float dDown=(1.-smoothstep(-.18,.10,(reflect(-geometryViewDir,normal)*mat3(viewMatrix)).y))*(1.-dCabinField);',
+         'dEnv=mix(dEnv,dot(dEnv,vec3(.2126,.7152,.0722))*vec3(1.06,1.,.90),max(.78*(1.-dCabinField),.85*dDown));',
          'vec3 dReflection=dR*dEnv;',
          'vec3 dVeil=(.002+dSurface)*diffuseColor.rgb*(.13+.87*dPrism.x);',
          'outgoingLight=(dReflection+reflectedLight.directSpecular*.67+dVeil)/max(.012,dAlpha);',
@@ -145,15 +162,15 @@ export function vehicleMaterials(tex,lights) {
     });
   }
   for(const [key,params] of Object.entries({
-    steel:[.076,.132,.045],steelVertex:[.076,.132,.045],brushed:[.059,.073,.02],
-    white:[.006,.075,.014],orange:[.016,.076,.016],roof:[.007,.13,.094],
+    steel:[.050,.050,.016],steelVertex:[.050,.050,.016],warm:[.026,.030,.008],brushed:[.059,.073,.02],
+    white:[.006,.075,.014],orange:[.016,.076,.016],roof:[.040,.110,.060],
     dark:[.004,.059,.11],iron:[.008,.087,.114],wheel:[.04,.042,.065]
   })) {
-    addProgram(m[key],'v8finish',{dGrain:{value:tex.grain},dFinish:{value:new T.Vector3(...params)}},sh=>{
-      // Set the anisotropic lobe along the rolling direction, independent of an
+    addProgram(m[key],'v9finish',{dGrain:{value:tex.grain},dFinish:{value:new T.Vector3(...params)}},sh=>{
+      // Spread the anisotropic lobe across the rolling direction, independent of an
       // atlas' UV rotation. Vertically oriented finish on an end face fades into
       // a stable fallback; dot product test avoids polar/surface-normal singularities.
-      const axis=['steel','steelVertex','brushed'].includes(key);
+      const axis=['steel','steelVertex','brushed','warm','roof'].includes(key);
       const high=axis?'varying vec3 vDRollAxis,vDRollUp;\n':'';
       sh.vertexShader=high+'varying vec3 vDLocal;\n'+sh.vertexShader.replace('#include <begin_vertex>',
         '#include <begin_vertex>\nvDLocal=transformed;\n#ifdef USE_INSTANCING\nvDLocal=(instanceMatrix*vec4(vDLocal,1.)).xyz;\n#endif'+
@@ -161,10 +178,24 @@ export function vehicleMaterials(tex,lights) {
       if(axis)sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>',[
        '#include <normal_fragment_begin>',
        '#ifdef USE_ANISOTROPY',
-       ' vec3 dAx=vDRollAxis-normal*dot(normal,vDRollAxis);',
+       ' vec3 dAx=cross(normal,vDRollAxis);',
        ' if(dot(dAx,dAx)<.015)dAx=vDRollUp-normal*dot(normal,vDRollUp);',
        ' vec3 dT=normalize(dAx);tbn=mat3(dT,normalize(cross(normal,dT)),normal);',
-       '#endif'].join('\n'));
+       '#endif'].join('\n'))
+       // Five looks up and down the sheet: tree trunks and the skyline stay narrow along the car and are drawn
+       // out vertically (Kuro383-7, 2026-04). One look with a bent normal, the stock answer, blurs both ways.
+       .replace('#include <envmap_physical_pars_fragment>',[
+        '#include <envmap_physical_pars_fragment>',
+        '#if defined( USE_ANISOTROPY ) && defined( USE_ENVMAP )',
+        ' float dStreak=0.;',
+        ' vec3 dDrawn(const in vec3 v,const in vec3 n,const in float r,const in vec3 b,const in float a){',
+        '  vec3 t=cross(b,n)*a;float q=max(r,.20);',
+        '  return .30*getIBLRadiance(v,normalize(n+t*dStreak),q)',
+        '   +.22*(getIBLRadiance(v,normalize(n+t*(.21+dStreak)),q)+getIBLRadiance(v,normalize(n+t*(dStreak-.21)),q))',
+        '   +.13*(getIBLRadiance(v,normalize(n+t*(.46+dStreak)),q)+getIBLRadiance(v,normalize(n+t*(dStreak-.46)),q));',
+        ' }',
+        ' #define getIBLAnisotropyRadiance dDrawn',
+        '#endif'].join('\n'));
       sh.fragmentShader=high+'varying vec3 vDLocal;\nuniform sampler2D dGrain;\nuniform vec3 dFinish;\n'+sh.fragmentShader
        .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+
         'vec2 dPlane=vec2(vDLocal.x+vDLocal.z*.37,vDLocal.y+vDLocal.z*.54);\n'+
@@ -178,12 +209,15 @@ export function vehicleMaterials(tex,lights) {
         'diffuseColor.rgb*=1.+dLine*.93-dRain*dFinish.y*.51;\n'+
         'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.166,.134,.102),dDustFit);')
        .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+
-        'normal=normalize(normal+mat3(viewMatrix)*vec3(dScuff*.007,dLine*.21+dWash.b*.017,.001*dTex.b));')
+        'normal=normalize(normal+mat3(viewMatrix)*vec3(dScuff*.007,dLine*.21+dWash.b*.017,.001*dTex.b));'+
+        (axis?'\n#if defined( USE_ANISOTROPY ) && defined( USE_ENVMAP )\ndStreak=.30*dTex.r+.22*dTex.b;\n#endif':''))
        // What a body side mirrors below the horizon is the ballast it stands on, not the
        // meadow of the wide probe: lower panels are grey-brown in photographs (A5, A8, A102). Pale, dry stone
        // lies in the light there: bare steel shows 0.14-0.20 of the white paint (A205, A101, A102).
        .replace('#include <lights_fragment_maps>',[
         '#include <lights_fragment_maps>',
+        // Half of the sun's lobe is lost in the matt lay of the rolled sheet and its washing film.
+        ...(axis?['reflectedLight.directSpecular*=.45;']:[]),
         '#if defined( RE_IndirectSpecular ) && defined( USE_ENVMAP )',
         ' {float dBelow=1.-smoothstep(-.18,.10,(reflect(-geometryViewDir,normal)*mat3(viewMatrix)).y);',
         ' radiance=mix(radiance,dot(radiance,vec3(.2126,.7152,.0722))*'+(axis?'vec3(1.98,1.82,1.65)':'vec3(1.10,1.,.87)')+',.88*dBelow);',

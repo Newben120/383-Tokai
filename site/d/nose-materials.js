@@ -18,6 +18,7 @@ export function laminated(base,name,tau,f0,veil,opacity){
     if(sh.uniforms.dOptic){
       const w=sh.uniforms.dOptic.value.w;
       sh.uniforms.dOptic={value:new T.Vector4(tau,f0,veil,w)};
+      sh.uniforms.dDusk={value:name==='door-pane'?.26:0};
     }
     // Through a grey interlayer the mirrored hillside loses most of its colour (A5, A101, A205).
     if(name.startsWith('windscreen'))sh.fragmentShader=sh.fragmentShader.replace('vec3 dEnv=radiance;','vec3 dEnv=mix(vec3(dot(radiance,vec3(.21,.72,.07)))*vec3(.97,1.,1.02),radiance,.34);')
@@ -34,10 +35,10 @@ export function laminated(base,name,tau,f0,veil,opacity){
   if(base.userData.cpuGlassSample){
     const prior=base.userData.cpuGlassSample;
     // Compare with v12 windshield or clear lens values. Do not change its inside/exposure logic.
-    const oldTau=base.name.endsWith('rollGlass')?.967:base.name.endsWith('lens')?.89:.385;
+    const tint=base.name.endsWith('rollGlass')?.967:base.name.endsWith('lens')?.89:.385;
     t.userData.cpuGlassSample=(nx,ny,nz,vx,vy,vz,time,out)=>{
       prior(nx,ny,nz,vx,vy,vz,time,out);
-      const old=out[3],n=Math.max(.008,Math.min(1,Math.abs(nx*vx+ny*vy+nz*vz)));
+      const oldTau=base.userData.cpuTau?.(time)??tint;const old=out[3],n=Math.max(.008,Math.min(1,Math.abs(nx*vx+ny*vy+nz*vz)));
       const a=Math.max(.012,Math.min(.994,1-(1-old)*Math.pow(tau/oldTau,1/Math.sqrt(1-.434*(1-n*n)))));
       const ratio=old/a;for(let i=0;i<3;i++)out[i]=Math.max(0,Math.min(255,out[i]*ratio));
       out[3]=a;

@@ -14,7 +14,7 @@ export function build({scene,renderer,camera,state,cars=[]}){
   const sky=atmosphere(scene,renderer,data.tex,lights);
   const full=new T.Group();full.name='D / 詳細軌道・植生';root.add(full);
   let track=null,valley=null,lite=null,lowOptics=null;
-  const coatings=['white','orange','steel','steelVertex','brushed','roof','dark','iron','wheel'].map(name=>{
+  const coatings=['white','orange','steel','steelVertex','brushed','warm','roof','dark','iron','wheel'].map(name=>{
     const m=materials[name];return {m,an:m.anisotropy||0,cc:m.clearcoat||0};
   });
   function tier(light){

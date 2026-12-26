@@ -7,7 +7,7 @@
  * Order and widths agree with the A4 pass of 2025-09-13 in observations.js. What a box
  * contains is stated only where the type is documented; nothing is lettered. Method and
  * sources: docs/phase25/REFERENCE_CATALOG.md. */
-import {pm} from './shop.js';
+import {pm,GRIME} from './shop.js';
 
 export const FRONT=1.08;
 const U=(kind,a,b,lo,hi,o={})=>({kind,a,b,lo,hi,z:FRONT,d:.62,...o});
@@ -55,8 +55,8 @@ export const UNITS={
 };
 
 // ---------------------------------------------------------------- fittings
-const lin=v=>((v/255+.055)/1.055)**2.4,DUST={r:lin(0x86),g:lin(0x69),b:lin(0x4a)};
-function coat(g,k,plain=true){g.soil=k;g.dust=DUST;g.plain=plain;g.shade=true;}
+const lin=v=>((v/255+.055)/1.055)**2.4,DUST={r:lin(0x82),g:lin(0x72),b:lin(0x5e)};
+function coat(g,k,plain=true){g.soil=k;g.dust=DUST;g.plain=plain;g.shade=true;g.grime=GRIME;}
 function strap(g,x,y,Z,s){
   g.box('box',x,y-.092,Z+.010*s,.026,.135,.012,.003,1.08);g.box('soot',x-.004,y-.018,Z+.016*s,.034,.034,.028,.004);
   g.pin('soot',s,x,y-.150,Z+.010*s,.011,.010,6);

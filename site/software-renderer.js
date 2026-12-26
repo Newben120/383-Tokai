@@ -152,7 +152,7 @@ export class SoftwareRenderer{
   for(const gr of groups){const m=mats[gr.materialIndex||0];if(!drawMaterial(m)||!!(m.transparent||m.transmission>.1)!==trans)continue;
    const tx=m.map,img=tx?pixels(tx):null;if(img)this.TEXT.add(tx.id);if(img&&tx.matrixAutoUpdate)tx.updateMatrix();
    const cfg={m,img,tm:tx?.matrix?.elements,wu:tx?.wrapS,wv:tx?.wrapT,flipY:tx?.flipY,alpha:trans?MAX(m.opacity<.99?m.opacity:.40,0,1):1,alphaTest:m.alphaTest||0,side:m.side,transparent:trans,zwrite:m.depthWrite!==false&&!trans,
-    factor:color||white,metal:m.metalness||0,em:m.emissive||null,ev:glow(m),vert:!!(m.vertexColors&&g.ca),mcolor:m.color||white,basic:m.isMeshBasicMaterial,display:m.userData?.cpuDisplayMapped===true,poly:m.polygonOffset?m.polygonOffsetUnits*(1/1e6):0};
+    factor:color||white,metal:m.userData?.cpuMetal??m.metalness??0,em:m.emissive||null,ev:glow(m),vert:!!(m.vertexColors&&g.ca),mcolor:m.color||white,basic:m.isMeshBasicMaterial,display:m.userData?.cpuDisplayMapped===true,poly:m.polygonOffset?m.polygonOffsetUnits*(1/1e6):0};
    const end=Math.min(gr.start+gr.count,stop,g.index?.length??g.count);
    for(let t=Math.max(base,gr.start);t+2<end;t+=3){
     const a=g.index?.[t]??t,b=g.index?.[t+1]??t+1,c=g.index?.[t+2]??t+2,ak=a*SF,bk=b*SF,ck=c*SF;

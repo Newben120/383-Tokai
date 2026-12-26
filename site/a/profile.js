@@ -87,7 +87,7 @@ export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=nu
     const a=face(u-.002,v),b=face(u+.002,v),ux=(b[0]-a[0])/.004,uz=(b[2]-a[2])/.004,dx=uz/(ux||1),vx=(q[0]-p[0])/dv,gy=dz-dx*vx,ks=1/Math.hypot(1,gy,dx);
     return [-dx*ks,-gy*ks,ks];
    };
-   form.grid(black?m.black:mat,[x0,x1],[y0,y1],(x,y)=>face(x,y,bead(y)+lift(x,y)),sign,null,curvature);
+   form.grid(black?m.bandBlack:mat,[x0,x1],[y0,y1],(x,y)=>face(x,y,bead(y)+lift(x,y)),sign,null,curvature);
   }
   for(const h of row){span(x,Math.min(hi,h.x-h.w*.5));x=Math.max(x,h.x+h.w*.5)}
   span(x,hi);

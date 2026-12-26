@@ -98,7 +98,7 @@ function wall(ctx,side,x0,x1){
  }
  for(let i=1;i<cabin.length;i++){
   const lo=cabin[i].x+cabin[i].w/2,hi=cabin[i-1].x-cabin[i-1].w/2;
-  form.patch(m.black,s,lo+.012,hi-.012,STRIP.low+.012,STRIP.high-.012,.0034,side,1,9);
+  form.patch(m.bandBlack,s,lo+.012,hi-.012,STRIP.low+.012,STRIP.high-.012,.0034,side,1,9);
   for(let t of [lo+.028,hi-.028])detail.patch(m.rubber,s,t-.004,t+.004,1.752,2.690,.0045,side,1,8);
  }
  for(const pane of p.windows){
