@@ -1,13 +1,17 @@
 /** Hand indexed physical paint and recessed reservation legends. */
-import {canvas,text,glyph,texture,line,rounded,shape} from './print.js';
+import {canvas,text,glyph,texture,line,rounded} from './print.js';
 import {FORMATION} from '../spec.js';
 import {mk,lin,clamp,frame,unit,sub} from './form.js';
 import {DataTexture,RGBAFormat,SRGBColorSpace,LinearFilter,LinearMipmapLinearFilter} from 'three';
 import {RULE_X as res,RULE} from './register.js';
 import {recess} from './receiver.js';
+import {FACE,JR,setNumber} from './number-face.js';
 const ink='#252525',milk='#f7f5de';
-/** Size of the car number field and its middle, x per car. */
-const NUMBER={w:.929,h:.1574,y:1.208,x:[0,-.14,-.17,.155,.245,.26,.26]};
+/** Car number: field in the atlas (775 px to the metre), height of its middle and, per car, the middle of the whole line. The
+ * same place on both sides, from twelve registered pictures (window pillars as the scale); within 3 cm along the car. */
+const NUMBER={px:775,at:[0,0,748,122],y:1.209,x:[0,-.14,-.165,.17,.255,.265,.27]};
+/** Company mark: 184 x 100 mm, middle x of car 1 (right) and car 6 (left), and height. */
+const MARK={w:.1844,h:.1000,y:1.204,x:{1:-10.310,6:8.607},px:1909};
 function create(){
  const board=canvas(2048,1024),c=board.getContext('2d');
  const parts={};
@@ -16,18 +20,10 @@ function create(){
  }
  for(let i=0;i<6;i++){
   let n=i+1;
-  part('number'+n,0,i*133,720,122,()=>{
-    // Letter by letter as measured on Kumoha383-10, Saha383-7, Moha383-7 and Moha383-105 (Commons, 2008-2026): small
-    // katakana, wide round figures, a round point for the hyphen; the motor cars carry a small dot before the name.
-    const s=FORMATION[i].name,put=[];let u=0,prev='';
-    for(const ch of s){
-     const wide=ch==='-'?[.030,.024]:/[0-9]/.test(ch)?[ch==='1'?.040:.084,.103]:[.074,.066];
-     u+=prev?prev==='-'||ch==='-'?ch==='1'||prev==='1'?.060:.078:ch==='1'||prev==='1'?.083:/[0-9]/.test(ch)||/[0-9]/.test(prev)?.109:.105:0;put.push([ch,u,...wide]);prev=ch;
-    }
-    const mid=u/2,K=720/NUMBER.w;
-    if(n%2===0)c.beginPath(),c.fillStyle=ink,c.ellipse(360+(-.077-mid)*K,64,.0120*K,.0150*K,0,0,Math.PI*2),c.fill();
-    for(const [ch,at,w,h] of put)if(ch==='-'){c.fillStyle=ink;c.beginPath();c.ellipse(360+(at-mid)*K,61,w/2*K,h/2*K,0,0,Math.PI*2);c.fill();}
-     else glyph(c,ch,360+(at-mid)*K,/[0-9]/.test(ch)?61:63,w*K,h*K,ink,/[0-9]/.test(ch)?44:40);
+  part('number'+n,NUMBER.at[0],i*133,NUMBER.at[2],NUMBER.at[3],()=>{
+    // The face and the place of every letter are in number-face.js.
+    const K=NUMBER.px/1000;
+    c.fillStyle=ink;for(const [ch,x] of setNumber(FORMATION[i].name,n%2===0)){c.save();c.translate(NUMBER.at[2]/2+x*K,61);c.scale(K,K);c.fill(new Path2D(FACE[ch]),'evenodd');c.restore();}
   });
   part('rule'+n,750,i*167,496,155,()=>{
    // Layout measured on the car 1 film (Commons, 2023-06-27): thin outlined box with the number,
@@ -54,9 +50,7 @@ function create(){
    c.restore();
    text(c,'GREEN CAR',200,418,379,42,'#91de54',{latin:true,tracking:98});
  });
- part('jr',0,821,352,185,()=>{
-   shape(c,'M1 87H54V99 Q55 131 91 131 Q126 131 126 98V15H280 C327 15 345 37 345 66 C345 95 323 115 296 117 L350 172 H280 L215 105V83 H272 C300 83 300 57 272 57 H206 V172 H154 V153 Q139 177 87 177 Q1 177 1 100Z','#ec7328');
- });
+ part('jr',0,821,360,199,()=>{c.translate((360-JR.w*.09167)/2,(199-JR.h*.09167)/2);c.scale(.09167,.09167);c.fillStyle=JR.ink;c.fill(new Path2D(JR.d));});
  part('foot1',1590,884,60,60,()=>corner1(c,'1'));part('foot2',1660,884,60,60,()=>corner1(c,'2'));
  part('arrow',1730,884,60,60,()=>{c.fillStyle='#1d1d1c';c.beginPath();c.moveTo(3,5);c.lineTo(57,5);c.lineTo(30,56);c.fill();});
  part('nosmoke',1703,14,178,178,()=>{
@@ -126,10 +120,10 @@ export function markings(m){
  }
  function side(ctx,s,dir,n,row) {
   const {form}=ctx;
-   patch(form,s,'number'+n,dir,NUMBER.x[n],NUMBER.y,NUMBER.w,NUMBER.h,.0012);
+   patch(form,s,'number'+n,dir,NUMBER.x[n],NUMBER.y,NUMBER.at[2]/NUMBER.px,NUMBER.at[3]/NUMBER.px,.0012);
    feet(ctx,s,dir,n);
    if(n===1)patch(form,s,'clover',dir,-6.375,2.327,.397,.444,.0045);
-   if(n===1&&dir>0||n===6&&dir<0)patch(form,s,'jr',dir,n===1?-10.325:8.69,1.212,.222,.1167,.0014);
+   if(n===1&&dir>0||n===6&&dir<0)patch(form,s,'jr',dir,MARK.x[n],MARK.y,360/MARK.px,199/MARK.px,.0014);
    for(const x of res[n]){
     // Seat-class roll: the same recessed window as the destination, in small.
     const {y,w,h,open,r}=RULE,[a,b,c,d]=parts['rule'+n],up=unit(sub(s(x,y+.001),s(x,y-.001)));
