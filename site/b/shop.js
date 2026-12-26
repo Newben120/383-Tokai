@@ -72,14 +72,14 @@ export function coating(){
       '#if defined( RE_IndirectSpecular ) && defined( USE_ENVMAP )',
       ' {float bIn=(1.-smoothstep(.98,1.14,vBRail))*step(.4,vMetalnessMapUv.y);',
       '  float bUp=(normal*mat3(viewMatrix)).y,bRay=(reflect(-geometryViewDir,normal)*mat3(viewMatrix)).y;',
-      '  vec3 bL=vec3(.2126,.7152,.0722),bT=vec3(.95,1.,1.11);',
+      '  vec3 bL=vec3(.2126,.7152,.0722),bT=vec3(.99,1.,1.01);',
       '  float bS=1.45*(1.-.30*smoothstep(.30,.95,vBRail))*mix(1.,.42,smoothstep(-.1,.9,bUp));',
       '  iblIrradiance=mix(iblIrradiance,dot(iblIrradiance,bL)*bT*bS,bIn);',
       '  irradiance=mix(irradiance,dot(irradiance,bL)*bT*bS,bIn);',
       '  radiance=mix(radiance,dot(radiance,bL)*bT*mix(1.,.22,smoothstep(-.15,.45,bRay)),bIn);}',
       '#endif'].join('\n'));
   };
-  commonMaterial.customProgramCacheKey=()=>'383b:underfloor4';
+  commonMaterial.customProgramCacheKey=()=>'383b:underfloor5';
   return commonMaterial;
 }
 export const pm=[-1,1],V=(x,y,z)=>new T.Vector3(x,y,z);

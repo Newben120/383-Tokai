@@ -42,7 +42,7 @@ function finishes(materials,car){
 export function build({car,body,materials,state}){
  const outer=node(body,label(car,'exterior')),small=node(outer,label(car,'hardware')),form=new Form(outer,'A/shell'),detail=new Form(small,'A/fittings');
  const m=finishes(materials,car);form.station=detail.station=x=>station(car.no,x);
- const marks=markings(m),leaves=[],fine=[],ctx={car,body:outer,m,form,detail,marks,leaves,fine};
+ const marks=markings(m),leaves=[],fine=[],far=[],ctx={car,body:outer,m,form,detail,marks,leaves,fine,far};
  shell(ctx);
  const face=car.no===1||car.no===6?faces(ctx):null;
  const views={},reels=[],sideReel=appliance('side',car.no);
@@ -76,6 +76,7 @@ export function build({car,body,materials,state}){
    for(const b of reels)b.update(st);
    small.visible=!!st.forceDetail||!!st.exportAll||(st.lodByCar?.[n-1]??0)===0;
    for(const o of fine)o.visible=small.visible;
+   const near=!!st.forceDetail||!!st.exportAll||(st.lodByCar?.[n-1]??0)<2;for(const o of far)o.visible=near;
    marks.update(st);
  }
  update(state||{});

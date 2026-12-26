@@ -162,11 +162,11 @@ export function vehicleMaterials(tex,lights) {
     });
   }
   for(const [key,params] of Object.entries({
-    steel:[.050,.050,.016],steelVertex:[.050,.050,.016],warm:[.026,.030,.008],brushed:[.059,.073,.02],
+    steel:[.040,.044,.012],steelVertex:[.040,.044,.012],warm:[.018,.020,.005],brushed:[.059,.073,.02],
     white:[.006,.075,.014],orange:[.016,.076,.016],roof:[.040,.110,.060],
     dark:[.004,.059,.11],iron:[.008,.087,.114],wheel:[.04,.042,.065]
   })) {
-    addProgram(m[key],'v9finish',{dGrain:{value:tex.grain},dFinish:{value:new T.Vector3(...params)}},sh=>{
+    addProgram(m[key],'v11finish',{dGrain:{value:tex.grain},dFinish:{value:new T.Vector3(...params)}},sh=>{
       // Spread the anisotropic lobe across the rolling direction, independent of an
       // atlas' UV rotation. Vertically oriented finish on an end face fades into
       // a stable fallback; dot product test avoids polar/surface-normal singularities.
@@ -199,8 +199,9 @@ export function vehicleMaterials(tex,lights) {
       sh.fragmentShader=high+'varying vec3 vDLocal;\nuniform sampler2D dGrain;\nuniform vec3 dFinish;\n'+sh.fragmentShader
        .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+
         'vec2 dPlane=vec2(vDLocal.x+vDLocal.z*.37,vDLocal.y+vDLocal.z*.54);\n'+
-        'vec3 dTex=texture2D(dGrain,dPlane*vec2(1.04,2.05)).rgb-.5;\n'+
-        '#ifdef D_FAST_SURFACE\nvec3 dWash=vec3(dTex.g*.45,dTex.g*.32,dTex.b*.40);\n#else\nvec3 dWash=texture2D(dGrain,dPlane*vec2(.184,.38)+.035).rgb-.5;\n#endif\n'+
+        // Rain and washing brushes work downwards: the marks on a side sheet run upright, not in clouds (Kuro383-7, 2026).
+        'vec3 dTex=texture2D(dGrain,dPlane*'+(axis?'vec2(3.1,.31)':'vec2(1.04,2.05)')+').rgb-.5;\n'+
+        '#ifdef D_FAST_SURFACE\nvec3 dWash=vec3(dTex.g*.45,dTex.g*.32,dTex.b*.40);\n#else\nvec3 dWash=texture2D(dGrain,dPlane*'+(axis?'vec2(.83,.074)':'vec2(.184,.38)')+'+.035).rgb-.5;\n#endif\n'+
         'float dRain=max(.0,dWash.g+.13)*(.72+.59*dWash.b);\n'+
         'float dScuff=.61*dTex.b+.66*dWash.b;\n'+
         'float dDustFit=clamp(dFinish.z*(dScuff+.53),0.,.2);\n'+
@@ -210,7 +211,7 @@ export function vehicleMaterials(tex,lights) {
         'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.166,.134,.102),dDustFit);')
        .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+
         'normal=normalize(normal+mat3(viewMatrix)*vec3(dScuff*.007,dLine*.21+dWash.b*.017,.001*dTex.b));'+
-        (axis?'\n#if defined( USE_ANISOTROPY ) && defined( USE_ENVMAP )\ndStreak=.30*dTex.r+.22*dTex.b;\n#endif':''))
+        (axis?'\n#if defined( USE_ANISOTROPY ) && defined( USE_ENVMAP )\ndStreak=.21*dTex.r+.15*dTex.b;\n#endif':''))
        // What a body side mirrors below the horizon is the ballast it stands on, not the
        // meadow of the wide probe: lower panels are grey-brown in photographs (A5, A8, A102). Pale, dry stone
        // lies in the light there: bare steel shows 0.14-0.20 of the white paint (A205, A101, A102).
@@ -219,7 +220,9 @@ export function vehicleMaterials(tex,lights) {
         // Half of the sun's lobe is lost in the matt lay of the rolled sheet and its washing film.
         ...(axis?['reflectedLight.directSpecular*=.45;']:[]),
         '#if defined( RE_IndirectSpecular ) && defined( USE_ENVMAP )',
-        ' {float dBelow=1.-smoothstep(-.18,.10,(reflect(-geometryViewDir,normal)*mat3(viewMatrix)).y);',
+        ' {float dRay=(reflect(-geometryViewDir,normal)*mat3(viewMatrix)).y,dBelow=1.-smoothstep(-.18,.10,dRay);',
+        // The lowest strip looks steeply down at the bed beside the rail, which stands in the shade of the car.
+        ...(axis?[' radiance*=1.-.55*smoothstep(.45,.85,-dRay);']:[]),
         ' radiance=mix(radiance,dot(radiance,vec3(.2126,.7152,.0722))*'+(axis?'vec3(1.98,1.82,1.65)':'vec3(1.10,1.,.87)')+',.88*dBelow);',
         ' #ifdef USE_CLEARCOAT',
         '  clearcoatRadiance=mix(clearcoatRadiance,dot(clearcoatRadiance,vec3(.2126,.7152,.0722))*vec3(1.10,1.,.87),.88*dBelow);',

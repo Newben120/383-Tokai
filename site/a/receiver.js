@@ -28,8 +28,9 @@ function pair(kind,base,W,aged){
  * pane just inside the skin, a black box and the flat film at the back of it (A102, 2025-02-11;
  * close-up of 2023-06-27). Only the lip stands proud, by a millimetre. The depth of the film is
  * read from the width of the shadowed upper edge in both photographs, about .02-.04 m. */
-export function sunkRing(w,h,r,n=6){
- return ringXY(0,0,w,h,r,8).flatMap((p,i,l)=>{const q=l[(i+1)%l.length],k=(i+1)%9?1:n;return lin(0,1,k).slice(0,-1).map(t=>[mix(p[0],q[0],t),mix(p[1],q[1],t)]);});
+// The body side is straight lengthwise: only the upright edges are divided to follow its curve.
+export function sunkRing(w,h,r,n=4){
+ return ringXY(0,0,w,h,r,5).flatMap((p,i,l)=>{const q=l[(i+1)%l.length],k=(i+1)%6||Math.abs(q[0]-p[0])>Math.abs(q[1]-p[1])?1:n;return lin(0,1,k).slice(0,-1).map(t=>[mix(p[0],q[0],t),mix(p[1],q[1],t)]);});
 }
 export function sunkLip(form,m,f,[ow,oh],R){
  const at=(q,d)=>sunkRing(ow-2*q,oh-1.5*q,R-q*.45).map(([x,y])=>f(x,y,d));
@@ -45,7 +46,7 @@ export function recess(ctx,film,f,w,h,{open,r,film:flat,uv=(u,v)=>[u,v]}){
  form.link(m.signBox,inner,box(.0010),1,true);form.link(m.signBox,box(.0010),box(0),1,true);
  const xy=sunkRing(W,H,R);
  form.fill(film,box(0),1,xy.map(([x,y])=>uv(clamp(.5+x/w),clamp(.5+y/h))));
- roundSheet(form,m.rollGlass,f,{w:W+.0004,h:H+.0004,corner:R},-.0208,true,24);
+ roundSheet(form,m.rollGlass,f,{w:W+.0004,h:H+.0004,corner:R,rows:4,arc:5},-.0208,true,2);
  const c=flat(0,0,0),normal=unit(sub(flat(0,0,.01),c));
  return{anchor:'body',target:c,position:add(c,scale(normal,1.18)),fov:25};
 }

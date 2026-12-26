@@ -88,7 +88,7 @@ function fillEllipse(form,mat,at,r,ry,z,k=1,n=48){
 export function roundSheet(form,mat,at,s,z,uv=true,n=24){
  if(s.shape==='ellipse')return fillEllipse(form,mat,at,s.w/2,s.h/2,z);
  const h=s.h/2,w=s.w/2,rad=Math.min(h-.0001,w-.0001,s.corner??.018);
- const ys=[...new Set([...lin(-h,h,Math.max(10,n/2)),...lin(-h,-h+rad,8),...lin(h-rad,h,8)])].sort((a,b)=>a-b);
+ const arc=s.arc??8,ys=[...new Set([...lin(-h,h,s.rows??Math.max(10,n/2)),...lin(-h,-h+rad,arc),...lin(h-rad,h,arc)])].sort((a,b)=>a-b);
  const width=(x,y)=>{
    const p=Math.max(0,Math.abs(y)-h+rad),b=s.bottomWidth?s.bottomWidth/s.w:1;
    const k=s.rake?(x*s.rake<0?1:2*b-1):b;
