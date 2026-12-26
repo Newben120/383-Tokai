@@ -4,7 +4,7 @@
 - `site/` がサイト本体です。ビルドは不要で、Three.js 0.183.2 も同梱しています。
 - ローカル起動：`python3 start-local.py`（Windowsは `py -3 start-local.py`）
 - 公開：GitHubの Settings → Pages → Source を **GitHub Actions** にすると、`main` へのpushで `site/` が公開されます（`.github/workflows/pages.yml`）。
-- 制作の状態：Phase 2.5（全6両の外装）は作業ブランチにあり、**依頼者の確認待ちで未公開**。`main` と公開サイトはPhase 2.1のまま。結果は `docs/phase25/QA_REPORT.md`、続きの始め方は `docs/phase25/HANDOFF.md`。
+- 制作の状態：Phase 2.5（全6両の外装）を、依頼者の指示で公開済み（2026-12-27 JST）。`main` と公開サイトは同じ版。結果は `docs/phase25/QA_REPORT.md`、続きの始め方は `docs/phase25/HANDOFF.md`。
 - Phase 2.5は、以前の引き継ぎで「Phase 2.2」と呼んでいた段階の正式名称です。
 - 6両のモデル（GLBなど）は `exports/phase25/`、Phase 2.1の両先頭車は `exports/phase21/` にあります。
 

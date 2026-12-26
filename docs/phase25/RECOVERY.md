@@ -1,12 +1,12 @@
 # 起動・確認・再開の手順（Phase 2.5）
 
-## 1. 自分のパソコンで見る（公開はしていない）
+## 1. 自分のパソコンで見る
 1. ブランチ `claude/wizardly-dijkstra-l9js7n` を取得する。
    `git clone -b claude/wizardly-dijkstra-l9js7n https://github.com/newben120/383-Tokai.git`
 2. フォルダーの中で `python3 start-local.py`（Windowsは `py -3 start-local.py`）を実行する。
 3. 表示されたアドレスをブラウザで開く。CPU互換描画は末尾に `?render=cpu` を付ける。
 
-公開サイト（https://newben120.github.io/383-Tokai/ ）は **Phase 2.1のまま**。`main` に `site/` の変更を入れると公開されるので、確認が終わるまで入れない。
+公開サイト（https://newben120.github.io/383-Tokai/ ）は **Phase 2.5**（2026-12-27 JST）。`main` に `site/` の変更を入れるとすぐ公開されるので、次の作業は確認が終わるまで入れない。
 
 ## 2. スマートフォンの実機で見る（未確認の項目）
 パソコンとスマートフォンを同じWi-Fiにつなぐ。
@@ -26,10 +26,11 @@
 ## 3. 前の版に戻す
 | 戻したい版 | コマンド |
 |---|---|
-| Phase 2.1の公開版 | `git checkout a1edb6b -- site` |
+| Phase 2.1（前の公開版） | `git checkout a1edb6b -- site` |
+| Phase 2.5の公開版 | `git checkout 70909d4 -- site` |
 | Phase 2.5の最新 | `git checkout claude/wizardly-dijkstra-l9js7n -- site` |
 
-Phase 2.5は保存点ごとにコミットしてある（`git log --oneline`）。内容は `PROGRESS.md`。
+Phase 2.5は保存点ごとにコミットしてある（`git log --oneline`）。内容は `PROGRESS.md`。公開サイトも戻す時は、上のコマンドのあとにコミットして `main` へpushする。
 
 ## 4. 検査をやり直す
 Node.jsとPlaywright（Chromium）が必要。検査はどれもソフトウェア描画で動く。
