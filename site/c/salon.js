@@ -1,4 +1,6 @@
 import {layout} from '../a/layout.js';
+import {roomFace} from '../a/entry-door.js';
+import {crewRoom} from '../a/crew-door.js';
 import {lin,smooth} from '../a/form.js';
 import {SHAPE,CAB6_TAPER,cabNarrow,partition} from '../a/profile.js';
 import {CAP0,JOIN_RIGHT,sideAt,roofAt,liningGap as gap,liningAt} from '../a/kuro-section.js';
@@ -35,8 +37,9 @@ function floor(ctx) {
  // So does the panorama cab, below the waist: the slab stops 8 mm short of the skin.
  if(s.no===1&&s.right>CAP0){const edge=x=>Math.min(1.327,sideAt(x,s.car.floor-.02)-.008),X=[Math.max(s.fore,CAP0),...lin(Math.max(s.fore,CAP0),s.right,6).slice(1)];if(s.fore<CAP0)paving(s.fore,CAP0,false);for(let i=1;i<X.length;i++)paving(X[i-1],X[i],false,edge(X[i-1]),edge(X[i]));}else paving(s.fore,s.right,false);
  for(const {x,w} of s.doors)for(const d of [-1,1]){
-  b.box('metal',0xaaa7a0,x,.009,d*1.283,w,.018,.17);
-  for(let k=0;k<5;k++)hi.box('base',0x5b5c5e,x,.0188,d*(1.218+.029*k),w,.002,.006);
+  // Threshold plate: it stops behind the sliding leaf, whose step outside is part of the body.
+  b.box('metal',0xaaa7a0,x,.009,d*1.234,w,.018,.076);
+  for(let k=0;k<3;k++)hi.box('base',0x5b5c5e,x,.0188,d*(1.222+.018*k),w,.002,.006);
   hi.box('base',0xd5b257,x,.0189,d*1.201,w,.002,.021);
  }
 }
@@ -45,7 +48,7 @@ function floor(ctx) {
 const shoulder=(fl,x,y)=>liningAt(x,y+fl);
 /** Stations shared by the curved ceiling and wall of the panoramic cab: no T joints, no pinholes. */
 const LONG=JOIN_RIGHT+.025,inCab=o=>o.kind==='cab'||o.kind==='crew';
-const browX=s=>partition(s.fore,9.44,[...lin(s.fore,8.2,4),...lin(8.2,9.44,18),8.957,8.963,LONG,...[-1,1].flatMap(d=>layout(s.no,d).windows.filter(inCab).flatMap(o=>[o.x-o.w*.5,o.x+o.w*.5]))]);
+const browX=s=>partition(s.fore,9.44,[...lin(s.fore,8.2,4),...lin(8.2,9.44,18),8.957,8.963,LONG,...[-1,1].flatMap(d=>layout(s.no,d).windows.filter(inCab).map(w=>w.kind==='crew'?crewRoom(w):w).flatMap(o=>[o.x-o.w*.5,o.x+o.w*.5]))]);
 const under=(fl,x,y,z)=>{const top=w=>x>CAP0?roofAt(x,w)-fl-gap(x)*1.15:9,h=Math.min(y,top(0)),w=Math.max(0,Math.min(z,shoulder(fl,x,h)));return [Math.min(h,top(w)),w];};
 /** Half width of the lining of the gangway car, which is drawn in toward the nose. */
 const lining6=(fl,x,y)=>{const h=Math.min(y+fl,3.045);return Math.min(1.325,SHAPE(h)-(x<-CAB6_TAPER[0]?cabNarrow(x,h):0)-.047);};
@@ -146,7 +149,7 @@ function railings(ctx,d) {
 }
 function windows(ctx,d) {
  const {s,b,hi}=ctx,{left,right}=s;
- const openings=[...layout(s.no,d).windows,...s.doors.map(o=>({...o,y:o.y+o.h*.5,kind:'door'}))].sort((a,b)=>a.x-b.x);
+ const openings=[...layout(s.no,d).windows.map(w=>w.kind==='crew'?crewRoom(w):w),...s.doors.map(o=>({...o,y:o.y+o.h*.5,kind:'door'}))].sort((a,b)=>a.x-b.x);
  const wcolor=s.green?0xdcd8cc:0xf1f0eb;
  // Panoramic cab: the lining follows the skin inwards, and beside the long pane of the
  // left-hand seat (d>0) it is only a low board.
@@ -158,7 +161,7 @@ function windows(ctx,d) {
   if(y1<=y0)return;
   // One set of stations for every piece, so that neighbours share all their corners.
   const xs=partition(x0,x1,gridX),ys=partition(y0,y1,gridY),at=(x,y)=>[x,y,d*Math.min(1.325,shoulder(s.car.floor,x,y))];
-  for(let i=1;i<xs.length;i++)for(let j=1;j<ys.length;j++){const q=[at(xs[i-1],ys[j-1]),at(xs[i-1],ys[j]),at(xs[i],ys[j]),at(xs[i],ys[j-1])];if(d<0)q.reverse();b.quad('base',0x777e7b,...q);}
+  for(let i=1;i<xs.length;i++)for(let j=1;j<ys.length;j++){const q=[at(xs[i-1],ys[j-1]),at(xs[i-1],ys[j]),at(xs[i],ys[j]),at(xs[i],ys[j-1])];if(d<0)q.reverse();b.quad('base',0x5e666a,...q);}
  }
  // The gangway cab is drawn in toward the nose; its lining stays inside that skin.
  function drawn(x0,x1,y0,y1){
@@ -172,6 +175,27 @@ function windows(ctx,d) {
   else if(s.no===6){drawn(x0,Math.min(x1,cut),y0,y1);f(Math.max(cut,x0),x1,wcolor)}
   else f(x0,x1,wcolor);
  }
+ // The leaf leans in with the body at its foot: door posts and the lining over the pocket draw in before it.
+ const lean=(v,z)=>Math.min(z,roomFace(v+s.car.floor)-.009),FOOT=[0,.05,.10,.15,.20,.24,.30],HEAD=[1.26,1.40,1.52,1.60,1.68,1.76,1.825,1.876];
+ function post(o,mat,paint,x,w,out,into,least){
+  const ys=[...FOOT,...HEAD],a=x-w*.5,e=x+w*.5,zo=v=>lean(v,out),zi=v=>Math.min(into,zo(v)-least),Q=(...q)=>{if(d<0)q.reverse();o.quad(mat,paint,...q);};
+  for(let i=1;i<ys.length;i++){const u=ys[i-1],v=ys[i];
+   Q([a,u,d*zi(u)],[a,v,d*zi(v)],[e,v,d*zi(v)],[e,u,d*zi(u)]);
+   Q([a,u,d*zo(u)],[a,v,d*zo(v)],[a,v,d*zi(v)],[a,u,d*zi(u)]);
+   Q([e,u,d*zi(u)],[e,v,d*zi(v)],[e,v,d*zo(v)],[e,u,d*zo(u)]);
+  }
+ }
+ function pocket({x,w,slide}){
+  const t=slide,a=x+t*w*.5,far=a+t*(w+.030);
+  for(const [x0,x1] of [[Math.max(left,Math.min(a,far)),Math.min(Math.max(a,far),s.aft)],[Math.max(Math.min(a,far),s.fore),Math.min(right,Math.max(a,far))]]){
+   if(x1-x0<.02)continue;
+   for(const [ys,paint] of [[FOOT,0xb9b6ad],[HEAD,wcolor]])for(let i=1;i<ys.length;i++){const u=ys[i-1],v=ys[i],z=q=>d*Math.min(1.3245,lean(q,1.325)-.003);if(Math.max(d*z(u),d*z(v))>1.3240)continue;
+    const q=[[x0,u,z(u)],[x0,v,z(v)],[x1,v,z(v)],[x1,u,z(u)]];if(d<0)q.reverse();b.quad('base',paint,...q);
+    for(const e of [x0,x1]){const c=[[e,u,d*1.325],[e,v,d*1.325],[e,v,z(v)],[e,u,z(u)]];if((e===x1)===(d>0))c.reverse();b.quad('base',paint,...c);}
+   }
+  }
+ }
+ for(const o of s.doors)pocket(o);
  let cursor=left;
  for(const {x,w,y,h,kind,row=0} of openings){
   const lo=Math.max(left,x-w*.5),up=Math.min(right,x+w*.5),y0=y-h*.5-s.car.floor,y1=y+h*.5-s.car.floor;
@@ -181,13 +205,13 @@ function windows(ctx,d) {
   line(lo,up,y1,1.825);
   if(y1>1.825&&kind==='door'){
    // The lining below the curved header is not carried across the doorway.
-   b.box('base',0xd9d3ca,x,1.87,d*1.308,w,.086,.038);
+   b.box('base',0xd9d3ca,x,1.87,d*1.283,w,.086,.038);
   }
   cursor=up;
   if(kind==='door'){
    for(const p of [lo,up]){
-    b.box('base',0x84868a,p, .938,d*1.302,.066,1.876,.047);
-    hi.box('metal',0xc1beb5,p,.937,d*1.267,.029,1.871,.032)
+    post(b,'base',0x84868a,p,.066,1.3255,1.2785,.010);
+    post(hi,'metal',0xc1beb5,p,.029,1.283,1.251,.012);
    }
   }
   if(kind!=='saloon')continue;

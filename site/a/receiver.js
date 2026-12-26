@@ -24,6 +24,31 @@ function pair(kind,base,W,aged){
  imageCache.set(key,im);if(imageCache.size>MAX_PAIRS)imageCache.delete(imageCache.keys().next().value);
  return im;
 }
+/** Side sign: an opening in the body sheet with a thin turned stainless lip, a rubber seat for the
+ * pane just inside the skin, a black box and the flat film at the back of it (A102, 2025-02-11;
+ * close-up of 2023-06-27). Only the lip stands proud, by a millimetre. The depth of the film is
+ * read from the width of the shadowed upper edge in both photographs, about .02-.04 m. */
+export function sunkRing(w,h,r,n=6){
+ return ringXY(0,0,w,h,r,8).flatMap((p,i,l)=>{const q=l[(i+1)%l.length],k=(i+1)%9?1:n;return lin(0,1,k).slice(0,-1).map(t=>[mix(p[0],q[0],t),mix(p[1],q[1],t)]);});
+}
+export function sunkLip(form,m,f,[ow,oh],R){
+ const at=(q,d)=>sunkRing(ow-2*q,oh-1.5*q,R-q*.45).map(([x,y])=>f(x,y,d));
+ // Bright cut edge, then the dark moulded frame that leans in to the pane.
+ const steps=[[-.0020,0],[-.0014,.0009,m.brushed],[.0004,.0010,m.brushed],[.0011,-.0008,m.brushed],[.0016,-.0040,m.rubber],[.0030,-.0095,m.signFrame],[.0075,-.0160,m.signFrame],[.0125,-.0190,m.signFrame],[.0150,-.0196,m.signFrame],[.0156,-.0215,m.signBox]];
+ let prev=at(...steps[0]);for(const [q,d,mat] of steps.slice(1)){const next=at(q,d);form.link(mat,prev,next,1,true);prev=next;}
+ return prev;
+}
+/** uv maps 0..1 across the film to its picture. */
+export function recess(ctx,film,f,w,h,{open,r,film:flat,uv=(u,v)=>[u,v]}){
+ const {form,m}=ctx,inner=sunkLip(form,m,f,open,r),[W,H]=[open[0]-.0312,open[1]-.0234],R=r-.007,box=d=>sunkRing(W,H,R).map(([x,y])=>flat(x,y,d));
+ // The film lies flat a little behind the pane; the mask between them is square to the film.
+ form.link(m.signBox,inner,box(.0010),1,true);form.link(m.signBox,box(.0010),box(0),1,true);
+ const xy=sunkRing(W,H,R);
+ form.fill(film,box(0),1,xy.map(([x,y])=>uv(clamp(.5+x/w),clamp(.5+y/h))));
+ roundSheet(form,m.rollGlass,f,{w:W+.0004,h:H+.0004,corner:R},-.0208,true,24);
+ const c=flat(0,0,0),normal=unit(sub(flat(0,0,.01),c));
+ return{anchor:'body',target:c,position:add(c,scale(normal,1.18)),fov:25};
+}
 export function appliance(kind,no){
  const max=catalog(kind).length-1,W=1024,H=Math.round(W/aspect(kind)),gap=Math.max(6,Math.round(H*.062)),pitch=H+gap,total=2*H+gap;
  const current=kind==='front'?5:8;let previous=current,last=NaN,lit=NaN;
@@ -49,9 +74,9 @@ export function appliance(kind,no){
     `);
  };
  mat.customProgramCacheKey=()=>'383-printed-sheet-1';
- function install(ctx,f,w,h,id,open,slim,plate){
+ function install(ctx,f,w,h,id,open,slim,plate,sunk){
+  if(sunk)return recess(ctx,mat,f,w,h,sunk);
   const {form,m,detail}=ctx,r=slim?.026:.014;
-  const loop=(width,height,rad,d)=>ringXY(0,0,width,height,rad,open?8:5).map(([x,y])=>f(x,y,d));
   // Behind the glazed fascia there is no black bezel: a light reveal runs back
   // from the opening to the print (A2 head-on, low sun).
   const [ow,oh]=open??[],DEPTH=open?.036:.023;
@@ -61,19 +86,14 @@ export function appliance(kind,no){
   const rings=open?[
     [ow+.008,oh+.008,.030,-.004],[ow+.008,oh+.008,.030,.0022,m.gasket],[ow-.002,oh-.002,.025,.0022,m.gasket],
     [w+.007,h+.007,.017,-DEPTH+.002,m.signReveal],[w,h,r,-DEPTH+.001,m.signReveal],[w,h,r,-DEPTH,m.signReveal]
-  ]:slim?[
+  ]:[
     // Kumoha front: a plain narrow black surround (A101, A6), no broad bezel.
     [w+.030,h+.030,r+.014,-.008],[w+.030,h+.030,r+.014,.0022,m.rubber],[w+.026,h+.026,r+.012,.0040,m.gasket],
     [w+.004,h+.004,r+.001,.0040,m.gasket],[w,h,r,.0010,m.black],[w,h,r,-.013,m.dark]
-  ]:[
-    [w+.054,h+.049,r+.017,-.008],[w+.054,h+.049,r+.017,.004,m.rubber],
-    [w+.043,h+.039,r+.014,.009,m.gasket],[w+.024,h+.023,r+.009,.012,m.black],
-    [w+.012,h+.012,r+.003,.009,m.rubber],[w+.004,h+.004,r,.002,m.gasket],
-    [w,h,r,-.023,m.dark]
   ];
   // Every ring of the box carries the same stations, so that they can be linked.
   const stations=([W,H,R])=>ringXY(0,0,W,H,R,8).flatMap((p,i,l)=>{const q=l[(i+1)%l.length],n=(i+1)%9?1:18;return lin(0,1,n).slice(0,-1).map(t=>[mix(p[0],q[0],t),mix(p[1],q[1],t)]);});
-  const seat=(a,i)=>open?stations(a).map(([x,y])=>(i>2?back:plate)(x,y,a[3])):slim?stations(a).map(([x,y])=>f(x,y,a[3])):loop(...a);
+  const seat=(a,i)=>open?stations(a).map(([x,y])=>(i>2?back:plate)(x,y,a[3])):stations(a).map(([x,y])=>f(x,y,a[3]));
   // The fascia is cut square; close its corners round the rolled opening, on its own curve.
   if(open){
    const fascia=noseFinishes(ctx).fascia,hw=ow/2,hh=oh/2,R=.026,h=1e-3;
@@ -88,14 +108,7 @@ export function appliance(kind,no){
   if(slim)roundSheet(form,mat,f,{w,h,corner:r},-.013,true,24);
   else form.fill(mat,xy.map(([x,y])=>back(x,y,-DEPTH)),1,uv);
   if(slim)roundSheet(form,m.rollGlass,f,{w:w+.002,h:h+.002,corner:r},.0012,true,24);
-  else if(open)roundSheet(form,m.rollGlass,plate,{w:ow-.003,h:oh-.003,corner:.025},.0010,true,24);
-  else form.fill(m.rollGlass,loop(w+.007,h+.007,r+.002,.0106));
-  if(!open&&!slim)for(const s of [-1,1]){
-   for(const t of [-1,1]){
-    const p=s*(w*.5+.014),q=t*(h*.5+.010);
-    detail.pipe(m.dark,[f(p,q,.008),f(p,q,.01)],.0026,6);
-   }
-  }
+  else roundSheet(form,m.rollGlass,plate,{w:ow-.003,h:oh-.003,corner:.025},.0010,true,24);
   // Square to the sign; into the Kuro's deep box, along the line from the print through the opening.
   const c=open?back(0,0,-DEPTH):f(0,0,0),normal=unit(sub(open?plate(0,0,0):f(0,0,.01),c));
   return{anchor:'body',target:c,position:add(c,scale(normal,1.18)),fov:25};

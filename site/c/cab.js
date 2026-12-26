@@ -332,8 +332,10 @@ function operator(ctx){
   // front and side counters enclose a recessed access bay. Keep the false
   // free-standing tall railing from the recovered prototype out of this view.
   const raw=0x545c5d,lip=0x333b3e,deck=0x6e7875;
-  b.box('base',0x727a76,8.67,.322,.567,2.83,.644,1.176);
-  const x0=s.cab.partition+.055,x1=10.25,x2=9.26,x3=9.82,z0=.001,z1=1.16,z2=.196,z3=.985,cy=.786;
+  // It ends ahead of the crew door on that side (opening 8.05-8.61): the way in stays clear to the floor.
+  const x0=8.70,x1=10.25,x2=9.26,x3=9.82,z0=.001,z1=1.16,z2=.196,z3=.985,cy=.786;
+  b.box('base',0x727a76,(x0+10.085)/2,.322,.567,10.085-x0,.644,1.176);
+  b.box('base',0x69716e,x0+.012,.704,(z0+z1)/2,.024,.122,z1-z0);
   function panel(a,c,l,r){if(c>a&&r>l)b.box('cabTop',0x69716e,(a+c)/2,cy,(l+r)/2,c-a,.046,r-l)}
   panel(x0,x2,z0,z1);panel(x3,x1,z0,z1);panel(x2,x3,z0,z2);panel(x2,x3,z3,z1);
   for(const x of [x2,x3])b.box('base',lip,x,.732,(z2+z3)/2,.022,.126,z3-z2+.014);
@@ -343,8 +345,9 @@ function operator(ctx){
   for(const x of [x2,x3])hi.box('metal',0x626965,x,cy+.025,(z2+z3)/2,.014,.005,z3-z2+.019);
   hi.box('base',0x444343,9.135,1.700,-.584,.047,.18,.900,0,0,.068);
   hi.rod('metal',0x67665b,9.114,1.597,-1.040,9.114,1.597,-.125,.016,12);
-  hi.box('base',0x818680,7.922,.467,-1.153,.652,.927,.333);
-  hi.box('base',0xaba897,7.912,.936,-1.144,.703,.052,.349)
+  // Locker between the partition and the crew door, clear of its opening (from x = 8.05).
+  hi.box('base',0x818680,7.690,.467,-1.153,.600,.927,.333);
+  hi.box('base',0xaba897,7.690,.936,-1.144,.640,.052,.349)
  }else{
   b.round('base',0x898d89,-9.935,.376,-.784,.481,.734,.636,.048,4);
   b.round('base',0x4b5153,-9.913,.773,-.779,.546,.071,.667,.031,3);

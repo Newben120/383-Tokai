@@ -5,8 +5,9 @@
 import {crewDoor,crewHoles,roundCorners} from './crew-door.js';
 import {Form,node,label,ringXY,lin,mix,clamp,frame,axis} from './form.js';
 import {layout} from './layout.js';
+import {entry,entryHole,ENTRY} from './entry-door.js';
 import {pressings} from './pressing.js';
-import {DEST_X,RULE_X,PORT_SIDE} from './register.js';
+import {DEST_X,RULE_X,RULE,PORT_SIDE} from './register.js';
 import {hull as hull6} from './nose-gangway.js';
 import {HEAD_JOIN,CAB6_TAPER,cabNarrow,tuck6,SHAPE,S,bandAt,STRIP,capInset,CAP0,headEnd,endwall,sheet,roof,bottom,CAB_START,CAB_SKEW,CAB_WHITE,EAVES,SOLE} from './profile.js';
 import {sheetX,JOIN_RIGHT,liningAt,tuck1} from './kuro-section.js';
@@ -68,55 +69,6 @@ function glass(form,m,f,side,p,{lining=null,r=.074,half=.021,back=1.323,metal=fa
   form.link(m.brushed,cap,ring,-side);form.link(m.gasket,ring,inner,-side);
  }
 }
-function boxholes(form,m,s,sign,d){
- const x=d.x,w=d.w,h=d.h,y=d.y+h*.5;
- const A=rim(s,x,y,w,h,.0001,0,4,8),B=rim(s,x,y,w+.011,h+.009,.026,.0055,4,8);
- form.link(m.rubber,B,A,sign);
- const jamb=(x,y,d)=>[x,y,sign*(1.35+d)];
- form.link(m.steel,A,rim(jamb,x,y,w-.015,h-.023,.019,0,4,8),sign);
- const inside=(x,y,w=0)=>[x,y,(1.324+w)*sign];
- form.link(m.gasket,rim(jamb,x,y,w-.015,h-.023,.019,0,4,8),rim(inside,x,y,w-.028,h-.034,.013,0,4,8),sign);
-}
-function entry(ctx,s,sign,d,i){
- const {form,m,car,body,leaves,detail,marks}=ctx;
- const {x,w,y,h,slide}=d,leaf=node(body,label(car,'entry',x,sign,i+1));
- const g=new Form(leaf,'A/slider');
- const f=(x,y,w=0)=>[x,y,sign*(1.357+Math.min(0,SHAPE(y)-1.399)*.30+w)];
- const back=(x,y,w=0)=>[x,y,sign*(1.337-w)];
- const window={x:x+.004*slide,y:2.421,w:.508,h:.946};
- boxholes(form,m,s,sign,d);
- sheet(g,m,x-w*.5+.006,x+w*.5-.006,y+.008,y+h-.004,[window],f,sign,{pressed:false}); // ribs cross the leaf above the band only (A5, A7)
- sheet(g,m,x-w*.5+.006,x+w*.5-.006,y+.008,y+h-.004,[window],back,sign,{flat:m.entryInner,inside:true});
- glass(g,m,f,sign,window,{r:.048,half:.014,back:1.336,metal:false,thick:true,entryInner:true});
- const doorY=y+.5*h,sx=x-w*.5+.008,ex=x+w*.5-.008;
- for(let dx of [sx,ex]){
-  let t=dx<x?-1:1;
-  g.grid(m.rubber,[0,1],lin(y+.003,y+h-.004,9),(p,q)=>[dx+.006*t,q,mix(f(dx,q)[2],back(dx,q)[2],p)],t*sign);
-  g.patch(m.black,f,dx-.009,dx+.009,y+.007,y+h,-.0003,sign,1,10);
-  g.patch(m.brushed,back,dx-.012,dx+.012,y+.01,y+h,.001,-sign);
- }
- // Recessed passenger-side lock plate and inset pull, not fictitious push buttons.
- const lockX=x-slide*(.5*w-.087);
- g.slab(m.brushed,back,lockX,1.825,.076,.153,.016,.0001,.004,.003,3,-sign);
- g.slab(m.gasket,back,lockX,1.829,.052,.115,.018,.004,.006,.001,3,-sign);
- g.slab(m.brushed,back,lockX+slide*.018,1.829,.014,.089,.003,.007,.013,.002,3,-sign);
- g.slab(m.doorReveal,back,x,1.180,w-.023,.084,.004,.0004,.0028,.001,3,-sign);
- g.patch(m.brushed,back,x-w*.5+.02,x+w*.5-.02,1.216,1.220,.0032,-sign);
- marks.door(g,back,sign,x,y+h,slide,w);
- g.flush();leaves.push({leaf,w,slide});
- // Rolled stainless threshold, anti-slip grooving, header and recessed rain lip.
- form.box(m.brushed,x,1.108,1.361*sign,w+.021,.023,.132);
- for(let k=0;k<5;k++)detail.box(m.dark,x,1.1201,(1.358+k*.0122)*sign,w-.018,.0019,.003);
- const rail=w*.5+.036;
- const path=[[x-rail,2.955],[x-rail,2.998],[x-rail+.016,3.027],[x-rail+.049,3.041],[x+rail-.049,3.041],[x+rail-.016,3.027],[x+rail,2.998],[x+rail,2.955]];
- form.pipe(m.brushed,path.map(([xx,yy])=>s(xx,yy,.02)),.019,8);
- form.pipe(m.rubber,path.map(([xx,yy])=>s(xx,yy-.019,.005)),.012,7);
- for(let t of [-1,1]){
-  const p=x+t*(w/2+.046);
-  detail.pipe(m.gasket,[s(p,1.098,.0005),s(p,2.954,.001)],.003,5);
-  for(const y0 of [1.145,1.207,2.958])detail.pipe(m.brushed,[s(p,y0),s(p,y0,.005)],.0065,7);
- }
-}
 function vent(f,m,s,side,x,cab=false){
  if(cab){
   // Kumoha, ahead of the passenger door: a small dark louvre without a bright frame (A205).
@@ -135,7 +87,7 @@ function vent(f,m,s,side,x,cab=false){
 function wall(ctx,side,x0,x1){
  const {m,form,car,detail,marks}=ctx,n=car.no;
  const p=layout(n,side),base=S(side),s=n===1?(x,y,w=0)=>base(x,y,x>CAP0?w-(y>2.001?capInset(x,y):tuck1(x,y)):w):n===6?(x,y,w=0)=>base(x,y,x<-CAB6_TAPER[0]?w-cabNarrow(x,y)-tuck6(-x,y):w):base;
- const holes=[{x:DEST_X[n],y:PORT_SIDE.y,w:PORT_SIDE.w+.014,h:PORT_SIDE.h+.010},...p.doors.map(d=>({...d,y:d.y+d.h/2})),...p.windows.flatMap(g=>g.kind==='crew'?crewHoles(g.x):[g])];
+ const holes=[{x:DEST_X[n],y:PORT_SIDE.y,w:PORT_SIDE.open[0],h:PORT_SIDE.open[1]},...RULE_X[n].map(x=>({x,y:RULE.y,w:RULE.open[0],h:RULE.open[1]})),...p.doors.map(entryHole),...p.windows.flatMap(g=>g.kind==='crew'?crewHoles(g.x):[g])];
  const c=CAB_START[n]-(n===1&&side>0?CAB_SKEW:0),cabin=p.windows.filter(g=>g.kind==='saloon'),strip=[cabin.at(-1).x-cabin.at(-1).w/2-STRIP.beyond,cabin[0].x+cabin[0].w/2+STRIP.beyond];
  if(n===1){const long=side>0,end=long?JOIN_RIGHT:x1;sheet(form,m,x0,c,SOLE,EAVES,holes,s,side,{strip});sheet(form,m,c,end,SOLE,EAVES,holes,long?s:(x,y,w)=>s(sheetX(x,y),y+bandDrop(x,y),w),side,{cab:CAB_WHITE[1],fine:lin(CAP0,end,40),fineFrom:0,rows:[2.06,2.14,2.29,2.36,2.42,2.50,2.59,2.68,2.74,2.80,2.85,2.91,2.96,3.0]})}
  else if(n===6){sheet(form,m,x0,-c,SOLE,EAVES,holes,s,side,{cab:CAB_WHITE[6],fine:lin(x0,-c,32),fineFrom:0,rows:lin(SOLE,.884,10)});
@@ -178,16 +130,17 @@ function wall(ctx,side,x0,x1){
    detail.pipe(m.gasket,lin(.853,3.04,17).map(y=>s(x,y,.001)),.003,5);
    for(let yy of [.92,1.031,1.158,1.309,1.454,2.882,2.978])detail.pipe(m.brushed,[s(x,yy,.001),s(x,yy,.007)],.009,7);
  }
- pressings(detail,n,side,DEST_X[n],PORT_SIDE.w,PORT_SIDE.h,PORT_SIDE.y);
- for(const x of (RULE_X[n]||[]))pressings(detail,n,side,x,.365,.119,2.952);
- marks.side(form,s,side,n,p);
+ roundCorners(form,y=>bandAt(y,m),s,side,DEST_X[n]-PORT_SIDE.open[0]/2,DEST_X[n]+PORT_SIDE.open[0]/2,PORT_SIDE.y-PORT_SIDE.open[1]/2,PORT_SIDE.y+PORT_SIDE.open[1]/2,PORT_SIDE.r);
+ pressings(detail,n,side,DEST_X[n],...PORT_SIDE.open,PORT_SIDE.y);
+ for(const x of RULE_X[n]){const [w,h]=RULE.open;roundCorners(form,y=>bandAt(y,m),s,side,x-w/2,x+w/2,RULE.y-h/2,RULE.y+h/2,RULE.r);pressings(detail,n,side,x,w,h,RULE.y);}
+ marks.side(ctx,s,side,n,p);
 }
 export function shell(ctx){
  const {form,m,car}=ctx,n=car.no,ends=layout(n).ends,[x0,x1]=headEnd(n,ends);
  for(let s of [-1,1])wall(ctx,s,x0,x1);
  if(n!==6)endwall(form,m,x0,-1,n===1?.92:.87);
  if(n!==1)endwall(form,m,x1,1,n===2?.92:.87);
- roof(form,m,x0,x1,n);if(n===6){
+ roof(form,m,x0,x1,n,side=>layout(n,side).doors.map(d=>[d.x,d.w/2+ENTRY.roll+.026]));if(n===6){
   // The cab is drawn in below the crew door: its frame follows, clear of the skin.
   const w=SHAPE(SOLE)-cabNarrow(9.3,SOLE)-.022;bottom(form,m,-CAB_START[6],x1,true);
   form.box(m.iron,(x0-CAB_START[6])*.5,.975,0,-CAB_START[6]-x0,.20,2*w);

@@ -1,9 +1,10 @@
 /** Hand indexed physical paint and recessed reservation legends. */
 import {canvas,text,texture,line,rounded,shape} from './print.js';
 import {FORMATION} from '../spec.js';
-import {mk,lin,clamp} from './form.js';
+import {mk,lin,clamp,frame,unit,sub} from './form.js';
 import {DataTexture,RGBAFormat,SRGBColorSpace,LinearFilter,LinearMipmapLinearFilter} from 'three';
-import {RULE_X as res} from './register.js';
+import {RULE_X as res,RULE} from './register.js';
+import {recess} from './receiver.js';
 const ink='#252525',milk='#f7f5de';
 function create(){
  const board=canvas(2048,1024),c=board.getContext('2d');
@@ -25,14 +26,14 @@ function create(){
     text(c,id,360+total*.5-suffixWidth*.5,60,suffixWidth,88,ink,{latin:true,tracking:85,stroke:24});
   });
   part('rule'+n,750,i*167,496,155,()=>{
-   rounded(c,0,0,496,155,17,milk);
-   rounded(c,5,5,485,145,12,'#edecda');
-   // Three A4 broadside photos and the April 2026 Green entrance show a
-   // positive dark/sage numeral on the same light field as the seat class.
-   rounded(c,22,18,97,117,10,'#d6d5bf');rounded(c,24,20,93,113,8,'#ebeada');
-   text(c,String(n),68,79,60,94,n===1?'#639a45':'#43494a',{latin:true,stroke:4});
-   text(c,n>=5?'自由席':'指定席',313,58,268,71,'#383d35',{tracking:130,stroke:8});
-   text(c,n>=5?'Non-Reserved':'Reserved',313,119,n>=5?292:212,27,'#333736',{latin:true});
+   // Layout measured on the car 1 film (Commons, 2023-06-27): thin outlined box with the number,
+   // class in heavy gothic, English flush with its left edge. Green for the Green car.
+   const tone=n===1?'#5fa81e':'#3b433f',ink='#38413b';
+   c.fillStyle='#e6e6cd';c.fillRect(0,0,496,155);
+   c.strokeStyle=tone;c.lineWidth=1.7;c.beginPath();c.roundRect(31,36,117,101,15);c.stroke();
+   text(c,String(n),88,87,n===1?34:50,66,tone,{latin:true,stroke:7});
+   text(c,n>=5?'自由席':'指定席',328,67,272,63,ink,{tracking:44,stroke:15});
+   text(c,n>=5?'Non-Reserved':'Reserved',n>=5?188+111:188+76,127,n>=5?222:152,27,ink,{latin:true,stroke:3});
   });
  }
  part('clover',1280,8,400,448,()=>{
@@ -114,14 +115,15 @@ export function markings(m){
    form.patch(material,f,u,u+w,v,v+h,dep,face,divide?4:1,Math.max(2,Math.ceil(h/.041)),
      (i,j)=>[(a+c*(face===1?(i-u)/w:1-(i-u)/w))/2048,1-(b+d*(1-(j-v)/h))/1024]);
  }
- function side(form,s,dir,n,row) {
+ function side(ctx,s,dir,n,row) {
+  const {form}=ctx;
    patch(form,s,'number'+n,dir,n===1?-.046:0,1.262,.826,.139,.0046);
    if(n===1)patch(form,s,'clover',dir,-6.375,2.327,.397,.444,.0045);
    if(n===1&&dir>0||n===6&&dir<0)patch(form,s,'jr',dir,n===1?-10.325:8.69,1.292,.213,.105,.0046);
    for(const x of res[n]){
-    form.slab(m.black,s,x,2.952,.392,.147,.023,-.004,.004,.004,3,dir);
-    patch(form,s,'rule'+n,dir,x,2.952,.365,.119,.006,sign);
-    form.patch(m.rollGlass||m.lens,s,x-.176,x+.176,2.896,3.005,.015,dir,1,2,(u,v)=>[.5+(u-x)*dir/.352,(v-2.896)/.109]);
+    // Seat-class roll: the same recessed window as the destination, in small.
+    const {y,w,h,open,r}=RULE,[a,b,c,d]=parts['rule'+n],up=unit(sub(s(x,y+.001),s(x,y-.001)));
+    recess({form,m},sign,(p,q,e=0)=>s(x+dir*p,y+q,e),w,h,{open,r,film:frame(s(x,y,-.0275),[dir,0,0],up),uv:(u,v)=>[(a+c*u)/2048,1-(b+d*(1-v))/1024]});
    }
    for(let d of row.doors){
      const x=d.x-(d.x>0?1:-1)*(d.w*.5+.162);
@@ -129,10 +131,10 @@ export function markings(m){
      if(n===2&&d.x>0)patch(form,s,'wheelchair',dir,x,2.568,.156,.161,.0044);
    }
  }
- function crew(form,s,dir,x,pane){
+ function crew(form,s,dir,x,pane,leaf=form){
   const [off,y]=x>0?[.461,1.353]:[-.438,dir>0?1.380:1.428],w=PLATE.w+8/6115,h=PLATE.h+8/6115,[u,v,du,dv]=boxes.at,l=x+off-w/2;
   form.patch(boxes.mat,s,l,l+w,y-h/2,y+h/2,.0014,dir,4,4,(i,j)=>[u+du*(dir===1?(i-l)/w:1-(i-l)/w),v+dv*(j-y+h/2)/h]);
-  patch(form,pane.at,'crewSign',dir,pane.x,2.516,.118,.055,0);patch(form,pane.at,'crewNo',dir,pane.x,2.142,.069,.040,0);
+  patch(leaf,pane.at,'crewSign',dir,pane.x,2.516,.118,.055,0);patch(leaf,pane.at,'crewNo',dir,pane.x,2.142,.069,.040,0);
  }
  function door(form,back,dir,x,top,move,w){
   // Small operator notice on the inside upper corner of the metal leaf.

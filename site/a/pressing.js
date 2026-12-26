@@ -38,9 +38,9 @@ export function pressings(form,no,side,center,w,h,y){
  };
  // Rows immediately above the frame and directly below the top body crease;
  // side columns flank the recessed opening, never projected over the glass.
- for(let row=0;row<2;row++){
-  const q=y+h*.5+.017+row*.077;
-  for(let j=-6;j<=6;j++)put(center+pitch*j+(row?.014:0),q+.0009*Math.sin(2.67*j+row),.87+.11*Math.cos(4*j+row));
- }
- for(const z of [-1,1])for(let j=0;j<3;j++)put(center+z*(w*.5+.026),y+(j-1)*.034,.88);
+ // Two rows follow the body crease on either side at fixed heights; a shorter one closes a low opening.
+ const top=y+h*.5,rows=[[3.0535,6],[3.121,6],...(top<3.03?[[top+.010,2]]:[])];
+ rows.forEach(([q,n],row)=>{for(let j=-n;j<=n;j++)put(center+pitch*j+(row===1?.014:0)+.004*Math.sin(5*j+row),q+.0014*Math.sin(2.67*j+row),1.0+.10*Math.cos(4*j+row));});
+ // Beside the opening they are staggered in two columns.
+ for(const z of [-1,1])for(const [dx,q] of [[.013,.62],[.013,.12],[.056,.80],[.056,.42]])put(center+z*(w*.5+dx),y-h*.5+h*q+.012,1);
 }

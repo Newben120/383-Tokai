@@ -1,5 +1,5 @@
 // Analytic stainless body and enamel loft. Measurements / uncertainty: docs/A.
-import {DEST_X,RULE_X,PORT_SIDE} from './register.js';
+import {DEST_X,RULE_X,RULE,PORT_SIDE} from './register.js';
 import {mix,clamp,spline,smooth,lin} from './form.js';
 import {EAVES,SOLE,SHAPE,lowRoof,CAP0,capInset,edgeAt,roofAt} from './kuro-section.js';
 export {EAVES,SOLE,SHAPE,CAP0,capInset};
@@ -53,7 +53,7 @@ export function bandAt(y,m,cab=false){
 export function sheet(form,m,lo,hi,bottom,top,holes,face,side,{cab=false,flat=null,inside=false,fine=null,fineFrom=2.76,rows=[],strip=null,pressed=true}={}){
  const plain=cab||flat,within=y=>y>bottom+.02&&y<top-.02,seams=plain||!pressed?[]:(pressed==='foot'?SEAMS.slice(0,1):SEAMS).filter(within),ribs=plain?[]:RIBS.filter(within);
  const CUTS=holes.flatMap(h=>[h.y-h.h*.5,h.y+h.h*.5]);
- const ys=partition(bottom,top,flat?CUTS:[...SECTION,...rows,...(typeof cab==='number'?[cab]:[]),...CUTS,...seams.flatMap(y=>[y-.0048,y,y+.0070]),...ribs.flatMap(y=>[y-RIB-.002,y-RIB,y+RIB,y+RIB+.002]),...(strip?[STRIP.low,STRIP.high]:[])]);
+ const ys=partition(bottom,top,flat?[...rows,...CUTS]:[...SECTION,...rows,...(typeof cab==='number'?[cab]:[]),...CUTS,...seams.flatMap(y=>[y-.0048,y,y+.0070]),...ribs.flatMap(y=>[y-RIB-.002,y-RIB,y+RIB,y+RIB+.002]),...(strip?[STRIP.low,STRIP.high]:[])]);
  const raised=y=>seams.some(v=>Math.abs(v-y)<1e-6)||ribs.some(v=>Math.abs(y-v)<RIB+1e-6)?.0022:0;
  const onRib=y=>ribs.some(v=>Math.abs(y-v)<RIB+.0021),onStep=y=>seams.find(v=>y>v-.0049&&y<v+.0071);
  const sign=inside?-side:side;
@@ -101,7 +101,7 @@ const roofStrips=(()=>{
  out.push([0,partition(from,G.edge,[(G.n-1)/2*G.pitch+G.top,...roofZ])]);
  return {ribbed:out,left:flat(-1.376,-G.edge),right:flat(G.edge,1.376),plain:flat(-G.edge,G.edge)};
 })();
-export function roof(form,m,x0,x1,no){
+export function roof(form,m,x0,x1,no,entries=()=>[]){
  if(no===1)x1=ROOF_TRIM[1];if(no===6)x0=-ROOF_TRIM[6];
  const edge=no===1?7.274:no===6?-CAB_START[6]:null;
  // Kumoha: the end of the white cap stands almost upright and rounds over with the shoulder (A205, A6).
@@ -127,18 +127,18 @@ export function roof(form,m,x0,x1,no){
    const s=S(side);
    // The longitudinal press line terminates before every display, visible
    // from both sides of A4. A continuous pipe occludes the printed legend.
-   const gaps=[[DEST_X[no],PORT_SIDE.w*.5+.070],...RULE_X[no].map(x=>[x,.246])].sort((a,b)=>a[0]-b[0]);
-   for(const [y,r,metal] of [[2.900,.006,m.brushed],[2.896,.0021,m.gasket]]){
+   const gaps=[[DEST_X[no],PORT_SIDE.open[0]*.5+.062],...RULE_X[no].map(x=>[x,RULE.open[0]*.5+.062]),...entries(side)].sort((a,b)=>a[0]-b[0]);
+   for(const [y,r,metal] of [[2.938,.0095,m.brushed]]){
      let left=steelX+.01;
      for(const [cx,half] of [...gaps,[end,0]]){
-        if(cx-half>left+.003)form.pipe(metal,[s(left,y,.004),s(cx-half,y,.004)],r,6);
+        if(cx-half>left+.003)form.pipe(metal,[s(left,y,-.007),s(left+.006,y,-.006),s(left+.016,y,-.0053),s(cx-half-.016,y,-.0053),s(cx-half-.006,y,-.006),s(cx-half,y,-.007)],[r*.45,r*.8,r,r,r*.8,r*.45],8);
         left=Math.max(left,cx+half);
      }
    }
    // Both elementary upper roll-formed edges run continuously ABOVE the
    // display. The lower longitudinal pressing alone is interrupted at a bezel.
-   // Heights 3.06 and 3.17 m (A2 broadside, Kuro383-7 from both sides).
-   for(const [z,d,r] of [[1.371,.0016,.0062],[1.335,.002,.0065]]){
+   // Heights 3.08 (three sign close-ups, 2023 and 2025) and 3.17 m (A2 broadside, Kuro383-7 from both sides).
+   for(const [z,d,r] of [[1.368,-.0010,.0082],[1.335,-.0006,.0080]]){
     form.pipe(m.brushed,partition(steelX,end,U).map(x=>[x,crown(x,z,no),side*(z+d)]),r,7);
    }
  }
