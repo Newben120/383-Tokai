@@ -1,5 +1,5 @@
 /** Hand indexed physical paint and recessed reservation legends. */
-import {canvas,text,glyph,line,rounded} from './print.js';
+import {canvas,text,glyph,advance,line,rounded} from './print.js';
 import {FORMATION} from '../spec.js';
 import {mk,lin,clamp,frame,unit,sub} from './form.js';
 import {DataTexture,RGBAFormat,SRGBColorSpace,LinearFilter,LinearMipmapLinearFilter} from 'three';
@@ -43,9 +43,12 @@ function create(){
    const tone=n<5?'#74b52a':'#414a4c',ink='#38413b';
    c.fillStyle='#e6e6cd';c.fillRect(0,0,496,155);
    c.strokeStyle=tone;c.lineWidth=1.7;c.beginPath();c.roundRect(31,43,117,101,15);c.stroke();
-   text(c,String(n),88,94,n===1?34:50,66,tone,{latin:true,stroke:7});
+   // The "1" of that film is a plain stem with a curved flag and no foot; the other figures were never seen close up.
+   if(n===1){c.save();c.translate(95.5,61.6);c.fillStyle=tone;c.fill(new Path2D('M-.8 0H-10.4C-13.4 6.2-18.6 10.2-25.9 11.7Q-26.8 11.9-26.8 12.8V19.5Q-26.8 20.3-26 20.3H-12.7V63.2Q-12.7 64-11.9 64H-.8Q0 64 0 63.2V.8Q0 0-.8 0Z'));c.restore();}
+   else text(c,String(n),88,94,50,66,tone,{latin:true,stroke:7});
    text(c,n>=5?'自由席':'指定席',328,75,272,63,ink,{tracking:44,stroke:15});
-   text(c,n>=5?'Non-Reserved':'Reserved',n>=5?188+111:188+76,136,n>=5?222:152,27,ink,{latin:true,stroke:3});
+   const en=n>=5?'Non-Reserved':'Reserved',w=advance(en)*.0331;
+   text(c,en,187+w/2,135.3,w,21.9,ink,{latin:true,thin:14,ground:'#e6e6cd'});
   });
  }
  part('clover',1280,8,400,448,()=>{

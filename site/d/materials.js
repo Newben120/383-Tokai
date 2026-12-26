@@ -176,7 +176,9 @@ export function vehicleMaterials(tex,lights) {
     white:[.006,.075,.014],orange:[.016,.076,.016],roof:[.040,.110,.060],
     dark:[.004,.059,.11],iron:[.008,.087,.114],wheel:[.04,.042,.065]
   })) {
-    addProgram(m[key],'v11finish'+(key==='doorSteel'?'door':''),{dGrain:{value:tex.grain},dFinish:{value:new T.Vector3(...params)},dKey:lights.dKey,dSunSlots:lights.dSunSlots},sh=>{
+    addProgram(m[key],'v11finish'+(key==='doorSteel'?'door':''),{dGrain:{value:tex.grain},dFinish:{value:new T.Vector3(...params)},dKey:lights.dKey,dSunSlots:lights.dSunSlots,
+      // The brown-grey film round the windows lies smooth on the sheet: no lay, hardly a mark (A102, 2025; car 1 at Nagoya, 2023).
+      dMarks:{value:key==='warm'?.3:1}},sh=>{
       // Spread the anisotropic lobe across the rolling direction, independent of an
       // atlas' UV rotation. Vertically oriented finish on an end face fades into
       // a stable fallback; dot product test avoids polar/surface-normal singularities.
@@ -206,12 +208,13 @@ export function vehicleMaterials(tex,lights) {
         ' }',
         ' #define getIBLAnisotropyRadiance dDrawn',
         '#endif'].join('\n'));
-      sh.fragmentShader=high+'varying vec3 vDLocal;\nuniform sampler2D dGrain;\nuniform vec3 dFinish,dKey;\nuniform vec4 dSunSlots;\n'+sh.fragmentShader
+      sh.fragmentShader=high+'varying vec3 vDLocal;\nuniform sampler2D dGrain;\nuniform vec3 dFinish,dKey;\nuniform float dMarks;\nuniform vec4 dSunSlots;\n'+sh.fragmentShader
        .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+
         'vec2 dPlane=vec2(vDLocal.x+vDLocal.z*.37,vDLocal.y+vDLocal.z*.54);\n'+
         // Rain and washing brushes work downwards: the marks on a side sheet run upright, not in clouds (Kuro383-7, 2026).
         'vec3 dTex=texture2D(dGrain,dPlane*'+(axis?'vec2(3.1,.31)':'vec2(1.04,2.05)')+').rgb-.5;\n'+
         '#ifdef D_FAST_SURFACE\nvec3 dWash=vec3(dTex.g*.45,dTex.g*.32,dTex.b*.40);\n#else\nvec3 dWash=texture2D(dGrain,dPlane*'+(axis?'vec2(.83,.074)':'vec2(.184,.38)')+'+.035).rgb-.5;\n#endif\n'+
+        'dTex*=dMarks;dWash*=dMarks;\n'+
         'float dRain=max(.0,dWash.g+.13)*(.72+.59*dWash.b);\n'+
         'float dScuff=.61*dTex.b+.66*dWash.b;\n'+
         'float dDustFit=clamp(dFinish.z*(dScuff+.53),0.,.2);\n'+
