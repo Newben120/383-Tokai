@@ -34,7 +34,31 @@ function endCoupler(g,no){
   g.rod('sole',[x(.024),1.009,0],[x(.012),1.009,0],.023,9);
 }
 
-function joint(g,wide,half,bus=false){
+/** Two groups of cables low on the right of every joint, read off the six photographs of set A5 (2026-02-05). Joint 2-3 shows
+ * them best and from two directions (photos 38 and 36: the lines of sight meet within 1 cm at |z| .95); on the others the same
+ * bows show below and beside the boxes, shifted along the train by the figures in LOW. Three cables hang from a bar in front of
+ * the beam of this car, one thick and two thin ones from the end of the next car; both groups dip under it.
+ * Below y .15 they lie in the shadow: that they turn inwards there and rise behind the boxes is assumed. */
+const LOW={1:[.13,.30],2:[0,0],3:[.06,.235],4:[.11,.25],5:[.17,.32]};
+function lowCables(g,no){
+  const [a,b]=LOW[no],n=g.near?9:5,X=v=>v-GAP/2,mix=(p,q,t)=>p+(q-p)*t;
+  // Middle line of the three: along the train from the middle of the joint, height, distance from the centre line, direction across.
+  const A=[[-.226+a,.640,.945,1,0],[-.226+a,.572,.946,1,0],[-.207+a,.468,.947,1,0],[-.212+a,.396,.948,.99,-.1],[-.236+a,.320,.947,.93,-.36],[-.296+a,.242,.942,.78,-.62],[-.368+a,.190,.930,.55,-.83],[-.460+a,.148,.910,.36,-.93],[-.590+a,.120,.850,.12,-.99],[-.720+a*.7,.122,.740,0,-1],[-.835+a*.4,.150,.590,0,-1],[-.905+a*.1,.190,.470,0,-1],[-.950,.300,.375,.6,-.6],[-.965,.500,.335,1,0],[-.970,.910,.325,1,0]];
+  for(const [u0,w0,u1,w1] of [[-.038,.010,-.019,.016],[0,0,0,-.034],[.038,-.010,.019,-.002]])
+    g.cable('rustGrey',A.map(([x,y,z,p,q],i)=>{const t=clamp((i-2)/5,0,1),u=mix(u0,u1,t);return [X(x+u*p),y+u*q,z+mix(w0,w1,t)];}),.0205,n,g.near?56:20);
+  const B=[[-.602,.650,.940],[-.600,.572,.946],[-.597,.455,.946],[-.622,.340,.946],[-.688,.235,.938],[-.765,.198,.905],[-.880,.190,.810],[-.975,.190,.660],[-1.020,.205,.500],[-1.055,.310,.390],[-1.070,.500,.350],[-1.070,.910,.340]],
+    k=i=>b*(i<5?1:i<9?.75-.15*(i-5):0);
+  g.cable('rustGrey',B.map(([x,y,z],i)=>[X(x+k(i)),y,z]),.0205,n,g.near?46:16);
+  if(g.mid)for(const j of [0,1])g.cable('rustGrey',B.map(([x,y,z],i)=>[X(x+k(i)+(i<9?.062+j*.046:.030+j*.024)-(i===3||i===4?.004+j*.004:0)),y+(i>3&&i<9?.018+j*.016:0),z+.004-j*.006]),.0105,g.near?7:5,g.near?40:14);
+  if(!g.mid)return;
+  // Bar over the three cables on a bent arm from the clamp of the thick hoses, and two blocks over the others.
+  g.box('painted',X(-.226+a),.640,.945,.200,.044,.060,.003);g.box('painted',X(-.232+a),.667,.945,.222,.008,.072,.001);
+  g.rod('painted',[X(-.135+a),.632,.950],[X(.350),.650,1.150],.017,6);
+  for(const v of [-.600,-.515])g.box('painted',X(v+b),.642,.944,.044,.042,.056,.003);
+  g.box('painted',X(-.555+b),.668,.944,.150,.008,.070,.001);
+  g.box('painted',X(Math.min(-.300,-.575+b)),.790,.940,.044,.236,.040,.003);
+}
+function joint(g,wide,half,bus=false,no=0){
   const h=wide?.46:.435,len=half?.25:GAP;
   // Grey outer skin as seen through the gap between the fairings (Moha383-7, Saha383-7, Moha383-107): nearly plain, with
   // shallow waves, up to about 3.3 m under a paler capping. Aperture matches A’s endwall.
@@ -97,6 +121,7 @@ function joint(g,wide,half,bus=false){
       for(let i=0;i<3;i++)g.cable('rustGrey',[...(bus?[[-RING[0]-.030+i*.030,RING[1]+(i===1?.050:.041),RING[2]-.013]]:[[.590+i*.026,.905,.830],[.572+i*.026,.700,.836],[.470+i*.030,.505+i*.008,.862],[.330+i*.030,.385+i*.010,.905]]),[.225+i*.030,.372+i*.012,.955-i*.010],[.110+i*.034,.468+i*.004,.935-i*.022],[.010+i*.034,.588-i*.006,.900-i*.032],[-.120+i*.014,.636-i*.014,.780-i*.034],[-.290,.640-i*.014,.650-i*.034],[-.430,.680,.565-i*.034],[-.520,.760,.540-i*.034],[-.560,.905,.525-i*.034]],.0165,n,g.near?34:15);
     }
   }
+  if(!half&&no)lowCables(g,no);
   g.box('stain',-.238,.861,0,half?.024:.123,.227,.303,.019);
   if(g.mid){
     g.box('cover',-len*.5,3.285,0,len-.03,.030,2*h+.215,.006);
@@ -158,7 +183,7 @@ function deform(mesh,source,m,xEnd){
 export function mountLink(ctx){
   const {car,body,cars}=ctx;
   const next=cars?.[car.no],wide=car.no===1;
-  const bus=car.no%2===1,full=l=>stock((wide?'GC-bellows':'bellows')+(bus?'-bus':''),l,g=>joint(g,wide,false,bus));
+  const bus=car.no%2===1,full=l=>stock('bellows-'+car.no,l,g=>joint(g,wide,false,bus,car.no));
   const half=(dir,l)=>{const green=(dir>0?car.no===2:car.no===1);return stock(green?'GC-hose':'hose',l,g=>joint(g,green,true));};
   const cab=car.no===1||car.no===6;
   const head=l=>stock('coupler-'+car.no,l,g=>{endCoupler(g,car.no);steps(g,car.no);});

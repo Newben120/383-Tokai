@@ -36,7 +36,7 @@ Phase 2.1の契約（`docs/phase21/CONTRACT.md`）をそのまま引き継ぐ。
 | 引戸の戸袋 | 開いた扉の止まる位置 `doorTravel` は、裾で狭くなる外板の内側に収まる値。変えたら `qa/phase25/F/poke.mjs` を通す | `site/c/layout.js` |
 | 屋根 | 空調装置を新しいモジュールへ分離。電動車の台座面 | `site/b/cooler.js`（新規）、`roof.js` |
 | パンタグラフ | 閉じた四節リンク。高さを与えると節点が決まる | `site/b/collector.js` |
-| 台車と車体の間のホース | 台車が動いても両端がつながるよう、頂点に重みを持つ。上端は車軸から約0.44 m | `site/b/leads.js` |
+| 台車と車体の間のホース | 台車が動いても両端がつながるよう、頂点に重みを持つ。下の輪は台車に固定し、台枠より上（y .70〜.875）だけが車体に付いて動く。上端は車軸から約0.44 m（1号車右の先頭軸だけ0.76 m） | `site/b/leads.js` |
 | 側面の車番とJRマーク | 自分で描いた輪郭（単位mm、文字の中心が原点）と、文字送り。位置と大きさは `lettering.js` の `NUMBER`・`MARK` | `site/a/number-face.js`、`lettering.js` |
 | 部品の色 | 汚れ・陰・ほこりを頂点色に持つ部品作成器 | `site/b/shop.js`（`Shop`、`GRIME`、`DUST`） |
 

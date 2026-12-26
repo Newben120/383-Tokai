@@ -31,7 +31,7 @@ Phase 2.5は、以前の引き継ぎで「Phase 2.2」と呼んでいた段階�
 ## 知っておくと早いこと
 - 座標・位置補正・描画の順番・変えた構造は `CONTRACT.md`。寸法と機器の並びは `VEHICLE_MATRIX.md`（`qa/phase25/F/matrix.mjs` で出力し直せる）。
 - 写真との比較は、右側6両のカメラ（`qa/phase25/F/cameras/`）と `qa/phase25/F/match.mjs`。写真はリポジトリになく、`references.csv` のページから取り直す。
-- 床下の箱は `site/b/units.js` の表を直すだけで動く。動かしたら `qa/phase25/F/joints.mjs`（台車とのすき間）を必ず通す。
+- 床下の箱は `site/b/units.js` の表を直すだけで動く。動かしたら `qa/phase25/F/joints.mjs`（台車とのすき間）と `floats.mjs`（宙に浮いた部品）を必ず通す。
 - GPU側の材質を足したら `site/d/software.js`（CPU描画の色）にも同じ名前を足す。
 - 右側の写真33〜38は、夕日で彩度が高い（特に38）。色の基準には13・14・50・52・81を使う。
 

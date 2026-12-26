@@ -29,28 +29,29 @@ const F5=(a,o)=>U('box',a,a+.78,.24,.72,{big:[-.17,.19],latch:[-.29,.30],tag:-.0
 const driveLeft=[LB1(4.45),LB2(3.62),U('box',3.12,3.58,.25,.80,{z:.91,d:.45}),slim(2.84),U('box',2.2,2.78,.23,.77,{z:.91,d:.45,latch:[-.18,.12]}),
   cover(.42),U('bay',-.42,.38,.26,.70,{z:1.0,d:.55}),cover(-1.74),duct(-4.83),LE(-5.20)];
 
-/** [left, right]; x in body metres, + towards Nagano. */
+/** [left, right]; x in body metres, + towards Nagano. `hole` [y,z]: hand hole with its bright edge on
+ * the end towards Nagano, only where a photograph shows it (A5, right side; end faces rectified). */
 export const UNITS={
  1:[[U('box',4.42,4.73,.24,.77,{strap:[-.10,.10],latch:[0],small:1}),U('box',3.53,4.15,.26,.79,{strap:[-.19,.19]}),duct(.19),U('box',-.38,.17,.25,.74,{z:.95,d:.5}),
     slim(-.72,.74),U('inverter',-4.28,-.74,.26,.77,{z:1.05,d:.78}),F5(-5.08,{z:1.03,tag:.0}),LE(-5.55),G(-9.87)],
-   [U('hitch',-10.105,-9.405,.342,.742,{z:1.105}),E(-5.10),K(-4.78,-4.24),N(-4.20),X(-3.51),S(-2.86),U('box',-1.04,-.33,.25,.81,{step:1,flat:[-.20,.19],card:[0,-.03,.28,.05],latch:[-.27]}),
+   [U('hitch',-10.105,-9.405,.342,.742,{z:1.105}),E(-5.10),K(-4.78,-4.24),N(-4.20),X(-3.51),S(-2.86),U('box',-1.04,-.33,.25,.81,{step:1,flat:[-.20,.19],card:[0,-.03,.28,.05],latch:[-.27],hole:[.333,.985]}),
     U('air',-.05,1.62,.25,.85),J(1.72),M(3.40),U('tank',4.47,4.93,.36,.82),E(4.95)]],
  2:[[...driveLeft,G(9.03),U('box',9.80,10.14,.33,.78,{z:.88,d:.4,latch:[0]}),G(-9.54,{plate:0}),U('stirrup',-9.72,-9.48,.42,.86)],
-   [U('box',-9.592,-8.925,.192,.804,{z:1.0,d:.095,cut:.09,flat:[-.20,.185],card:[-.01,.025,.19,.055],latch:[-.27,.25]}),J(-4.52),U('valves',-3.12,-2.86,.45,.84),M(-2.78),U('blower',-1.98,-1.48,.30,.80),reactors(-1.46),fans(.92),fuse(2.85),cooler(3.31),E(5.22),
+   [U('box',-9.592,-8.925,.192,.804,{z:1.0,d:.095,cut:.09,flat:[-.20,.185],card:[-.01,.025,.19,.055],latch:[-.27,.25]}),J(-4.52,{hole:[.38,.95]}),U('valves',-3.12,-2.86,.45,.84),M(-2.78,{hole:[.33,.95]}),U('blower',-1.98,-1.48,.30,.80),reactors(-1.46),fans(.92),fuse(2.85),cooler(3.31),E(5.22),
     U('box',9.10,9.48,.25,.77,{bolts:1}),U('desk',9.50,10.13,.26,.78)]],
  3:[[U('box',5.08,5.42,.27,.79,{z:.9,d:.4,latch:[0]}),U('box',4.27,4.62,.25,.78,{bolts:1}),U('box',3.54,4.08,.31,.80,{z:1.04,strap:[-.17,.17],latch:[-.17,.17]}),duct(.24),
     U('vessel',-1.875,-.395,.52,.91,{z:.66}),U('waste',-3.73,-1.92,.31,.93,{z:1.0}),F5(-4.72,{z:1.0,tag:.05}),U('box',-5.03,-4.74,.28,.76,{z:.93,d:.45}),
     G(9.05),U('stirrup',9.56,9.80,.42,.86),U('cock',9.90,9.98,.55,.80),G(-9.41,{plate:0})],
-   [U('hitch',-9.655,-8.955,.342,.745,{z:1.105}),E(-4.77),K(-4.46,-3.66),U('waste',-2.0,-1.09,.28,.75,{seam:1}),X(-1.07),U('loop',-.40,.20,.60,.86),J(.45),M(2.11),S(2.70),N(4.24),E(5.21),
+   [U('hitch',-9.655,-8.955,.342,.745,{z:1.105}),E(-4.77),K(-4.46,-3.66),U('waste',-2.0,-1.09,.28,.75,{seam:1}),X(-1.07,{hole:[.44,.99]}),U('loop',-.40,.20,.60,.86),J(.45,{hole:[.435,.955]}),M(2.11),S(2.70),N(4.24,{hole:[.408,.975]}),E(5.21),
     U('stirrup',9.62,9.86,.42,.86)]],
  4:[[...driveLeft,G(9.05),U('stirrup',9.56,9.80,.42,.86),U('box',9.84,10.16,.33,.78,{z:.88,d:.4,latch:[0]}),G(-9.47,{plate:0})],
-   [J(-4.55),U('valves',-3.18,-2.90,.52,.84),M(-2.80),U('blower',-2.02,-1.52,.30,.80),reactors(-1.50),fans(.88),fuse(2.82),cooler(3.28),E(5.20),X(9.20,{cut:0}),U('stirrup',9.70,9.92,.42,.86)]],
+   [J(-4.55,{hole:[.388,.945]}),U('valves',-3.18,-2.90,.52,.84),M(-2.80,{hole:[.345,.985]}),U('blower',-2.02,-1.52,.30,.80),reactors(-1.50),fans(.88),fuse(2.82),cooler(3.28),E(5.20),X(9.20,{cut:0,hole:[.383,.97]}),U('stirrup',9.70,9.92,.42,.86)]],
  5:[[LE(4.74),U('box',4.17,4.72,.29,.74,{strap:[-.17,.17]}),slim(3.33,.76),U('inverter',-.64,2.90,.24,.77,{z:1.06,d:.78}),duct(-3.84),F5(-4.85,{tag:.20}),LE(-5.46),G(9.09),U('stirrup',9.56,9.80,.42,.86),
     G(-9.46),U('brakepipe',-10.2,-9.55,.27,.64)],
-   [U('hitch',-9.660,-8.960,.342,.745,{z:1.105}),E(-4.83),K(-4.50,-3.72),J(-3.55),M(-1.83),N(-.72,{flask:1}),X(.07),S(.71),U('air',2.72,4.40,.25,.85),U('tank',4.56,5.03,.36,.82),E(5.20),
-    U('box',9.05,9.37,.34,.82,{bolts:1,card:[0,.09,.26,.055]}),U('stirrup',9.44,9.66,.42,.86),U('box',9.66,10.15,.25,.725,{top:1,flat:[-.17,.15],strap:[-.17,.15],latch:[-.17,.15]})]],
+   [U('hitch',-9.660,-8.960,.342,.745,{z:1.105}),E(-4.83),K(-4.50,-3.72),J(-3.55,{hole:[.428,.95]}),M(-1.83,{hole:[.348,.965]}),N(-.72,{flask:1,hole:[.408,.99]}),X(.07),S(.71),U('air',2.72,4.40,.25,.85),U('tank',4.56,5.03,.36,.82),E(5.20),
+    U('box',9.05,9.37,.34,.82,{bolts:1,card:[0,.09,.26,.055]}),U('stirrup',9.44,9.66,.42,.86),U('box',9.66,10.15,.25,.725,{top:1,flat:[-.17,.15],strap:[-.17,.15],latch:[-.17,.15],hole:[.33,.988]})]],
  6:[[...driveLeft,G(9.08),U('box',9.84,10.16,.31,.75,{z:.88,d:.4,latch:[0]}),U('stirrup',-9.12,-8.90,.42,.86)],
-   [J(-4.49),U('valves',-3.22,-2.92,.52,.84),M(-2.77,{cut:.07}),X(-2.12,{cut:.12}),reactors(-1.45),U('box',.29,.98,.29,.665,{z:1.09,pale:1,bolts:1,plate:[0,-.05,.10,.09],hat:1}),fans(.985),fuse(2.86),cooler(3.32),E(5.25),
+   [J(-4.49,{hole:[.413,.985]}),U('valves',-3.22,-2.92,.52,.84),M(-2.77,{cut:.07}),X(-2.12,{cut:.12}),reactors(-1.45),U('box',.29,.98,.29,.665,{z:1.09,pale:1,bolts:1,plate:[0,-.05,.10,.09],hat:1}),fans(.985),fuse(2.86),cooler(3.32),E(5.25),
     X(9.37,{cut:0}),U('stirrup',9.86,10.08,.42,.86)]]
 };
 
@@ -70,9 +71,9 @@ function latch(g,x,y,Z,s){g.pin('box',s,x,y,Z+.002*s,.022,.007,9);g.box('soot',x
 function disc(g,x,y,Z,s){g.pin('box',s,x,y,Z,.040,.006,14);g.pin('soot',s,x,y,Z+.006*s,.031,.0015,14);g.box('edge',x,y,Z+.012*s,.050,.012,.010,.002);g.pin('edge',s,x,y,Z+.008*s,.012,.012,8);}
 function bolt(g,x,y,Z,s){g.pin('sole',s,x,y,Z,.0085,.006,6);}
 function field(g,x,y,Z,s,w,h){g.box('cardGrey',x,y,Z+.0025*s,w,h,.005);}
-/** Hand hole in the end plate of a box, .10 deep by .13 high, with a turned lip towards the front. */
-function handHole(g,x,dir,y,z,s,h=.13){
-  g.box('soot',x+dir*.0015,y,s*z,.004,h,.10);g.box('box',x+dir*.008,y,s*(z+.056),.016,h+.012,.012,0,1.18);
+/** Hand hole in the end plate of a box, about .07 across by .13 high, with a turned lip towards the front. */
+function handHole(g,x,y,z,s){
+  g.box('soot',x+.0015,y,s*(z-.042),.004,.132,.064);g.box('box',x+.009,y,s*z,.018,.145,.020,0,1.18);
 }
 /** Slats with real gaps: pitch and depth in metres. */
 function slats(g,x,y,Z,s,w,h,n,c='box',open=.52){
@@ -97,7 +98,7 @@ function prism(g,c,zy,x0,x1,t=1){
 }
 function hang(g,u,s,n=2){
   if(u.hi>.90)return;
-  const w=u.b-u.a,back=Math.min(.17,u.d*.55);for(let i=0;i<n;i++){
+  const w=u.b-u.a-(u.step?.27:0),back=Math.min(.17,u.d*.55);for(let i=0;i<n;i++){
     const x=u.a+w*(n===1?.5:.14+.72*i/(n-1));
     g.box('sole',x,(u.hi+.965)/2,s*(u.z-back),.05,.965-u.hi,.055,.005);
     if(g.near){g.box('sole',x,u.hi+.012,s*(u.z-back),.095,.016,.10);g.pin('pin',1,x+.030,u.hi+.028,s*(u.z-back)-.004,.010,.008,6);}
@@ -112,7 +113,9 @@ const kinds={
   if(u.cut>0)xy=[[u.a,u.lo],[u.b,u.lo],[u.b,u.hi-u.cut],[u.b-u.cut*1.35,u.hi],[u.a,u.hi]];
   if(u.cut<0)xy=[[u.a,u.lo],[u.b,u.lo],[u.b,u.hi],[u.a-u.cut*1.5,u.hi],[u.a,u.hi+u.cut]];
   if(u.step)xy=[[u.a,u.lo],[u.b-.11,u.lo],[u.b-.10,.35],[u.b,.375],[u.b,.625],[u.b-.18,.725],[u.b-.27,u.hi],[u.a,u.hi]];
-  if(xy)g.plate(c,xy,zc,u.d,k);else g.box(c,x,y,zc,w,h,u.d,.012,k);
+  // Car 1: the stepped outline is only a thin cover; the box behind it is square and ends .27 short of it (photo 34).
+  if(u.step){g.plate(c,xy,s*(u.z-.012),.024,k);g.box(c,u.a+(w-.27)/2,y,s*(u.z-.020-u.d/2),w-.27,h-.012,u.d,.010,k*.98);}
+  else if(xy)g.plate(c,xy,zc,u.d,k);else g.box(c,x,y,zc,w,h,u.d,.012,k);
   if(!g.mid)return;
   // Lid: the door stands a few millimetres off the shell inside a narrow rim.
   const m=u.rim?.045:.016,top=u.top?.045:.014;
@@ -139,7 +142,7 @@ const kinds={
   if(u.flask){const X=u.b-.105;g.box('boxPale',X,.715,s*(u.z+.055),.085,.085,.05,.006,1.12);for(const i of pm)g.box('soot',X+i*.052,.712,s*(u.z+.045),.018,.125,.09,.004);g.box('soot',X,.658,s*(u.z+.045),.122,.018,.09,.004);
     // Dark hoses beside it, from the floor down to the near face of the next box (photo 37).
     for(const [i,c] of ['hoseDark','hoseGrey','hoseDark'].entries())g.cable(c,[[u.b+.022+i*.058,.915,s*(.99+i*.01)],[u.b+.028+i*.060,.790,s*1.04],[u.b+.036+i*.058,.670,s*1.05],[u.b+.100+i*.050,.590-i*.012,s*1.02],[u.b+.300,.565-i*.028,s*(.93-i*.03)]],.012,6);}
-  if(!u.small&&u.d>.5&&!u.pale&&!u.bolts)for(const i of pm)handHole(g,i>0?u.b:u.a,i,y-(u.step?.09:.10),u.z-.115,s);
+  if(u.hole)handHole(g,u.b-(u.step?.27:0),...u.hole,s);
  },
  /** Three open-fronted louvred units on twin-shed insulators (right side of the motor cars). */
  reactors(g,u,s,Z){
@@ -154,7 +157,7 @@ const kinds={
     // Insulators: 75 mm, two sheds each, white porcelain in every photograph.
     for(const j of pm){
       const X=x+j*.212,zq=s*(u.z-.12);
-      g.turn('porcelain',[X,.655,zq],[0,1,0],[[0,.016],[.060,.018],[.068,.046],[.086,.043],[.094,.020],[.122,.020],[.130,.046],[.148,.043],[.156,.020],[.20,.018],[.215,0]],g.near?16:8);
+      g.turn('porcelain',[X,.655,zq],[0,1,0],[[-.017,.016],[.060,.018],[.068,.046],[.086,.043],[.094,.020],[.122,.020],[.130,.046],[.148,.043],[.156,.020],[.20,.018],[.215,0]],g.near?16:8);
       g.box('sole',X,.885,zq,.075,.045,.06);
     }
   }

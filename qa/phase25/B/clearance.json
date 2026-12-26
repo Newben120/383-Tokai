@@ -2,56 +2,56 @@
  "straight": {
   "car 1 Nagano bogie | end fittings": 0.06,
   "car 1 Nagano hose  | boxes and tank": 0.06,
-  "car 1 Nagano hose  | own bogie": 0.030615848937980583,
+  "car 1 Nagano hose  | own bogie": 0.028760544042453668,
   "car 1 Nagano bogie | boxes and tank": 0.06,
   "car 1 Nagoya bogie | end fittings": 0.06,
-  "car 1 Nagoya hose  | boxes and tank": 0.06,
-  "car 1 Nagoya hose  | own bogie": 0.03110002649531,
+  "car 1 Nagoya hose  | boxes and tank": 0.026632051015307242,
+  "car 1 Nagoya hose  | own bogie": 0.05891395167327781,
   "car 1 Nagoya bogie | boxes and tank": 0.030768782952193843,
   "joint 1-2 | fittings of either car": 0.06,
   "car 2 Nagano bogie | end fittings": 0.06,
-  "car 2 Nagano hose  | boxes and tank": 0.06,
-  "car 2 Nagano hose  | own bogie": 0.03110002649531,
+  "car 2 Nagano hose  | boxes and tank": 0.030678718598064283,
+  "car 2 Nagano hose  | own bogie": 0.06012664861303467,
   "car 2 Nagano bogie | boxes and tank": 0.06,
   "car 2 Nagoya bogie | end fittings": 0.06,
   "car 2 Nagoya hose  | boxes and tank": 0.06,
-  "car 2 Nagoya hose  | own bogie": 0.03110002649531,
+  "car 2 Nagoya hose  | own bogie": 0.06060395961490926,
   "car 2 Nagoya bogie | boxes and tank": 0.03914351229953539,
   "joint 2-3 | fittings of either car": 0.06,
   "car 3 Nagano bogie | end fittings": 0.06,
   "car 3 Nagano hose  | boxes and tank": 0.06,
-  "car 3 Nagano hose  | own bogie": 0.03110002649531,
+  "car 3 Nagano hose  | own bogie": 0.07510305875046352,
   "car 3 Nagano bogie | boxes and tank": 0.06,
   "car 3 Nagoya bogie | end fittings": 0.06,
-  "car 3 Nagoya hose  | boxes and tank": 0.06,
-  "car 3 Nagoya hose  | own bogie": 0.031100026495309907,
+  "car 3 Nagoya hose  | boxes and tank": 0.024232684543745227,
+  "car 3 Nagoya hose  | own bogie": 0.06103786874027941,
   "car 3 Nagoya bogie | boxes and tank": 0.037982142678438684,
   "joint 3-4 | fittings of either car": 2.0454254973971926,
   "car 4 Nagano bogie | end fittings": 0.06,
-  "car 4 Nagano hose  | boxes and tank": 0.06,
-  "car 4 Nagano hose  | own bogie": 0.031100026495309907,
+  "car 4 Nagano hose  | boxes and tank": 0.041727670211992286,
+  "car 4 Nagano hose  | own bogie": 0.0601266486130347,
   "car 4 Nagano bogie | boxes and tank": 0.06,
   "car 4 Nagoya bogie | end fittings": 0.06,
   "car 4 Nagoya hose  | boxes and tank": 0.06,
-  "car 4 Nagoya hose  | own bogie": 0.03110002649531,
+  "car 4 Nagoya hose  | own bogie": 0.06060395961490926,
   "car 4 Nagoya bogie | boxes and tank": 0.06,
   "joint 4-5 | fittings of either car": 0.06,
   "car 5 Nagano bogie | end fittings": 0.06,
-  "car 5 Nagano hose  | boxes and tank": 0.06,
-  "car 5 Nagano hose  | own bogie": 0.03110002649531,
+  "car 5 Nagano hose  | boxes and tank": 0.043234132846400236,
+  "car 5 Nagano hose  | own bogie": 0.05723545226756129,
   "car 5 Nagano bogie | boxes and tank": 0.06,
   "car 5 Nagoya bogie | end fittings": 0.06,
-  "car 5 Nagoya hose  | boxes and tank": 0.06,
-  "car 5 Nagoya hose  | own bogie": 0.03110002649531,
+  "car 5 Nagoya hose  | boxes and tank": 0.014875624051473432,
+  "car 5 Nagoya hose  | own bogie": 0.06103786874027944,
   "car 5 Nagoya bogie | boxes and tank": 0.04284579384428804,
   "joint 5-6 | fittings of either car": 0.06,
   "car 6 Nagano bogie | end fittings": 0.06,
-  "car 6 Nagano hose  | boxes and tank": 0.06,
-  "car 6 Nagano hose  | own bogie": 0.03110002649531,
+  "car 6 Nagano hose  | boxes and tank": 0.009695890416468022,
+  "car 6 Nagano hose  | own bogie": 0.06012664861303467,
   "car 6 Nagano bogie | boxes and tank": 0.06,
   "car 6 Nagoya bogie | end fittings": 0.06,
   "car 6 Nagoya hose  | boxes and tank": 0.06,
-  "car 6 Nagoya hose  | own bogie": 0.03110002649531,
+  "car 6 Nagoya hose  | own bogie": 0.06060395961490926,
   "car 6 Nagoya bogie | boxes and tank": 0.06
  },
  "worst": {
@@ -66,13 +66,13 @@
    "pose": "straight"
   },
   "car 1 Nagano hose  | own bogie": {
-   "gap": 0.0076,
+   "gap": 0.0186,
    "at": [
-    5.224,
-    0.821,
-    -1.11
+    5.236,
+    0.55,
+    1.162
    ],
-   "pose": "k=+1/300 bank=0.0 roll=-5"
+   "pose": "k=-1/300 bank=-5.6 roll=5"
   },
   "car 1 Nagano bogie | boxes and tank": {
    "gap": 0.06,
@@ -85,18 +85,22 @@
    "pose": "straight"
   },
   "car 1 Nagoya hose  | boxes and tank": {
-   "gap": 0.06,
-   "at": null,
-   "pose": "straight"
+   "gap": 0.0243,
+   "at": [
+    -9.43,
+    0.644,
+    -1.08
+   ],
+   "pose": "k=+1/300 bank=0.0 roll=-5"
   },
   "car 1 Nagoya hose  | own bogie": {
-   "gap": 0.0072,
+   "gap": 0.0332,
    "at": [
-    -9.175,
-    0.824,
-    -1.109
+    -5.961,
+    0.764,
+    -1.121
    ],
-   "pose": "k=-1/300 bank=-5.6 roll=-5"
+   "pose": "k=+1/300 bank=5.6 roll=-5"
   },
   "car 1 Nagoya bogie | boxes and tank": {
    "gap": 0.0103,
@@ -118,18 +122,22 @@
    "pose": "straight"
   },
   "car 2 Nagano hose  | boxes and tank": {
-   "gap": 0.06,
-   "at": null,
-   "pose": "straight"
+   "gap": 0.0307,
+   "at": [
+    9.03,
+    0.86,
+    -1.051
+   ],
+   "pose": "k=-1/300 bank=-5.6 roll=5"
   },
   "car 2 Nagano hose  | own bogie": {
-   "gap": 0.0075,
+   "gap": 0.0282,
    "at": [
-    8.713,
-    0.825,
-    -1.108
+    5.633,
+    0.82,
+    1.137
    ],
-   "pose": "k=-1/300 bank=-5.6 roll=-5"
+   "pose": "k=-1/300 bank=0.0 roll=5"
   },
   "car 2 Nagano bogie | boxes and tank": {
    "gap": 0.06,
@@ -147,11 +155,11 @@
    "pose": "straight"
   },
   "car 2 Nagoya hose  | own bogie": {
-   "gap": 0.008,
+   "gap": 0.0156,
    "at": [
-    -8.713,
-    0.825,
-    1.108
+    -8.775,
+    0.807,
+    1.127
    ],
    "pose": "k=+1/300 bank=5.6 roll=5"
   },
@@ -180,13 +188,13 @@
    "pose": "straight"
   },
   "car 3 Nagano hose  | own bogie": {
-   "gap": 0.0076,
+   "gap": 0.0333,
    "at": [
-    5.681,
-    0.821,
-    -1.11
+    5.52,
+    0.771,
+    1.142
    ],
-   "pose": "k=+1/300 bank=0.0 roll=-5"
+   "pose": "k=-1/300 bank=0.0 roll=5"
   },
   "car 3 Nagano bogie | boxes and tank": {
    "gap": 0.06,
@@ -199,18 +207,22 @@
    "pose": "straight"
   },
   "car 3 Nagoya hose  | boxes and tank": {
-   "gap": 0.06,
-   "at": null,
-   "pose": "straight"
+   "gap": 0.0218,
+   "at": [
+    -8.97,
+    0.644,
+    -1.08
+   ],
+   "pose": "k=+1/300 bank=0.0 roll=-5"
   },
   "car 3 Nagoya hose  | own bogie": {
-   "gap": 0.0072,
+   "gap": 0.0332,
    "at": [
-    -8.717,
-    0.824,
-    -1.109
+    -5.504,
+    0.764,
+    -1.121
    ],
-   "pose": "k=-1/300 bank=-5.6 roll=-5"
+   "pose": "k=+1/300 bank=5.6 roll=-5"
   },
   "car 3 Nagoya bogie | boxes and tank": {
    "gap": 0.017,
@@ -236,18 +248,22 @@
    "pose": "straight"
   },
   "car 4 Nagano hose  | boxes and tank": {
-   "gap": 0.06,
-   "at": null,
+   "gap": 0.0417,
+   "at": [
+    9.05,
+    0.86,
+    -1.051
+   ],
    "pose": "straight"
   },
   "car 4 Nagano hose  | own bogie": {
-   "gap": 0.0075,
+   "gap": 0.0257,
    "at": [
-    8.713,
-    0.825,
-    -1.108
+    5.625,
+    0.807,
+    1.137
    ],
-   "pose": "k=-1/300 bank=-5.6 roll=-5"
+   "pose": "k=-1/300 bank=0.0 roll=5"
   },
   "car 4 Nagano bogie | boxes and tank": {
    "gap": 0.06,
@@ -265,11 +281,11 @@
    "pose": "straight"
   },
   "car 4 Nagoya hose  | own bogie": {
-   "gap": 0.008,
+   "gap": 0.0156,
    "at": [
-    -8.713,
-    0.825,
-    1.108
+    -8.775,
+    0.807,
+    1.127
    ],
    "pose": "k=+1/300 bank=5.6 roll=5"
   },
@@ -289,18 +305,22 @@
    "pose": "straight"
   },
   "car 5 Nagano hose  | boxes and tank": {
-   "gap": 0.06,
-   "at": null,
+   "gap": 0.0432,
+   "at": [
+    9.05,
+    0.82,
+    1.049
+   ],
    "pose": "straight"
   },
   "car 5 Nagano hose  | own bogie": {
-   "gap": 0.0076,
+   "gap": 0.0307,
    "at": [
-    5.681,
-    0.821,
-    -1.11
+    5.546,
+    0.774,
+    1.145
    ],
-   "pose": "k=+1/300 bank=0.0 roll=-5"
+   "pose": "k=-1/300 bank=0.0 roll=5"
   },
   "car 5 Nagano bogie | boxes and tank": {
    "gap": 0.06,
@@ -313,18 +333,22 @@
    "pose": "straight"
   },
   "car 5 Nagoya hose  | boxes and tank": {
-   "gap": 0.06,
-   "at": null,
-   "pose": "straight"
+   "gap": 0.0116,
+   "at": [
+    -9.02,
+    0.617,
+    -1.051
+   ],
+   "pose": "k=+1/300 bank=0.0 roll=5"
   },
   "car 5 Nagoya hose  | own bogie": {
-   "gap": 0.0072,
+   "gap": 0.0332,
    "at": [
-    -8.717,
-    0.824,
-    -1.109
+    -5.504,
+    0.764,
+    -1.121
    ],
-   "pose": "k=-1/300 bank=-5.6 roll=-5"
+   "pose": "k=+1/300 bank=5.6 roll=-5"
   },
   "car 5 Nagoya bogie | boxes and tank": {
    "gap": 0.0217,
@@ -346,18 +370,22 @@
    "pose": "straight"
   },
   "car 6 Nagano hose  | boxes and tank": {
-   "gap": 0.06,
-   "at": null,
-   "pose": "straight"
+   "gap": 0.0097,
+   "at": [
+    9.08,
+    0.806,
+    -1.051
+   ],
+   "pose": "k=-1/300 bank=-5.6 roll=5"
   },
   "car 6 Nagano hose  | own bogie": {
-   "gap": 0.0075,
+   "gap": 0.0262,
    "at": [
-    8.788,
-    0.825,
-    -1.108
+    5.724,
+    0.805,
+    1.137
    ],
-   "pose": "k=-1/300 bank=-5.6 roll=-5"
+   "pose": "k=-1/300 bank=0.0 roll=5"
   },
   "car 6 Nagano bogie | boxes and tank": {
    "gap": 0.06,
@@ -375,13 +403,13 @@
    "pose": "straight"
   },
   "car 6 Nagoya hose  | own bogie": {
-   "gap": 0.0078,
+   "gap": 0.0156,
    "at": [
-    -5.605,
-    0.818,
-    1.11
+    -8.7,
+    0.807,
+    1.127
    ],
-   "pose": "k=-1/300 bank=-5.6 roll=5"
+   "pose": "k=+1/300 bank=5.6 roll=5"
   },
   "car 6 Nagoya bogie | boxes and tank": {
    "gap": 0.0084,
@@ -392,5 +420,16 @@
    ],
    "pose": "k=-1/300 bank=-5.6 roll=-5"
   }
+ },
+ "lowestJointCable": {
+  "straight": 0.07772918790578842,
+  "k=+1/300 bank=0.0 roll=-5": 0.15465381734650968,
+  "k=+1/300 bank=0.0 roll=5": 0.014843538822998575,
+  "k=+1/300 bank=5.6 roll=-5": 0.15841395464333238,
+  "k=+1/300 bank=5.6 roll=5": 0.018098993220032306,
+  "k=-1/300 bank=0.0 roll=-5": 0.15465382269958627,
+  "k=-1/300 bank=0.0 roll=5": 0.014843535435861824,
+  "k=-1/300 bank=-5.6 roll=-5": 0.15889195336441891,
+  "k=-1/300 bank=-5.6 roll=5": 0.018411861861177076
  }
 }

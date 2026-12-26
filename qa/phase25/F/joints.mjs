@@ -1,7 +1,7 @@
 /** Room between the bogies and what hangs on the body near them, and between the fittings of neighbouring car ends.
  *   [SITE=/other/site] node --import ./qa/phase25/F/three.mjs qa/phase25/F/joints.mjs [OUT.json]
  * Surfaces are sampled every 2 cm; a distance below about 1 cm cannot be told from contact. The curve of 300 m with
- * bank and body roll of either sign is harder than service. Gangway hoses are fixed to both ends and are left out. */
+ * bank and body roll of either sign is harder than service. Hoses across a joint are fixed to both ends; of them only the height over the rail is taken. */
 import * as T from 'three';
 import {writeFileSync} from 'node:fs';
 const at=f=>import(new URL(f,process.env.SITE?'file://'+process.env.SITE+'/':new URL('../../../site/',import.meta.url)).href);
@@ -27,7 +27,7 @@ function nearest(A,B){
  let d=1e9,at=null;for(let j=0;j<B.length;j+=3){const [X,Y,Z]=[0,1,2].map(n=>Math.floor(B[j+n]/CELL));for(let x=X-1;x<=X+1;x++)for(let y=Y-1;y<=Y+1;y++)for(let z=Z-1;z<=Z+1;z++)for(const i of H.get(key(x,y,z))??[]){const e=(A[i]-B[j])**2+(A[i+1]-B[j+1])**2+(A[i+2]-B[j+2])**2;if(e<d){d=e;at=[B[j],B[j+1],B[j+2]];}}}
  return [Math.sqrt(d),at];
 }
-const worst={},calm={},note=(k,[d,at],pose,frame)=>{if(pose==='straight')calm[k]=at?d:CELL;if(!at)d=CELL;if(!(k in worst)||d<worst[k].gap){const v=at?frame.worldToLocal(new T.Vector3(...at)).toArray().map(x=>+x.toFixed(3)):null;worst[k]={gap:+d.toFixed(4),at:v,pose};}};
+const low={},worst={},calm={},note=(k,[d,at],pose,frame)=>{if(pose==='straight')calm[k]=at?d:CELL;if(!at)d=CELL;if(!(k in worst)||d<worst[k].gap){const v=at?frame.worldToLocal(new T.Vector3(...at)).toArray().map(x=>+x.toFixed(3)):null;worst[k]={gap:+d.toFixed(4),at:v,pose};}};
 const end=b=>b.children.find(o=>/car-end-fittings/.test(o.name)),under=b=>b.children.filter(o=>/__underframe__/.test(o.name));
 const poses=[['straight',0,0,0]];for(const k of [1/300,-1/300])for(const bank of [0,5.64*r*Math.sign(k)])for(const roll of [-5*r,5*r])poses.push([`k=${k>0?'+':'-'}1/300 bank=${(bank/r).toFixed(1)} roll=${(roll/r).toFixed(0)}`,k,bank,roll]);
 for(const [tag,k,bank,roll] of poses){
@@ -47,6 +47,9 @@ for(const [tag,k,bank,roll] of poses){
   });
   if(i<5){const A=[...ends[i][1],...sides[i][1]],B=[...ends[i+1][0],...sides[i+1][0]];note(`joint ${i+1}-${i+2} | fittings of either car`,nearest(A,B),tag,cars[i+1].body);}
  });
+ // Lowest point of the cables across each joint, over the rail plane of the car they hang on.
+ S.traverse(o=>{if(!o.isMesh||!o.visible||!/bellows/.test(o.geometry.name+o.name))return;const p=o.geometry.attributes.position,v=new T.Vector3();let m=1e9;const c=cars.reduce((a,b)=>Math.abs(b.root.position.x-o.getWorldPosition(v).x)<Math.abs(a.root.position.x-v.x)?b:a);for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);c.root.worldToLocal(v);if(v.y<m)m=v.y;}low[tag]=Math.min(low[tag]??9,m);});
 }
+console.log('lowest point of the joint cables over the rail plane: straight',(low.straight*1000).toFixed(0)+' mm, worst',(Math.min(...Object.values(low))*1000).toFixed(0)+' mm');
 for(const [k,v] of Object.entries(worst))console.log(k.padEnd(46),v.gap>=CELL?'> 60 mm':(v.gap*1000).toFixed(0)+' mm',calm[k]>=CELL?'(straight > 60)':`(straight ${(calm[k]*1000).toFixed(0)})`,v.at?.join(', ')??'','|',v.pose);
-if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({straight:calm,worst},null,1));
+if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({straight:calm,worst,lowestJointCable:low},null,1));
