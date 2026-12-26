@@ -4,7 +4,7 @@
  * smoothly. Not a kinematic model of gangway/coupling tolerances. */
 import * as T from 'three';
 import {label,stock,put,pm,clamp} from './shop.js';
-import {JUMPERS,RING} from './car-end.js';
+import {JUMPERS,sleeved} from './car-end.js';
 import {gateCoupler} from './gate-coupler.js';
 import {headShift,station} from '../a/stations.js';
 const GAP=.5;
@@ -34,29 +34,53 @@ function endCoupler(g,no){
   g.rod('sole',[x(.024),1.009,0],[x(.012),1.009,0],.023,9);
 }
 
-/** Two groups of cables low on the right of every joint, read off the six photographs of set A5 (2026-02-05). Joint 2-3 shows
- * them best and from two directions (photos 38 and 36: the lines of sight meet within 1 cm at |z| .95); on the others the same
- * bows show below and beside the boxes, shifted along the train by the figures in LOW. Three cables hang from a bar in front of
- * the beam of this car, one thick and two thin ones from the end of the next car; both groups dip under it.
- * Below y .15 they lie in the shadow: that they turn inwards there and rise behind the boxes is assumed. */
-const LOW={1:[.13,.30],2:[0,0],3:[.06,.235],4:[.11,.25],5:[.17,.32]};
-function lowCables(g,no){
-  const [a,b]=LOW[no],n=g.near?9:5,X=v=>v-GAP/2,mix=(p,q,t)=>p+(q-p)*t;
-  // Middle line of the three: along the train from the middle of the joint, height, distance from the centre line, direction across.
-  const A=[[-.226+a,.640,.945,1,0],[-.226+a,.572,.946,1,0],[-.207+a,.468,.947,1,0],[-.212+a,.396,.948,.99,-.1],[-.236+a,.320,.947,.93,-.36],[-.296+a,.242,.942,.78,-.62],[-.368+a,.190,.930,.55,-.83],[-.460+a,.148,.910,.36,-.93],[-.590+a,.120,.850,.12,-.99],[-.720+a*.7,.122,.740,0,-1],[-.835+a*.4,.150,.590,0,-1],[-.905+a*.1,.190,.470,0,-1],[-.950,.300,.375,.6,-.6],[-.965,.500,.335,1,0],[-.970,.910,.325,1,0]];
-  for(const [u0,w0,u1,w1] of [[-.038,.010,-.019,.016],[0,0,0,-.034],[.038,-.010,.019,-.002]])
-    g.cable('rustGrey',A.map(([x,y,z,p,q],i)=>{const t=clamp((i-2)/5,0,1),u=mix(u0,u1,t);return [X(x+u*p),y+u*q,z+mix(w0,w1,t)];}),.0205,n,g.near?56:20);
-  const B=[[-.602,.650,.940],[-.600,.572,.946],[-.597,.455,.946],[-.622,.340,.946],[-.688,.235,.938],[-.765,.198,.905],[-.880,.190,.810],[-.975,.190,.660],[-1.020,.205,.500],[-1.055,.310,.390],[-1.070,.500,.350],[-1.070,.910,.340]],
-    k=i=>b*(i<5?1:i<9?.75-.15*(i-5):0);
-  g.cable('rustGrey',B.map(([x,y,z],i)=>[X(x+k(i)),y,z]),.0205,n,g.near?46:16);
-  if(g.mid)for(const j of [0,1])g.cable('rustGrey',B.map(([x,y,z],i)=>[X(x+k(i)+(i<9?.062+j*.046:.030+j*.024)-(i===3||i===4?.004+j*.004:0)),y+(i>3&&i<9?.018+j*.016:0),z+.004-j*.006]),.0105,g.near?7:5,g.near?40:14);
-  if(!g.mid)return;
-  // Bar over the three cables on a bent arm from the clamp of the thick hoses, and two blocks over the others.
-  g.box('painted',X(-.226+a),.640,.945,.200,.044,.060,.003);g.box('painted',X(-.232+a),.667,.945,.222,.008,.072,.001);
-  g.rod('painted',[X(-.135+a),.632,.950],[X(.350),.650,1.150],.017,6);
-  for(const v of [-.600,-.515])g.box('painted',X(v+b),.642,.944,.044,.042,.056,.003);
-  g.box('painted',X(-.555+b),.668,.944,.150,.008,.070,.001);
-  g.box('painted',X(Math.min(-.300,-.575+b)),.790,.940,.044,.236,.040,.003);
+/** Under the coupler of every joint. x=0 is the Nagoya end wall of car no, x=-.5 the Nagano end wall of the next car, +z the right-hand
+ * side. A flat bar lies across the track under the end of the next car: its long face is as dark as the ends of the boxes, only its
+ * narrow end catches the sun, and its edges run towards the horizon point of the cross direction in photos 33, 35, 36, 37 and 38. A
+ * square box hangs beside it and hoses go down from the bar in a flat bow. Depth from joint 4-5, which photos 35 and 37 show from
+ * two sides (end of the bar |z| .55, box .42, thick hoses .36 at the top and .22 at the lowest point; about 5 cm). With these depths
+ * the bar and the box of all five joints fall within 3 cm of each other, so all of them take the same figures.
+ * Assumed: that the bar is alike on the left, its two straps, the arm of the box, and every hose beyond the part that shows. */
+// Hoses of every joint: outer thick, inner thick, thin, and (not seen at joint 1-2) a thicker one farther in. [along the train, height, |z|],
+// traced on photos 36, 38, 35, 37 and 33 from the bar to where they pass behind the tank or the next box; the last three to five points
+// of each, up to the underframe, are assumed, and the depth of the fourth hose too.
+const BOW={
+ 1:[[[-.656,.560,.480],[-.664,.470,.428],[-.683,.374,.374],[-.725,.264,.323],[-.727,.162,.263],[-.622,.114,.234],[-.496,.127,.228],[-.377,.169,.239],[-.264,.241,.267],[-.179,.329,.304],[-.104,.502,.370],[-.043,.698,.427],[.000,.905,.470]],
+   [[-.632,.560,.470],[-.630,.470,.424],[-.638,.380,.382],[-.652,.289,.341],[-.628,.194,.291],[-.515,.159,.257],[-.399,.184,.251],[-.293,.238,.271],[-.197,.320,.307],[-.118,.404,.347],[-.054,.554,.390],[-.002,.725,.427],[.035,.905,.455]],
+   [[-.558,.476,.401],[-.557,.426,.380],[-.544,.379,.360],[-.517,.338,.341],[-.477,.305,.327],[-.357,.295,.288],[-.247,.350,.280],[-.200,.475,.292],[-.075,.640,.330],[-.030,.905,.360]]],
+ 2:[[[-.723,.591,.500],[-.782,.494,.439],[-.832,.381,.377],[-.849,.266,.325],[-.830,.163,.263],[-.720,.125,.233],[-.595,.148,.232],[-.476,.192,.248],[-.353,.251,.271],[-.244,.315,.297],[-.142,.492,.366],[-.059,.693,.425],[.000,.905,.470]],
+   [[-.699,.592,.506],[-.754,.503,.450],[-.801,.399,.392],[-.814,.294,.343],[-.771,.201,.296],[-.662,.166,.269],[-.550,.190,.257],[-.440,.232,.269],[-.325,.284,.290],[-.223,.339,.315],[-.115,.509,.371],[-.027,.701,.419],[.035,.905,.455]],
+   [[-.638,.557,.430],[-.629,.455,.392],[-.620,.355,.349],[-.605,.255,.307],[-.528,.186,.300],[-.408,.176,.288],[-.298,.231,.280],[-.222,.356,.292],[-.075,.640,.330],[-.030,.905,.360]],
+   [[-.718,.425,.200],[-.641,.362,.200],[-.566,.297,.200],[-.490,.232,.200],[-.343,.214,.194],[-.216,.252,.196],[-.118,.420,.225],[-.055,.640,.270],[-.010,.905,.310]]],
+ 3:[[[-.753,.606,.500],[-.793,.489,.435],[-.821,.360,.368],[-.845,.237,.309],[-.834,.134,.248],[-.705,.097,.233],[-.569,.121,.227],[-.439,.168,.238],[-.309,.238,.265],[-.209,.326,.303],[-.121,.500,.370],[-.050,.697,.427],[.000,.905,.470]],
+   [[-.682,.596,.506],[-.729,.497,.446],[-.776,.386,.386],[-.779,.277,.335],[-.716,.189,.288],[-.595,.159,.265],[-.475,.178,.256],[-.362,.226,.266],[-.252,.296,.296],[-.163,.375,.333],[-.080,.534,.382],[-.013,.714,.423],[.035,.905,.455]],
+   [[-.627,.542,.427],[-.626,.450,.390],[-.610,.360,.352],[-.558,.285,.319],[-.473,.239,.300],[-.353,.229,.288],[-.243,.284,.280],[-.199,.409,.292],[-.075,.640,.330],[-.030,.905,.360]],
+   [[-.835,.456,.200],[-.776,.393,.200],[-.717,.330,.200],[-.657,.267,.200],[-.460,.249,.194],[-.289,.287,.196],[-.158,.420,.225],[-.055,.640,.270],[-.010,.905,.310]]],
+ 4:[[[-.734,.571,.487],[-.801,.458,.419],[-.851,.324,.351],[-.856,.196,.286],[-.770,.122,.238],[-.614,.122,.229],[-.472,.159,.236],[-.338,.218,.258],[-.208,.301,.293],[-.098,.391,.335],[-.057,.545,.389],[-.024,.720,.435],[.000,.905,.470]],
+   [[-.688,.573,.494],[-.752,.469,.430],[-.808,.347,.368],[-.808,.228,.311],[-.722,.156,.261],[-.580,.159,.243],[-.448,.195,.255],[-.325,.252,.277],[-.201,.326,.310],[-.093,.403,.347],[-.039,.554,.390],[.004,.724,.427],[.035,.905,.455]],
+   [[-.659,.548,.429],[-.642,.450,.390],[-.614,.357,.350],[-.548,.281,.318],[-.458,.228,.300],[-.338,.218,.288],[-.228,.273,.280],[-.192,.398,.292],[-.075,.640,.330],[-.030,.905,.360]],
+   [[-.703,.337,.200],[-.622,.297,.200],[-.539,.262,.200],[-.453,.236,.200],[-.317,.218,.194],[-.199,.256,.196],[-.109,.420,.225],[-.055,.640,.270],[-.010,.905,.310]]],
+ 5:[[[-.738,.565,.483],[-.806,.453,.416],[-.862,.320,.350],[-.886,.193,.283],[-.822,.101,.238],[-.669,.080,.233],[-.524,.099,.226],[-.384,.145,.232],[-.247,.218,.258],[-.140,.311,.295],[-.081,.489,.365],[-.034,.691,.424],[.000,.905,.470]],
+   [[-.698,.566,.490],[-.757,.453,.422],[-.809,.322,.357],[-.829,.197,.291],[-.765,.117,.243],[-.614,.103,.238],[-.473,.129,.234],[-.339,.181,.249],[-.210,.259,.281],[-.105,.350,.321],[-.046,.516,.375],[.001,.705,.420],[.035,.905,.455]],
+   [[-.598,.509,.414],[-.604,.436,.384],[-.606,.363,.352],[-.592,.292,.322],[-.546,.233,.300],[-.426,.223,.288],[-.316,.278,.280],[-.229,.403,.292],[-.075,.640,.330],[-.030,.905,.360]],
+   [[-.808,.423,.200],[-.765,.378,.200],[-.724,.331,.200],[-.684,.283,.200],[-.479,.265,.194],[-.301,.303,.196],[-.164,.420,.225],[-.055,.640,.270],[-.010,.905,.310]]]
+};
+function crossBar(g,no){
+  const n=g.near?9:5;
+  g.soil=.60;
+  // Bar and its straps up to the underframe of the next car, box with a bolt in each corner on an arm from the coupler.
+  g.box('painted',-.668,.628,0,.080,.084,1.092,.005);
+  if(g.mid)for(const s of pm){g.box('painted',-.668,.790,s*.230,.060,.250,.012,.002);for(const d of pm)if(g.near)g.pin('edge',s,-.668+d*.020,.640,s*.546,.008,.007,6);}
+  g.box('painted',-.288,.578,.386,.212,.240,.066,.005);
+  if(g.near)for(const i of pm)for(const j of pm)g.pin('edge',1,-.288+i*.086,.578+j*.098,.419,.0095,.007,6);
+  if(g.mid){g.box('painted',-.262,.752,.386,.046,.120,.022,.002);g.box('painted',-.262,.800,.262,.046,.024,.260,.002);}
+  if(no===1&&g.near)g.pin('castDark',1,-.288,.590,.419,.020,.022,8);
+  g.soil=.50;
+  // The two thick hoses leave the bar in sleeves; on cars 2 and 4 they rise in sleeves again, on the trailers they pass behind the
+  // round fitting and the tank. The thin one starts under the bar.
+  const [o,i,c,d]=BOW[no].map((l,k)=>[[[-.680,.625,.505],[-.650,.625,.495],[-.650,.600,.440],[-.690,.600,.215]][k],...l]),f=no===1?.44:no===5?.40:.30;
+  for(const l of [o,i])sleeved(g,'rustGrey',l,.0145,.0215,no%2?[[0,f]]:[[0,f],[.64,.90]],n,g.near?52:22);
+  g.cable('rustGrey',c,.0140,n,g.near?40:16);if(d)g.cable('rustGrey',d,.0215,n,g.near?36:14);
 }
 function joint(g,wide,half,bus=false,no=0){
   const h=wide?.46:.435,len=half?.25:GAP;
@@ -112,16 +136,13 @@ function joint(g,wide,half,bus=false,no=0){
       }
     }
     if(!half&&s>0&&g.mid){
-      // Right-hand side: the thin jumper cables of the next car (they hang over its shelf, see car-end.js) cross to this one,
-      // the air hoses run low from the beam of this car. The course in the middle of the gap is hidden and assumed.
+      // Right-hand side: the thin jumper cables of the next car (they hang over its shelf, see car-end.js) cross to this one.
+      // The course in the middle of the gap is hidden and assumed.
       const n=g.near?8:5;
       for(let i=0;i<4;i++){const [x,y,z]=JUMPERS(i);g.cable('sole',[[-GAP+x,y,z],[-.385,y-.045,z-.055],[-.250,y-.066,z-.080],[-.110,y-.040,z-.062],[.040,y+.030,z-.020],[.085,.905,z-.004]],.0082,n,g.near?18:9);}
-      // x=0 is the end wall of the car with the round fitting or hoses, its body lies towards +x. On cars 2 and 4 (no fitting)
-      // the hoses run on beside the two thick ones, up behind the square plate (photos 37 and 38). Both ends go up into the floor.
-      for(let i=0;i<3;i++)g.cable('rustGrey',[...(bus?[[-RING[0]-.030+i*.030,RING[1]+(i===1?.050:.041),RING[2]-.013]]:[[.590+i*.026,.905,.830],[.572+i*.026,.700,.836],[.470+i*.030,.505+i*.008,.862],[.330+i*.030,.385+i*.010,.905]]),[.225+i*.030,.372+i*.012,.955-i*.010],[.110+i*.034,.468+i*.004,.935-i*.022],[.010+i*.034,.588-i*.006,.900-i*.032],[-.120+i*.014,.636-i*.014,.780-i*.034],[-.290,.640-i*.014,.650-i*.034],[-.430,.680,.565-i*.034],[-.520,.760,.540-i*.034],[-.560,.905,.525-i*.034]],.0165,n,g.near?34:15);
     }
   }
-  if(!half&&no)lowCables(g,no);
+  if(!half&&no)crossBar(g,no);
   g.box('stain',-.238,.861,0,half?.024:.123,.227,.303,.019);
   if(g.mid){
     g.box('cover',-len*.5,3.285,0,len-.03,.030,2*h+.215,.006);

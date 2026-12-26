@@ -1,5 +1,6 @@
 /** Room between the bogies and what hangs on the body near them, and between the fittings of neighbouring car ends.
- *   [SITE=/other/site] node --import ./qa/phase25/F/three.mjs qa/phase25/F/joints.mjs [OUT.json]
+ *   [SITE=/other/site] [FROM=4.3] node --import ./qa/phase25/F/three.mjs qa/phase25/F/joints.mjs [OUT.json]
+ * FROM: only fittings farther than this from the middle of the car are looked at (8.7 m; 4.3 adds the boxes on the inner side of the bogies).
  * Surfaces are sampled every 2 cm; a distance below about 1 cm cannot be told from contact. The curve of 300 m with
  * bank and body roll of either sign is harder than service. Hoses across a joint are fixed to both ends; of them only the height over the rail is taken. */
 import * as T from 'three';
@@ -9,7 +10,7 @@ const {FORMATION}=await at('spec.js'),{build}=await at('b/index.js'),{poseCar}=a
 const S=new T.Scene(),r=Math.PI/180,state={selected:0,quality:'standard',view:'qa',forceDetail:true,lodByCar:Array(6).fill(1),solo:false};
 const cars=FORMATION.map(car=>{const root=new T.Group(),pivot=new T.Group(),body=new T.Group();pivot.position.y=car.pivotY;body.position.y=-car.pivotY;S.add(root);root.add(pivot);pivot.add(body);return {car,root,pivot,body,state};});
 for(const c of cars)c.parts=build({...c,cars});
-const STEP=.02,CELL=.06;
+const STEP=.02,CELL=.06,FROM=+(process.env.FROM??8.7);
 /** Points on the surface of a mesh in its own frame, kept for all poses. */
 function points(mesh,keep){
  const g=mesh.geometry,p=g.attributes.position,I=g.index.array,out=[],a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3();
@@ -34,7 +35,7 @@ for(const [tag,k,bank,roll] of poses){
  const m=state.motion={k,bank,panto:0,wheel:0,cars:[]};
  for(const c of cars){const p=poseCar(c.car,k,bank,{bogies:[{},{}]});p.roll=roll;m.cars.push(p);c.root.position.set(p.x,p.y,p.z);c.root.rotation.set(bank,p.yaw,0,'YXZ');c.pivot.rotation.x=roll;}
  S.updateMatrixWorld(true);for(const c of cars)c.parts.update(state);S.updateMatrixWorld(true);
- const ends=cars.map(c=>{const o=end(c.body);return o?[+1,-1].map(s=>world([[o,of(o,'e'+s,q=>q[1]<1.15&&q[0]*s>0)]])):[[],[]];}),sides=cars.map(c=>[+1,-1].map(s=>world(under(c.body).map(o=>[o,of(o,'u'+s,q=>q[0]*s>8.7)]))));
+ const ends=cars.map(c=>{const o=end(c.body);return o?[+1,-1].map(s=>world([[o,of(o,'e'+s,q=>q[1]<1.15&&q[0]*s>0)]])):[[],[]];}),sides=cars.map(c=>[+1,-1].map(s=>world(under(c.body).map(o=>[o,of(o,'u'+s,q=>q[0]*s>FROM)]))));
  cars.forEach((c,i)=>{
   c.parts.trucks.forEach((t,j)=>{
    const list=[],hose=t.leads?.mesh;t.truck.traverse(o=>{if(o.isMesh&&o.visible&&o!==hose)list.push([o,of(o,'t')]);});const wheels=world(list),s=j===0?0:1;

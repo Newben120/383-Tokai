@@ -312,7 +312,7 @@ const kinds={
   g.box('soot',u.a+.108,.690,s*(u.z-.024),.036,.052,.004);g.box('box',u.a+.122,.686,s*(u.z-.016),.012,.062,.016,.002);
   // Seam pipe between this cabinet and the plain box beside it.
   g.rod('box',[u.a-.012,u.lo+.02,Z-.006*s],[u.a-.012,u.hi-.01,Z-.006*s],.011,g.near?8:5);
-  if(g.near)handHole(g,u.b,1,.44,u.z-.09,s,.14);
+  handHole(g,u.b,.410,u.z-.13,s); // photo 36
  },
  hitch(g,u,s,Z,x,y,w,h){ // Tank with a round bolted hand-hole cover beside the Nagoya bogie, cars 1, 3 and 5 (lavatory cars).
   // Position from two photographs of A5 taken from different sides of the joint (33 and 37, 35 and 38), about 3 cm.
