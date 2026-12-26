@@ -35,6 +35,8 @@ Phase 2.1の契約（`docs/phase21/CONTRACT.md`）をそのまま引き継ぐ。
 | 車端部 | 妻面の金具、箱形カバー、配管 | `site/b/car-end.js`（新規）、`gangway.js` |
 | 屋根 | 空調装置を新しいモジュールへ分離。電動車の台座面 | `site/b/cooler.js`（新規）、`roof.js` |
 | パンタグラフ | 閉じた四節リンク。高さを与えると節点が決まる | `site/b/collector.js` |
+| 台車と車体の間のホース | 台車が動いても両端がつながるよう、頂点に重みを持つ。上端は車軸から約0.44 m | `site/b/leads.js` |
+| 側面の車番とJRマーク | 自分で描いた輪郭（単位mm、文字の中心が原点）と、文字送り。位置と大きさは `lettering.js` の `NUMBER`・`MARK` | `site/a/number-face.js`、`lettering.js` |
 | 部品の色 | 汚れ・陰・ほこりを頂点色に持つ部品作成器 | `site/b/shop.js`（`Shop`、`GRIME`、`DUST`） |
 
 ## 4. 部品の名前
@@ -45,13 +47,17 @@ Phase 2.1の契約（`docs/phase21/CONTRACT.md`）をそのまま引き継ぐ。
 - 外板の結合メッシュは `A/shell_…`、小物は `A/fittings_…`、客用扉は `A/slider_…`（室内側は `A/slider-room_…`）。
 
 ## 5. 表示の細かさ（LOD）
-- LOD 0：小物（`small`）と細部（`fine`）を表示。LOD 1：小物を隠す。LOD 2：床下・台車・屋根も簡略形、客用扉の室内側（`far`）を隠す。
+- LOD 0：小物（`small`）と細部（`fine`）を表示。LOD 1：小物を隠す（通風口は簡略な羽根を常に残す）。選択中の車両は、台車をLOD 0の形で描く。LOD 2：床下・台車・屋根も簡略形、客用扉の室内側（`far`）を隠す。
 - 書き出し（`exportAll`）と `forceDetail` は、LOD 0の形をすべて出す。
 
 ## 6. 材質
 - 鋼板（`steel`・`warm`・`brushed`・`roof`）は、圧延方向と直角に環境の映り込みを縦5点で平均する（`site/d/materials.js` の `dDrawn`）。向きを変えると側面全体の明るさが変わる。
 - `warm`：窓まわりの茶灰色の帯。`bandBlack`：窓の間の光沢のある黒。
 - 客室窓の透過は昼0.25・夜0.60（`dDusk`）。見え方に合わせた値で、測定値ではない。
+- 段の線（`stepEdge`・`stepShade`）は、画面上で1画素より細くならないように幅を広げ、広げたぶん鋼板の色へ薄める（`hairline()`）。形は変えない。
+- 扉の下部は `doorSteel`。日なたの側だけ、明るい道床を映した金色が入る。
+- 乗務員室まわりの塗装は `cabPaint`（鋼板用の汚れを使わない滑らかな塗装）。
+- 鋼板の肩（y>3.0）の法線は `site/a/profile.js` の `capEdge`。先頭専用の式は1号車の x>CAP0 だけに使う。
 - 床下（y<約1.14 m）は空を直接見ない計算（`shop.js` の `coating()`）。車端で前へ開いた連結器は `g.open` で除外する。
 - CPU描画の色は `site/d/software.js` に別にある。GPU側を変えたら必ず合わせる。
 
