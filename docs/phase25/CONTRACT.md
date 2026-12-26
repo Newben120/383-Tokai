@@ -32,7 +32,8 @@ Phase 2.1の契約（`docs/phase21/CONTRACT.md`）をそのまま引き継ぐ。
 | 小窓 | 角が直角で、ガラスが奥まった窓 | `site/a/shell.js` の `glass(…,{turned})` |
 | 床下 | 左右別々の寸法表から組み立てる | `site/b/units.js`（`UNITS[号車]=[左,右]`）、`under.js` |
 | 台車 | 側枠・軸箱・ダンパ・排障器を作り直し。運動の計算と基準点は維持 | `site/b/bogie.js`、`castframe.js`、`leads.js` |
-| 車端部 | 妻面の金具、箱形カバー、配管 | `site/b/car-end.js`（新規）、`gangway.js` |
+| 車端部 | 妻面の金具、箱形カバー、配管、連結部のホース。`car-end.js` は端の壁がx=0で外向きが+x、`gangway.js` の継ぎ手は丸い継手のある車両の端がx=0（向きが逆） | `site/b/car-end.js`（新規）、`gangway.js` |
+| 引戸の戸袋 | 開いた扉の止まる位置 `doorTravel` は、裾で狭くなる外板の内側に収まる値。変えたら `qa/phase25/F/poke.mjs` を通す | `site/c/layout.js` |
 | 屋根 | 空調装置を新しいモジュールへ分離。電動車の台座面 | `site/b/cooler.js`（新規）、`roof.js` |
 | パンタグラフ | 閉じた四節リンク。高さを与えると節点が決まる | `site/b/collector.js` |
 | 台車と車体の間のホース | 台車が動いても両端がつながるよう、頂点に重みを持つ。上端は車軸から約0.44 m | `site/b/leads.js` |
@@ -56,9 +57,10 @@ Phase 2.1の契約（`docs/phase21/CONTRACT.md`）をそのまま引き継ぐ。
 - 客室窓の透過は昼0.25・夜0.60（`dDusk`）。見え方に合わせた値で、測定値ではない。
 - 段の線（`stepEdge`・`stepShade`）は、画面上で1画素より細くならないように幅を広げ、広げたぶん鋼板の色へ薄める（`hairline()`）。形は変えない。
 - 扉の下部は `doorSteel`。日なたの側だけ、明るい道床を映した金色が入る。
-- 乗務員室まわりの塗装は `cabPaint`（鋼板用の汚れを使わない滑らかな塗装）。
+- 乗務員室まわりの塗装は `cabPaint`（鋼板用の汚れを使わない滑らかな塗装）。日陰で白の.16〜.19、隣の帯 `warm` より約25%明るい（写真74）。
 - 鋼板の肩（y>3.0）の法線は `site/a/profile.js` の `capEdge`。先頭専用の式は1号車の x>CAP0 だけに使う。
 - 床下（y<約1.14 m）は空を直接見ない計算（`shop.js` の `coating()`）。車端で前へ開いた連結器は `g.open` で除外する。
+- 通風口の奥 `louvreWell` は、CPU描画だけ明るくしている（1画素より細い黒いすき間が帯に見えるため）。
 - CPU描画の色は `site/d/software.js` に別にある。GPU側を変えたら必ず合わせる。
 
 ## 7. 守ること

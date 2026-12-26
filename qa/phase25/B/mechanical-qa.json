@@ -1,7 +1,7 @@
 {
   "test": "B analytic + mesh audit",
   "author": "B / train383_b_ultra",
-  "date": "2026-12-26T12:59:59.297Z",
+  "date": "2026-12-26T14:33:47.194Z",
   "poseCombinations": 252,
   "comparisons": 50337,
   "meas": {
@@ -41,7 +41,7 @@
       "observations": 2016
     },
     "jumper_body_anchor_m": {
-      "maxAbs": 8.03664041973025e-8,
+      "maxAbs": 8.061361854494352e-8,
       "limit": 5e-7,
       "observations": 2016
     },
@@ -160,10 +160,10 @@
       {
         "lod": 0,
         "draw": 172,
-        "triangles": 836064,
+        "triangles": 850694,
         "uniqueMeshGeometries": 67,
-        "uniqueTriangles": 436770,
-        "geometryBytes": 25957650,
+        "uniqueTriangles": 451400,
+        "geometryBytes": 26428380,
         "invertedNormalTriangles": 0,
         "degenerateTriangles": 0,
         "byGeo": []
@@ -171,10 +171,10 @@
       {
         "lod": 1,
         "draw": 148,
-        "triangles": 295909,
+        "triangles": 297805,
         "uniqueMeshGeometries": 66,
-        "uniqueTriangles": 147899,
-        "geometryBytes": 8689442,
+        "uniqueTriangles": 149795,
+        "geometryBytes": 8769864,
         "invertedNormalTriangles": 0,
         "degenerateTriangles": 0,
         "byGeo": []
@@ -182,10 +182,10 @@
       {
         "lod": 2,
         "draw": 109,
-        "triangles": 57926,
+        "triangles": 58870,
         "uniqueMeshGeometries": 50,
-        "uniqueTriangles": 39714,
-        "geometryBytes": 2473930,
+        "uniqueTriangles": 40658,
+        "geometryBytes": 2505906,
         "invertedNormalTriangles": 0,
         "degenerateTriangles": 0,
         "byGeo": []

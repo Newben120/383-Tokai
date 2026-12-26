@@ -38,6 +38,8 @@ Node.jsとPlaywright（Chromium）が必要。検査はどれもソフトウェ�
 |---|---|
 | 形状・車内・操作・方向幕 | `PART=geometry OUT=x.json node qa/phase21/F/shoot.mjs --site site --js qa/phase21/F/regress.mjs --out DIR`（`PART` は `geometry`・`inside`・`controls`・`rolls`。CPU描画は `--cpu`） |
 | 機構（台車・振子・パンタグラフ） | `OUT=x.json node --import ./qa/phase25/F/three.mjs qa/b/mechanics.mjs` |
+| 台車と床下機器のすき間 | `node --import ./qa/phase25/F/three.mjs qa/phase25/F/joints.mjs qa/phase25/B/clearance.json` |
+| タッチ操作（画面を模した環境） | `ONLY=phone,small OUT=x.json node qa/phase25/F/touch.mjs site DIR`（`phone-wide`・`tablet` もある） |
 | 車体からはみ出す部品 | `LIMIT=1 node qa/phase21/F/shoot.mjs --site site --js qa/phase25/F/poke.mjs --out DIR` |
 | 描画の負荷 | `OUT=x.json RUNS=5 node qa/phase21/F/shoot.mjs --site site --js qa/phase25/F/perf.mjs --out DIR --size 896x640` |
 | 全ファイルの照合 | `python3 tools/status21.py --check`（変更した後の更新は引数なし） |

@@ -41,7 +41,7 @@ export const UNITS={
  3:[[U('box',5.08,5.42,.27,.79,{z:.9,d:.4,latch:[0]}),U('box',4.27,4.62,.25,.78,{bolts:1}),U('box',3.54,4.08,.31,.80,{z:1.04,strap:[-.17,.17],latch:[-.17,.17]}),duct(.24),
     U('vessel',-1.875,-.395,.52,.91,{z:.66}),U('waste',-3.73,-1.92,.31,.93,{z:1.0}),F5(-4.72,{z:1.0,tag:.05}),U('box',-5.03,-4.74,.28,.76,{z:.93,d:.45}),
     G(9.05),U('stirrup',9.56,9.80,.42,.86),U('cock',9.90,9.98,.55,.80),G(-9.41,{plate:0})],
-   [U('hitch',-9.655,-8.955,.342,.745,{z:1.105}),E(-4.77),K(-4.46,-3.66),U('waste',-2.0,-1.09,.28,.75,{seam:1}),X(-1.07),U('valves',-.36,-.04,.62,.86),J(.45),M(2.11),S(2.70),N(4.24),E(5.21),
+   [U('hitch',-9.655,-8.955,.342,.745,{z:1.105}),E(-4.77),K(-4.46,-3.66),U('waste',-2.0,-1.09,.28,.75,{seam:1}),X(-1.07),U('loop',-.40,.20,.60,.86),J(.45),M(2.11),S(2.70),N(4.24),E(5.21),
     U('stirrup',9.62,9.86,.42,.86)]],
  4:[[...driveLeft,G(9.05),U('stirrup',9.56,9.80,.42,.86),U('box',9.84,10.16,.33,.78,{z:.88,d:.4,latch:[0]}),G(-9.47,{plate:0})],
    [J(-4.55),U('valves',-3.18,-2.90,.52,.84),M(-2.80),U('blower',-2.02,-1.52,.30,.80),reactors(-1.50),fans(.88),fuse(2.82),cooler(3.28),E(5.20),X(9.20,{cut:0}),U('stirrup',9.70,9.92,.42,.86)]],
@@ -126,7 +126,7 @@ const kinds={
   if(u.plate)g.box(c,x+u.plate[0],y+u.plate[1]+.05,Z+.011*s,u.plate[2],u.plate[3],.006,.002,1.07);
   for(const v of u.flat||[])if(g.near)flatGrip(g,x+v,y+(u.small?-.05:.035),Z+.008*s,s);else g.box('rustbox',x+v,y+(u.small?-.05:.035),Z+.024*s,.032,.124,.03);
   for(const v of u.big||[]){if(g.near)grip(g,x+v,y-.03,Z+.008*s,s,.19);else g.box('rustbox',x+v,y-.03,Z+.028*s,.014,.19,.014);}
-  if(u.tag!==undefined)g.box('light',x+u.tag,.70,s*1.205,.18,.045,.012,.003,.92),g.box('sole',x+u.tag,.79,s*1.19,.03,.15,.012);
+  if(u.tag!==undefined)g.box('light',x+u.tag,.70,s*1.205,.18,.045,.012,.003,.92),g.box('sole',x+u.tag,.813,s*1.19,.03,.197,.012);
   if(u.hat){g.box('boxPale',u.a+.07,u.hi+.06,Z-.10*s,.24,.085,.16,.008,1.05);g.box('sole',u.a+.36,u.hi+.045,Z-.14*s,.30,.07,.10,.006);}
   if(u.fins)for(let i=0;i<(g.near?9:4);i++)g.box('soot',x-w/2+(i+.5)*w/(g.near?9:4),u.hi+.026,s*(u.z-.19),.006,.044,.28);
   if(!g.near)return;
@@ -136,7 +136,9 @@ const kinds={
   for(const v of u.disc||[])disc(g,x+v,u.hi-.105,Z+.008*s,s);
   if(u.bolts)for(const i of pm){for(const j of [-1,0,1])bolt(g,x+i*(w/2-.030),y+j*(h/2-.040),Z+.007*s,s);if(w>.36)bolt(g,x,y+i*(h/2-.035),Z+.007*s,s);}
   if(u.knob){g.box('soot',x-.04,u.hi-.03,Z+.012*s,.05,.05,.03,.006);g.pin('rustbox',s,x-.04,u.hi-.075,Z+.006*s,.014,.030,8);latch(g,x-.02,u.lo+.055,Z+.003*s,s);}
-  if(u.flask){const X=u.b-.105;g.box('boxPale',X,.715,s*(u.z+.055),.085,.085,.05,.006,1.12);for(const i of pm)g.box('soot',X+i*.052,.712,s*(u.z+.045),.018,.125,.09,.004);g.box('soot',X,.658,s*(u.z+.045),.122,.018,.09,.004);g.cable('hoseGrey',[[u.b+.02,.86,s*1.0],[u.b+.05,.76,s*1.05],[u.b+.04,.66,s*1.04],[u.b+.09,.60,s*.98]],.012,6);}
+  if(u.flask){const X=u.b-.105;g.box('boxPale',X,.715,s*(u.z+.055),.085,.085,.05,.006,1.12);for(const i of pm)g.box('soot',X+i*.052,.712,s*(u.z+.045),.018,.125,.09,.004);g.box('soot',X,.658,s*(u.z+.045),.122,.018,.09,.004);
+    // Dark hoses beside it, from the floor down to the near face of the next box (photo 37).
+    for(const [i,c] of ['hoseDark','hoseGrey','hoseDark'].entries())g.cable(c,[[u.b+.022+i*.058,.915,s*(.99+i*.01)],[u.b+.028+i*.060,.790,s*1.04],[u.b+.036+i*.058,.670,s*1.05],[u.b+.100+i*.050,.590-i*.012,s*1.02],[u.b+.300,.565-i*.028,s*(.93-i*.03)]],.012,6);}
   if(!u.small&&u.d>.5&&!u.pale&&!u.bolts)for(const i of pm)handHole(g,i>0?u.b:u.a,i,y-(u.step?.09:.10),u.z-.115,s);
  },
  /** Three open-fronted louvred units on twin-shed insulators (right side of the motor cars). */
@@ -156,7 +158,7 @@ const kinds={
       g.box('sole',X,.885,zq,.075,.045,.06);
     }
   }
-  g.box('box',(u.a+u.b)/2,.545,s*.30,u.b-u.a-.02,.50,.30,.010,.92);
+  g.box('box',(u.a+u.b)/2,.600,s*.30,u.b-u.a-.02,.61,.30,.010,.92);
   g.box('sole',(u.a+u.b)/2,.925,s*(u.z-.29),u.b-u.a+.04,.045,.44,.004);
  },
  cooler(g,u,s,Z,x,y,w,h){
@@ -170,10 +172,10 @@ const kinds={
   for(let i=0;i<(g.near?14:6);i++)g.box('soot',u.b+.066,y,s*(u.z-.17-.38*(i+.5)/(g.near?14:6)),.026,h-.09,.010);
  },
  fans(g,u,s){ // Deep case behind; the two framed intakes and their meshes come from screens.js.
-  const x=(u.a+u.b)/2;g.box('sole',x,.555,s*.50,u.b-u.a,.52,.55,.012);if(!g.mid)return;
+  const x=(u.a+u.b)/2;g.box('sole',x,.555,s*.50,u.b-u.a,.52,.55,.012);if(!g.mid)return;for(const i of pm)g.box('sole',x+i*.42,.865,s*.70,.05,.12,.055,.005);
   // Short duct with the small screen, standing about 9 cm proud of the tall one; wall with cut corners set back behind both.
-  g.box('box',x-.35,.480,s*.93,.235,.185,.27,.006,.82);g.box('box',x,.560,s*.855,.275,.46,.25,.006,.82);
-  g.plate('sole',[[u.a-.60,.30],[u.a-.60,.71],[u.a-.30,.80],[u.a+.02,.775],[u.a+.02,.30]],s*.70,.06,.9);g.box('soot',x-.185,.472,s*.835,.06,.145,.004);
+  g.box('box',x-.35,.480,s*.915,.235,.185,.30,.006,.82);g.box('box',x,.560,s*.855,.275,.46,.25,.006,.82);
+  g.plate('sole',[[u.a-.60,.30],[u.a-.60,.71],[u.a-.30,.80],[u.a+.02,.775],[u.a+.02,.30]],s*.70,.06,.9);g.box('soot',x-.185,.472,s*.803,.06,.145,.068);
   // Set-back wall with upright ribs and a field of light studs beside the fuse box.
   g.box('box',x+.40,.545,s*.80,.50,.50,.16,.006,.72);
   if(g.near){for(let i=0;i<5;i++)g.box('box',x+.19+i*.042,.545,s*.888,.012,.46,.018,0,.8);
@@ -264,12 +266,12 @@ const kinds={
   if(!g.near)return;
   for(let i=0;i<8;i++){const a=i*.785;g.pin('sole',s,X(1.10)+Math.cos(a)*.062,.56+Math.sin(a)*.085,s*1.06,.009,.012,6);}
   g.cable('hoseGrey',[P(.40,.70,1.05),P(.49,.52,1.05),P(.46,.36,1.03),P(.40,.29,1.0)],.012,6);g.cable('rub',[P(.86,.60,1.02),P(.88,.45,1.05),P(1.0,.36,1.05)],.011,6);
-  g.cable('hoseGrey',[P(1.18,.84,1.0),P(1.33,.80,1.05),P(1.40,.72,1.04)],.012,6);for(const x of [.14,.47,.95,1.5])g.box('sole',X(x),.86,s*1.0,.05,.09,.05);
+  g.cable('hoseGrey',[P(1.17,.92,.99),P(1.21,.835,1.02),P(1.33,.80,1.05),P(1.43,.745,1.02),P(1.45,.735,.98)],.012,6);for(const x of [.14,.47,.95,1.5])g.box('sole',X(x),.86,s*1.0,.05,.09,.05);
  },
  blower(g,u,s){ // Round housing, delivery pipe towards the louvred units and a hose bend.
   const P=(x,y,z)=>[u.a+x,y,s*z];g.plain=false;g.rod('sole',P(.05,.58,.72),P(.40,.58,.72),.145,g.mid?16:8);if(!g.mid)return;
   g.rod('box',P(.10,.755,.98),P(.52,.775,.98),.015,8,.015,true,1.1);g.rod('box',P(.02,.72,1.0),P(.16,.81,.98),.013,7);g.box('sole',u.a+.12,.72,s*.95,.14,.11,.12,.010);
-  g.cable('hoseGrey',[P(.02,.60,1.0),P(.05,.50,1.02),P(.20,.43,1.03),P(.36,.39,1.02)],.013,6);g.cable('sole',[P(.12,.35,.94),P(.36,.32,.98),P(.50,.36,1.0),P(.54,.45,.98)],.036,10);
+  g.box('sole',u.a+.12,.845,s*.95,.030,.15,.030);g.cable('hoseGrey',[P(.02,.725,1.0),P(.01,.60,1.02),P(.05,.50,1.03),P(.17,.44,1.03),P(.29,.44,.96),P(.33,.48,.81)],.013,6);g.cable('sole',[P(.12,.35,.94),P(.36,.32,.98),P(.50,.36,1.0),P(.54,.45,.98)],.036,10);
   if(g.near)for(const x of [.12,.30])g.box('sole',u.a+x,.84,s*.80,.045,.22,.06);
  },
  valves(g,u,s){
@@ -277,6 +279,15 @@ const kinds={
   g.box('box',u.a+w*.32,.735,s*.98,.10,.13,.10,.012,.95);g.rod('box',P(w*.75,.755,.96),P(w*.75,.66,.96),.036,10);
   g.cable('hoseGrey',[P(.02,.83,1.0),P(.01,.70,1.04),P(.07,.60,1.05),P(w*.75,.545,1.03),P(w+.12,.51,.98)],.013,6);g.cable('hoseGrey',[P(w*.4,.83,.98),P(w*.46,.68,1.02),P(w*.85,.62,1.0),P(w+.06,.80,.95)],.011,6);
   if(g.near){g.box('soot',u.a+w*.75,.775,s*.97,.026,.085,.05);g.pin('sole',s,u.a+w*.32,.74,s*1.03,.022,.02,8);}
+ },
+ /** Between two boxes of car 3 (photo 38): dark pipes from the floor, one pale hose in a U up to a cock, a small case beside it. */
+ loop(g,u,s){
+  const P=(x,y,z)=>[u.a+x,y,s*(z+.055)];g.plain=false;g.box('sole',u.a+.455,.722,s*1.0,.240,.066,.120,.006);for(const x of [.38,.53])g.box('sole',u.a+x,.830,s*1.0,.026,.165,.030);
+  if(!g.mid)return;
+  g.box('sole',u.a+.10,.818,s*1.035,.200,.016,.040,.003);for(const x of [.020,.070,.125])g.rod('hoseGrey',P(x,.915,.985),P(x,.735,.990),.012,7);g.rod('box',P(.180,.915,.985),P(.180,.750,.985),.013,7);
+  g.rod('sole',P(.315,.915,.990),P(.315,.770,.995),.011,7);g.rod('cast',P(.315,.822,.995),P(.315,.772,.995),.022,10);
+  g.cable('hoseGrey',[P(.070,.745,.990),P(.082,.690,1.000),P(.110,.638,1.010),P(.160,.612,1.015),P(.215,.624,1.012),P(.268,.672,1.005),P(.300,.728,.998),P(.313,.785,.995)],.0088,7,g.near?26:12);
+  g.rod('belt',P(.070,.760,.990),P(.074,.722,.993),.0155,8);g.box('box',u.a+.325,.722,s*1.03,.030,.090,.030,.004);
  },
  desk(g,u,s,Z,x,y){ // Two-part cabinet beside the Nagano end of car 2 (A5, 2026): small upper door, wide lower door with two long bars.
   const w=u.b-u.a,mid=u.lo+.315,r=u.a+.375;
@@ -329,19 +340,19 @@ const kinds={
  /** Stirrup step below each passenger door beyond the bogies and below the crew door of car 6. */
  stirrup(g,u,s,Z,x){
   const z0=1.245,z1=1.20,w=u.b-u.a;
-  for(const i of pm){g.face('box',[[x+i*w/2-.014,.885,s*z0],[x+i*w/2+.014,.885,s*z0],[x+i*w/2+.014,u.lo,s*z1],[x+i*w/2-.014,u.lo,s*z1]],[0,0,s]);
+  for(const i of pm){g.face('box',[[x+i*w/2-.014,.910,s*z0],[x+i*w/2+.014,.910,s*z0],[x+i*w/2+.014,u.lo,s*z1],[x+i*w/2-.014,u.lo,s*z1]],[0,0,s]);
    prismLeg(g,x+i*w/2,s,z0,z1,u.lo);}
   g.box('box',x,u.lo+.004,s*(z1-.02),w+.02,.010,.055,.002,1.1);g.box('box',x,.735,s*(z0-.018),w,.010,.018,0,1.05);
  },
- cock(g,u,s){g.plain=false;const x=(u.a+u.b)/2;g.rod('box',[x,.86,s*1.02],[x,.66,s*1.02],.012,7);g.rod('gold',[x,.66,s*1.02],[x,.58,s*1.02],.021,9);if(g.near){g.box('gold',x+.02,.625,s*1.05,.06,.012,.02,.003);g.pin('gold',s,x,.625,s*1.03,.012,.03,7);}},
+ cock(g,u,s){g.plain=false;const x=(u.a+u.b)/2;g.rod('box',[x,.915,s*1.02],[x,.66,s*1.02],.012,7);g.rod('gold',[x,.66,s*1.02],[x,.58,s*1.02],.021,9);if(g.near){g.box('gold',x+.02,.625,s*1.05,.06,.012,.02,.003);g.pin('gold',s,x,.625,s*1.03,.012,.03,7);}},
  brakepipe(g,u,s){ // Pipe run and hanging coupling head at the Nagoya end of car 5.
   g.plain=false;g.wire('box',[[u.b,.64,s*.98],[u.a+.05,.64,s*.98],[u.a,.60,s*.98],[u.a,u.lo,s*.98]],.017,g.near?8:5);if(!g.mid)return;
-  for(const v of [.12,.45])g.box('sole',u.b-v,.79,s*.96,.028,.28,.03);g.turn('sole',[u.b-.30,.27,s*.92],[0,0,s],[[0,.050],[.0,.072],[.035,.072],[.035,.048],[.004,.046]],14);g.cable('rub',[[u.b-.30,.33,s*.93],[u.b-.27,.50,s*.94],[u.b-.20,.66,s*.92],[u.b-.18,.86,s*.88]],.018,7);
+  for(const v of [.12,.45])g.box('sole',u.b-v,.79,s*.96,.028,.28,.03);g.turn('sole',[u.b-.30,.27,s*.92],[0,0,s],[[0,.050],[.0,.072],[.035,.072],[.035,.048],[.004,.046]],14);g.cable('rub',[[u.b-.30,.33,s*.93],[u.b-.27,.50,s*.94],[u.b-.20,.66,s*.92],[u.b-.18,.915,s*.87]],.018,7);
  }
 };
-function prismLeg(g,x,s,z0,z1,lo){const t=.010;for(const j of pm)g.face('box',[[x+j*.014,.885,s*z0],[x+j*.014,.885,s*(z0-t*3)],[x+j*.014,lo,s*(z1-t*3)],[x+j*.014,lo,s*z1]],[j,0,0],.95);
-  g.face('box',[[x-.014,.885,s*(z0-t*3)],[x+.014,.885,s*(z0-t*3)],[x+.014,lo,s*(z1-t*3)],[x-.014,lo,s*(z1-t*3)]],[0,0,-s],.8);}
-const NOHANG=new Set(['reactors','fans','air','tank','vessel','blower','valves','stirrup','cock','brakepipe']);
+function prismLeg(g,x,s,z0,z1,lo){const t=.010;for(const j of pm)g.face('box',[[x+j*.014,.910,s*z0],[x+j*.014,.910,s*(z0-t*3)],[x+j*.014,lo,s*(z1-t*3)],[x+j*.014,lo,s*z1]],[j,0,0],.95);
+  g.face('box',[[x-.014,.910,s*(z0-t*3)],[x+.014,.910,s*(z0-t*3)],[x+.014,lo,s*(z1-t*3)],[x-.014,lo,s*(z1-t*3)]],[0,0,-s],.8);}
+const NOHANG=new Set(['reactors','fans','air','tank','vessel','blower','valves','loop','stirrup','cock','brakepipe']);
 export function drawUnits(g,no,side){
   const s=pm[side];
   for(const u of UNITS[no][side]){

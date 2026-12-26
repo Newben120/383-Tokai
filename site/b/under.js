@@ -27,7 +27,7 @@ function chassis(g,car){
       for(let i=-7;i<=7;i++){
         const a=i*.726;
         g.box('edge',a,.967,s*.674,.053,.047,1.07);
-        g.box('sole',a,.851,s*.101,.038,.209,.022);
+        g.box('sole',a,.838,s*.101,.038,.235,.022);
         g.box('edge',a,.709,s*.056,.04,.029,.147);
       }
       // Do not add identical body-to-body loops at all eight axleboxes.

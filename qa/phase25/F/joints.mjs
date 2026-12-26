@@ -41,6 +41,8 @@ for(const [tag,k,bank,roll] of poses){
    note(`car ${c.car.no} ${s?'Nagoya':'Nagano'} bogie | end fittings`,nearest(wheels,ends[i][s]),tag,c.body);
    // The hose up to the body follows both; its end is meant to touch, so it is looked at below the floor frame only.
    if(hose?.visible){cache.delete(hose.uuid+'h');note(`car ${c.car.no} ${s?'Nagoya':'Nagano'} hose  | boxes and tank`,nearest(world([[hose,of(hose,'h')]]),sides[i][s]),tag,c.body);}
+   // Below the frame top the hose hangs free of its own bogie, whatever the body does (its first part lies on the axlebox).
+   if(hose?.visible){cache.delete(hose.uuid+'b');note(`car ${c.car.no} ${s?'Nagoya':'Nagano'} hose  | own bogie`,nearest(wheels,world([[hose,points(hose,q=>Math.abs(q[0])-1.125>.24)]])),tag,c.body);}
    note(`car ${c.car.no} ${s?'Nagoya':'Nagano'} bogie | boxes and tank`,nearest(wheels,sides[i][s]),tag,c.body);
   });
   if(i<5){const A=[...ends[i][1],...sides[i][1]],B=[...ends[i+1][0],...sides[i+1][0]];note(`joint ${i+1}-${i+2} | fittings of either car`,nearest(A,B),tag,cars[i+1].body);}

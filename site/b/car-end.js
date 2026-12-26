@@ -9,6 +9,7 @@
  * Under the sill, right-hand side only, read off the five joints of set A5 through solved cameras (2026-02-05, CC0): the
  * shelf bracket with its hanging jumper cables on the Nagano ends; bracket, beam, bolted square plate and hoses on the
  * Nagoya ends; the pipe of car 1. How deep they lie is estimated. The left side shows nothing there but the hanging bracket. */
+import * as T from 'three';
 import {label,stock,put,pm,tone} from './shop.js';
 import {SHAPE} from '../a/profile.js';
 
@@ -60,7 +61,7 @@ function nagano(g){
   g.box('painted',-.085,.742,-1.010,.190,.012,.130,.003);
   g.plate('painted',[[-.012,.736],[-.012,.485],[-.066,.485],[-.066,.655],[-.176,.722],[-.176,.736]],-1.060,.010);
   g.box('painted',-.014,.590,-1.004,.010,.210,.112);
-  if(g.mid){g.box('painted',-.014,.716,-.957,.010,.044,.018);for(const x of [-.03,-.15])g.box('iron',x,.795,-1.0,.030,.100,.030);}
+  if(g.mid){g.box('painted',-.014,.716,-.957,.010,.044,.018);for(const x of [-.045,-.15])g.box('iron',x,.864,-1.0,.030,.240,.030);}
 }
 /** Conduit of the motor cars: over the roof edge, a union, then a cable in a black and white spiral wrap down the wall.
  * Visible down to about 2.2 m; the run below is assumed to go straight to the underframe. */
@@ -98,18 +99,43 @@ function shelf(g,c,s){
 /** Jumper cables of the Nagano end: hung over the shelf in a loop, then along the end sill towards the coupler.
  * Car 5 carries them straight across, without the loop. */
 export const JUMPERS=i=>[.012,.762-(i%2)*.030,.800-i*.024];
-const LOW={2:.668,3:.655,4:.606,6:.606};
+// Outermost and innermost loop of each car as they appear in photos 36, 38, 35 and 33 on the plane |z| = 1.19, shelf foot at
+// y .782; the two loops between them are taken in between where they cannot be told apart.
+const at=l=>l.split(' ').map(q=>q.split(',').map(v=>+v/1000)),LOOPS={
+ 2:[at('-135,782 -135,735 -120,695 -80,670 -30,663 30,665 90,690 150,720'),at('-85,782 -95,740 -85,705 -50,682 0,675 50,700 100,750 135,785'),[.180,.772],[.165,.785]],
+ 3:[at('-180,782 -180,720 -165,675 -130,648 -80,636 -30,643 30,668 80,700 125,725'),at('-130,782 -130,740 -125,700 -100,672 -60,662 -10,672 20,710 35,750 45,785'),[.125,.780],[.095,.790]],
+ 4:[at('-235,780 -225,745 -190,690 -140,642 -90,615 -50,607 0,612 50,635 100,675 155,715'),at('-165,782 -162,740 -150,695 -120,660 -70,637 -10,642 50,668 100,710 140,745 180,780'),at('-135,782 -135,740 -120,695 -90,665 -50,645 0,655 45,680 80,720 110,760 140,795'),at('-105,782 -112,740 -105,700 -80,675 -40,662 15,668 50,690 70,730 80,760 90,790')],
+ 6:[at('-225,790 -210,747 -170,697 -120,650 -60,625 -10,617 50,623 100,650 140,690 180,727'),at('-145,782 -140,737 -120,690 -80,657 -30,645 40,655 90,685 140,725 200,785'),at('-110,782 -105,735 -85,690 -50,660 0,655 50,670 100,705 140,750 170,790'),at('-70,782 -70,740 -55,700 -30,670 20,665 60,685 95,720 105,750 115,790')]};
+function loop(no,i){
+  const l=LOOPS[no];if(l[2].length>2)return l[i];if(i===0||i===3)return l[i?1:0];
+  return l[0].map(([x,y],k)=>k===l[0].length-1?l[1+i]:[x+(l[1][k][0]-x)*i/3,y+(l[1][k][1]-y)*i/3]);
+}
 function jumpers(g,no){
   shelf(g,-.083,1);
-  const n=g.near?8:5,low=LOW[no],wide=low?(.80-low)*.55:0;
+  const n=g.near?8:5,grey=tone('hoseGrey',0x6d6a62,.80);
   for(let i=0;i<4;i++){
-    const x=-.180+i*.024,end=JUMPERS(i);g.soil=.52;
-    // Hung in a U with both legs in front of the shelf; a union on the right leg, then dark cable along the end sill.
-    g.cable(tone('hoseGrey',0x6d6a62,.80),!low?[[x,.806,SHELF-.03],[x+.06,.796,SHELF-.05],[-.045+i*.006,.790,1.05-i*.02],[.008,.772-(i%2)*.022,.92]]
-      :[[x,.800,SHELF-.010],[x-wide*.35,(low+.80)/2+.030,SHELF-.004],[x+.014,low+.034+i*.012,SHELF-.010],[-.085+i*.004,low+i*.014,SHELF-.020],[.000-i*.014,low+.040+i*.010,SHELF-.036],[.034-i*.010,.735+(i%2)*.012,SHELF-.060],[.040-i*.004,.772-(i%2)*.018,1.050-i*.016]],.0082,n,g.near?44:22);
-    const p=low?[.040-i*.004,.772-(i%2)*.018,1.050-i*.016]:[.008,.772-(i%2)*.022,.92],q=[.018,.770-(i%2)*.024,low?.975-i*.016:.86];
+    const end=JUMPERS(i);g.soil=.52;let p,q;
+    if(LOOPS[no]){
+      // The loop comes from behind the shelf, swings below it and rises again farther in, where a union joins it to dark cable.
+      const l=loop(no,i),m=l.length-1,deep=1.098+i*.008,pts=l.map(([x,y],k)=>{const u=k/m,Z=1.178+(deep-1.178)*u*u;return [x-1.17*(SHELF-Z),y,Z];}),e=pts[m],b=pts[m-1],h=Math.hypot(e[0]-b[0],e[1]-b[1],e[2]-b[2]);
+      g.cable(grey,[...(l[0][0]<-.2?[[pts[0][0]+.012,.905,1.120],[pts[0][0]+.006,.840,1.150]]:[[pts[0][0]+.004,.822,1.158]]),...pts],.0084,n,g.near?48:20);
+      p=e;q=e.map((v,k)=>v+(v-b[k])/h*.052);
+      g.cable('sole',[p,q,[(q[0]+end[0])/2+.012,Math.max(q[1],end[1])+.004,(q[2]*.45+end[2]*.55)],end],.0082,5,g.near?12:6);
+    }else{
+      const x=-.180+i*.024;p=[.008,.772-(i%2)*.022,.92];q=[.018,.770-(i%2)*.024,.86];
+      g.cable(grey,[[x,.806,SHELF-.03],[x+.06,.796,SHELF-.05],[-.045+i*.006,.790,1.05-i*.02],p],.0082,n,g.near?24:12);
+      g.cable('sole',[q,[.014,.768-(i%2)*.026,(.86+end[2])/2],end],.0082,5);
+    }
     if(g.mid)g.rod('iron',p,q,.0135,n);
-    g.cable('sole',[q,[.014,.768-(i%2)*.026,low?.90-i*.004:(.86+end[2])/2],end],.0082,5);
+  }
+}
+/** Hose with thick sleeves: one course for both, each sleeve from fraction a to b of it, drawn in onto the hose where it ends. */
+function sleeved(g,c,pts,r,R,parts,n,steps){
+  const path=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)));
+  g.wire(c,path.getPoints(steps).map(p=>p.toArray()),r,n);
+  for(const [a,b] of parts){
+    const m=Math.max(4,Math.round(steps*(b-a)*1.2));g.wire(c,Array.from({length:m+1},(_,k)=>path.getPoint(a+(b-a)*k/m).toArray()),R,n);
+    if(g.mid)for(const [t,d] of [[a,-1],[b,1]])if(t>0&&t<1)g.turn(c,path.getPoint(t).toArray(),path.getTangent(t).multiplyScalar(d).toArray(),[[-.001,R],[.007,R*.94],[.013,r*1.04]],n);
   }
 }
 /** Nagoya end; local -z is the right-hand side of the car. */
@@ -124,25 +150,39 @@ function hanger(g,no){
   if(no===3||no===5){g.soil=.18;g.rod('castDark',[-.668,.614,z-.012],[-.722,.614,z-.012],.024,n);g.rod('rub',[-.722,.614,z-.012],[-.812,.611,z-.008],.017,n);if(g.near)for(let i=0;i<4;i++)g.rod('rub',[-.740-i*.018,.614,z-.012],[-.746-i*.018,.614,z-.012],.0205,10);g.soil=.66;}
   else if(no===1)g.pin('castDark',s,-.652,.624,z-.006,.020,.022,8);
   g.soil=.50;
-  if(g.mid&&no!==2)for(let i=0;i<3;i++)g.cable('rustGrey',[[-.860,.812-i*.012,s*1.02],[-.760,.814-i*.010,s*1.060],[-.700+i*.020,.762,s*1.095],[-.740+i*.020,.712+i*.010,s*1.085],[-.860,.700+i*.012,s*1.01]],.0125,n);
+  // Three short hoses pass the upper outer corner of the square plate. Car 4 (photo 37): loops from the floor and back, in front
+  // of the plate. Cars 3 and 5 (photos 35 and 33): from the terminal box over the corner to the tank. Car 1: behind the pipe,
+  // course assumed.
+  const near=(x,y,Z)=>[x+1.17*(SHELF-Z),y,s*Z];
+  if(g.mid&&no!==2)for(let i=0;i<3;i++){const u=i*.024;
+    g.cable('rustGrey',no===4?[near(-.845-u*.3,.915,1.090),near(-.800-u*.6,.815,1.150),near(-.752-u*.8,.735,1.198),near(-.726-u,.682+u*.4,1.212),near(-.742-u*.9,.648+u,1.213),near(-.795-u*.3,.655+u,1.206),near(-.848,.705+u*.7,1.176),near(-.893+u*.4,.790+u*.3,1.130),near(-.915+u*.5,.915,1.085)]
+      :no===1?[[-.860,.812-i*.012,s*1.02],[-.760,.814-i*.010,s*1.060],[-.700+i*.020,.762,s*1.095],[-.740+i*.020,.712+i*.010,s*1.085],[-.860,.700+i*.012,s*1.01]]
+      :[[-.815,.824-i*.012,s*(1.066+i*.004)],[-.725-u,.830-i*.012,s*(1.082+i*.006)],near(-.690-u*1.5,.824-i*.012,1.140),near(-.648-u*1.5,.805-i*.008,1.184),near(-.633-u*1.5,.765,1.207),near(-.660-u*1.4,.712+u*.2,1.212),near(-.715-u,.676+u*.7,1.212),near(-.775-u*.4,.664+u,1.186),[-.782,.666+u,s*1.140],[-.800,.668+u,s*1.080]],.0125,n,g.near?26:11);
+  }
   // Terminal box above the tank, cars 3 and 5.
   if(g.mid&&(no===3||no===5)){g.box('painted',-.905,.812,s*1.075,.200,.062,.080,.004);g.box('painted',-.905,.848,s*1.075,.226,.008,.096,.001);if(g.near)for(let i=0;i<3;i++)g.box('soot',-.840-i*.064,.810,s*1.116,.034,.030,.004);}
-  // Two hoses hang side by side from a clamp on the end of the beam, in thick sleeves as far as y .38, and return in a flat
-  // bow low above the rail; on the trailers 1, 3 and 5 they end in a round fitting with yellow marks, together with the
-  // thinner ones (drawn with the joint), on cars 2 and 4 they run on behind the square plate.
-  // Course read from photos 33, 35, 36, 37 and 38 of set A5, put onto the plane |z| = 1.19 (seen); how far each point lies
-  // behind that plane follows from the fitting, whose depth is known from two photographs (about 5 cm).
-  const ring=no%2===1,seen=(x,y,Z)=>[x+1.17*(SHELF-Z),y,s*Z],e=no===1?-.040:0;
-  g.box('painted',-.128+e,.652,z+.026,.150,.042,.046,.003);
-  if(g.mid){g.box('castDark',-.110+e,.682,z+.024,.075,.020,.034,.003);if(g.near)for(const i of pm)g.pin('edge',s,-.110+e+i*.026,.652,z+.002,.009,.007,6);}
+  // Two hoses hang side by side from a clamp on the end of the beam in thick sleeves and return in a flat bow low above the
+  // rail; on the trailers 1, 3 and 5 they end in a round fitting with yellow marks, together with the thinner ones (drawn with
+  // the joint), on cars 2 and 4 they rise again, in sleeves once more, and run on behind the square plate.
+  // Course read from photos 33, 35, 36, 37 and 38 of set A5, put onto the plane |z| = 1.19 (seen) and lined up on the edge of the
+  // square plate; how far each point lies behind that plane follows from the fitting, whose depth is known from two photographs
+  // (about 5 cm). On car 1 the hoses hang 12 cm farther in and vanish in the dark above y .38; that they turn inwards
+  // and go up behind the beam there is assumed.
+  const ring=no%2===1,seen=(x,y,Z)=>[x+1.17*(SHELF-Z),y,s*Z];
+  if(no!==1){
+    g.box('painted',-.152,.652,z+.026,.124,.042,.046,.003);
+    if(g.mid){g.box('castDark',-.150,.682,z+.024,.075,.020,.034,.003);if(g.near)for(const i of pm)g.pin('edge',s,-.150+i*.026,.652,z+.002,.009,.007,6);}
+  }
   for(let i=0;i<2;i++){
-    const h=i*.048,top=[seen(-.128+h+e,.640,1.166),seen(-.150+h*.9+e,.520,1.162),seen(-.185+h*.5+e*1.4,.400,1.150)],
-      bow=ring?(i?[[-.225+e,.310,1.128],[-.270+e*.9,.250,1.108],[-.345+e*.8,.204,1.076],[-.430+e*.5,.190,1.042],[-.515,.208,1.010]]
-          :[[-.232+e,.332,1.126],[-.285+e*.9,.284,1.104],[-.360+e*.8,.243,1.072],[-.450+e*.5,.226,1.035],[-.530,.236,1.004]])
-        :(i?[[-.160,.310,1.132],[-.235,.252,1.105],[-.320,.227,1.078],[-.410,.224,1.040],[-.505,.252,1.004],[-.610,.302,.962],[-.735,.385,.915]]
-          :[[-.165,.345,1.130],[-.225,.302,1.106],[-.320,.274,1.076],[-.415,.268,1.040],[-.520,.291,1.000],[-.640,.345,.952],[-.760,.425,.906]]),
-      tail=ring?[[RING[0]+.030-i*.020,RING[1]-.022-i*.020,s*(RING[2]+.006)]]:[[-.535-i*.02,.560,s*.880],[-.575-i*.02,.720,s*.860],[-.582-i*.02,.905,s*.852]];
-    g.cable('rustGrey',top,.0225,n,g.near?12:6);g.cable('rustGrey',[top[2],...bow.map(q=>seen(...q)),...tail],.0150,n,g.near?30:16);
+    const pts=no===1?(i?[[-.331,.400,1.078],[-.346,.346,1.094],[-.376,.302,1.088],[-.425,.266,1.070],[-.485,.250,1.046]]
+        :[[-.307,.378,1.098],[-.326,.308,1.106],[-.368,.248,1.094],[-.430,.212,1.070],[-.500,.196,1.042]])
+      :[...(i?[[-.128,.640,1.166],[-.143,.520,1.162],[-.172,.400,1.150]]:[[-.174,.640,1.166],[-.186,.520,1.162],[-.207,.410,1.150]]),
+        ...(ring?(i?[[-.225,.310,1.128],[-.270,.250,1.108],[-.345,.204,1.076],[-.430,.190,1.042],[-.515,.208,1.010]]:[[-.236,.332,1.126],[-.285,.284,1.104],[-.360,.243,1.072],[-.450,.226,1.035],[-.530,.236,1.004]])
+          :i?[[-.205,.330,1.132],[-.250,.283,1.115],[-.305,.249,1.092],[-.365,.231,1.064],[-.430,.227,1.034],[-.505,.239,1.004],[-.580,.264,.974],[-.650,.299,.950],[-.715,.346,.930],[-.772,.402,.914]]
+            :[[-.240,.352,1.130],[-.285,.314,1.112],[-.340,.290,1.088],[-.405,.277,1.060],[-.475,.275,1.030],[-.550,.286,1.000],[-.620,.311,.974],[-.688,.350,.950],[-.745,.397,.932],[-.796,.452,.916]])];
+    const tail=no===1?[[-.340,.224+i*.038,s*.996],[-.350,.246+i*.032,s*.968]]:ring?[[RING[0]+.030-i*.020,RING[1]-i*.020-.022,s*(RING[2]+.006)]]:[[-.522-i*.018,.560,s*.892],[-.565-i*.02,.720,s*.866],[-.580-i*.02,.905,s*.852]];
+    const head=no===1?[[-.196-i*.036,.905,s*.800],[-.196-i*.036,.690,s*.815],[-.197-i*.034,.560,s*.875],[-.198-i*.020,.460,s*1.005]]:[],line=[...head,...pts.map(q=>seen(...q)),...tail],m=line.length-1;
+    sleeved(g,'rustGrey',line,.0145,.0215,no===1?[[0,(i?7.4:7.6)/m]]:ring?[[0,(no===5?3.6:2.3)/m]]:[[0,2.7/m],[(i?9.4:8.6)/m,(m-1.4)/m]],n,g.near?52:22);
   }
   if(ring){
     // Open round fitting, black inside, its rim marked yellow in four places.
@@ -153,9 +193,11 @@ function hanger(g,no){
     g.soil=.50;
   }
   if(no===1){
-    g.soil=.40;g.wire('painted',[[-.396,.872,s*1.205],[-.396,.802,s*1.205],[-.421,.778,s*1.205],[-.610,.776,s*1.205],[-.662,.752,s*1.205],[-.702,.660,s*1.205],[-.732,.540,s*1.205],[-.734,.370,s*1.200],[-.716,.300,s*1.170],[-.620,.262,s*1.090],[-.480,.262,s*1.010]],.0255,g.near?12:7);
-    g.soil=.66;g.box('painted',-.020,.732,z,.150,.012,.050,.002);g.plate('painted',[[.055,.728],[.055,.502],[.005,.502],[.005,.672],[-.037,.728]],z,.010);
-    g.plate('painted',[[-.132,.720],[-.176,.720],[-.190,.505],[-.140,.505]],z,.012);
+    g.soil=.40;g.wire('painted',[[-.396,.872,s*1.205],[-.396,.802,s*1.205],[-.421,.778,s*1.205],[-.610,.776,s*1.205],[-.662,.752,s*1.205],[-.702,.660,s*1.205],[-.732,.540,s*1.205],[-.734,.370,s*1.200],[-.716,.300,s*1.170],[-.620,.262,s*1.090],[-.500,.262,s*.985],[-.420,.272,s*.925],[-.350,.285,s*.918]],.0255,g.near?12:7);
+    // Hung from the shelf: a strip with two short ties, an angle at its outer end and a second leg with a slanting strut (photo 36).
+    g.soil=.66;g.box('painted',-.150,.742,z+.004,.320,.010,.046,.001);for(const x of [-.118,-.245])g.box('painted',x,.762,z+.020,.022,.046,.012);
+    g.plate('painted',[[.004,.737],[.004,.502],[-.050,.502],[-.050,.668],[-.112,.737]],z,.010);
+    g.plate('painted',[[-.190,.505],[-.244,.505],[-.244,.664],[-.190,.622]],z,.012);g.plate('painted',[[-.243,.690],[-.243,.655],[-.306,.720],[-.306,.742],[-.288,.742]],z+.010,.008);
   }
 }
 function half(g,dir,no){
