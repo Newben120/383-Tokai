@@ -5,8 +5,8 @@ import {noseFinishes} from '../d/nose-materials.js';
 import {mix,clamp,lin,add,scale,spline,smooth,surfNormal,ringXY,unit,sub,cross} from './form.js';
 import {cutFront} from './register.js';
 import {apertures} from './nose-layout.js';
-import {CAB_WHITE,cabNarrow,tuck6,crown,capEdge,EAVES,SOLE,HEAD_JOIN,ROOF_TRIM,SHAPE,BANDS,bandAt,partition,roofZ} from './profile.js';
-import {sideAt,joinX,JOIN_RIGHT} from './kuro-section.js';
+import {CAB_WHITE,cabNarrow,tuck6,crown,capEdge,EAVES,EDGE,SOLE,HEAD_JOIN,ROOF_TRIM,SHAPE,BANDS,bandAt,partition,roofZ} from './profile.js';
+import {sideAt,joinX,JOIN_RIGHT,hull1} from './kuro-section.js';
 import * as PAN from './nose-panorama.js';
 import * as GAN from './nose-gangway.js';
 export const L=1.68;
@@ -174,22 +174,20 @@ export function frontLoft(ctx){
  else gateFrames(nose,f,curtain);
  // Lap behind the joint of the white cap and the body roof: two meshes of different pitch meet there.
  // It lies 6 mm in along the normal, so that it cannot come through where the roof is steep.
- const over=(x,t)=>{const z=t*capEdge(Math.abs(x),no)/1.376;return [x,crown(x,z,no),z];},upward=(x,t)=>{const h=.002,q=clamp(t,-1.374,1.374),n=unit(cross(sub(over(x,q+h),over(x,q-h)),sub(over(x+h,q),over(x-h,q))));return n[1]<0?scale(n,-1):n;};
+ const over=(x,t)=>{const z=t*capEdge(Math.abs(x),no)/EDGE;return [x,crown(x,z,no),z];},upward=(x,t)=>{const h=.002,q=clamp(t,.002-EDGE,EDGE-.002),n=unit(cross(sub(over(x,q+h),over(x,q-h)),sub(over(x+h,q),over(x-h,q))));return n[1]<0?scale(n,-1):n;};
  form.grid(m.white,lin(dir*seam-.03,dir*seam+.03,4),roofZ,(x,t)=>add(over(x,t),scale(upward(x,t),-.006)),-1,null,(x,t)=>scale(upward(x,t),-1));
  if(no===1){
    // Lap behind the eaves joint, where long side sheets meet the finer roof mesh.
    for(const s of [-1,1])form.grid(m.white,lin(7.29,s>0?8.72:8.80,60),[EAVES-.004,EAVES,EAVES+.003],(x,y)=>[x,y,s*(capEdge(x)-.0016-Math.max(0,y-EAVES)*.75)],s);
    // The same behind the two upright joints between face and side sheets, in the paint of each band.
-   const rows=partition(SOLE,EAVES,[...Object.values(BANDS),CAB_WHITE[1],...lin(SOLE,EAVES,30)]);
-   for(const side of [-1,1])for(let k=1;k<rows.length;k++)form.grid(bandAt((rows[k-1]+rows[k])/2,m,CAB_WHITE[1]),[-.03,0,.03],[rows[k-1],rows[k]],(d,y)=>{const x=(side>0?JOIN_RIGHT:joinX(y))+d;return [x,y,side*(sideAt(x,y)-.0026-.004*smooth(2.70,2.95,y))];},side);
+   for(const side of [-1,1]){const low=hull1(side>0?JOIN_RIGHT-.03:9.13),rows=partition(low,EAVES,[...Object.values(BANDS),CAB_WHITE[1],...lin(low,EAVES,30)]);for(let k=1;k<rows.length;k++)form.grid(bandAt((rows[k-1]+rows[k])/2,m,CAB_WHITE[1]),[-.03,0,.03],[rows[k-1],rows[k]],(d,y)=>{const x=(side>0?JOIN_RIGHT:joinX(y))+d;return [x,y,side*(sideAt(x,y)-.0026-.004*smooth(2.70,2.95,y))];},side);}
  }
  else{
-  // Laps behind the upright joints with the side sheets and along their lower edge.
+  // Laps behind the upright joints with the side sheets.
   const at=(x,y,d)=>[-x,y,(SHAPE(y)-cabNarrow(x,y)-tuck6(x,y)-d)],rows=partition(GAN.hull(HEAD_JOIN[6]),EAVES,[SOLE,...Object.values(BANDS),CAB_WHITE[6],...lin(SOLE,EAVES,30)]);
   for(const side of [-1,1]){
    const put=(x,y,d)=>{const p=at(x,y,d);return [p[0],p[1],side*p[2]];};
    for(let k=1;k<rows.length;k++)form.grid(bandAt((rows[k-1]+rows[k])/2,m,CAB_WHITE[6]),[HEAD_JOIN[6]-.03,HEAD_JOIN[6],HEAD_JOIN[6]+.03],[rows[k-1],rows[k]],(x,y)=>put(x,y,.0026),-side);
-   form.grid(m.white,lin(9.10,HEAD_JOIN[6],24),[SOLE-.004,SOLE,SOLE+.004],(x,y)=>put(x,y,.0022),-side);
    // Behind the eaves joint of the white cap and its side sheets.
    form.grid(m.white,lin(8.46,HEAD_JOIN[6],36),[EAVES-.004,EAVES,EAVES+.003],(x,y)=>[-x,y,side*(capEdge(x,6)-.0016-Math.max(0,y-EAVES)*.75)],-side);
   }

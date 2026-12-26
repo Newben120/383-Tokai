@@ -7,10 +7,19 @@ import {deck} from './deck.js';
 import {bathroom} from './wc.js';
 import {cockpit} from './cab.js';
 import {station} from '../a/stations.js';
+import {SHAPE,sideAt,CAP0} from '../a/kuro-section.js';
+import {cabNarrow,CAB6_TAPER} from '../a/profile.js';
+import {smooth} from '../a/form.js';
+/** The side of the body draws in below the seats. The rooms are laid out between upright walls 1.325 m from the
+ * centre line; what stands against them is moved in with the skin, 18 mm clear of it. Both cabs follow their own skin, which
+ * only sets a limit here. */
+export const hemline=s=>{const fl=s.car.floor,cut=s.cab?.partition??null,shift=y=>Math.max(0,1.327-(SHAPE(Math.max(y,-.03)+fl)-.018));
+ const skin=s.no===1?(x,y)=>x>CAP0?sideAt(x,y):SHAPE(y):(x,y)=>SHAPE(y)-(x<-CAB6_TAPER[0]?cabNarrow(x,y):0);
+ return (x,y,z)=>y>.30||Math.abs(z)<1.2?z:s.no===1&&x>cut+.06||s.no===6&&x<cut-.06?Math.sign(z)*Math.min(Math.abs(z),skin(x,Math.max(y,-.03)+fl)-.012):z-Math.sign(z)*shift(y)*smooth(1.20,1.29,Math.abs(z));};
 export function build({car,body,materials,state,camera}) {
  const s=positions(car),mat=palette(materials||body),inside=group(body,car.id+'-interior',0,car.floor,0),near=group(inside,'near');
  const slides=[],b=new Batch(mat),hi=new Batch(mat),ctx={car,inside,near,mat,s,slides,b,hi,camera,wallFits:[]};
- b.station=hi.station=x=>station(car.no,x);
+ b.station=hi.station=x=>station(car.no,x);b.hem=hi.hem=hemline(s);
  salon(ctx);deck(ctx);bathroom(ctx);cockpit(ctx);
  b.finish(inside,'shell');hi.finish(near,'outfit');
  const seats=buildSeats(ctx),views=presets(s);

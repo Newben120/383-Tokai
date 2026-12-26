@@ -96,7 +96,7 @@ function outlines(mat,green,single,fine) {
   leg.rod('base',0x605d58,0,.153,0,0,.179,0,.142,14);
   for(const d of [-1,1])leg.box('base',0x494845,0,.102,d*(single?.11:.303),.271,.145,.049,0,0,.116);
   // A contact-shadow stamp follows the smaller accessible seat; a two-seat stamp leaks through the exterior.
-  const shadowHalf=single?.285:.55;
+  const shadowHalf=single?.285:.505;
   leg.quad('ao',0xffffff,[-.545,.001,-shadowHalf],[-.545,.001,shadowHalf],[.545,.001,shadowHalf],[.545,.001,-shadowHalf]);
   frame.rod('base',black,0,.176,0,0,.213,0,.147,14);
   frame.box('metal',0x68605a,.02,.222,0,.322,.066,zw*1.86);

@@ -48,6 +48,12 @@ export function text(c,s,x,y,w,h,ink='#211f22',opt={}){
  };
  if(outline)print(true);print(false);c.restore()
 }
+/** One letter fitted to a box of w x h about (x,y); stroke is its extra weight in font units. */
+export function glyph(c,ch,x,y,w,h,ink,stroke=0){
+ const [x0,y0,x1,y1,,d]=OUTLINES[ch],e=stroke/2,kx=w/(x1-x0+stroke),ky=h/(y1-y0+stroke);
+ c.save();c.translate(x,y);c.scale(kx,-ky);c.translate(-(x0+x1)/2,-(y0+y1)/2);c.lineJoin='round';const p=path(d);
+ if(stroke){c.lineWidth=stroke;c.strokeStyle=ink;c.stroke(p);}c.fillStyle=ink;c.fill(p);c.restore();
+}
 export function rounded(c,x,y,w,h,r,color){
  c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()
 }

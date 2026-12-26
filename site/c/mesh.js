@@ -14,6 +14,8 @@ function cyl(n){
 }
 export function group(parent,id,x=0,y=0,z=0){const g=new T.Group();g.name='C.'+id;g.position.set(x,y,z);parent.add(g);return g}
 const pi=Math.PI;
+/** Heights above the floor at which the wall bends in towards the sill. */
+export const HEM=[0,.05,.10,.16];
 export class Batch {
  constructor(mat){this.mat=mat;this.groups=new Map()}
  use(key) {
@@ -37,6 +39,8 @@ export class Batch {
  }
  box(key,c,x,y,z,l,h,w,rx=0,ry=0,rz=0) {
   if(l<=0||h<=0||w<=0)return;
+  // Along the foot of a side wall that draws in: enough stations to follow it.
+  if(this.hem&&!rx&&!rz&&y-h/2<HEM.at(-1)-.02&&y+h/2>HEM.at(-1)+.02&&Math.abs(z)+w/2>1.25){const Y=[y-h/2,...HEM.filter(v=>v>y-h/2+.01),y+h/2];for(let i=1;i<Y.length;i++)this.box(key,c,x,(Y[i]+Y[i-1])/2,z,l,Y[i]-Y[i-1],w,rx,ry,rz);return;}
   this.geo(key,c,box,m.compose(v.set(x,y,z),q.setFromEuler(e.set(rx,ry,rz,'YXZ')),scale.set(l,h,w)));
  }
  rod(key,c,x0,y0,z0,x1,y1,z1,r,n=8){
@@ -115,6 +119,7 @@ export class Batch {
  geometries(id){
   const out=[];
   for(const [key,b] of this.groups){
+   if(this.hem)for(let k=0;k<b.p.length;k+=3)b.p[k+2]=this.hem(b.p[k],b.p[k+1],b.p[k+2]);
    if(this.station)for(let k=0;k<b.p.length;k+=3)b.p[k]=this.station(b.p[k]);
    const g=new T.BufferGeometry(); g.name='C.'+id+'.'+key;
    for(const [a,data,N] of [['position',b.p,3],['normal',b.n,3],['uv',b.uv,2],['color',b.c,3]])g.setAttribute(a,new T.Float32BufferAttribute(data,N));

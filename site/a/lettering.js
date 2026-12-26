@@ -1,11 +1,13 @@
 /** Hand indexed physical paint and recessed reservation legends. */
-import {canvas,text,texture,line,rounded,shape} from './print.js';
+import {canvas,text,glyph,texture,line,rounded,shape} from './print.js';
 import {FORMATION} from '../spec.js';
 import {mk,lin,clamp,frame,unit,sub} from './form.js';
 import {DataTexture,RGBAFormat,SRGBColorSpace,LinearFilter,LinearMipmapLinearFilter} from 'three';
 import {RULE_X as res,RULE} from './register.js';
 import {recess} from './receiver.js';
 const ink='#252525',milk='#f7f5de';
+/** Size of the car number field and its middle, x per car. */
+const NUMBER={w:.929,h:.1574,y:1.208,x:[0,-.14,-.17,.155,.245,.26,.26]};
 function create(){
  const board=canvas(2048,1024),c=board.getContext('2d');
  const parts={};
@@ -15,25 +17,28 @@ function create(){
  for(let i=0;i<6;i++){
   let n=i+1;
   part('number'+n,0,i*133,720,122,()=>{
-    const s=FORMATION[i].name,a=s.indexOf('3'),title=s.slice(0,a),id=s.slice(a);
-    const start=title.length===3?218:185;
-    const z=id.length===8?630:537,space=z/2;
-    const left=360-space,x0=(title.length+id.length*.918)*.5;
-    const suffixWidth=id.length*(id.length>6?65:71);
-    const titleWidth=title.length*74;
-    const total=suffixWidth+titleWidth+12;
-    text(c,title,360-total*.5+titleWidth*.5,60,titleWidth,70,ink,{stroke:32});
-    text(c,id,360+total*.5-suffixWidth*.5,60,suffixWidth,88,ink,{latin:true,tracking:85,stroke:24});
+    // Letter by letter as measured on Kumoha383-10, Saha383-7, Moha383-7 and Moha383-105 (Commons, 2008-2026): small
+    // katakana, wide round figures, a round point for the hyphen; the motor cars carry a small dot before the name.
+    const s=FORMATION[i].name,put=[];let u=0,prev='';
+    for(const ch of s){
+     const wide=ch==='-'?[.030,.024]:/[0-9]/.test(ch)?[ch==='1'?.040:.084,.103]:[.074,.066];
+     u+=prev?prev==='-'||ch==='-'?ch==='1'||prev==='1'?.060:.078:ch==='1'||prev==='1'?.083:/[0-9]/.test(ch)||/[0-9]/.test(prev)?.109:.105:0;put.push([ch,u,...wide]);prev=ch;
+    }
+    const mid=u/2,K=720/NUMBER.w;
+    if(n%2===0)c.beginPath(),c.fillStyle=ink,c.ellipse(360+(-.077-mid)*K,64,.0120*K,.0150*K,0,0,Math.PI*2),c.fill();
+    for(const [ch,at,w,h] of put)if(ch==='-'){c.fillStyle=ink;c.beginPath();c.ellipse(360+(at-mid)*K,61,w/2*K,h/2*K,0,0,Math.PI*2);c.fill();}
+     else glyph(c,ch,360+(at-mid)*K,/[0-9]/.test(ch)?61:63,w*K,h*K,ink,/[0-9]/.test(ch)?44:40);
   });
   part('rule'+n,750,i*167,496,155,()=>{
    // Layout measured on the car 1 film (Commons, 2023-06-27): thin outlined box with the number,
-   // class in heavy gothic, English flush with its left edge. Green for the Green car.
-   const tone=n===1?'#5fa81e':'#3b433f',ink='#38413b';
+   // class in heavy gothic, English flush with its left edge; the film sits low in the window, as on car 2 (2022-04-07).
+   // Yellow-green number in the reserved cars 1-4, slate in 5 and 6 (cars 1, 2 close up; all of A5 on 2026-02-05).
+   const tone=n<5?'#74b52a':'#414a4c',ink='#38413b';
    c.fillStyle='#e6e6cd';c.fillRect(0,0,496,155);
-   c.strokeStyle=tone;c.lineWidth=1.7;c.beginPath();c.roundRect(31,36,117,101,15);c.stroke();
-   text(c,String(n),88,87,n===1?34:50,66,tone,{latin:true,stroke:7});
-   text(c,n>=5?'自由席':'指定席',328,67,272,63,ink,{tracking:44,stroke:15});
-   text(c,n>=5?'Non-Reserved':'Reserved',n>=5?188+111:188+76,127,n>=5?222:152,27,ink,{latin:true,stroke:3});
+   c.strokeStyle=tone;c.lineWidth=1.7;c.beginPath();c.roundRect(31,43,117,101,15);c.stroke();
+   text(c,String(n),88,94,n===1?34:50,66,tone,{latin:true,stroke:7});
+   text(c,n>=5?'自由席':'指定席',328,75,272,63,ink,{tracking:44,stroke:15});
+   text(c,n>=5?'Non-Reserved':'Reserved',n>=5?188+111:188+76,136,n>=5?222:152,27,ink,{latin:true,stroke:3});
   });
  }
  part('clover',1280,8,400,448,()=>{
@@ -52,18 +57,21 @@ function create(){
  part('jr',0,821,352,185,()=>{
    shape(c,'M1 87H54V99 Q55 131 91 131 Q126 131 126 98V15H280 C327 15 345 37 345 66 C345 95 323 115 296 117 L350 172 H280 L215 105V83 H272 C300 83 300 57 272 57 H206 V172 H154 V153 Q139 177 87 177 Q1 177 1 100Z','#ec7328');
  });
+ part('foot1',1590,884,60,60,()=>corner1(c,'1'));part('foot2',1660,884,60,60,()=>corner1(c,'2'));
+ part('arrow',1730,884,60,60,()=>{c.fillStyle='#1d1d1c';c.beginPath();c.moveTo(3,5);c.lineTo(57,5);c.lineTo(30,56);c.fill();});
  part('nosmoke',1703,14,178,178,()=>{
    rounded(c,1,1,175,175,17,'#f5f2e6');
-   c.strokeStyle='#d7342d';c.lineWidth=13;c.beginPath();c.arc(89,89,74,0,Math.PI*2);c.stroke();
-   line(c,36,104,114,104,16,'#2e2f31');line(c,121,104,135,104,16,'#2e2f31');
-   c.strokeStyle='#2f3132';c.lineWidth=6;c.beginPath();c.moveTo(130,91);c.bezierCurveTo(137,78,108,71,119,48);c.stroke();
-   line(c,38,34,136,141,17,'#d7342d');
+   c.strokeStyle='#c9564c';c.lineWidth=10;c.beginPath();c.ellipse(89,89,58,62,0,0,Math.PI*2);c.stroke();
+   line(c,50,101,108,101,11,'#77736e');line(c,113,101,124,101,11,'#77736e');
+   c.strokeStyle='#8a857f';c.lineWidth=4;c.beginPath();c.moveTo(120,90);c.bezierCurveTo(126,79,104,73,112,56);c.stroke();
+   line(c,49,44,129,134,10,'#c9564c');
  });
  part('wheelchair',1701,212,185,190,()=>{
-   rounded(c,0,0,185,190,10,'#315786');
-   c.strokeStyle='white';c.lineWidth=14;c.beginPath();c.arc(70,118,45,-.16,4.56);c.stroke();
-   c.beginPath();c.arc(66,26,16,0,Math.PI*2);c.fillStyle='white';c.fill();
-   for(const v of [[66,43,76,102],[71,69,124,69],[74,93,124,93],[117,93,143,149],[139,146,165,139]])line(c,...v,14,'#f6f3e8');
+   // White pictogram and outline printed straight on the band (car 2, 2026-02-05).
+   c.strokeStyle='#eceae2';c.lineWidth=6;c.beginPath();c.roundRect(5,5,175,180,14);c.stroke();
+   c.lineWidth=11;c.beginPath();c.arc(84,122,36,-.10,4.45);c.stroke();
+   c.beginPath();c.arc(78,35,12,0,Math.PI*2);c.fillStyle='#eceae2';c.fill();
+   for(const v of [[79,50,83,97],[82,72,115,72],[83,97,120,97],[120,97,136,138],[136,138,152,130]])line(c,...v,12,'#eceae2');
  });
  part('fcode',1280,711,280,154,()=>text(c,'A4',140,79,250,128,'#e9e1c8',{latin:true,tracking:190}));
  part('crewSign',1294,884,150,70,()=>{
@@ -82,6 +90,7 @@ function create(){
  mat.userData.outerShadow=sign.userData.outerShadow=false;
  return {parts,map,mat,sign}
 }
+const corner1=(c,k)=>{c.strokeStyle='#2b2b2a';c.lineWidth=4;c.beginPath();c.arc(30,30,26,0,Math.PI*2);c.stroke();glyph(c,k,30,30,k==='1'?11:18,29,'#2b2b2a',0);};
 /** Boxed train-protection marks beside the crew door (ST = ATS-ST, PT = ATS-PT). Letter shapes, the
  * even stroke and the frame with one divider and rounded corners follow a close view supplied by
  * the owner; size and place are read off registered photographs A2, A5, A8 (car 1) and A205, A7 (car 6),
@@ -117,19 +126,30 @@ export function markings(m){
  }
  function side(ctx,s,dir,n,row) {
   const {form}=ctx;
-   patch(form,s,'number'+n,dir,n===1?-.046:0,1.262,.826,.139,.0046);
+   patch(form,s,'number'+n,dir,NUMBER.x[n],NUMBER.y,NUMBER.w,NUMBER.h,.0012);
+   feet(ctx,s,dir,n);
    if(n===1)patch(form,s,'clover',dir,-6.375,2.327,.397,.444,.0045);
-   if(n===1&&dir>0||n===6&&dir<0)patch(form,s,'jr',dir,n===1?-10.325:8.69,1.292,.213,.105,.0046);
+   if(n===1&&dir>0||n===6&&dir<0)patch(form,s,'jr',dir,n===1?-10.325:8.69,1.212,.222,.1167,.0014);
    for(const x of res[n]){
     // Seat-class roll: the same recessed window as the destination, in small.
     const {y,w,h,open,r}=RULE,[a,b,c,d]=parts['rule'+n],up=unit(sub(s(x,y+.001),s(x,y-.001)));
     recess({form,m},sign,(p,q,e=0)=>s(x+dir*p,y+q,e),w,h,{open,r,film:frame(s(x,y,-.0275),[dir,0,0],up),uv:(u,v)=>[(a+c*u)/2048,1-(b+d*(1-v))/1024]});
    }
    for(let d of row.doors){
-     const x=d.x-(d.x>0?1:-1)*(d.w*.5+.162);
-     patch(form,s,'nosmoke',dir,x,2.715,.092,.092,.0048);
-     if(n===2&&d.x>0)patch(form,s,'wheelchair',dir,x,2.568,.156,.161,.0044);
+     const x=d.x-(d.x>0?1:-1)*(d.w*.5+.200);
+     patch(form,s,'nosmoke',dir,x,2.648,.100,.096,.0014);
+     if(n===2&&d.x>0)patch(form,s,'wheelchair',dir,x-.030,2.482,.176,.181,.0030);
    }
+ }
+ /** Marks at the foot of the side: the position of the corner in a ring and, at the coupled end, a black triangle over the
+  * joint of the sill. Seen on the Nagano end of cars 2-5 (both sides), of car 6 (right, triangle only) and beside the cabs
+  * of Kuro383-2 and Kumoha383-10; right-hand rings are only legible as rings and follow the rule 1 right, 2 left. */
+ function feet({form},s,dir,n){
+  const xe=[0,0,10.4,10.4,10.4,10.4,10.475][n];
+  if(xe)patch(form,s,'arrow',dir,xe-.112,.981,.052,.054,.0009);
+  if(n>1&&n<6)patch(form,s,dir>0?'foot1':'foot2',dir,xe-.258,.981,.056,.056,.0009);
+  if(n===1&&dir<0)patch(form,s,'foot2',dir,7.165,.981,.056,.056,.0009);
+  if(n===6&&dir<0)patch(form,s,'foot1',dir,-8.295,.981,.056,.056,.0009);
  }
  function crew(form,s,dir,x,pane,leaf=form){
   const [off,y]=x>0?[.461,1.353]:[-.438,dir>0?1.380:1.428],w=PLATE.w+8/6115,h=PLATE.h+8/6115,[u,v,du,dv]=boxes.at,l=x+off-w/2;

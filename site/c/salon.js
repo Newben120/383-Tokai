@@ -2,6 +2,7 @@ import {layout} from '../a/layout.js';
 import {roomFace} from '../a/entry-door.js';
 import {crewRoom} from '../a/crew-door.js';
 import {lin,smooth} from '../a/form.js';
+import {HEM} from './mesh.js';
 import {SHAPE,CAB6_TAPER,cabNarrow,partition} from '../a/profile.js';
 import {CAP0,JOIN_RIGHT,sideAt,roofAt,liningGap as gap,liningAt} from '../a/kuro-section.js';
 const white=0xe9e8e1,edge=0xb6b6ae,metal=0x9d9c96,pvc=0xb2a394;
@@ -170,7 +171,7 @@ function windows(ctx,d) {
  }
  function line(x0,x1,y0,y1){
   if(x1-x0<=.0001||y1-y0<=.0001)return;
-  const cut=s.cab?s.cab.partition:100,f=(a,e,paint)=>{if(e>a)b.face('base',paint,(a+e)*.5,(y0+y1)*.5,d*1.325,e-a,y1-y0,0,-d)};
+  const cut=s.cab?s.cab.partition:100,Y=[y0,...HEM.filter(v=>v>y0+.001&&v<y1-.001),y1],f=(a,e,paint)=>{if(e>a)for(let i=1;i<Y.length;i++)b.face('base',paint,(a+e)*.5,(Y[i]+Y[i-1])*.5,d*1.325,e-a,Y[i]-Y[i-1],0,-d)};
   if(s.green){f(x0,Math.min(x1,cut),wcolor);skirt(Math.max(cut,x0),x1,y0,y1);}
   else if(s.no===6){drawn(x0,Math.min(x1,cut),y0,y1);f(Math.max(cut,x0),x1,wcolor)}
   else f(x0,x1,wcolor);
@@ -202,8 +203,8 @@ function windows(ctx,d) {
   if(lo>=up)continue;
   line(cursor,lo,0,1.825);
   line(lo,up,0,Math.min(1.825,y0));
-  line(lo,up,y1,1.825);
-  if(y1>1.825&&kind==='door'){
+  if(kind!=='door')line(lo,up,y1,1.825);
+  if(kind==='door'){
    // The lining below the curved header is not carried across the doorway.
    b.box('base',0xd9d3ca,x,1.87,d*1.283,w,.086,.038);
   }

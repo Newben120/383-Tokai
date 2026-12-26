@@ -24,13 +24,15 @@ function finishes(materials,car){
    ['warm',0x7c746a,.44,.12],['sealPale',0x8f918e,.62,.04],['hair',0x8a8883,.37,.61],['rib',0xb3b5b4,.36,.62],['inner',0xc6b79e,.62,.05],
    ['fasciaJoint',0x4b4e50,.42,.18],['well',0x0d0e0f,.92,0],
    ['bowl',0xd5d2bf,.20,.84],['redBowl',0x602729,.35,.57],['ember',0x36191b,.29,.41],
-   ['doorReveal',0xc5c6c0,.34,.45],['grab',0xb9bcbd,.30,.72],['pocketWarm',0x24221f,.62,.06],['roofGroove',0x4c4a45,.62,.35],['pocketWhite',0x7d8181,.60,.04],['pocketOrange',0x7a2d10,.58,.04],['signReveal',0xc3c4c2,.55,.06],['hatchJoint',0x3a3d3f,.62,.05],['paneTrim',0x6f7578,.34,.55],['prism',0xb7b0a3,.25,.56],['redPrism',0x68222a,.28,.32],['signBox',0x101215,.70,.03],['signFrame',0x2b2d31,.38,.05],['cabDoor',0x646b70,.66,.04],['cabFrame',0x474c50,.55,.10],['cabTrim',0x232628,.62,.03]
+   ['doorReveal',0xc5c6c0,.34,.45],['grab',0xb9bcbd,.30,.72],['pocketWarm',0x24221f,.62,.06],['roofGroove',0x4c4a45,.62,.35],['pocketWhite',0x7d8181,.60,.04],['pocketOrange',0x7a2d10,.58,.04],['signReveal',0xc3c4c2,.55,.06],['hatchJoint',0x3a3d3f,.62,.05],['paneTrim',0x6f7578,.34,.55],['blade',0x6e675d,.66,.04],['endcoat',0x6a6053,.80,.08],['paneEdge',0xa7a99f,.42,.35],['lampSmoke',0x141617,.16,.10],['lampClear',0x9da09a,.14,.25],['prism',0xb7b0a3,.25,.56],['redPrism',0x68222a,.28,.32],['signBox',0x101215,.70,.03],['signFrame',0x2b2d31,.38,.05],['cabDoor',0x646b70,.66,.04],['cabFrame',0x474c50,.55,.10],['cabTrim',0x232628,.62,.03]
   ])x[k]=mk(k,c,r,v);
   // Room side of the crew doors: lit by the cab, not by the open sky.
   for(const k of ['cabDoor','cabFrame','cabTrim','doorReveal'])x[k].userData.cabin=true;
   x.apron=apronFinish(materials.dark,'apron-soiled',0xa4a5a2,true);x.apronEdge=apronFinish(materials.dark,'apron-lip',0xb2b3b0,false);x.apronGate=apronFinish(materials.dark,'apron-gangway',0xa9acad,true,true);
   x.entryInner=doorLaminate();x.entryInner.userData.cabin=true;
   // The crew-door pane reads almost black from outside on every car photographed.
+  // Doorway panes: near black on all six cars photographed, the vestibule just visible against the sun.
+  x.doorGlass=laminated(materials.glass,'door-pane',.18,.046,.005,.94);
   x.crewGlass=laminated(materials.glass,'crew-door-pane',.20,.052,.008,.80);
   cache.set(materials,x);
  }

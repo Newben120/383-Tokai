@@ -3,7 +3,7 @@
  * Scale/pitch estimates from 2023-06-27 close-ups; exact A4 counts unknown. */
 import * as T from 'three';
 import {mk} from './form.js';
-import {crown,EAVES,S} from './profile.js';
+import {crown,EAVES,EDGE,S} from './profile.js';
 const clamp=(t,a,b)=>Math.min(b,Math.max(a,t));
 const ridge=(r,m,s)=>Math.exp(-.5*((r-m)/s)**2);
 let weld;
@@ -26,7 +26,7 @@ function material(){
 }
 export function sideZ(no,x,y){
  if(y<=EAVES)return S(1)(x,y)[2];
- let a=1.05,b=1.376;for(let i=0;i<18;i++){const k=.5*(a+b);if(crown(x,k,no)>y)a=k;else b=k;}
+ let a=1.05,b=EDGE;for(let i=0;i<18;i++){const k=.5*(a+b);if(crown(x,k,no)>y)a=k;else b=k;}
  return .5*(a+b);
 }
 export function pressings(form,no,side,center,w,h,y){

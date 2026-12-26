@@ -4,14 +4,15 @@ import {mountTruck} from './bogie.js';
 import {mountRoof} from './roof.js';
 import {mountUnder} from './under.js';
 import {mountLink} from './gangway.js';
+import {mountEnds} from './car-end.js';
 import {pantograph} from './collector.js';
 import {V} from './shop.js';
 
 export function build(ctx){
   const {car,body,camera}=ctx,idx=car.no-1;
   const trucks=[mountTruck(ctx,0),mountTruck(ctx,1)],under=mountUnder(ctx);
-  const roof=mountRoof(ctx),pan=pantograph(ctx),link=mountLink(ctx);
-  const at=V(0,0,0),levels=[1,1,1,1,1,1,1,1];
+  const roof=mountRoof(ctx),pan=pantograph(ctx),link=mountLink(ctx),ends=mountEnds(ctx);
+  const at=V(0,0,0),levels=[1,1,1,1,1,1,1,1,1];
   const x=car.bogies[0];
   const views={
     bogie:{anchor:'root',position:[x+.95,.694,-4.86],target:[x+.045,.509,-.81],fov:33},
@@ -42,8 +43,10 @@ export function build(ctx){
     const pl=selected&&(state.view==='panto'||state.view==='roof')?0:level(5,7.6,4.11,0,1.39,1.63);
     roof.update(rl,car.no===6?Math.min(pl,level(7,-8.2,3.61,0)):pl);
     pan?.update(m,p,pl);
-    link.update(state,master,level(6,-car.length*.5,1.93,0,1.04));
+    const joint=level(6,-car.length*.5,1.93,0,1.04);
+    link.update(state,master,joint);
+    ends.update(Math.min(joint,level(8,car.length*.5,1.93,0,1.04)));
   }
   update(ctx.state||{});
-  return {views,update,trucks,under,roof,pan,link};
+  return {views,update,trucks,under,roof,pan,link,ends};
 }

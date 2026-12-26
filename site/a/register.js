@@ -18,3 +18,7 @@ export function frontPlate(f,no){const v=PORT_FRONT[no],[sx,sy]=pitch(f,v);retur
 // Seat-class roll, cut in the sheet the same way. Car 1 of a set at Nagoya, 2023-06-27 (Commons, "Series 383 sub sign"):
 // opening .375-.385 x .130-.133 with corners of .028, film visible over .345 x .109.
 export const RULE={y:2.9425,w:.351,h:.1087,open:[.382,.132],r:.028};
+
+// Window pillar that carries the indicator lamps (all cars, both sides, 2008-2026) and the gap it makes in the two lines
+// of the shoulder; radius of the rounded body-end corner and width left bare of livery beside it.
+export const LAMP_X=[null,-.10,.87,.15,1.25,1.25,1.25],LAMP_GAP=.068,CORNER={r:.030,w:.037};

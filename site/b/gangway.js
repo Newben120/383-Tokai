@@ -33,25 +33,27 @@ function endCoupler(g,no){
   g.rod('sole',[x(.024),1.009,0],[x(.012),1.009,0],.023,9);
 }
 
-function joint(g,wide,half){
+function joint(g,wide,half,bus=false){
   const h=wide?.46:.435,len=half?.25:GAP;
-  // Visual double-walled gaiter. Aperture matches A’s endwall. Repeated
-  // angular folds are actual shell surfaces, not transparent cards.
+  // Grey outer skin as seen through the gap between the fairings (Moha383-7, Saha383-7, Moha383-107): nearly plain, with
+  // shallow waves, up to about 3.3 m under a paler capping. Aperture matches A’s endwall.
   const steps=half?(g.mid?10:4):(g.mid?20:8);
-  const fold=(j)=>g.mid?(j%2?.053:.007):(j%2?.035:.005);
+  const fold=(j)=>g.mid?(j%2?.008:.002):.005;
   const sections=[];
   for(let j=0;j<=steps;j++){
-    const f=fold(j),x=-j*len/steps,b=h+.078+f,lo=1.012-f,hi=3.167+f,q=.069;
+    const f=fold(j),x=-j*len/steps,b=h+.078+f,lo=1.012-f,hi=3.274+f,q=.050;
     sections.push([[-b,lo+q],[-b,hi-q],[-b+q,hi],[b-q,hi],[b,hi-q],[b,lo+q],[b-q,lo],[-b+q,lo]]
       .map(([z,y])=>[x,y,z]));
   }
+  g.plain=true;
   for(let j=1;j<=steps;j++){
     const a=sections[j-1],b=sections[j];
     for(let k=0;k<8;k++){
-      const q=(k+1)%8,d=[0,a[k][1]+a[q][1]-4.18,a[k][2]+a[q][2]];
-      g.face(j%2?'belt':'rub',[a[k],a[q],b[q],b[k]],d,j%2?.86:1);
+      const q=(k+1)%8,d=[0,a[k][1]+a[q][1]-4.28,a[k][2]+a[q][2]];
+      g.face('skirt',[a[k],a[q],b[q],b[k]],d,j%2?.93:1);
     }
   }
+  g.plain=false;
   // Inner liner, floor bridge and transverse metal strips; no tread dip.
   g.box('deck',-len*.5,1.076,0,len,.088,h*2+.032,.003);
   g.box('inner',-len*.5,3.119,0,len,.049,h*2+.036,.003);
@@ -75,11 +77,6 @@ function joint(g,wide,half){
       const x0=d>0?0:-GAP;
       const x=q=>x0-d*q;
       g.box('steel',x(.013),2.111,(h+.042)*s,.036,2.096,.094,.003);
-      // Two broad anti-fall flaps with rounded rubber tips and plate clamps.
-      g.box('edge',x(.025),2.051,s*1.316,.056,1.59,.082,.008);
-      g.box('plate',x(.046),2.054,s*1.367,.079,1.581,.03,.005);
-      g.box('alum',x(.128),2.06,s*1.358,.164,1.555,.039,.009);
-      g.rod('flange',[x(.21),1.283,s*1.355],[x(.21),2.838,s*1.355],.024,9);
       if(s===1)g.box('sole',x(.083),.887,0,.181,.171,.256,.018);
       if(s===1)g.rod('oiled',[x(.078),.901,0],[x(.248),.901,0],.085,8);
       if(g.mid){
@@ -87,8 +84,6 @@ function joint(g,wide,half){
         g.box('spring',x(.024),1.095,s*.925,.037,.185,.192,.002);
         g.box('iron',x(.05),.722,s*.691,.147,.116,.119,.008);
         if(g.near){
-          g.rod('sole',[x(.068),1.259,s*1.357],[x(.068),2.848,s*1.357],.009,7);
-          for(const y of [1.338,1.802,2.274,2.776])g.pin('pin',s,x(.023),y,s*1.376,.009,.011);
           for(let j=0;j<5;j++)g.pin('flange',s,x(.019),1.176+j*.462,s*(h+.104),.014,.024);
         }
       }
@@ -103,12 +98,11 @@ function joint(g,wide,half){
   }
   g.box('stain',-.238,.861,0,half?.024:.123,.227,.303,.019);
   if(g.mid){
-    g.box('iron',-.239,3.194,0,half?.018:.04,.047,2*h+.152,.007);
+    g.box('cover',-len*.5,3.285,0,len-.03,.030,2*h+.215,.006);
     g.box('flange',-.236,1.016,0,half?.026:.081,.089,2*h+.147,.007);
     if(!half){
-      g.box('iron',-.216,3.229,.839,.446,.144,.16,.015);
-      g.rod('oiled',[.02,3.204,.793],[-.514,3.204,.793],.038,10);
-      for(const s of pm)g.rod('plate',[-.249+.227*s,3.204,.793],[-.249+.227*s,3.331,.793],.042,7);
+      // Jumper hose over the roofs from the pantograph car: seen on joints 6-5, 4-3 and 2-1 of A5 (2026), not on 5-4 and 3-2.
+      if(bus)g.cable('hoseBrown',[[-.90,3.352,.80],[-.72,3.382,.80],[-.52,3.430,.79],[-.30,3.478,.77],[-.06,3.482,.74],[.16,3.436,.71],[.34,3.392,.70],[.52,3.388,.70]],.036,g.near?12:7,g.near?24:12);
     }
   }
 }
@@ -167,7 +161,7 @@ function deform(mesh,source,m,xEnd){
 export function mountLink(ctx){
   const {car,body,cars}=ctx;
   const next=cars?.[car.no],wide=car.no===1;
-  const full=l=>stock(wide?'GC-bellows':'bellows',l,g=>joint(g,wide,false));
+  const bus=car.no%2===1,full=l=>stock((wide?'GC-bellows':'bellows')+(bus?'-bus':''),l,g=>joint(g,wide,false,bus));
   const half=(dir,l)=>{const green=(dir>0?car.no===2:car.no===1);return stock(green?'GC-hose':'hose',l,g=>joint(g,green,true));};
   const cab=car.no===1||car.no===6;
   const head=l=>stock('coupler-'+car.no,l,g=>{endCoupler(g,car.no);steps(g,car.no);});

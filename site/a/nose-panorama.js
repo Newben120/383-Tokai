@@ -7,7 +7,7 @@
  */
 import {mix,clamp,smooth,spline} from './form.js';
 import {HEAD_JOIN} from './profile.js';
-import {SOLE,EAVES,TOP,centreX,planX,sideAt,edgeAt,roofAt,roofNormalAt,joinX,JOIN_RIGHT} from './kuro-section.js';
+import {hull1 as hull,SOLE,EAVES,TOP,centreX,planX,sideAt,edgeAt,roofAt,roofNormalAt,joinX,JOIN_RIGHT} from './kuro-section.js';
 export {TOP,planX};
 export const L=1.68,J=HEAD_JOIN[1];
 /** plan: x -> camera-right |s| */
@@ -51,7 +51,6 @@ export function sideU(x,y,w=1){
 }
 // Paint and joint lines, height as a function of station along the body. The band leaves the
 // level about 0.2 m before the join; read every 5 cm off three rectified broadsides (A2, A5, A8).
-const hull=spline([[9.10,SOLE],[J,SOLE],[9.32,0.827],[9.5,0.802],[9.7,0.784],[9.95,0.759],[10.2,0.727],[10.42,0.709],[10.62,0.701],[10.8,0.689],[11,0.675,0]]);
 const bandLow=spline([[J,1.571,0],[9.32,1.571],[9.5,1.565],[9.7,1.533],[9.95,1.468],[10.2,1.394],[10.42,1.325],[10.62,1.265],[10.8,1.226],[11,1.188,0]]);
 const bandTop=spline([[8.95,1.701,0],[9.07,1.6975],[J,1.690],[9.24,1.6805],[9.32,1.667],[9.40,1.6485],[9.5,1.624],[9.7,1.573],[9.95,1.507],[10.2,1.432],[10.42,1.365],[10.62,1.303],[10.8,1.264],[11,1.228,0]]);
 const blackFoot=spline([[8.95,1.724,0],[9.07,1.7208],[J,1.7145],[9.24,1.7065],[9.32,1.6945],[9.40,1.6770],[9.5,1.6525],[9.7,1.603],[9.95,1.537],[10.2,1.463],[10.42,1.392],[10.62,1.33],[10.8,1.29],[11,1.254,0]]);

@@ -16,7 +16,7 @@ const finishes={
   blue:[0x577782,.5,.07], washed:[0xd3d6d4,.57,.28],
   // Nagoya-end coupler (A101, A7): rust-brown face, khaki castings, grey roller cover.
   rust:[0x6f5847,.88,.06], rustGrey:[0x6a6056,.84,.08], castDark:[0x5c5853,.60,.22], caseSide:[0x7e776c,.72,.16], khaki:[0x857a69,.74,.12], castGrey:[0x6f6c67,.66,.24], cover:[0x9d9c99,.56,.10],
-  soot:[0x24221f,.93,.02], beamGrey:[0xaaa79d,.60,.10], shankGrey:[0x94938f,.50,.30], rustbox:[0x6b5b4b,.90,.03], hoseBrown:[0x6d5848,.84,.02]
+  skirt:[0x61625f,.82,.03], soot:[0x24221f,.93,.02], beamGrey:[0xaaa79d,.60,.10], shankGrey:[0x94938f,.50,.30], rustbox:[0x6b5b4b,.90,.03], hoseBrown:[0x6d5848,.84,.02]
 };
 const palette={}, orm=new Uint8Array(4*Object.keys(finishes).length);
 Object.entries(finishes).forEach(([id,[rgb,r,m]],i)=>{
@@ -79,7 +79,9 @@ export class Shop{
     const k=(1+harm(x,y,z)+.068*b)*t,w=this.soil&&!CLEAN.has(c)?this.soil*(.86+3.4*harm(x*1.7,y*2.3,z*1.3)+.10*b):0;
     const i=this.xyz.length/3;
     this.xyz.push(x,y,z);this.nrm.push(a,b,d);
-    if(Math.abs(d)>.6)this.uv.push(x*.74,y*.74);
+    // Sheet metal and fabric without the cast grain: one texel of the shared relief and dust maps.
+    if(this.plain)this.uv.push(.37,.61);
+    else if(Math.abs(d)>.6)this.uv.push(x*.74,y*.74);
     else if(Math.abs(a)>.6)this.uv.push(z*.74,y*.74);
     else this.uv.push(x*.74,z*.74);
     this.orm.push(f[3],.5);

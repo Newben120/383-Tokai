@@ -10,6 +10,7 @@
  */
 import {mix,clamp,smooth,lin,spline,surfNormal,add,scale} from './form.js';
 import {SOLE,partition} from './profile.js';
+import {hull1} from './kuro-section.js';
 import {hull as hull6} from './nose-gangway.js';
 
 /** Kuro 383: a separate loft with its own plan at three levels.
@@ -22,12 +23,12 @@ const level=(tip,wide,m,n,W=WRAP)=>({b:wide,
  x:s=>W+(tip-W)*Math.pow(clamp(1-Math.pow(clamp(s/wide),m)),1/n),
  s:x=>wide*Math.pow(clamp(1-Math.pow(clamp((x-W)/(tip-W)),n)),1/m)
 });
-const wide=spline([[.14,.99],[.24,1.035],[.34,1.062],[.50,1.110],[.67,1.158],[SOLE,1.232]]);
+const wide=spline([[.14,.99],[.24,1.035],[.34,1.062],[.50,1.110],[.67,1.158],[.842,1.232]]);
 // The sides close in towards the front corners (far-side outlines of A9 head-on and A7).
-const close=spline([[.14,0,0],[.24,.010],[.30,.014],[.40,.021],[.50,.027],[.60,.032],[.70,.037],[SOLE,.040]]),wideAt=(x,y)=>wide(y)-close(y)*smooth(8.6,9.8,x);
+const close=spline([[.14,0,0],[.24,.010],[.30,.014],[.40,.021],[.50,.027],[.60,.032],[.70,.037],[.842,.040]]),wideAt=(x,y)=>wide(y)-close(y)*smooth(8.6,9.8,x);
 const kneeY=spline([[8.4,.42],[9.5,.392],[9.97,.364],[10.17,.340],[10.30,.322,0]]);
-const footY=spline([[TAIL,.838],[8.521,.752],[8.638,.662],[8.847,.543],[9.093,.425],[9.215,.348],[9.300,.293],[9.387,.253],[9.500,.236,-.04],[9.748,.232],[9.90,.230],[10.00,.219],[10.12,.198],[10.21,.177],[10.29,.157],[10.364,.140]]);
-const lip=spline([[9.16,.842],[9.35,.828],[9.60,.806],[10.07,.759],[10.32,.731],[10.49,.709],[10.62,.690]]),topY=x=>x>9.16?lip(x):SOLE;
+const footY=spline([[TAIL,.861],[8.521,.752],[8.638,.662],[8.847,.543],[9.093,.425],[9.215,.348],[9.300,.293],[9.387,.253],[9.500,.236,-.04],[9.748,.232],[9.90,.230],[10.00,.219],[10.12,.198],[10.21,.177],[10.29,.157],[10.364,.140]]);
+const lip=spline([[9.16,.8365],[9.35,.828],[9.60,.806],[10.07,.759],[10.32,.731],[10.49,.709],[10.62,.690]]),topY=x=>x>9.16?lip(x):hull1(x);
 const T=level(10.515,1.158,4.0,2.45),K=level(10.288,1.052,2.7,2.75),F=level(10.366,1.020,3.2,2.8);
 function row(l,a,W=WRAP){const s0=.80;if(a<=.6)return [l.x(s0*a/.6),s0*a/.6/l.b];const x=mix(l.x(s0),W,Math.min(1,(a-.6)/.4));return [x,l.s(x)/l.b];}
 export function kuroApron(u,v){
@@ -47,7 +48,7 @@ export function kuroApron(u,v){
  * head-on (lower edge, crease, port), A205 (rear edge, plan) and A6/A7. */
 // Corner of the plan solved on the far-side outlines of A7, A6 and A101.
 const WRAP6=9.68,TAIL6=9.24;
-const wide6=spline([[.10,1.043],[.22,1.086],[.34,1.110],[.50,1.141],[.67,1.172],[.785,1.198],[SOLE,1.216]]);
+const wide6=spline([[.10,1.043],[.22,1.086],[.34,1.110],[.50,1.141],[.67,1.172],[.785,1.198],[.842,1.216]]);
 // The front stands almost upright and some 5 cm behind the lower edge of the shell (A205, A6, A7).
 // The front corners stand up to 5.7 cm further out than a plain superellipse: hole and slot edges
 // triangulated on A6, A7, A101 and A205 (1 to 5 mm apart) with the far-side outlines kept.

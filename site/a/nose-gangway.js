@@ -10,6 +10,8 @@
  *   into the straight side with its curvature dying to nothing (no ridge in reflections)
  */
 import {mix,clamp,smooth,spline} from './form.js';
+import {hull6 as hull} from './kuro-section.js';
+export {hull};
 import {SOLE,EAVES,HEAD_JOIN,CAB_HALF,crown,capEdge,fold6,tuck6} from './profile.js';
 export const L=1.68,J=HEAD_JOIN[6],TOP=3.44;
 // Centre line, nearly upright from the lamps to the chin. The fold above the lower edge is
@@ -60,7 +62,6 @@ export function sideU(x,y){
 }
 export const faceU=(s,y)=>{s=Math.abs(s);return s<=FLAT?s:sideU(planX(s,y),y);};
 // Paint and joint lines, height as a function of station along the body.
-export const hull=spline([[9.10,SOLE,0],[9.29,.840],[9.41,.832],[9.53,.822],[9.77,.803],[9.94,.785],[10.04,.767],[10.12,.749],[10.19,.732],[10.24,.719],[10.29,.707],[10.35,.695],[10.41,.685],[10.46,.678],[10.60,.673,0]]);
 const bandLow=spline([[J,1.571,0],[9.80,1.571],[9.90,1.564],[9.99,1.549],[10.07,1.531],[10.152,1.513],[10.22,1.501],[10.284,1.492],[10.36,1.486],[10.437,1.483],[10.60,1.481,0]]);
 const bandTop=spline([[J,1.701,0],[9.70,1.690],[9.79,1.671],[9.90,1.648],[9.993,1.622],[10.08,1.596],[10.154,1.574],[10.22,1.556],[10.284,1.541],[10.36,1.528],[10.435,1.520],[10.60,1.515,0]]);
 const bandFoot=spline([[J,1.724,0],[9.70,1.719],[9.79,1.708],[9.90,1.689],[10.02,1.655],[10.10,1.626],[10.15,1.606],[10.20,1.587],[10.24,1.575],[10.29,1.564],[10.34,1.557],[10.40,1.553],[10.48,1.549],[10.60,1.547,0]]);
