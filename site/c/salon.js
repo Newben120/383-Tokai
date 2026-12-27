@@ -25,7 +25,7 @@ function floor(ctx) {
   b.box('base',0x554f46,mid,-.011,0,L,.019,2*edge-.014);
   // Ordinary cars: glossy terracotta path between dark, speckled sheet that also runs up the foot of the wall.
   // The Green car is laid with carpet tiles from wall to wall.
-  const green=s.green&&g,z=green?.25:.265,fm=green?'floor1':deck?'deckFloor':'floor0',scale=green?CARPET:deck?6:LINO,tone=g?(s.green?0xffffff:0x565850):cab?0x8b918d:0xb9b29e;
+  const green=s.green&&g,z=green?.25:.265,fm=green?'floor1':deck?'deckFloor':'floor0',scale=green?CARPET:deck?6:LINO,tone=g?(s.green?0xffffff:0x565850):cab?0x8b918d:s.green?0xb9b29e:0x8b8474;
   const rug=(z0,z1,key,tint)=>b.quad(key,tint,[x0,0,z0],[x0,0,z1],[x1,0,z1],[x1,0,z0],[z0*scale,x0*scale,z1*scale,x1*scale]);
   rug(-z,z,g&&!s.green?'aisle':fm,g&&!s.green?0xa57665:tone);
   for(const d of [-1,1]){

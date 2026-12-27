@@ -19,10 +19,10 @@ const pi=Math.PI;
 export const HEM=[0,.05,.10,.16];
 /** What a polished tube shows of a room: lit ceiling above, dark band at eye level, floor below. The even light inside the car
  * gives a tube no such contrast, so it is laid into the vertex colours. `up` is 1 for an upright tube, 0 for a level one. */
-const LEVEL=[[-1,.62],[-.55,.80],[-.18,.40],[.10,.38],[.42,.92],[.72,1.22],[1,.98]];
+const LEVEL=[[-1,.34],[-.62,.66],[-.24,.12],[.14,.10],[.46,.72],[.74,1.75],[1,.95]];
 function polish(x,y,z,up){
  let i=1;while(i<LEVEL.length-1&&y>LEVEL[i][0])i++;const [a,f]=LEVEL[i-1],[e,g]=LEVEL[i],level=f+(g-f)*Math.max(0,Math.min(1,(y-a)/(e-a)));
- return level+(.44+.70*(.5+.5*Math.cos(2*Math.atan2(z,x)+.7))**1.4-level)*up;
+ return level+(.16+1.25*(.5+.5*Math.cos(2*Math.atan2(z,x)+.7))**2-level)*up;
 }
 export class Batch {
  constructor(mat){this.mat=mat;this.groups=new Map()}

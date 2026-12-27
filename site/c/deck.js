@@ -180,11 +180,14 @@ function counterAndRecess(ctx){
  for(const [y,q] of [[.074,.004],[1.7195,.005]])hi.pipe('metal',TRIM,front.map(([x,z])=>[x,y,z]),q,5,{caps:false});
  // Niche: warm lit back, the folded service screen boxed into the corner.
  // The two small lamps wash the panels: bright under each lamp, dim towards the counter.
- const lamps=[x0+.185,x1-.225],glowOn=(W,c,u,w,at,key='laminate')=>{const nx=8,ny=10,r=c>>16,g=c>>8&255,q=c&255;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const U0=u-w/2+w*i/nx,Y0=.934+.782*j/ny,[X,,Z]=W.at(U0+w/nx/2,0,0),y=Y0+.039;let k=.60;for(const l of lamps){const d=Math.hypot(X-l,Z+.790),h=1.7155-y;k+=.62*Math.exp(-((d-.05-h*.42)**2)/(.012+.05*h))*(1-.62*h/.782);}k=Math.min(1.12,k);const m=(v,s)=>Math.max(0,Math.min(255,Math.round(v*k*s)));W.face(key,m(r,1)<<16|m(g,.985)<<8|m(q,.93),U0+w/nx/2,y,w/nx+.0004,.0786);}};
- const V=new Wall(ctx,x0,-1.298,0,1);glowOn(V,0xe4d6bf,(x1-x0)/2,x1-x0);
- glowOn(new Wall(ctx,x1-.002,0,-1,0),0xe8dac4,-(1.300+inner)/2,1.300-inner);
+ const lamps=[x0+.185,x1-.225],glowOn=(W,c,u,w)=>{const nx=12,ny=16,rows=[];
+  for(let j=0;j<=ny;j++){const y=.934+.782*j/ny,h=1.7165-y,row=[];for(let i=0;i<=nx;i++){const p=W.at(u-w/2+w*i/nx,y);let k=.42;
+   for(const l of lamps){const d=Math.hypot(p[0]-l,p[2]+.790);k+=1.05*Math.exp(-((d-.06-h*.38)**2)/(.006+.10*h*h+.012*h))*(1-.72*h/.782);}row.push([...p,Math.min(1.35,k)]);}rows.push(row);}
+  b.skin('laminate',c,rows,{closed:false,uv:5});};
+ const V=new Wall(ctx,x0,-1.298,0,1);glowOn(V,0xe6cfae,(x1-x0)/2,x1-x0);
+ glowOn(new Wall(ctx,x1-.002,0,-1,0),0xe6cfae,-(1.300+inner)/2,1.300-inner);
  const bx=x0+.330,be=x1-.105,bz=-.865;
- b.box('laminate',0xe6d9c6,(bx+be)/2,1.325,(bz-1.300)/2,be-bx,.782,1.300+bz);glowOn(new Wall(ctx,bx-.0008,0,-1,0),0xe8dac4,(bz-1.300)/2,1.300+bz);glowOn(new Wall(ctx,0,bz+.0008,0,1),0xf0e4d0,(bx+be)/2,be-bx);
+ b.box('laminate',0xe6d9c6,(bx+be)/2,1.325,(bz-1.300)/2,be-bx,.782,1.300+bz);glowOn(new Wall(ctx,bx-.0008,0,-1,0),0xead4b4,(bz-1.300)/2,1.300+bz);glowOn(new Wall(ctx,0,bz+.0008,0,1),0xf0dcbd,(bx+be)/2,be-bx);
  for(const [x,z] of [[bx,bz],[be,bz]])hi.rod('base',0xc2b299,x,.935,z,x,1.715,z,.006,8);
  const F=new Wall(ctx,0,bz,0,1);F.line(be-.150,.94,be-.150,1.71,.004,0xa99c88);F.bezel('base',0xd9cbb5,be-.235,1.385,.072,.150,.012,[[0,0],[.003,.008],[.012,.009],[.018,.002]],{n:3,fill:'metal',fillColor:0xc9cac7});F.plate('base',0x3a3b39,be-.235,1.385,.012,.095,.003,.004,.003);
  for(const [x,z] of [[bx+.02,bz-.02],[be+.02,bz-.02]])hi.plate('metal',0x6d6e69,x,.940,z,.050,.030,.012,.004,[0,0,0],{n:1});
