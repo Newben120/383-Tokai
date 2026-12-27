@@ -172,25 +172,27 @@ function doorHead(ctx,d,x0,x1,xd){
 }
 // Car 2, Nagano end: the former sales counter on the left and the recess of the removed telephone on the right (383_55, 76; od 46; sev 08, 09).
 function counterAndRecess(ctx){
- const {b,hi}=ctx,x0=8.429,x1=9.387,inner=.472,r=.255,beige=0xdfd0bb,top=0x5a4a42,wall=PAINT.wall;
+ const {b,hi}=ctx,x0=8.429,x1=9.387,inner=.472,r=.255,beige=0xdfd0bb,top=0x66615b,wall=PAINT.wall;
  const turn=arc(x0+r,-inner-r,r,180,90,16),front=[[x0,-1.322],[x0,-1.2],[x0,-inner-r-.03],...turn,[x0+r+.03,-inner],[x1,-inner]];
  sheet(b,'base',PAINT.foot,front,0,.070);sheet(b,'laminate',wall,front,.070,.902);sheet(b,'laminate',wall,front,1.716,CEIL);
  const plan=(e,y,t,key,c)=>b.prism(key,c,[[x0-e,-1.300],...arc(x0+r,-inner-r,r+e,180,90,16),[x1,-inner+e],[x1,-1.300]],y,t,{flat:true,bevel:.006});
  plan(.010,.9175,.031,'gloss',top);plan(0,1.7205,.009,'laminate',0xe8ddcb);
  for(const [y,q] of [[.074,.004],[1.7195,.005]])hi.pipe('metal',TRIM,front.map(([x,z])=>[x,y,z]),q,5,{caps:false});
  // Niche: warm lit back, the folded service screen boxed into the corner.
- const V=new Wall(ctx,x0,-1.298,0,1);V.face('laminate',0xc9b79f,(x1-x0)/2,1.325,x1-x0,.782);
- new Wall(ctx,x1-.002,0,-1,0).face('laminate',0xd8c8b1,-(1.300+inner)/2,1.325,1.300-inner,.782);
+ // The two small lamps wash the panels: bright under each lamp, dim towards the counter.
+ const lamps=[x0+.185,x1-.225],glowOn=(W,c,u,w,at,key='laminate')=>{const nx=8,ny=10,r=c>>16,g=c>>8&255,q=c&255;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const U0=u-w/2+w*i/nx,Y0=.934+.782*j/ny,[X,,Z]=W.at(U0+w/nx/2,0,0),y=Y0+.039;let k=.60;for(const l of lamps){const d=Math.hypot(X-l,Z+.790),h=1.7155-y;k+=.62*Math.exp(-((d-.05-h*.42)**2)/(.012+.05*h))*(1-.62*h/.782);}k=Math.min(1.12,k);const m=(v,s)=>Math.max(0,Math.min(255,Math.round(v*k*s)));W.face(key,m(r,1)<<16|m(g,.985)<<8|m(q,.93),U0+w/nx/2,y,w/nx+.0004,.0786);}};
+ const V=new Wall(ctx,x0,-1.298,0,1);glowOn(V,0xe4d6bf,(x1-x0)/2,x1-x0);
+ glowOn(new Wall(ctx,x1-.002,0,-1,0),0xe8dac4,-(1.300+inner)/2,1.300-inner);
  const bx=x0+.330,be=x1-.105,bz=-.865;
- b.box('laminate',0xe6d9c6,(bx+be)/2,1.325,(bz-1.300)/2,be-bx,.782,1.300+bz);new Wall(ctx,bx-.0008,0,-1,0).face('laminate',0xd4c3ab,(bz-1.300)/2,1.325,1.300+bz,.782);
+ b.box('laminate',0xe6d9c6,(bx+be)/2,1.325,(bz-1.300)/2,be-bx,.782,1.300+bz);glowOn(new Wall(ctx,bx-.0008,0,-1,0),0xe8dac4,(bz-1.300)/2,1.300+bz);glowOn(new Wall(ctx,0,bz+.0008,0,1),0xf0e4d0,(bx+be)/2,be-bx);
  for(const [x,z] of [[bx,bz],[be,bz]])hi.rod('base',0xc2b299,x,.935,z,x,1.715,z,.006,8);
  const F=new Wall(ctx,0,bz,0,1);F.line(be-.150,.94,be-.150,1.71,.004,0xa99c88);F.bezel('base',0xd9cbb5,be-.235,1.385,.072,.150,.012,[[0,0],[.003,.008],[.012,.009],[.018,.002]],{n:3,fill:'metal',fillColor:0xc9cac7});F.plate('base',0x3a3b39,be-.235,1.385,.012,.095,.003,.004,.003);
  for(const [x,z] of [[bx+.02,bz-.02],[be+.02,bz-.02]])hi.plate('metal',0x6d6e69,x,.940,z,.050,.030,.012,.004,[0,0,0],{n:1});
  for(const [x,z] of [[x0,-1.302],[x1,-inner]])b.box('metal',TRIM,x+(x===x0?.004:-.010),1.325,z+(x===x0?.014:-.012),.022,.790,.026);
  for(const x of [x0+.185,x1-.225])downlight(ctx,x,1.7155,-.790,.040,'warm',0xffe2b4);
  // Rail round the edge of the counter, down beside the door.
- hi.pipe('bright',0x9a9c98,[[x0+.004,.610,-1.262],[x0-.050,.610,-1.262],[x0-.050,.905,-1.262],...arc(x0+r,-inner-r,r+.050,180,90,14).map(([x,z])=>[x,.905,z]),[x1-.045,.905,-inner+.050],[x1-.045,.905,-inner+.004]],.0150,12,{bend:.045,steps:4});
- hi.rod('bright',PAINT.chrome,x0+.002,.610,-1.262,x0-.006,.610,-1.262,.026,18);
+ hi.pipe('bright',PAINT.chrome,[[x0+.004,.500,-1.262],[x0-.050,.500,-1.262],[x0-.050,.905,-1.262],...arc(x0+r,-inner-r,r+.050,180,90,14).map(([x,z])=>[x,.905,z]),[x1-.045,.905,-inner+.050],[x1-.045,.905,-inner+.004]],.0150,12,{bend:.045,steps:4});
+ hi.rod('bright',PAINT.chrome,x0+.002,.500,-1.262,x0-.006,.500,-1.262,.026,18);
  const W=new Wall(ctx,x0,0,-1,0);
  W.bezel('metal',0xb4b8b8,-1.045,.735,.270,.215,.010,[[0,0],[.003,.012],[.014,.014],[.020,.012],[.034,.003]],{n:2,fill:'metal',fillColor:0x9da2a3});W.tag('waste',-1.045,.735,.120,.055,.0045);
  const on=a=>{const q=a*Math.PI/180;return new Wall(ctx,x0+r-r*Math.cos(q),-inner-r+r*Math.sin(q),-Math.cos(q),Math.sin(q));};
@@ -207,6 +209,7 @@ function counterAndRecess(ctx){
  b.quad('laminate',0xc6c7c1,[xp,y0,o0],[xp+dp,y0,o0],[xp+dp,y1,o0],[xp,y1,o0]);b.quad('laminate',0xc6c7c1,[xp+dp,y0,o1],[xp,y0,o1],[xp,y1,o1],[xp+dp,y1,o1]);
  R.bezel('metal',TRIM,zc,(y0+y1)/2,o1-o0+.044,y1-y0+.044,.014,[[0,0],[.002,.009],[.020,.010],[.024,-.004]],{n:3});
  B.bezel('metal',0xb9bab5,zc+.03,1.505,.330,.235,.006,[[0,0],[.002,.030],[.016,.032],[.020,.024]],{n:1,fill:'gloss',fillColor:0xd9dcda});
+ B.plate('laminate',0xc2c3be,zc+.03,1.130,.370,.330,.003,.003);for(const q of [-.165,.165])for(const y of [.985,1.275])B.disc('metal',0x84857f,zc+.03+q,y,.006,.003,.002,8);
  R.rail([[o0-.030,.800,0],[o0-.030,.800,.058],[1.262,.800,.058],[1.262,.480,.058],[1.262,.480,0]],.0150,.045);
  for(const [a,e] of [[.560,.880],[.888,1.215]])R.bezel('metal',0xaeafaa,(a+e)/2,.420,e-a,.640,.004,[[0,0],[.001,.003],[.006,.004],[.009,.001]],{n:1,fill:'laminate',fillColor:wall,uv:5});
  R.plate('base',0xf1f0ea,.700,.625,.130,.056,.001,.004,.002,{n:1});R.tag('extinguisher',.700,.625,.118,.033,.0038);R.plate('metal',0x8b8c87,.835,.400,.032,.082,.004,.006,.002);R.plate('base',0x2e302f,.835,.400,.013,.040,.002,.004,.006);

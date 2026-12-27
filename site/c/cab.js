@@ -37,7 +37,7 @@ function worktop(b,hi,outline,h,{sides=true,inset=.012,edge=.034}={}){
   const P=outline.map((p,i)=>{const a=outline[(i+n-1)%n],c=outline[(i+1)%n],u=[p[0]-a[0],p[1]-a[1]],v=[c[0]-p[0],c[1]-p[1]],lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1,s=area>0?1:-1,nx=-(u[1]/lu+v[1]/lv)*s,nz=(u[0]/lu+v[0]/lv)*s,l=Math.hypot(nx,nz)||1,k=Math.min(2,2/l);return [p[0]+nx/l*inset*k,p[1]+nz/l*inset*k];});
   for(let i=0;i<n;i++){const p=P[i],q=P[(i+1)%n],f=(y0,y1,c,o=0)=>{const Q=[[p[0],y0,p[1]],[p[0],y1,p[1]],[q[0],y1,q[1]],[q[0],y0,q[1]]];if(area<0)Q.reverse();b.quad('cabTop',c,...Q,[0,0,Math.hypot(q[0]-p[0],q[1]-p[1])*3,(y1-y0)*3]);};f(.06,h-edge+.002,DARK);f(0,.06,DEEP);}}
 }
-const nosing=(hi,pts,h,r=.012)=>hi.pipe('panel',TRIM,pts.map(([x,z])=>[x,h,z]),[r,r*1.25],8,{bend:.05,up:[0,1,0]});
+const nosing=(hi,pts,h,r=.012,bend=.05)=>hi.pipe('panel',TRIM,pts.map(([x,z])=>[x,h,z]),[r,r*1.25],8,{bend,up:[0,1,0]});
 /** Things that stand on a panel. All are drawn in the plane of the panel: u to the right, v up, +Z towards the driver. */
 const kit=p=>({
  tag:(id,u,v,w,h,z=.0012)=>p.tag(id,u,v,z,w,h,0,1),
@@ -93,7 +93,7 @@ function desk(ctx,b,p,end){
   worktop(b,p,[at(-.05,-.125,0),at(.95,-.125,0),at(1.055,-.118,0),at(1.083,-.085,0),at(1.083,.185,0),at(1.060,.222,0),at(-.05,.222,0)].map(q=>[q[0],q[2]]),h0-.001);
   b.prism('cabTop',TOP,[[9.360,-1.266],[9.397,-1.226],[9.450,-1.200],[9.80,-1.150],[9.80,-1.300],[9.64,-1.335],[9.356,-1.340]],h0-.012,.026,{flat:true,bevel:.001,uv:3});
   nosing(p,[[9.350,-1.345],[9.355,-1.268],[9.393,-1.231],[9.447,-1.222]],h0-.016,.016);
-  nosing(p,[at(.18,-.127,0),at(1.074,-.127,0),at(1.090,.215,0)].map(q=>[q[0],q[2]]),h0-.012,.013);
+  nosing(p,[at(.18,-.127,0),at(.95,-.127,0),at(1.057,-.120,0),at(1.0855,-.086,0),at(1.0855,.187,0),at(1.062,.224,0)].map(q=>[q[0],q[2]]),h0-.012,.013,.022);
  }else{
   worktop(b,p,[[9.430,-1.186],[9.430,-.276],[9.330,-.276],[9.330,-.270],[9.985,-.270],[9.985,-1.12],[9.85,-1.176],[9.640,-1.190]],h0,{sides:false});
   b.prism('cabTop',DEEP,[[9.640,-1.12],[9.640,-.30],[9.97,-.30],[9.97,-1.10]],.345,.68,{flat:true,bevel:.002});

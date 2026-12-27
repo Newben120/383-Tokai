@@ -215,7 +215,7 @@ function washroom(ctx){
  // Counter: marbled cream slab round an oval grey bowl, low upstand at the wall.
  const bz=-(OUT-.262);top(ctx,'gloss',0xeadccb,x,y,bz,.216,.158,x0+.002,x1-.002,-OUT+.002,zf);
  hi.skin('gloss',0xe6d7c4,[x0+.002,x1-.002].map(q=>[[zf,y],[zf+.005,y-.002],[zf+.009,y-.008],[zf+.009,y-.044],[zf+.004,y-.050],[zf-.052,y-.050]].map(([z,h])=>[q,h,z])),{closed:false});
- bowl(ctx,'gloss',0xe4dccd,x,y,bz,.210,.152,.125,{edge:.007,inside:0xb1b6b1});hi.rod('bright',0x9a9c97,x,y-.124,bz,x,y-.120,bz,.022,22);hi.rod('base',0x1d2020,x,y-.120,bz,x,y-.1185,bz,.013,16);
+ bowl(ctx,'gloss',0xe4dccd,x,y,bz,.210,.152,.125,{edge:.007,inside:0xcbcbbf});hi.rod('bright',0x9a9c97,x,y-.124,bz,x,y-.120,bz,.022,22);hi.rod('base',0x1d2020,x,y-.120,bz,x,y-.1185,bz,.013,16);
  V.plate('base',0x2b2e2d,0,y-.024,.050,.009,.002,.004,OUT+bz-.146,{n:2});
  V.plate('gloss',0xeadccb,0,y+.026,2*H-.006,.052,.014,.003);V.tag('autoTap',-e*.01,.905-.030,.052,.018,.0145);V.tag('noDrink',-e*.01,.905-.056,.080,.024,.0145);
  tap(V,0,y,.052,.105);

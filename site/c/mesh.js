@@ -17,6 +17,13 @@ export function group(parent,id,x=0,y=0,z=0){const g=new T.Group();g.name='C.'+i
 const pi=Math.PI;
 /** Heights above the floor at which the wall bends in towards the sill. */
 export const HEM=[0,.05,.10,.16];
+/** What a polished tube shows of a room: lit ceiling above, dark band at eye level, floor below. The even light inside the car
+ * gives a tube no such contrast, so it is laid into the vertex colours. `up` is 1 for an upright tube, 0 for a level one. */
+const LEVEL=[[-1,.62],[-.55,.80],[-.18,.40],[.10,.38],[.42,.92],[.72,1.22],[1,.98]];
+function polish(x,y,z,up){
+ let i=1;while(i<LEVEL.length-1&&y>LEVEL[i][0])i++;const [a,f]=LEVEL[i-1],[e,g]=LEVEL[i],level=f+(g-f)*Math.max(0,Math.min(1,(y-a)/(e-a)));
+ return level+(.44+.70*(.5+.5*Math.cos(2*Math.atan2(z,x)+.7))**1.4-level)*up;
+}
 export class Batch {
  constructor(mat){this.mat=mat;this.groups=new Map()}
  use(key) {
@@ -202,7 +209,12 @@ export class Batch {
   let nrm=up?new T.Vector3(...up):Math.abs(tan[0].y)<.9?new T.Vector3(0,1,0):new T.Vector3(1,0,0);const rings=[];
   for(let i=0;i<K+(closed?1:0);i++){const k=i%K,t=tan[k];const ref=up?new T.Vector3(...up):nrm;nrm=ref.clone().addScaledVector(t,-ref.dot(t));if(nrm.lengthSq()<1e-6)nrm=new T.Vector3(1,0,0).addScaledVector(t,-t.x);nrm.normalize();const bi=t.clone().cross(nrm),R=[];
    for(let j=0;j<n;j++){const a=(j+.5)/n*pi*2,p=path[k].clone().addScaledVector(bi,Math.cos(a)*ra).addScaledVector(nrm,Math.sin(a)*rb);R.push([p.x,p.y,p.z]);}rings.push(R);}
+  const b=this.use(key),from=b.p.length/3;
   this.skin(key,c,rings,{caps:caps&&!closed});
+  if(key==='bright')for(let j=from;j<b.p.length/3;j++){
+   v.set(b.p[j*3],b.p[j*3+1],b.p[j*3+2]);let near=0,least=1e9;path.forEach((p,i)=>{const d=p.distanceToSquared(v);if(d<least){least=d;near=i;}});
+   const f=polish(b.n[j*3],b.n[j*3+1],b.n[j*3+2],tan[near].y**2);for(let k=0;k<3;k++)b.c[j*3+k]*=f;
+  }
  }
  round(key,c,x,y,z,l,h,w,r=.018,n=2){
   const rr=Math.min(r,l*.45,h*.45,w*.45);
