@@ -271,7 +271,8 @@ function screen(ctx){
  baggageNote(ctx,face,-1);
  for(const d of [-1,1]){b.box('laminate',board,x,1.262,d*1.316,.060,1.090,.018);
   // Curtains of the end window, tied back: pale pleated cloth towards the saloon, thinner sage cloth on the cab side of the glass.
-  const drape=(X,f,paint,W0,W1,zo,n,amp)=>{const N=n*6,R=[0,.12,.24,.31,.38,.52,.75,1].map(t=>{const y=.735+t*1.055,pull=Math.exp(-(((t-.31)/.10)**2)),w=(t<.31?W0+.030*(.31-t)/.31:W0+(W1-W0)*((t-.31)/.69)**1.35)*(1-.30*pull);return Array.from({length:N+1},(_,j)=>{const u=j/N,c=Math.cos(u*Math.PI*2*n+Math.sin(u*7)*.5);return [X+f*(.014+amp*c*(1-.35*pull)),y,d*(zo-w*u),.76+.24*(c+1)/2-.10*pull];});});hi.skin('cover',paint,R,{closed:false,uv:6,flip:(d<0)===(f>0)});};
+  // Drawn on both faces: through the glass each cloth is also seen from behind.
+  const drape=(X,f,paint,W0,W1,zo,n,amp)=>{const N=n*6,R=[0,.12,.24,.31,.38,.52,.75,1].map(t=>{const y=.735+t*1.055,pull=Math.exp(-(((t-.31)/.10)**2)),w=(t<.31?W0+.030*(.31-t)/.31:W0+(W1-W0)*((t-.31)/.69)**1.35)*(1-.30*pull);return Array.from({length:N+1},(_,j)=>{const u=j/N,c=Math.cos(u*Math.PI*2*n+Math.sin(u*7)*.5);return [X+f*(.014+amp*c*(1-.35*pull)),y,d*(zo-w*u),.76+.24*(c+1)/2-.10*pull];});});for(const flip of [false,true])hi.skin('cover',paint,R,{closed:false,uv:6,flip});};
   drape(F-.030,-1,0xe2ded4,.110,.300,1.306,9,.013);drape(x+.018,1,0xb3beae,.075,.180,1.215,5,.009);
   hi.box('cover',0xdad6cb,F-.046,1.062,d*1.256,.050,.024,.096);hi.box('metal',0xa9aca7,F-.046,1.788,d*1.16,.018,.010,.300);}
 }

@@ -50,7 +50,7 @@ export function presets(s) {
   out.crewHall=cam(7.454,1.381,.014,10.202,1.174,0,69);
  }
  if(no===6){
-  out.nagoyaObservation=cam(s.last-.36,1.250,-.80,s.cab.front-.502,1.150,-.42,64);
+  out.nagoyaObservation=cam(s.last-.515,1.250,-.80,s.cab.front-.502,1.150,-.42,64);
   out.nagoyaPartition=cam(s.last+1.657,1.392,.018,s.aft-.2,1.11,0,62);
  }
  if(cab)out.cab=green?cam(8.918,1.363,-.617,10.174,1.015,-.57,72):cam(-9.29,1.357,.808,-10.265,1.015,.792,77);
