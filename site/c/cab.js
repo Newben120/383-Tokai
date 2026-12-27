@@ -208,7 +208,7 @@ function cabOne(ctx){
  // ---- Behind the glass of the partition: a cupboard on either side of the way in, at the same level.
  const X0=7.13+NOSE1+.055;for(const [z0,z1,x1] of [[-1.300,-.330,X0+.395],[.330,1.300,X0+.330]]){worktop(b,p,[[X0,z0],[X0,z1],[x1-.03,z1],[x1,z1-.03],[x1,z0]],h0);const zi=z0<0?z1:z0;nosing(p,z0<0?[[x1+.004,z0],[x1+.004,zi+.004],[X0,zi+.004]]:[[x1+.004,z1],[x1+.004,zi-.004],[X0,zi-.004]],h0-.014);}
  for(const [z,w] of [[-.93,.55],[-.47,.20]]){p.bezel('cabTop',TOP,X0+.20,h0,z,.250,w,.010,[[0,-.001,.4],[.003,.0006,.35],[.005,.0016,1]],[-Math.PI/2,0,0],{n:1,fill:'cabTop',fillColor:TOP,uv:3});p.box('metal',SATIN,X0+.27,h0+.003,z,.012,.003,.044);}
- driverSeat(p,8.735,-.712);visor(p,9.62,1.655,-.67);ceilingGrille(b,p,8.97,1.905,-.10,.86,.22);
+ driverSeat(p,8.735,-.712);visor(p,9.30,1.6485,-.660,{w:.595});ceilingGrille(b,p,8.97,1.905,-.10,.86,.22);
  // Left wall ahead of the crew door: a small plate with a white button and a key switch, and the tray of tags below the window.
  {const C=new Batch(mat),k=kit(C),MC=plane(V(9.235,.905,-1.332),V(1,0,.035),V(0,1,-.03));C.plate('cabTop',FACE,0,0,.003,.060,.250,.006,.004,[0,0,0],{n:1,back:false});k.button(.004,.062,.014,0xe7e5da,.026,false);k.tag('capDark',.004,.030,.030,.010,.0065);C.rod('metal',BRIGHT,.004,-.038,.005,.004,-.038,.014,.016,20);C.rod('panel',INK,.004,-.038,.013,.004,-.038,.0145,.008,14);k.tag('capDark',.004,-.074,.030,.010,.0065);p.stamp(C,MC);
   const B=new Batch(mat),q=kit(B),MB=plane(V(9.02,.42,-1.334),V(1,0,.012),V(0,1,-.04));B.plate('cabTop',DARK,0,.10,.004,.200,.190,.008,.004,[0,0,0],{n:1,back:false});for(const [i,id] of ['tagStop','tagATS','tagRadio','tagEB'].entries()){B.plate('base',i?0xeceee9:0xb01f2b,-.072+i*.048,.115,.012,.042,.165,.006,.002,[0,0,0],{n:1});q.tag(id,-.072+i*.048,.115,.038,.155,.0154);}p.stamp(B,MB);}
@@ -272,12 +272,13 @@ function cabSix(ctx){
   const g=D.finish(group(ctx.near,'gangway-door'),'leaf');M.decompose(g.position,g.quaternion,g.scale);g.position.x=station(6,front+.056);g.userData.part={role:'gangway-inner-door',hinge:[station(6,front+.05),-.415],opens:'inward',state:null,evidence:'estimate'};}
  hi.tag('walkCaution',front+.0515,1.395,-.505,.055,.135,1,0);
  // ---- Assistant's side: worktop to the glass with a hatch, black nosing, cupboard door in a gasket, strap on its hook.
- {const o=[[-9.735,-.545],[-9.700,-.590],[-9.700,-1.318],[-10.00,-1.305],[-10.17,-1.215],[-10.265,-1.05],[-10.335,-.80],[-10.36,-.545]].map(([x,z])=>[x,z]);worktop(B,hi,o,.722);nosing(hi,[[-9.95,-.541],[-9.735,-.541],[-9.696,-.590],[-9.696,-1.318]],.708,.013);
+ {const o=[[-9.735,-.545],[-9.700,-.590],[-9.700,-1.306],[-9.90,-1.290],[-10.02,-1.270],[-10.17,-1.200],[-10.265,-1.05],[-10.335,-.80],[-10.36,-.545]].map(([x,z])=>[x,z]);worktop(B,hi,o,.722);nosing(hi,[[-9.95,-.541],[-9.735,-.541],[-9.696,-.590],[-9.696,-1.318]],.708,.013);
   hi.bezel('cabTop',TOP,-9.985,.722,-.905,.420,.560,.012,[[0,-.001,.4],[.003,.0008,.35],[.006,.0018,1]],[-Math.PI/2,0,0],{n:2,fill:'cabTop',fillColor:TOP,uv:3});hi.box('metal',SATIN,-9.835,.725,-.90,.012,.003,.055);hi.box('panel',TRIM,-10.215,.7235,-.85,.004,.002,.50);
   hi.bezel('panel',TRIM,-9.7115,.375,-.950,.620,.560,.006,[[0,0],[0,.006],[.005,.008],[.012,.004]],[0,Math.PI/2,0],{n:1,fill:'cabTop',fillColor:DARK});hi.box('metal',SATIN,-9.703,.470,-1.225,.008,.070,.016);
   hi.box('metal',BRIGHT,-9.708,.665,-.605,.012,.040,.018);hi.pipe('panel',0xd9a227,[[-9.700,.655,-.605],[-9.690,.600,-.612],[-9.695,.42,-.606],[-9.692,.22,-.600]],.0065,8,{bend:.03});hi.round('panel',0xd9a227,-9.692,.560,-.608,.020,.050,.030,.008,2);}
  // Housings over the windscreen and the tumble-home of the ceiling (hobidas 2).
- for(const d of [-1,1])B.box('cabTop',paint,-10.02,1.880,d*.90,.34,.110,.62,0,0,0);
+ // A black board under the brow keeps the backs of the head lamps out of sight.
+ for(const d of [-1,1]){B.box('cabTop',paint,-9.900,1.880,d*.85,.18,.110,.53,0,0,0);B.box('cabTop',INK,-9.996,1.838,d*.720,.010,.216,.275,0,0,0);}
  // ---- Cab bulkhead towards the deck: pale outside, slate inside, door in the middle, a window either side.
  bulkhead(ctx);
 }

@@ -231,8 +231,8 @@ function windows(ctx,d) {
   // Moulded surround of the pane, a thin bright bead under it and the plain ledge of the wall panel.
   const X=x,cy=(y0+y1)*.5;
   hi.bezel('base',CREAM,X,cy,d*1.3255,w+.058,h+.050,.085,[[0,-.002],[0,.007],[.010,.0105],[.038,.0085],[.0505,.0045],[.054,-.012,.95],[.057,-.050,.88],[.059,-.066,.82]],[0,d>0?Math.PI:0,0],{n:4,smooth:true});
-  // Black glazing rubber round the pane.
-  hi.bezel('panel',0x1b1c1d,X,cy,d*1.3255,w+.058,h+.050,.085,[[.0585,-.062],[.063,-.0665],[.072,-.0695],[.074,-.0755]],[0,d>0?Math.PI:0,0],{n:4,smooth:true});
+  // Black glazing rubber round the pane, which stands a little further in on the panoramic car.
+  hi.bezel('panel',0x1b1c1d,X,cy,d*1.3255,w+.058,h+.050,.085,[[.0585,-.062],[.063,-.0665],[.072,-.0695],[.0745,-.0715]].map(([q,o])=>[q,s.green?Math.max(o,-.0605-(q-.0585)*.1):o]),[0,d>0?Math.PI:0,0],{n:4,smooth:true});
   hi.box('metal',0xb7b8b0,X,ledge,d*1.3225,Math.min(w+.33,edge1-edge0),.008,.008);
  }
  dress(ctx,d,panes);
