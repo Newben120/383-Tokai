@@ -126,7 +126,7 @@
     "id": "green",
     "label": "グリーン車",
     "cap": "クロ383・客室",
-    "look": "頭の白い布、青いモケット、通路・荷棚の位置関係を比較。織り・色は撮影時の照明を含むため物性測定ではありません。",
+    "look": "座席の形と並び、頭の白い布、荷棚の読書灯、天井灯の幅、奥の仕切を比較。写真から撮影位置と画角を逆算し、同じ場所から写しました（手前の仕切は省いています）。モケットの色は写真ごとに違って見え、近年の写真の灰色がかった紺に合わせました。",
     "subjects": "系列写真（2021年）／1号車",
     "actual": {
       "key": "green",
@@ -147,19 +147,30 @@
       "saved": "2026-12-27T02:28:44.879+09:00",
       "original": "gallery.mjs/compare-green.png",
       "environment": "Three.js r183 / Chromium WebGL2 / SwiftShader",
-      "camera": {
-        "position": [
-          57.545,
-          2.24,
-          0.006
+      "shot": {
+        "view": "salon",
+        "car": 1,
+        "eye": [
+          -6.5422,
+          2.4867,
+          -0.0355
         ],
-        "quaternion": [
-          -0.03340411689119723,
-          0.7060536584222851,
-          0.03337913562816429,
-          0.7065820757052523
+        "target": [
+          -1.7557,
+          1.0416,
+          -0.003
         ],
-        "vfov": 59.99999999999999
+        "vfov": 49.13,
+        "roll": 0,
+        "photo": [
+          3,
+          2
+        ],
+        "set": {
+          "saloon": true,
+          "rotate": true
+        },
+        "near": 0.8
       }
     }
   },
@@ -167,8 +178,8 @@
     "id": "regular",
     "label": "普通車",
     "cap": "普通車・客室",
-    "look": "灰緑色の座面、暖色の通路、前後列ピッチを比較。座席の丸みと奥行き、細かな布の色むらは引き続き調整対象です。",
-    "subjects": "系列写真（2021年）／2号車",
+    "look": "肩の取手、頭の布の丈、肘掛け、赤茶色の通路、天井灯を比較。写真から撮影位置と画角を逆算し、同じ場所から写しました。写っている号車は分からないため、3号車で比べています。",
+    "subjects": "系列写真（2021年）／3号車",
     "actual": {
       "key": "regular",
       "file": "Series383 Inside.jpg",
@@ -188,19 +199,68 @@
       "saved": "2026-12-27T02:28:46.370+09:00",
       "original": "gallery.mjs/compare-regular.png",
       "environment": "Three.js r183 / Chromium WebGL2 / SwiftShader",
-      "camera": {
-        "position": [
-          38.0375,
-          2.4,
-          0
+      "shot": {
+        "view": "salon",
+        "car": 3,
+        "eye": [
+          8.736,
+          2.523,
+          0.0431
         ],
-        "quaternion": [
-          -0.02396708325362846,
-          0.7067004874204585,
-          0.023967083253628462,
-          0.7067004874204585
+        "target": [
+          3.8877,
+          1.3015,
+          -0.001
         ],
-        "vfov": 65
+        "vfov": 47.34,
+        "roll": 0,
+        "photo": [
+          3,
+          2
+        ],
+        "set": {}
+      }
+    }
+  },
+  {
+    "id": "back",
+    "label": "普通車の座席の背面",
+    "cap": "サハ383・客室",
+    "look": "二段の背面テーブル、半円の留め具、運行情報のシール、窓側と通路側の取手、奥の表示器を比較。写真は表示から5号車と分かります。シールの細かい文字は読める形では再現していません。",
+    "subjects": "系列写真（2020年）／5号車",
+    "actual": {
+      "key": "back",
+      "file": "In a JR Central 383 Limited Express Shinano.jpg",
+      "author": "Tbatb",
+      "source": "https://commons.wikimedia.org/wiki/File:In_a_JR_Central_383_Limited_Express_Shinano.jpg",
+      "photo_date": "2020-01-25",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "特急しなの（383系）の普通車車内。表示器に「5・自由・次は篠ノ井」",
+      "downloaded_image": "幅1920 pxの縮小版",
+      "sha256": "700892ea66b7dc129abb9ceda1bbdbda206c486a0ae25e8f38db798c236aa9d1",
+      "use": "Licensed photo for visual comparison only. Separate from vehicle textures. Resolution may be reduced; original scenery/subject retained."
+    },
+    "model": {
+      "shot": {
+        "view": "salon",
+        "car": 5,
+        "eye": [
+          1.8601,
+          2.1943,
+          -1.0371
+        ],
+        "target": [
+          2.8573,
+          2.1965,
+          -0.9617
+        ],
+        "vfov": 53.55,
+        "roll": 2.22,
+        "photo": [
+          4,
+          3
+        ]
       }
     }
   },
@@ -249,8 +309,8 @@
     "id": "cab",
     "label": "非貫通先頭の運転室",
     "cap": "クロ383・運転台",
-    "look": "左方の計器群、右へ続く盤、座席との距離を比較。スイッチ配列や計器表示は模擬で、運転取扱を再現していません。",
-    "subjects": "系列写真（2023年）／1号車",
+    "look": "計器とモニターの並び、二つのハンドル、右奥の車掌スイッチを比較。写真から撮影位置と画角を逆算しています。写真の前面ガラスにはA6編成の札があります。計器の値と画面の内容は展示用です。",
+    "subjects": "A6編成（2023年）／1号車",
     "actual": {
       "key": "cab",
       "file": "Series 383 Cab.jpg",
@@ -270,19 +330,25 @@
       "saved": "2026-12-27T02:28:48.746+09:00",
       "original": "gallery.mjs/compare-cab.png",
       "environment": "Three.js r183 / Chromium WebGL2 / SwiftShader",
-      "camera": {
-        "position": [
-          61.512,
-          2.625,
-          -0.599
+      "shot": {
+        "view": "cab",
+        "car": 1,
+        "eye": [
+          7.6083,
+          2.7321,
+          -0.6064
         ],
-        "quaternion": [
-          -0.14311226569173105,
-          -0.7062968016715302,
-          -0.14929807484577964,
-          0.6770330805835787
+        "target": [
+          8.5122,
+          2.3042,
+          -0.5999
         ],
-        "vfov": 70
+        "vfov": 54.848,
+        "roll": 0,
+        "photo": [
+          4,
+          3
+        ]
       }
     }
   },
@@ -290,7 +356,7 @@
     "id": "wc",
     "label": "普通車の洋式トイレ",
     "cap": "サハ383・衛生区画",
-    "look": "便器や壁面装備の位置は時期・車種で異なります。5号車に同じ設備配置があることをこの一枚で実証するものではありません。",
+    "look": "実車写真は増結用のサハ383-12で、6両基本編成のA4とは内装が違います。便器の形の参考として並べています。3D展示の5号車は、基本編成を写した別の写真（転載できないため非掲載）に合わせました。",
     "subjects": "サハ383-12（2024年）／5号車",
     "actual": {
       "key": "wc",
@@ -311,19 +377,28 @@
       "saved": "2026-12-24T16:28:53.453+09:00",
       "original": "wc.png",
       "environment": "Three.js r183 / Chromium 158 WebGL2 / SwiftShader",
-      "camera": {
-        "position": [
-          -41.22049999999999,
-          2.62,
-          0.046
+      "shot": {
+        "view": "toilet",
+        "car": 5,
+        "eye": [
+          -8.62,
+          2.72,
+          0.62
         ],
-        "quaternion": [
-          -0.06806832519699199,
-          0.915333708175439,
-          0.35630486151486795,
-          0.17486495201597033
+        "target": [
+          -9.45,
+          2.0,
+          1.12
         ],
-        "vfov": 77
+        "vfov": 75,
+        "roll": 0,
+        "photo": [
+          4,
+          3
+        ],
+        "set": {
+          "wc": true
+        }
       }
     }
   }

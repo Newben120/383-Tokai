@@ -38,7 +38,7 @@ function cloth(green) {
    const yarn=.94+.12*r();return c.map(v=>v*yarn);
   });
  }
- // Cut pile with fine upright ribs. Small many-sided petals of grey blue, slate and dusty mauve lie close together over a
+ // Cut pile with fine upright ribs. Small many-sided petals of grey blue, teal, slate and grey lilac lie close together over a
  // middling blue, little darker than themselves; here and there one is navy (Commons 72, 383_4 and 10).
  const layer=(N,share,lo,hi)=>({N,t:Array.from({length:N*N},()=>[n(),n(),n()<share?lo+(hi-lo)*n():0,n()*Math.PI,n(),4+Math.floor(n()*3),n()])});
  const petals=layer(26,1,.40,.60),dabs=layer(26,.75,.24,.42),near=(L,X,Y)=>{
@@ -46,12 +46,12 @@ function cloth(green) {
   for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const t=L.t[(((j+dj)%L.N)+L.N)%L.N*L.N+(((i+di)%L.N)+L.N)%L.N];if(!t[2])continue;
    const dx=U-i-di-t[0],dy=(V-j-dj-t[1])*.86,k=t[5],f=2*Math.PI/k,a=Math.atan2(dy,dx)+t[3],q=((a%f)+f)%f-f/2,d=t[2]-Math.hypot(dx,dy)*Math.cos(q)/Math.cos(f/2)*.82;if(d>0&&t[4]>top){top=t[4];hit=[t,d]}}
   return hit;};
- const ground=[82,92,115],tones=[[106,117,135],[121,126,136],[93,106,128],[125,118,123],[101,114,126],[112,119,133]],navy=[67,74,93];
+ const ground=[92,102,125],tones=[[119,130,148],[138,139,151],[103,119,141],[128,125,138],[109,129,140],[127,133,148]],navy=[80,81,101];
  return data('green-petals-ribbed-pile',512,(x,y,r)=>{
   const X=x/512,Y=y/512,rib=x%4<2,low=Math.sin((X*3+Y*2)*Math.PI*2)+Math.sin((X*2-Y*5)*Math.PI*2+1.3);
   let c=ground.map(v=>v*(1+.05*low));
   const h=near(petals,X,Y);if(h){const q=tones[Math.floor(h[0][6]*tones.length)];c=lerp(c,q,(h[1]<.05?.45:.86)*(.8+.2*h[0][4]));}
-  const d=near(dabs,X,Y);if(d&&(!h||h[0][4]<.62))c=lerp(c,d[0][6]<.45?navy:tones[Math.floor(d[0][6]*5.9)],.80);
+  const d=near(dabs,X,Y);if(d&&(!h||h[0][4]<.62))c=lerp(c,d[0][6]<.34?navy:tones[Math.floor(d[0][6]*5.9)],.80);
   const yarn=(rib?1.045:.945)*(.955+.09*r());return c.map(v=>v*yarn);
  });
 }

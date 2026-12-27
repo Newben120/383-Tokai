@@ -225,9 +225,9 @@ function outlines(mat,green,single,fine,aux=false) {
    tray.plate('base',0x75766f,-.0045,mid,z,tw,th,.013,.028,[0,-Math.PI/2,0],{n:3});
    tray.plate('base',0xdad7cb,.0045,mid,z,tw-.004,th-.004,.009,.027,[0,Math.PI/2,0],{n:3});
   }else{
-   tray.plate('base',0x75766f,-.0045,th-dn-.0865,z,tw,.173,.013,.020,[0,-Math.PI/2,0],{n:4});
+   tray.plate('base',0x75766f,-.0045,th-dn-.0865,z,tw,.173,.013,.015,[0,-Math.PI/2,0],{n:4});
    tray.plate('base',0x6f7069,-.0036,.020-dn+.030,z,.256,.100,.012,.006,[0,-Math.PI/2,0],{n:2});
-   tray.plate('base',0x9d9e8c,.0045,th-dn-.0865,z,tw-.004,.169,.009,.019,[0,Math.PI/2,0],{n:4});
+   tray.plate('base',0x9d9e8c,.0045,th-dn-.0865,z,tw-.004,.169,.009,.014,[0,Math.PI/2,0],{n:4});
    tray.plate('base',0x9d9e8c,.0042,.020-dn+.030,z,.252,.096,.0086,.006,[0,Math.PI/2,0],{n:2});
   }
   tray.rod('base',g?0xc5c3b8:0x8b8c7b,.0088,th*.62,z+.105,.0094,th*.62,z+.105,.037,18);tray.rod('base',g?0xd2cfc3:0x969785,.0092,th*.62,z+.105,.0099,th*.62,z+.105,.032,18);
