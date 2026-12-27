@@ -1,3 +1,4 @@
+import {SATIN} from './parts.js';
 import {layout} from '../a/layout.js';
 import {roomFace} from '../a/entry-door.js';
 import {crewRoom} from '../a/crew-door.js';
@@ -93,10 +94,10 @@ function ceiling(ctx) {
   run('metal',0xc6c7bf,aft,fore,[[2.052,.642],[2.033,.643],[2.033,.655]],d);
   const n=Math.max(1,Math.round(L/1.2)),l=L/n,offset=n%2;
   for(let k=1;k<n;k++){
-   const x=aft+l*k,band=(half,paint,lift)=>{for(let i=1;i<GLOW.length;i++)hi.rail('base',paint,x-half,x+half,[GLOW[i-1][0]-lift,GLOW[i-1][1]*d],[GLOW[i][0]-lift,GLOW[i][1]*d],d<0);};
+   const x=aft+l*k,band=(half,paint,lift)=>{for(let i=1;i<GLOW.length;i++)hi.rail('laminate',paint,x-half,x+half,[GLOW[i-1][0]-lift,GLOW[i-1][1]*d],[GLOW[i][0]-lift,GLOW[i][1]*d],d<0);};
    if(s.green&&(k+offset)%2){
     // Every 2.4 m the line of lenses is broken by a cream panel half a metre long with a square amber lamp in it (Commons 72, 383_16).
-    band(.245,0xe6dfca,.003);for(const e of [-1,1])for(let i=1;i<GLOW.length;i++)hi.rail('base',0xa8a18d,x+e*.245-.003,x+e*.245+.003,[GLOW[i-1][0]-.0036,GLOW[i-1][1]*d],[GLOW[i][0]-.0036,GLOW[i][1]*d],d<0);
+    band(.245,0xe6dfca,.003);for(const e of [-1,1])for(let i=1;i<GLOW.length;i++)hi.rail('laminate',0xa8a18d,x+e*.245-.003,x+e*.245+.003,[GLOW[i-1][0]-.0036,GLOW[i-1][1]*d],[GLOW[i][0]-.0036,GLOW[i][1]*d],d<0);
     hi.bezel('base',0xd8d0b8,x,2.0365,d*.425,.290,.292,.022,[[0,0],[.002,.004],[.009,.0045],[.013,.001]],[Math.PI/2+d*.09,0,0],{n:3,fill:'warm',fillColor:0xffd58c});
    }else band(.0026,0xd3d2c8,.001);
    if(k%2===0){
@@ -163,7 +164,7 @@ function windows(ctx,d) {
  const wcolor=0xdfe0da,panes=openings.filter(o=>o.kind==='saloon'),edge0=Math.min(...panes.map(o=>o.x-o.w*.5))-.062,edge1=Math.max(...panes.map(o=>o.x+o.w*.5))+.062,ledge=panes[0].y-panes[0].h*.5-s.car.floor-(s.green?.052:.092);
  // Saloon panels: pale green laminate below the panes and at both ends, cream round the windows; all cream in the Green car.
  const cells=(x0,x1,y0,y1,put)=>{for(const [a,e,q] of [[-99,s.aft,0],[s.aft,edge0,1],[edge0,edge1,2],[edge1,s.fore,1],[s.fore,99,0]]){const A=Math.max(a,x0),E=Math.min(e,x1);if(E-A<1e-4)continue;
-  if(q===0)put(A,E,y0,y1,wcolor);else if(q===1)put(A,E,y0,y1,s.green?CREAM:MINT);else {put(A,E,y0,Math.min(y1,ledge),s.green?0xe2ddca:MINT);put(A,E,Math.max(y0,ledge),y1,CREAM);}}};
+  if(q===0)put(A,E,y0,y1,s.green?a<0?SATIN:CREAM:wcolor);else if(q===1)put(A,E,y0,y1,s.green?CREAM:MINT);else {put(A,E,y0,Math.min(y1,ledge),s.green?0xe2ddca:MINT);put(A,E,Math.max(y0,ledge),y1,CREAM);}}};
  // Panoramic cab: the lining follows the skin inwards, and beside the long pane of the
  // left-hand seat (d>0) it is only a low board.
  const long=LONG,sill=1.765-s.car.floor;
@@ -183,7 +184,7 @@ function windows(ctx,d) {
  }
  function line(x0,x1,y0,y1){
   if(x1-x0<=.0001||y1-y0<=.0001)return;
-  const cut=s.cab?s.cab.partition:100,Y=[y0,...HEM.filter(v=>v>y0+.001&&v<y1-.001),y1],panel=(a,e,u,v,paint)=>{if(v-u>1e-4)b.face('laminate',paint,(a+e)*.5,(v+u)*.5,d*1.325,e-a,v-u,0,-d,[a*5,u*5,e*5,v*5])},f=(a,e)=>{if(e>a)for(let i=1;i<Y.length;i++)cells(a,e,Y[i-1],Y[i],panel)};
+  const cut=s.cab?s.cab.partition:100,Y=[y0,...HEM.filter(v=>v>y0+.001&&v<y1-.001),y1],panel=(a,e,u,v,paint)=>{if(v-u>1e-4)b.face(paint===SATIN?'satin':'laminate',paint,(a+e)*.5,(v+u)*.5,d*1.325,e-a,v-u,0,-d,[a*5,u*5,e*5,v*5])},f=(a,e)=>{if(e>a)for(let i=1;i<Y.length;i++)cells(a,e,Y[i-1],Y[i],panel)};
   if(s.green){f(x0,Math.min(x1,cut));skirt(Math.max(cut,x0),x1,y0,y1);}
   else if(s.no===6){drawn(x0,Math.min(x1,cut),y0,y1);f(Math.max(cut,x0),x1)}
   else f(x0,x1);
@@ -202,9 +203,9 @@ function windows(ctx,d) {
   const t=slide,a=x+t*w*.5,far=a+t*(w+.030);
   for(const [x0,x1] of [[Math.max(left,s.no===6?s.cab.partition+.020:-1e3,Math.min(a,far)),Math.min(Math.max(a,far),s.aft)],[Math.max(Math.min(a,far),s.fore),Math.min(right,Math.max(a,far))]]){
    if(x1-x0<.02)continue;
-   for(const [ys,paint] of [[FOOT,0xb9b6ad],[HEAD,wcolor]])for(let i=1;i<ys.length;i++){const u=ys[i-1],v=ys[i],z=q=>d*Math.min(1.3245,lean(q,1.325)-.003);if(Math.max(d*z(u),d*z(v))>1.3240)continue;
-    const q=[[x0,u,z(u)],[x0,v,z(v)],[x1,v,z(v)],[x1,u,z(u)]];if(d<0)q.reverse();b.quad('base',paint,...q);
-    for(const e of [x0,x1]){const c=[[e,u,d*1.325],[e,v,d*1.325],[e,v,z(v)],[e,u,z(u)]];if((e===x1)===(d>0))c.reverse();b.quad('base',paint,...c);}
+   for(const [ys,paint] of s.green?[[FOOT,SATIN],[[.30,...HEAD],SATIN]]:[[FOOT,0xb9b6ad],[HEAD,wcolor]])for(let i=1;i<ys.length;i++){const u=ys[i-1],v=ys[i],z=q=>d*Math.min(1.3245,lean(q,1.325)-.003);if(Math.max(d*z(u),d*z(v))>1.3240)continue;
+    const q=[[x0,u,z(u)],[x0,v,z(v)],[x1,v,z(v)],[x1,u,z(u)]];if(d<0)q.reverse();b.quad(s.green?'satin':'base',paint,...q);
+    for(const e of [x0,x1]){const c=[[e,u,d*1.325],[e,v,d*1.325],[e,v,z(v)],[e,u,z(u)]];if((e===x1)===(d>0))c.reverse();b.quad(s.green?'satin':'base',paint,...c);}
    }
   }
  }

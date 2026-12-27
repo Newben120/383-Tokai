@@ -1,6 +1,9 @@
 // Fittings shared by the saloon ends, the vestibules and the lavatories.
 import {HEM} from './mesh.js';
+import {STRIP} from './signs.js';
 export const PAINT={wall:0xdadbd7,warm:0xdcd5c4,trim:0xb7b8b3,foot:0x5f5c54,chrome:0xb4b6b3,grey:0x8b887f,lining:0xb4bbb2,liningGreen:0xcfc6b2};
+/** Walls of the vestibules and passages: satin blue-grey metal sheet in the Green car (383_18, 27, 60, 83), pale laminate in the others (383_74-76). */
+export const SATIN=0xa6a7ac,skinOf=s=>s.green?['satin',SATIN]:['laminate',PAINT.wall];
 /** Drawing board on an upright wall: u to the right as seen by somebody facing it, y from the floor, o out of the wall. */
 export class Wall{
  constructor({b,hi},x,z,nx,nz){Object.assign(this,{b,hi,x,z,nx,nz,rot:[0,Math.atan2(nx,nz),0]});}
@@ -44,6 +47,15 @@ export function crossWall(o,key,c,x,nx,w,h,cut=[]){
 export {crown};
 /** Round lamp set in a flat ceiling. */
 export function downlight({hi},x,y,z,r=.062,key='tube',c=0xfff7e6){hi.rod('base',0xecebe5,x,y,z,x,y-.005,z,r+.014,28);hi.rod(key,c,x,y-.004,z,x,y-.007,z,r,28);}
+/** Information display over a doorway: a shelf-like case, black front with rounded ends; `up` lifts it above the usual height. */
+export function infoDisplay(ctx,x,nx,end,up=0){
+ const {s,b,hi,mat}=ctx,W=new Wall(ctx,x,0,nx,0),X=o=>x+nx*o;
+ b.prism('base',0xdcddd9,[[X(0),1.838],[X(.080),1.838],[X(.100),1.850],[X(.106),1.984],[X(.098),1.994],[X(0),1.998]].map(([a,y])=>[a,y+up]),0,1.206,{bevel:.005});
+ W.plate('gloss',0x15191d,0,1.917+up,1.158,.112,.003,.018,.1045);
+ hi.face('led',0xffffff,X(.1085),1.917+up,0,STRIP.w,STRIP.h,nx,0,mat.sign.rect(s.no,end));
+}
+/** Request to passengers who leave baggage, on the side wall beside either end of a saloon (おでかけライフ 12, 383_17, 6). */
+export const baggageNote=({hi},x,nx)=>{for(const d of [-1,1])hi.tag('baggage',x+nx*.108,1.365,d*1.3232,.138,.082,0,-d);};
 /** Folding table under a shelf and a foot bar on a box for the row that faces a wall. The moving halves are instanced by seats.js. */
 export const FIT={u:[.5975,.9985],w:.385,hinge:[.036,.622],pivot:[.030,.300]};
 export function wallTables(ctx,x,nx,d,{box=true,at=FIT.u}={}){

@@ -105,6 +105,8 @@ function atlas(mat){
  label('doorNote',180,44,'#f0eee8',(t,w,h)=>{g.fillStyle='#c4342c';g.fillRect(0,0,w,h*.42);strokes(w*.12,h*.10,w*.7,1,8,16,'#f6e6e4',3);strokes(w*.08,h*.55,w*.8,1,8,14,'#4b4f51',7);});
  label('notice',250,180,'#f1f1ec',(t,w,h)=>{for(let k=0;k<3;k++){g.fillStyle='#3d4143';g.beginPath();g.arc(w*.05,h*(.13+k*.29),3,0,TAU);g.fill();strokes(w*.09,h*(.10+k*.29),w*.84,2,15,13,'#3d4143',k+3);strokes(w*.09,h*(.265+k*.29),w*.80,2,11,8,'#6a6e70',k+8);}});
  // Small warning on the pillars: a triangle and a few lines too fine to read in the photographs (Commons 11, 383_41).
+ label('baggage',520,310,'#f1f0eb',(t,w,h)=>{let y=.085;for(const [jp,en] of [[['こちらに荷物を置かれた場合には、乗務員が','通りました際にお知らせ下さい。'],['Please inform the crew when leaving your','baggage in this area.']],[['持ち主が確認出来ない荷物は、途中駅で','降ろす場合もあります。'],['Unidentified baggage may be removed from','the train at stations along the way.']],[['荷物の管理は、お客様の責任でお願いします。'],['We are not responsible for the loss of,','or damage to any baggage.']]]){
+  t('●',.030,.045,y,'#c0392f');for(const a of jp){t(a,.062,.085,y,'#2b2d2f','normal',.90,'left');y+=.076;}for(const a of en){t(a,.055,.085,y,'#2b2d2f','normal',.90,'left');y+=.068;}y+=.022;}});
  label('pillarNote',150,64,'#efeee8',(t,w,h)=>{g.fillStyle='#e8a21c';g.beginPath();g.moveTo(w*.18,h*.16);g.lineTo(w*.32,h*.80);g.lineTo(w*.04,h*.80);g.fill();t('!',.42,.18,.56,'#2a2622');strokes(w*.38,h*.18,w*.56,4,h*.18,9,'#63676a',6);});
  label('note',150,60,'#eeeee8',(t,w,h)=>strokes(w*.07,h*.16,w*.86,3,16,11,'#53575a',5));
  label('order',180,92,'#f4f3ee',(t,w,h)=>{g.fillStyle='#e8792a';g.fillRect(0,0,w,h*.20);g.strokeStyle='#e8792a';g.lineWidth=4;g.strokeRect(2,2,w-4,h-4);strokes(w*.10,h*.05,w*.6,1,8,10,'#fbe9dc',3);for(let k=0;k<3;k++){const x=w*(.09+k*.30),s=h*.46;g.fillStyle='#33373a';for(let i=0;i<7;i++)for(let j=0;j<7;j++)if((i*5+j*3+k*7+i*j)%3!==1||((i<2||i>4)&&j<2)||(i<2&&j>4))g.fillRect(x+i*s/7,h*.30+j*s/7,s/7,s/7);strokes(x,h*.84,s,1,8,8,'#55595b',k+1);}});
@@ -120,7 +122,7 @@ function atlas(mat){
 }
 /** Ends that carry a display: car, end (a: Nagoya side, f: Nagano side), lavatory pictogram, emergency button. Pictures show 1a, 2a, 3f, 4f and 6a
  * (sev 31, sev 14, od 26, 383_52, sev 15); the other six follow the pattern in them: a lavatory next through that door, a button at the Nagano end. */
-const ENDS=[[1,'a',1,1],[2,'f',1,1],[2,'a',0,0],[3,'f',0,1],[3,'a',1,0],[4,'f',1,1],[4,'a',0,0],[5,'f',0,1],[5,'a',1,0],[6,'f',1,1],[6,'a',0,0]];
+const ENDS=[[1,'a',1,1],[1,'f',0,0],[2,'f',1,1],[2,'a',0,0],[3,'f',0,1],[3,'a',1,0],[4,'f',1,1],[4,'a',0,0],[5,'f',0,1],[5,'a',1,0],[6,'f',1,1],[6,'a',0,0]];
 /** Displays over the saloon doors: a printed panel with dot-matrix windows, one strip per end (おでかけライフ 16, クロ383).
  * Dots are 3.2 mm apart; the long window holds six characters of the running text, two more windows show the car and the class. */
 export const STRIP={w:1.145,h:.099,dot:.0032};

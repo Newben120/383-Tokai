@@ -50,7 +50,7 @@ function antimacassar(b,g,z,fine){
   if(side==='t')return [q,h+.005,z+o,.99];
   if(side==='f')return [facet(g,fine,q,o)+.0045+(fine?free*free*(.006+.006*wave)+.0035*Math.max(0,Math.sin(free*7+u*2.4+hand))*free:0),q+(fine&&i<2?(i?.75:1)*.020*(1-Math.sqrt(1-e*e))+.0025*wave:0),z+o,(fine&&i===1||a===.955?.93:1)-.06*Math.max(0,wave)*free];
   return [P.rear(q)-.005,q,z+o,.97];}));
- b.skin('cover',g?0xebe6cd:0xe4e2dd,rings,{closed:false,uv:7,flip:true});
+ b.skin('cover',g?0xf1f0ea:0xe4e2dd,rings,{closed:false,uv:7,flip:true});
 }
 /** Cushion: rings across the seat, run from the rear edge over the rolled front. */
 function cushion(b,g,z,fine,W){
@@ -254,7 +254,7 @@ function footrest(at,g,f){
 // The slide follows the larger upholstered crown into the cabin, then releases
 // before the footboard crosses the aisle; it is a display cam, not a measured mechanism.
 // The Green pair stands nearer to the aisle: across the car it draws back towards the wall instead.
-const seatMotionShift=(a,g)=>(.006+.065*Math.cos(a)**10)*Math.sin(a)-(g?.036*Math.sin(a)**4:0);
+const seatMotionShift=(a,g)=>(.006+.065*Math.cos(a)**10)*Math.sin(a)-(g?.036*Math.sin(a)**4+.024*Math.sin(2*a)**2:0);
 function bank(rows,parent,mat,g,single,fine,aux=false) {
  const parts=outlines(mat,g,single,fine,aux),n=rows.length,id=(single?'accessible':aux?'pairbox':'pair')+(fine?'_hi':'_lo'),list=[];
  const setLeg=inst(parent,parts.leg,n,list,id),setFrame=inst(parent,parts.frame,n,list,id),setBack=inst(parent,parts.back,n,list,id),setTray=inst(parent,parts.tray,n,list,id),setStay=inst(parent,parts.stay,n,list,id);
@@ -271,7 +271,7 @@ function bank(rows,parent,mat,g,single,fine,aux=false) {
   if(!map.length)return;
   const phi=(g?.129:.109)+(g?.24:.207)*k;
   for(let u=0;u<map.length;u++){
-   const {x,z,row,rows:count}=rows[map[u]];
+   const {x,z,row,rows:count,hold}=rows[map[u]];
    if(changed)setLeg(u,trans.makeTranslation(x,0,z));
    const d=Math.sign(z),v=step(r*2-(row%2===1?0:1)),a=Math.PI*v*v*(3-2*v);
    const shift=single?.115*Math.sin(a):seatMotionShift(a,g);
@@ -280,7 +280,8 @@ function bank(rows,parent,mat,g,single,fine,aux=false) {
    back.copy(turn).multiply(trans.makeTranslation(-.143,.433,0)).multiply(rot.makeRotationZ(phi));
    setBack(u,back);
    // The first row of either direction has a wall behind its back, and nobody to use the table there.
-   const deploy=((r===0&&row===count)||(r===1&&row===1))?0:t;
+   // Behind the arm table of car 2 it stays folded: the two would share the same lap.
+   const deploy=((r===0&&row===count)||(r===1&&row===1)||(hold&&r>.5))?0:t;
    // The stays swing out to 48 degrees while the board turns level at their ends (383_42, 43).
    stay.copy(back).multiply(trans.makeTranslation(-.101,.045,0)).multiply(rot.makeRotationZ((STAY[+g].lean-phi)*deploy));setStay(u,stay);
    tray.copy(stay).multiply(trans.makeTranslation(0,STAY[+g].length,0)).multiply(rot.makeRotationZ((Math.PI/2-STAY[+g].lean)*deploy));
@@ -350,7 +351,7 @@ export function buildSeats(ctx){
  const {s,inside,mat}=ctx,chairs=[],special=[],boxed=[],arms=[];
  for(let row=1;row<=s.rows;row++)for(const d of [-1,1]){
   const single=s.no===2&&row===1&&d===1;
-  const c={row,x:s.row1-(row-1)*s.pitch,z:d*(single?SEAT.single:SEAT[s.green?'green':'ordinary']).z,single,rows:s.rows};
+  const c={row,hold:s.no===2&&row===3&&d===1,x:s.row1-(row-1)*s.pitch,z:d*(single?SEAT.single:SEAT[s.green?'green':'ordinary']).z,single,rows:s.rows};
   const aux=s.no===2&&row===2&&d===1;(single?special:aux?boxed:chairs).push(c);
   if(s.green)for(const arm of single?[1]:[-1,1])arms.push({...c,arm});
   if(aux)arms.push({...c,aux:true,arm:-1});

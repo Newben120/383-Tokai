@@ -5,7 +5,7 @@
 import * as T from 'three';
 import {Batch,group} from './mesh.js';
 import {wcTravel} from './layout.js';
-import {PAINT,Wall,sheet,downlight} from './parts.js';
+import {PAINT,Wall,sheet,downlight,skinOf} from './parts.js';
 import {cupboard,lid,capsuleLeaf} from './deck.js';
 import {reflect} from './mirror.js';
 const CEIL=1.9915,BEND=1.50,OUT=1.303,TOPZ=1.128,PAN=.330,TRIM=PAINT.trim,RUBBER=0x1f2122,CERAMIC=0xf4f3ea,CHROME=PAINT.chrome;
@@ -152,7 +152,7 @@ function closet(ctx){
  hi.rod('metal',CHROME,x1-.125,1.90,zc,x1-.002,1.90,zc,.022,14);
  drain(ctx,back+(jp?.700:.660),OUT-.140);
  // Sliding leaf, its rubber edges and the bright posts of the pocket.
- const leaf=new Batch(mat),W=w+.030,e=W/2,tone=g?0xbdb292:0xb1ad9b;
+ const leaf=new Batch(mat),W=w+.030,e=W/2,tone=g?0x9c957c:0xa7a392;
  leaf.plate('stone',tone,0,h/2+.006,0,W,h-.004,.030,.003,[0,0,0],{n:1,uv:7});leaf.box('panel',RUBBER,e-.004,h/2,0,.016,h,.034);
  const S=new Wall({b:leaf,hi:leaf},0,-.015,0,-1),I=new Wall({b:leaf,hi:leaf},0,.015,0,1);
  // Facing the door from the passage u grows towards the Nagoya end; the leaf shuts towards the Nagano end.
@@ -185,7 +185,7 @@ function men(ctx){
  bowlOn(hi,at,.090,.080);tap(U,(a+e)/2+.055,.672,.035,.070);
  const F=new Wall(ctx,x,d*(OUT-D+.016),0,-d);F.disc('metal',0x9b9c96,e-.045,.400,.012,0,.004,14);F.line(e-.012,.06,e-.012,.63,.004,0x55564f);
  // Hand rail on the wall opposite the basin.
- {const q=-L*-1;const P=(du,y)=>U.at(L+du,y,.500);hi.pipe('bright',CHROME,[P(0,.830),P(.062,.830),P(.062,1.640),P(0,1.640)],.0145,12,{bend:.045,steps:5});for(const y of [.830,1.640])hi.rod('bright',CHROME,...P(0,y),...P(.007,y),.026,18);}
+ {const q=-L*-1;const P=(du,y)=>U.at(L+du,y,.500);hi.pipe('bright',CHROME,[P(0,.780),P(.062,.780),P(.062,1.790),P(0,1.790)],.0145,12,{bend:.045,steps:5});for(const y of [.780,1.790])hi.rod('bright',CHROME,...P(0,y),...P(.007,y),.026,18);}
  {const q=U.at(.12,0,.300);drain(ctx,q[0],q[2]);}
  downlight(ctx,(menLo+menHi)/2,CEIL,d*.86,.055);
  // Leaf with a short round-ended pane, hung at the Nagoya side and opening inwards.
@@ -237,11 +237,11 @@ function washroom(ctx){
  hi.rod('metal',0xbdb7a8,x0,1.918,zc,x1,1.918,zc,.008,10);
 }
 /** Walls of the passage. `gaps`: openings [from, to, height] in one side d. */
-function passage({b,hi},d,xa,xe,side,gaps,{framed=true}={}){
- const z=d*(side-HALF),go=(key,c,a,e,y0,y1)=>{if(e-a<.004)return;sheet(b,key,c,d>0?[[e,z],[a,z]]:[[a,z],[e,z]],y0,y1);};
- let at=xa;for(const [a,e,h] of [...gaps].sort((p,q)=>p[0]-q[0])){go('base',PAINT.foot,at,a,0,.070);go('laminate',PAINT.wall,at,a,.070,CEIL);go('laminate',PAINT.wall,a,e,h,CEIL);at=e;
-  for(const q of [a,e]){b.box('metal',TRIM,q+(q===a?-.012:.012),h/2,d*side,.024,h,.060);hi.box('panel',RUBBER,q+(q===a?.003:-.003),h/2,d*side,.006,h,.046);}b.box('metal',TRIM,(a+e)/2,h+.010,d*side,e-a+.048,.022,.060);b.box('laminate',PAINT.wall,(a+e)/2,(h+CEIL)/2,d*side,e-a,CEIL-h-.03,.030);}
- go('base',PAINT.foot,at,xe,0,.070);go('laminate',PAINT.wall,at,xe,.070,CEIL);
+function passage({s,b,hi},d,xa,xe,side,gaps,{framed=true}={}){
+ const z=d*(side-HALF),go=(key,c,a,e,y0,y1)=>{if(e-a<.004)return;sheet(b,key,c,d>0?[[e,z],[a,z]]:[[a,z],[e,z]],y0,y1);},[skin,paint]=skinOf(s);
+ let at=xa;for(const [a,e,h] of [...gaps].sort((p,q)=>p[0]-q[0])){go('base',PAINT.foot,at,a,0,.070);go(skin,paint,at,a,.070,CEIL);go(skin,paint,a,e,h,CEIL);at=e;
+  for(const q of [a,e]){b.box('metal',TRIM,q+(q===a?-.012:.012),h/2,d*side,.024,h,.060);hi.box('panel',RUBBER,q+(q===a?.003:-.003),h/2,d*side,.006,h,.046);}b.box('metal',TRIM,(a+e)/2,h+.010,d*side,e-a+.048,.022,.060);b.box(skin,paint,(a+e)/2,(h+CEIL)/2,d*side,e-a,CEIL-h-.03,.030);}
+ go('base',PAINT.foot,at,xe,0,.070);go(skin,paint,at,xe,.070,CEIL);
 }
 export function bathroom(ctx){
  const {s,b,hi}=ctx;if(!s.wc)return;
@@ -249,9 +249,9 @@ export function bathroom(ctx){
  // Towards a vestibule the corner of the passage is a rounded cupboard with its rail; car 1 has the waste unit across from it.
  const r=.135;
  passage(ctx,1,end,round?start-r-.02:fore,side,g?[[x-w/2,x+w/2,h],mg]:[[x-w/2,x+w/2,h]]);
- passage(ctx,-1,end,g?start-r-.02:s.no===5?start-.030:fore,side,g?[wg]:[wg,mg]);
+ passage(ctx,-1,end,g?start-.235:s.no===5?start-.030:fore,side,g?[wg]:[wg,mg]);
  if(round)cupboard(ctx,start,start-r-.02,-1,1,side-HALF,'rail');
- if(g)cupboard(ctx,start,start-r-.02,-1,-1,side-HALF,'waste');
+ if(g)cupboard(ctx,start,start-.235,-1,-1,side-HALF,'waste');
  if(s.no===5){const z0=-(side-HALF),P=[[start-.032,z0],[start-.012,z0-.004],[start-.001,z0-.020],[start,z0-.050],[start,-1.2],[start,-1.322]].reverse();sheet(b,'laminate',PAINT.wall,P.reverse(),.070,CEIL);sheet(b,'base',PAINT.foot,P,0,.070);const W=new Wall(ctx,start,0,1,0);W.rail([[.560,.930,0],[.575,.930,.062],[1.150,.930,.062],[1.150,.610,.062],[1.150,.610,0]]);}
  // The fittings of each room are a group of their own, so that index.js can leave them out while nobody can see them.
  const cell=(name,cx,cz,fn,own={})=>{const g=group(ctx.near,'room-'+name),batch=new Batch(ctx.mat);batch.station=hi.station;batch.hem=hi.hem;fn({...ctx,hi:batch,...(own.all?{near:g}:{})});batch.finish(g,name);ctx.rooms.push({g,x:b.station(cx),z:cz,name,...own});};
@@ -260,7 +260,7 @@ export function bathroom(ctx){
  const A=new Wall(ctx,0,side-HALF,0,-1),B=new Wall(ctx,0,-(side-HALF),0,1),q=x+w/2+.085;
  A.plate('metal',0x8d8c84,-q,1.060,.058,.150,.004,.004);A.plate('gloss',0x17191a,-q,1.060,.026,.090,.004,.004,.003);
  if(g){A.line(-(x-w/2-.030),.08,-(x-w/2-.030),1.98,.006,TRIM,.002,'metal');A.louvre(-(bulk+.10),.230,.150,.190);A.tag('note',-(x),1.895,.110,.042);
-  B.staffDoor(-8.860,.600,1.800,{hand:-1,leaf:0x9d978a});B.bezel('metal',0x2a2c2c,-8.845,1.300,.330,.640,.030,[[0,0],[.002,.012],[.016,.013],[.022,.006]],{n:5,fill:'gloss',fillColor:0x33383a},.010);}
+  B.staffDoor(-8.860,.600,1.800,{hand:-1,leaf:0x85847a});B.bezel('metal',0x2a2c2c,-8.845,1.300,.330,.640,.030,[[0,0],[.002,.012],[.016,.013],[.022,.006]],{n:5,fill:'gloss',fillColor:0x33383a},.010);}
  else{A.line(-(back-.06),.08,-(back-.06),1.98,.006,0x9d9e98,.0015);A.louvre(-(back-.26),.230,.150,.190);A.staffDoor(-(back-.262),.330,1.800,{hand:1,leaf:PAINT.wall,louvre:false,tag:null});}
  lid(ctx,end,fore,g?[[-8.55,0],[-10.05,0]]:[[-9.00,0],[-9.95,0]],{hatch:false});
  for(const z of [-.30,.30])hi.quad('base',0x55554f,[x-.36,CEIL-.0012,z-.006],[x+.36,CEIL-.0012,z-.006],[x+.36,CEIL-.0012,z+.006],[x-.36,CEIL-.0012,z+.006]);
