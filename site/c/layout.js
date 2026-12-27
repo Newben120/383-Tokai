@@ -1,17 +1,23 @@
 import {layout} from '../a/layout.js';
 import {station} from '../a/stations.js';
 const limits=[null,[-6.51,7.17,-8.74],[ -8.875,7.03 ],[-8.05,8.9,-8.87],[-9,8.91],[-6.938,8.915,-8.91],[-6.895,8.92]];
+/** Way of the sliding leaf of a lavatory: 75 mm of it stay in the doorway, so that the pull can be reached. */
+export const wcTravel=w=>w-.075;
 export function positions(car) {
  const spec=layout(car.no),{no}=spec,[aft,fore,lav]=limits[no];
  const green=no===1,[lo,hi]=spec.ends,service=lav!==undefined;
  const wc=service?{door:lav,width:green?.765:.668,end:lo+.106,start:green?-7.937:no===3?-8.135:-8.23,side:green?.477:.435,
    wash:green?-10.076:no===3?-8.687:-8.743,men:green?-10.113:-9.761,bulk:green?-9.463:-9.29}:null;
- const portals=[{x:aft,w:no===2?.95:.833,side:1,front:false}];
- if(!green)portals.push({x:fore,w:no===2?.954:.833,side:-1,front:true});
+ // Lining of the closet from the wall behind the bowl to the opposite end, and of the gentlemen's room.
+ if(wc){wc.back=green?wc.bulk+.023:lav-.920;wc.front=wc.start-(green?.050:.030);[wc.menLo,wc.menHi]=green?[wc.men-.470,wc.men+.450]:[wc.men-.450,wc.men+.460];}
+ const portals=[{x:aft,w:.73,side:1,front:false}];
+ if(!green)portals.push({x:fore,w:no===2?.900:.73,side:-1,front:true});
  if(no!==6)portals.push({x:lo+.055,w:no===1?.92:.87,side:1,front:false,end:true});
  if(!green)portals.push({x:hi-.055,w:no===2?.92:.87,side:-1,front:true,end:true});
  const baggage=green||no===2?{at:aft+.045,in:1,l:green?.436:.557}:{at:fore-.045,in:-1,l:no===3?.536:.482};
- return {...spec,car,green,aft,fore,lo,hi,wc,baggage,portals,last:spec.row1-(spec.rows-1)*spec.pitch,
+ // Planes of the walls that close the seating area: the partition before a baggage bay, otherwise the wall of the sliding door.
+ const screen=baggage.at+baggage.in*(baggage.l-.014),seating=baggage.in>0?[screen,fore]:[aft,screen];
+ return {...spec,seating,car,green,aft,fore,lo,hi,wc,baggage,portals,last:spec.row1-(spec.rows-1)*spec.pitch,
    left:no===6?-9.774:lo,right:green?9.295:hi};
 }
 export function presets(s) {
@@ -47,8 +53,8 @@ export function presets(s) {
  }
  if(cab)out.cab=green?cam(8.918,1.363,-.617,10.174,1.015,-.57,72):cam(-9.29,1.357,.808,-10.265,1.015,.792,77);
  if(wc){
-  out.toilet=cam(wc.door+.022,1.5,.046,wc.door-.346,.584,.974,79);
-  out.wash=cam(wc.door+.047,1.26,.64,wc.door+.26,.65,1.16,73);
+  out.toilet=cam(wc.door+.20,1.56,.42,wc.back+.30,.66,.98,80);
+  out.wash=cam(wc.back+.62,1.50,.62,wc.front-.24,.84,1.06,74);
   out.washroom=cam(wc.wash+.07,1.45,.244,wc.wash,1.078,-1.274,74);
   const dg=green?1:-1;out.urinal=cam(wc.men+.056,1.424,dg*.272,wc.men+.021,.708,dg*1.189,72);
   out.sanitary=cam(wc.start+.016,1.55,-.054,wc.end,1.197,.03,76);
@@ -67,9 +73,9 @@ export function walkVolume(s,readMotion) {
   const singleEnd=no===2&&d===1;
   block(last-.475,row1+(singleEnd?-.615:.42),.267*d,1.46*d);
   if(singleEnd)block(row1-.478,row1+.429,.749,1.46);
-  block(baggage.at,baggage.at+baggage.in*baggage.l,.459*d,d*1.444);
-  if(!green)block(hi-.316,car.length*.5+.2,.391*d,1.44*d);
-  if(no!==6)block(-car.length*.5-.2,lo+.319,.391*d,1.44*d);
+  block(baggage.at,baggage.at+baggage.in*baggage.l,.365*d,d*1.444);
+  if(!green)block(hi-.372,car.length*.5+.2,.391*d,1.44*d);
+  if(no!==6)block(-car.length*.5-.2,lo+(no===2?.392:.319),.391*d,1.44*d);
   if(no===2)block(8.421,hi,.458*d,d*1.44);
   if(no===4)block(lo,-9.084,.415*d,d*1.44);
   for(const {x,w} of s.portals)block(x-.052,x+.052,w*.5*d,d*1.44);
@@ -94,8 +100,8 @@ export function walkVolume(s,readMotion) {
   const h=men-.2925;
   if(h>end)block(end,h,d*(side-.022),d*(side+.026));
   if(bulk>h+.585)block(h+.585,bulk,d*(side-.022),d*(side+.026));
-  block(end-.027,end+.027,d*(side-.013),d*1.42);
-  block(bulk-.027,bulk+.027,d*(side-.013),d*1.42);
+  block(end-.027,wc.menLo+.004,d*(side-.013),d*1.42);
+  block(wc.menHi-.004,bulk+.027,d*(side-.013),d*1.42);
   block(men-.191,men+.191,d*.758,d*1.45); // bowl and back above finished floor
   block(men-d*.161,men-d*.439,d*1.008,d*1.43); // small basin
 
@@ -109,7 +115,7 @@ export function walkVolume(s,readMotion) {
    const p=s.portals[k],center=doorTravel(p.w)*p.side*(m.saloon??1);
    openSlots[k][2]=center-p.w*.5;openSlots[k][3]=center+p.w*.5
   }
-  if(wc){const w=openSlots[openSlots.length-1],u=wc.door-(wc.width+.037)*(m.wc??0);w[0]=u-.5*wc.width;w[1]=u+.5*wc.width}
+  if(wc){const w=openSlots[openSlots.length-1],u=wc.door-wcTravel(wc.width)*(m.wc??0);w[0]=u-.5*wc.width;w[1]=u+.5*wc.width}
   const sideG=green?1:-1,gpX=wc?wc.men-.2925:0,gpZ=wc?sideG*wc.side:0,
     ga=1.376*(m.wc??0),gvX=.585*Math.cos(ga),gvZ=sideG*.585*Math.sin(ga);
   const n=Math.min(512,Math.max(1,Math.ceil(Math.hypot(x-xx,z-zz)/Math.min(.089,r*.78))));

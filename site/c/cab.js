@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {wallTables} from './parts.js';
 import {Batch,group} from './mesh.js';
 import {station} from '../a/stations.js';
 /* The two crew cabs. Display geometry only: legends, screens and positions of controls are not operating instructions.
@@ -223,7 +224,7 @@ function screen(ctx){
   b.box('laminate',board,x,H/2,zc,.038,H,w);b.box('metal',alu,x,H+.010,zc,.052,.024,w);hi.box('metal',alu,F-.002,H/2,d*(D+.016),.008,H,.026);hi.box('metal',0x8b8e89,F-.001,.030,zc,.006,.060,w);
   b.face('cabglass',0xfdffff,x,1.268,zc,w-.004,1.050,-1,0);for(const e of [-.0045,.0045])hi.box('metal',0xaab4b0,x+e,1.268,d*(D+.002),.002,1.050,.003);
   // Table over a footrest for the front row.
-  ctx.wallFits.push({x:F-.030,z:d*.777,d:-1});hi.plate('laminate',board,F-.014,.289,d*.777,.930,.170,.026,.018,[0,-Math.PI/2,0],{n:3});
+  wallTables(ctx,F,-1,d);
  }
  // Door: speckled board in a satin frame, white louvre in its foot, lever at the driver's side, glass above; a thin bright edge at either side.
  hi.box('laminate',board,x,H/2,0,.034,H,2*D-.014);hi.box('metal',alu,x,H+.008,0,.046,.022,2*D-.008);for(const d of [-1,1]){hi.box('metal',alu,F-.001,H/2,d*(D-.018),.010,H,.022);hi.box('metal',0xd7dad6,x,1.268,d*(D-.004),.010,1.050,.006);}

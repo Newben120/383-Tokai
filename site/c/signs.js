@@ -93,6 +93,12 @@ function atlas(mat){
  label('crewOnly',110,80,'#efeee8',(t)=>{t('業 務 用',.34,.5,.34);t('Private',.24,.5,.74);});
  label('waste',210,96,'#eceae2',(t,w,h)=>{g.fillStyle='#2a2d30';g.beginPath();g.roundRect(3,3,h-6,h-6,5);g.fill();g.save();g.translate(h*.60,h*.06);g.scale(h*.84,h*.84);g.fillStyle='#f1efe8';ICON.man(g);g.restore();g.fillStyle='#f1efe8';g.beginPath();g.moveTo(h*.16,h*.52);g.lineTo(h*.42,h*.52);g.lineTo(h*.38,h*.88);g.lineTo(h*.20,h*.88);g.fill();t('くずもの入れ',.19,.52,.19,'#2a2d30','bold',.46,'left');strokes(w*.52,h*.36,w*.42,2,14,9,'#5a5e60',5);t('Trash',.15,.52,.78,'#2a2d30','bold',.4,'left');});
  label('bottle',160,64,'#eceae2',(t,w,h)=>{g.fillStyle='#2a2d30';g.beginPath();g.roundRect(2,2,w*.44,h-4,5);g.fill();g.fillStyle='#f1efe8';for(const [x,r] of [[.14,-.6],[.30,-.6]]){g.save();g.translate(w*x,h*.5);g.rotate(r);g.beginPath();g.roundRect(-7,-17,14,34,5);g.fill();g.restore();}strokes(w*.50,h*.18,w*.44,3,15,9,'#5a5e60',5);});
+ label('wcBlue',220,96,'#2f6fb4',(t,w,h)=>{t('WC',.58,.27,.52,'#f4f7fa','bold',.42);g.fillStyle='#e9eef0';g.fillRect(w*.54,0,w*.46,h);strokes(w*.58,h*.12,w*.38,4,h*.21,9,'#55707f',4);});
+ label('noSmoke',150,168,'#f3f2ec',(t,w,h)=>{const c=w/2,q=h*.47,R=w*.38;g.fillStyle='#26292b';g.fillRect(c-R*.62,q-R*.02,R*.95,R*.22);g.fillRect(c+R*.40,q-R*.02,R*.10,R*.22);g.fillRect(c+R*.55,q-R*.02,R*.08,R*.22);g.strokeStyle='#26292b';g.lineWidth=R*.07;g.beginPath();g.moveTo(c+R*.50,q-R*.12);g.quadraticCurveTo(c+R*.30,q-R*.36,c+R*.52,q-R*.52);g.stroke();g.strokeStyle='#cc2b2b';g.lineWidth=R*.21;g.beginPath();g.arc(c,q,R,0,TAU);g.stroke();g.beginPath();g.moveTo(c-R*.70,q-R*.70);g.lineTo(c+R*.70,q+R*.70);g.stroke();});
+ label('babyNote',200,88,'#eceae2',(t,w,h)=>{icon('baby',h*.5,h*.05,h*.90,'#f1efe8','#2a2d30');strokes(h*1.12,h*.18,w-h*1.25,3,h*.24,11,'#474b4e',8);});
+ label('lidNote',128,152,'#f2f1ea',(t,w,h)=>{icon('bowl',w*.5,h*.30,w*.72,'#3b3f42');icon('man',w*.52,h*.02,w*.46,'#3b3f42');g.strokeStyle='#cc2b2b';g.lineWidth=w*.075;g.beginPath();g.moveTo(w*.18,h*.12);g.lineTo(w*.82,h*.70);g.moveTo(w*.82,h*.12);g.lineTo(w*.18,h*.70);g.stroke();strokes(w*.10,h*.84,w*.8,2,h*.07,8,'#53575a',2);});
+ label('useSheet',170,240,'#f0efe9',(t,w,h)=>{g.fillStyle='#24272a';g.fillRect(0,0,w,h*.11);strokes(w*.06,h*.04,w*.8,1,8,14,'#e9ebe8',4);for(let i=0;i<3;i++)for(let j=0;j<2;j++){icon(['bowl','man','woman','chair','baby','bowl'][i*2+j],w*(.15+j*.44),h*(.16+i*.28),w*.24,'#33373a');strokes(w*(.29+j*.44),h*(.18+i*.28),w*.18,5,h*.036,6,'#6a6e71',i*2+j+1);}});
+ label('menSign',96,96,'#eceae2',(t,w,h)=>icon('man',w*.5,h*.06,h*.88,'#f1efe8','#2a2d30'));
  label('autoTap',120,40,'#e6e4dc',t=>t('自動水栓',.62,.5,.53));
  label('noDrink',200,60,'#e6e4dc',(t,w,h)=>{g.strokeStyle='#c23a35';g.lineWidth=5;g.beginPath();g.arc(h*.5,h*.5,h*.38,0,TAU);g.stroke();g.beginPath();g.moveTo(h*.23,h*.23);g.lineTo(h*.77,h*.77);g.stroke();t('飲み水ではありません。',.27,.32,.32,'#2a2d30','bold',.65,'left');t('Do not drink.',.25,.32,.72,'#2a2d30','bold',.65,'left');});
  label('extinguisher',160,44,'#c02a22',t=>t('消　火　器',.60,.5,.53,'#fff'));
@@ -111,12 +117,15 @@ function atlas(mat){
  todo.sort((a,b)=>b[2]-a[2]);for(const a of todo)place(...a);
  return texture(g,'interior-lettering');
 }
-/** Displays over the saloon doors: a printed panel with dot-matrix windows, one strip per car (おでかけライフ 16, クロ383).
+/** Ends that carry a display: car, end (a: Nagoya side, f: Nagano side), lavatory pictogram, emergency button. Pictures show 1a, 2a, 3f, 4f and 6a
+ * (sev 31, sev 14, od 26, 383_52, sev 15); the other six follow the pattern in them: a lavatory next through that door, a button at the Nagano end. */
+const ENDS=[[1,'a',1,1],[2,'f',1,1],[2,'a',0,0],[3,'f',0,1],[3,'a',1,0],[4,'f',1,1],[4,'a',0,0],[5,'f',0,1],[5,'a',1,0],[6,'f',1,1],[6,'a',0,0]];
+/** Displays over the saloon doors: a printed panel with dot-matrix windows, one strip per end (おでかけライフ 16, クロ383).
  * Dots are 3.2 mm apart; the long window holds six characters of the running text, two more windows show the car and the class. */
 export const STRIP={w:1.145,h:.099,dot:.0032};
 const COLS=358,ROWS=31,P=4;
 function display(){
- const w=COLS*P,h=ROWS*P,g=canvas(w,h*6),mask=canvas(160,24),tx=texture(g,'saloon-information-LED');let last=-1;
+ const w=COLS*P,h=ROWS*P,g=canvas(w,h*ENDS.length),mask=canvas(160,24),tx=texture(g,'saloon-information-LED');let last=-1;
  function dots(x0,y0,cols,rows,text,ink,off,squeeze=1){
   mask.clearRect(0,0,160,24);mask.save();mask.scale(squeeze,1);mask.fillStyle='#fff';mask.textAlign='center';mask.textBaseline='middle';mask.font='bold '+rows+'px '+font;mask.fillText(text,cols/2/squeeze,rows*.54,cols/squeeze);mask.restore();
   const p=mask.getImageData(0,0,160,24).data;g.fillStyle='#1d1f1d';g.fillRect((x0-1)*P,y0-P,(cols+2)*P,(rows+2)*P);
@@ -124,19 +133,19 @@ function display(){
  }
  function set(i=0){
   if(!g||i===last)return;last=i;const run=['しなの　長野','しなの名古屋','　回　送　'][i]??'';
-  for(let n=1;n<=6;n++){
-   const y=(n-1)*h,T0=(s,px,py,size,c,align='center')=>{g.fillStyle=c;g.textAlign=align;g.textBaseline='middle';g.font='bold '+size+'px '+font;g.fillText(s,px*w,y+py*h);},box=(a,e)=>{g.strokeStyle='#e8ebea';g.lineWidth=3;g.beginPath();g.roundRect(a*w,y+h*.17,(e-a)*w,h*.66,9);g.stroke();},wc=n===1||n===3||n===5;
+  for(let k0=0;k0<ENDS.length;k0++){
+   const [n,,wc,stop]=ENDS[k0],y=k0*h,T0=(s,px,py,size,c,align='center')=>{g.fillStyle=c;g.textAlign=align;g.textBaseline='middle';g.font='bold '+size+'px '+font;g.fillText(s,px*w,y+py*h);},box=(a,e)=>{g.strokeStyle='#e8ebea';g.lineWidth=3;g.beginPath();g.roundRect(a*w,y+h*.17,(e-a)*w,h*.66,9);g.stroke();};
    g.fillStyle='#171c21';g.fillRect(0,y,w,h);
    dots(10,y+3.5*P,13,24,String(n),'#ff8a1c','#4b4238',1);T0('号車',.081,.63,h*.27,'#f2f3f1');
    dots(43,y+3.5*P,24,24,n<5?'指定':'自由','#a9e01c','#5b5f3c',.5);T0('席',.197,.63,h*.27,'#f2f3f1');
    box(.232,.290);g.save();g.translate(.261*w,y+h*.5);g.strokeStyle='#f05a22';g.lineWidth=5;g.beginPath();g.arc(0,0,h*.255,0,TAU);g.stroke();g.fillStyle='#e8ebea';g.fillRect(-h*.17,h*.02,h*.25,h*.055);g.strokeStyle='#e8ebea';g.lineWidth=2;g.beginPath();g.moveTo(h*.14,h*.05);g.quadraticCurveTo(h*.20,-h*.08,h*.08,-h*.10);g.stroke();g.strokeStyle='#f05a22';g.lineWidth=5;g.beginPath();g.moveTo(-h*.18,-h*.18);g.lineTo(h*.18,h*.18);g.stroke();g.restore();
    if(wc){box(.319,.377);for(const [k,u] of [['woman',-.135],['man',.135]]){g.save();g.translate(.348*w+u*h,y+h*.22);g.scale(h*.56,h*.56);g.fillStyle='#e8ebea';ICON[k](g);g.restore();}}
    dots(148,y+3.5*P,144,24,run,'#ff7d18','#57534c',1);
-   if(n!==6){box(.854,.966);g.fillStyle='#b9bdb9';g.beginPath();g.arc(.880*w,y+h*.55,h*.17,0,TAU);g.fill();g.fillStyle='#ff9a1e';g.beginPath();g.arc(.880*w,y+h*.55,h*.115,0,TAU);g.fill();
+   if(stop){box(.854,.966);g.fillStyle='#b9bdb9';g.beginPath();g.arc(.880*w,y+h*.55,h*.17,0,TAU);g.fill();g.fillStyle='#ff9a1e';g.beginPath();g.arc(.880*w,y+h*.55,h*.115,0,TAU);g.fill();
     T0('非常用',.932,.28,h*.17,'#ff6a2a');T0('Emergency Use Only',.932,.41,h*.062,'#ff6a2a');T0('このボタンを押すと',.932,.52,h*.082,'#e8ebea');T0('列車はとまります。',.932,.62,h*.082,'#e8ebea');g.fillStyle='#aeb3b0';for(let k=0;k<2;k++)g.fillRect(.905*w,y+h*(.70+k*.06),h*.44,2);}
   }
   tx.needsUpdate=true;
  }
- set(0);return {tx,set,rect:n=>[0,1-n/6,1,1-(n-1)/6]};
+ set(0);return {tx,set,emergency:(n,end)=>!!ENDS.find(q=>q[0]===n&&q[1]===end)?.[3],rect:(n,end)=>{const k=ENDS.findIndex(q=>q[0]===n&&q[1]===end),N=ENDS.length;return [0,1-(k+1)/N,1,1-k/N];}};
 }
 export {atlas,display};

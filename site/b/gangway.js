@@ -103,25 +103,14 @@ function joint(g,wide,half,bus=false,no=0){
     }
   }
   g.plain=false;
-  // Inner liner, floor bridge and transverse metal strips; no tread dip.
-  g.box('deck',-len*.5,1.076,0,len,.088,h*2+.032,.003);
+  // Backing of the passage: its cloth and floor plates are drawn with the interior (site/c/passage.js).
+  g.box('deck',-len*.5,1.064,0,len,.074,h*2+.032,.003);
   g.box('inner',-len*.5,3.119,0,len,.049,h*2+.036,.003);
   for(const s of pm){
     g.box('inner',-len*.5,2.108,(h+.022)*s,len,1.99,.054,.003,.96);
-    g.box('flange',-len*.5,1.161,(h-.01)*s,len,.109,.028,.005);
-    if(g.mid){
-      for(let i=1;i<steps/2;i++){
-        const x=-i*len*2/steps;
-        g.box('plate',x,2.107,s*(h-.004),.012,1.867,.011,.003);
-        if(g.near&&s===1)g.box('steel',x,1.121,0,.014,.004,h*1.8);
-      }
-    }
   }
-  g.box('silver',-.245,1.121,0,half?.009:.046,.006,2*h-.05,.002);
-  g.box('belt',-.244,3.088,0,half?.01:.023,.022,2*h-.016,.002);
   const ends=half?[1]:pm;
   for(const s of pm){
-    g.box('flange',-.243,2.116,(h-.018)*s,half?.014:.036,1.922,.045,.006);
     for(const d of ends){
       const x0=d>0?0:-GAP;
       const x=q=>x0-d*q;
@@ -178,7 +167,7 @@ function steps(g,no){
     }
   }
 }
-function deform(mesh,source,m,xEnd){
+export function deform(mesh,source,m,xEnd){
   // Source in object coordinates, destination in the upper car's body.
   // The cofactor matrix transports normals through the ruled deformation.
   const dst=mesh.geometry.attributes,src=source.attributes, p=src.position.array,n=src.normal.array;

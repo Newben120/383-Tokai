@@ -1,5 +1,6 @@
 // Hand-drawn texels and seeded moquette; no photographic decals or network calls.
 import * as T from 'three';
+import {reflective} from './mirror.js';
 import {atlas,display} from './signs.js';
 function noise(seed) {
  return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
@@ -69,8 +70,8 @@ function floor(green) {
 function wcTile(){
  return data('lavatory-mosaic',256,(i,j,r)=>{
    const X=i%64,Y=j%64,dist=Math.min(X,63-X,Y,63-Y),t=((i>>6)*37+(j>>6)*13)%7-3,n=(r()+r()-1)*8;
-   const a=dist<1?127:dist<2?148:dist<3?174:187+t+n;
-   return [a,a+.6,a-2];
+   const a=dist<1?74:dist<2?96:dist<3?168:226+3*t+3*n;
+   return dist<2?[a,a*.90,a*.80]:[a,a,a];
  });
 }
 const cache=new WeakMap();
@@ -85,7 +86,7 @@ export function palette(shared) {
  add('glass',.122,.146,{transparent:true,opacity:.176,depthWrite:false,side:T.DoubleSide});
  add('cabglass',.134,.18,{transparent:true,opacity:.065,depthWrite:false,side:T.DoubleSide});
  add('shelfwindow',.64,.04,{transparent:true,opacity:.53,depthWrite:false,side:T.DoubleSide});
- add('shelfpane',.16,.08);add('mirror',.093,.727);add('panel',.602,.11);add('tube',.48,0,{emissive:0xfff6de,emissiveIntensity:1.18});add('warm',.46,0,{emissive:0xffc880,emissiveIntensity:1.41});
+ add('shelfpane',.16,.08);add('mirror',.093,.30);reflective(mat.mirror);add('panel',.602,.11);add('tube',.48,0,{emissive:0xfff6de,emissiveIntensity:1.18});add('warm',.46,0,{emissive:0xffc880,emissiveIntensity:1.41});
  const tag=atlas(mat);add('tag',.56,.024,{map:tag});
  mat.sign=display();add('led',.42,.08,{map:mat.sign.tx,emissive:0xffffff,emissiveIntensity:.73,emissiveMap:mat.sign.tx});
  for(let i=0;i<=1;i++) {
@@ -126,7 +127,13 @@ export function palette(shared) {
  // Wall laminate: a very faint speckle, enough to keep large plain panels from reading as paint.
  const speck=data('wall-laminate',128,(i,j,r)=>{const l=243+7*(fieldAt(i/4,j/4,32)-.5)+9*(r()-.5);return [l,l,l]});
  add('laminate',.52,.02,{map:speck});
+ // Mottled decorative sheet of the lavatory doors, counters and columns: flakes of 3 to 8 mm in close tones.
+ const flakes=data('mottled-stone-laminate',256,(i,j,r)=>{const u=i/256,v=j/256,q=fieldAt(i/5,j/5,51)-.5,w=fieldAt(i/11+9,j/11+3,23)-.5,l=226+30*q+16*w+20*(r()-.5);return [l+1,l,l-3]});
+ add('stone',.55,.02,{map:flakes});
  add('gloss',.27,.03);
+ // Vestibule sheet: pale grey beige under a hard polish, pebbled a few millimetres deep in tone only.
+ const pebble=data('vestibule-sheet',128,(i,j,r)=>{const l=232+26*(fieldAt(i/3,j/3,43)-.5)+14*(r()-.5);return [l,l,l]});
+ add('deckFloor',.30,.0,{map:pebble});
  const lino=mat.floor0.map;add('aisle',.24,.0,{map:lino});
  const paint=data('fine-hammered-cab-enamel',128,(x,y,r)=>{
   let l=240+12*(r()+r()-1)+6*(fieldAt(x/4,y/4,32)-.5);return [l,l,l];

@@ -284,7 +284,7 @@ export function bindInterior(cars,lights,tex,seen){
     for(const mat of Array.isArray(o.material)?o.material:[o.material]){
       if(!mat?.isMeshStandardMaterial||!mat.userData.cabin||seen.has(mat))continue;
       seen.add(mat);
-      addProgram(mat,'d2portal3',{dRoom:lights.dRoom,dKey:lights.dKey,
+      addProgram(mat,'d2portal5',{dRoom:lights.dRoom,dKey:lights.dKey,
         dCoachInv:lights.dCoachInv,dCoachEnds:lights.dCoachEnds,dCoachLast:lights.dCoachLast,
         dApertures:{value:tex.cabin}},sh=>{
         sh.vertexShader=[
@@ -303,7 +303,7 @@ export function bindInterior(cars,lights,tex,seen){
         sh.fragmentShader=[
          'uniform vec3 dRoom;uniform sampler2D dApertures;',
          // Both ends of each saloon, where the lamp lines stop: cars 1 to 6.
-         'vec2 dSaloon(float c){return c<.5?vec2(-6.51,7.17):c<1.5?vec2(-8.88,7.03):c<2.5?vec2(-8.05,8.9):c<3.5?vec2(-9.,8.91):c<4.5?vec2(-6.94,8.92):vec2(-6.9,8.92);}',
+         'vec2 dSaloon(float c){return c<.5?vec2(-6.04,7.17):c<1.5?vec2(-8.29,7.03):c<2.5?vec2(-8.05,8.33):c<3.5?vec2(-9.,8.40):c<4.5?vec2(-6.94,8.40):vec2(-6.9,8.41);}',
          'varying vec3 vDInside,vDCarKey,vDUp,vDRight,vDEye,vDFore;varying float vDCar;',
          'vec3 dPort(float side,vec2 xy){',
          ' vec2 uv=clamp((xy-vec2(-11.25,.65))/vec2(22.5,2.93),0.,1.);',
@@ -317,7 +317,8 @@ export function bindInterior(cars,lights,tex,seen){
           'float dLdist=clamp(1.36+dP.z,.01,2.74),dRdist=clamp(1.36-dP.z,.01,2.74);',
           'float dL=dDepth(dPort(0.,dP.xy),dLdist),dR=dDepth(dPort(1.,dP.xy),dRdist);',
           'float dWindows=dL+dR;',
-          'float dUnder=smoothstep(.73,1.16,dWall)*(1.-smoothstep(2.73,2.935,dP.y))*smoothstep(2.41,2.73,dP.y);',
+          'vec2 dEnd=dSaloon(vDCar);float dHall=smoothstep(-.03,.03,min(dEnd.y-dP.x,dP.x-dEnd.x));',
+          'float dUnder=dHall*smoothstep(.73,1.16,dWall)*(1.-smoothstep(2.73,2.935,dP.y))*smoothstep(2.41,2.73,dP.y);',
           'float dTrim=1.-.31*dFoot*smoothstep(.25,1.,dWall)-.175*dRoof*smoothstep(.94,1.32,dWall)-.285*dUnder;',
           'float dPool=.57+.35*max(0.,dUp)+.14*dRoof+.09*smoothstep(1.28,2.41,dP.y);',
           'float dStrips=(.86+.30*exp2(-2.83*abs(dWall-.42)))*(.97+.03*cos(dP.x*4.8));',
@@ -335,7 +336,9 @@ export function bindInterior(cars,lights,tex,seen){
           'float dDist=mix(dLdist,dRdist,dSunSign)/max(.035,abs(vDCarKey.z));',
           'vec2 dAt=dP.xy+dDist*vDCarKey.xy;',
           'float dIn=smoothstep(.73,1.02,dAt.y)*(1.-smoothstep(3.07,3.36,dAt.y))*(1.-smoothstep(10.4,11.3,abs(dAt.x)));',
-          'float dDirect=smoothstep(.105,.60,dPort(dSunSign,dAt).r)*dIn;',
+          // Lavatories and washrooms close the sides of the passage at the Nagoya end of cars 1, 3 and 5: no sun falls in there.
+          'float dShut=vDCar<.5?-7.95:vDCar<1.5?-99.:vDCar<2.5?-8.09:vDCar<3.5?-99.:vDCar<4.5?-8.24:-99.;',
+          'float dDirect=smoothstep(.105,.60,dPort(dSunSign,dAt).r)*dIn*smoothstep(dShut-.02,dShut+.02,dP.x);',
           'float dCover=clamp(.089+.64*dWindows,.073,.77)*dTrim;',
           'float dFront=step(vDCar,.5)*smoothstep(4.9,10.7,dP.x)+step(4.5,vDCar)*(1.-smoothstep(-10.4,-8.,dP.x));',
           'reflectedLight.directDiffuse*=clamp(.028+.38*dDirect+.14*dFront,.0,.57)*dTrim;',
@@ -352,7 +355,7 @@ export function bindInterior(cars,lights,tex,seen){
           ' float dLamp=smoothstep(.250-dSoft,.250+dSoft,abs(dHit.y))*(1.-smoothstep(.585-dSoft,.585+dSoft,abs(dHit.y)));',
           // Past the end of the lamps a flat ray still smears their streak along the floor and picks up the bright end wall:
           // the band thins out instead of being cut off. None of it reaches the vestibules.
-          ' vec2 dEnd=dSaloon(vDCar);float dOver=max(dHit.x-dEnd.y,dEnd.x-dHit.x);',
+          ' float dOver=max(dHit.x-dEnd.y,dEnd.x-dHit.x);',
           ' dLamp*=(.34+.66*(1.-smoothstep(-1.2,3.4,dOver)))*smoothstep(-.05,.25,min(dEnd.y-dP.x,dP.x-dEnd.x));',
           ' vec3 dFr=material.specularColor+(1.-material.specularColor)*pow(1.-clamp(dot(dVw,dLn),0.,1.),5.)*(1.-.75*roughnessFactor);',
           ' reflectedLight.directSpecular+=dRoom.x*3.1*dGloss*dLamp*dFr*mix(vec3(1.,1.,.97),vec3(1.,.95,.84),dGreen);',

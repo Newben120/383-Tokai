@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {FIT} from './parts.js';
 import {Batch,group} from './mesh.js';
 import {FABRIC} from './finish.js';
 const memo=new WeakMap();
@@ -282,26 +283,25 @@ function armTray(parent,mat,g,chairs) {
   for(const m of list){m.count=u;m.instanceMatrix.needsUpdate=true;}
  }
 }
+/** Moving halves of the wall tables: board on two hinges under its shelf, ribbed foot bar on a pair of cranks (table and nimotsu photographs, 383_41, od 28). */
 function wallEquipment(ctx,g){
- const {wallFits= [],mat,near}=ctx;if(!wallFits.length)return ()=>{};
- const list=[],parts=outlines(mat,g,false,true),n=wallFits.length,
-  setPlates=inst(near,parts.pad,n,list,'bulkhead'),setArms=inst(near,parts.links,n,list,'bulkhead');
- // The fixed wall-table is hinged at the back upper lip, level when open.
- const tray=new Batch(mat);
- for(const z of [-.245,.245]){
-  tray.round('base',0xcecdc3,.004,-.117,z,.036,.244,.367,.013,2);
-  tray.box('base',0xdfd9cc,.024,-.122,z,.006,.211,.342);
-  tray.rod('metal',0x9ea095,.004,-.006,z-.144,.004,-.006,z+.144,.009,8);
-  tray.box('base',0x979b94,-.0145,-.147,z,.003,.142,.299);
- }
- const setTables=inst(near,tray.geometries('wall-table'),n,list,'bulkhead');
+ const {wallFits=[],mat,near}=ctx;if(!wallFits.length)return ()=>{};
+ const list=[],n=wallFits.length,board=new Batch(mat),bar=new Batch(mat),w=FIT.w,h=.172;
+ // Both drawn with the wall behind them at +X, hanging or standing at rest.
+ board.plate('base',0xc9cac5,-.001,-h/2-.004,0,w,h,.014,.030,[0,-Math.PI/2,0],{n:4});
+ board.bezel('metal',0xc3c4bf,-.002,-h/2-.004,0,w+.006,h+.006,.032,[[0,-.007],[0,.007],[.003,.0085],[.007,.0075]],[0,-Math.PI/2,0],{n:4});
+ const arm=g?0x34383b:0xa56a57;
+ for(const q of [-1,1]){const z=q*.138;bar.prism('base',arm,[[.012,-.012],[-.010,-.014],[-.022,.012],[-.030,.070],[-.022,.098],[-.004,.096],[-.006,.050],[.008,.014]],z,.010,{bevel:.002});}
+ bar.plate('base',0x77735f,-.022,.070,0,.300,.066,.020,.010,[0,-Math.PI/2-.0,.0],{n:2,bevel:.005});
+ for(let i=0;i<9;i++)bar.box('base',0x8d8974,-.0325,.044+i*.0065,0,.0022,.0032,.288);
+ const setTables=inst(near,board.geometries('wall-table'),n,list,'bulkhead'),setBars=inst(near,bar.geometries('wall-footbar'),n,list,'bulkhead');
  let last='';
  return (f,t)=>{
   if(last===f+';'+t)return;last=f+';'+t;
   wallFits.forEach(({x,z,d},i)=>{
    const a=d>0?Math.PI:0;
-   footrest(footArm.makeRotationY(a).setPosition(x-d*(g?.004:.026),0,z),g,f);setArms(i,footArm);setPlates(i,footPlate);
-   turn.makeRotationY(a).setPosition(x+d*.081,.771,z).multiply(rot.makeRotationZ(-t*Math.PI*.5));setTables(i,turn);
+   turn.makeRotationY(a).setPosition(x+d*FIT.hinge[0],FIT.hinge[1],z).multiply(rot.makeRotationZ(-t*Math.PI*.5));setTables(i,turn);
+   turn.makeRotationY(a).setPosition(x+d*FIT.pivot[0],FIT.pivot[1],z).multiply(rot.makeRotationZ(.10+f*1.22));setBars(i,turn);
   });
   for(const o of list)o.instanceMatrix.needsUpdate=true;
  };

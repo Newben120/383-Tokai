@@ -1,257 +1,233 @@
+// Ends of the saloons, vestibules, baggage bays, gangway doors and the former sales counter.
+// Read from od/16, 26, 28, 30, 46, ats deck and table, sev 05-16, 25, 31, 39 and 383_41-43, 52-55, 74-76 (docs/phase3/REFERENCES.md).
 import {Batch} from './mesh.js';
 import {doorTravel} from './layout.js';
-const wall=0xe7e7e1,base=0xcac7bf,steel=0xb4b1a9,matte=0x8e8f8d,edge=0x5e6367;
-function portal(ctx,p,i){
- const {s,b,hi,mat,near,slides}=ctx,{x,w,end,front,side}=p;
- const throughView=s.no===6&&!end&&!front;
- const h=end?1.848:1.783,face=front?-1:1,sheet=new Batch(mat),W=w+.011,k=W*.5;
+import {STRIP} from './signs.js';
+import {PAINT,Wall,sheet,arc,crossWall,downlight,wallTables} from './parts.js';
+const CEIL=1.9915,TRIM=PAINT.trim,RUBBER=0x1f2122;
+const endOf=(s,front)=>front?'f':'a';
+/** Bright edging of a doorway in a cross wall t thick. */
+function jamb(b,x,w,h,t,c=TRIM){for(const d of [-1,1])b.box('metal',c,x,h/2,d*(w/2+.009),t,h,.022);b.box('metal',c,x,h+.010,0,t,.022,w+.040);}
+/** Leaf with a long round-ended window, bright moulding on both faces. */
+export function capsuleLeaf(sheet0,key,color,W,h,{pane,low,high,t=.014,ring=0xd6d7d3}){
+ const R=pane/2,N=12,ys=[{y:0,w:0},{y:low,w:0}],k=W/2;
+ for(let i=1;i<=N;i++){const a=Math.PI*.5*i/N;ys.push({y:low+R*(1-Math.cos(a)),w:R*Math.sin(a)});}
+ for(let i=0;i<=N;i++){const a=Math.PI*.5*i/N;ys.push({y:high-R+R*Math.sin(a),w:R*Math.cos(a)});}
+ ys.push({y:h,w:0});
+ for(let i=1;i<ys.length;i++){const l=ys[i-1],u=ys[i];
+  for(const d of [-1,1])for(const f of [-1,1]){const x=f*t,q=[[x,l.y,d*l.w],[x,l.y,d*k],[x,u.y,d*k],[x,u.y,d*u.w]];if(d===f)q.reverse();sheet0.quad(key,color,...q,d===f?[u.w*1.9*d,u.y*1.9,d*k*1.9,l.y*1.9]:[l.w*1.9*d,l.y*1.9,d*k*1.9,u.y*1.9]);}
+  if(u.w||l.w)sheet0.quad('glass',0x9fadb0,[0,l.y,l.w],[0,l.y,-l.w],[0,u.y,-u.w],[0,u.y,u.w]);
+ }
+ const loop=[];for(let i=0;i<=10;i++){const a=Math.PI*i/10;loop.push([R*Math.cos(a),high-R+R*Math.sin(a)]);}for(let i=0;i<=10;i++){const a=Math.PI*(1+i/10);loop.push([R*Math.cos(a),low+R+R*Math.sin(a)]);}
+ for(const f of [-1,1]){sheet0.pipe('metal',ring,loop.map(([z,y])=>[f*(t+.0015),y,z]),[.0095,.0052],6,{closed:true,up:[1,0,0]});}
+ sheet0.pipe('base',0x4a4c4a,loop.map(([z,y])=>[0,y,z]),[.007,t],4,{closed:true,up:[1,0,0]});
+}
+function saloonDoor(ctx,p,i){
+ const {s,b,hi,mat,near,slides}=ctx,{x,w,front,side}=p,sal=front?-1:1,h=1.783,T=.0355,g=s.green,through=s.no===6&&!front,bay=(s.baggage.in>0)===!front;
+ const lining=bay?(g?PAINT.liningGreen:PAINT.lining):g?PAINT.warm:PAINT.wall;
+ // Car 6, Nagoya end: panes either side of the doorway give the last row its view through the vestibule.
+ const cut=through?[[.462,1.196,.800,1.700]]:[];
+ crossWall(b,'laminate',lining,x+sal*T,sal,w,h,cut);crossWall(b,'laminate',PAINT.wall,x-sal*T,-sal,w,h,cut);
+ jamb(b,x,w,h,2*T+.008);
+ if(through)for(const d of [-1,1]){
+  const [z0,z1,y0,y1]=cut[0],zc=d*(z0+z1)/2,yc=(y0+y1)/2;
+  for(const z of [z0,z1])b.box('metal',0xd2d2c8,x,yc,d*z,.080,y1-y0+.020,.020);for(const y of [y0,y1])b.box('metal',0xd2d2c8,x,y,zc,.080,.020,z1-z0+.020);
+  b.face('cabglass',0xe8eeee,x,yc,zc,z1-z0,y1-y0,1,0);
+  // Box of the blind above, plain curtain drawn back to the outer edge (sev 15).
+  hi.prism('base',0xddd8c6,[[x+T,1.780],[x+T+.052,1.780],[x+T+.060,1.772],[x+T+.060,1.716],[x+T+.052,1.708],[x+T,1.708]],zc,z1-z0+.050,{bevel:.004});
+  const N=42,rows=[0,.10,.22,.27,.32,.45,.7,1].map(q=>{const y=.835+q*.875,k=Math.exp(-(((q-.27)/.08)**2)),W=q<.27?.115+.03*(.27-q)/.27:.105+.135*((q-.27)/.73)**.8;return Array.from({length:N+1},(_,j)=>{const u=j/N,f=Math.cos(u*7*Math.PI*2+Math.sin(u*8)*.4);return [x+T+.024+.0105*f*(1-.4*k),y,d*(z1+.030-W*u),.86+.14*(f+1)/2-.10*k];});});
+  hi.skin('curtain1',0xe6dcc8,rows,{closed:false,uv:9,flip:d<0});hi.plate('metal',0xc4c4bd,x+T+.040,1.071,d*(z1-.026),.120,.020,.008,.008,[0,Math.PI/2,0],{n:2});
+ }
+ // The leaf slides into the wall.
+ const leaf=new Batch(mat),W=w+.011,k=W/2,key=g?'gloss':'doorFace',color=g?0x687c84:0xffffff;
+ if(through){
+  const z=.285,lo=.870,up=1.700;
+  leaf.box(key,color,0,lo/2,0,.026,lo,W);leaf.box(key,color,0,(up+h)/2,0,.026,h-up,W);for(const d of [-1,1])leaf.box(key,color,0,(lo+up)/2,d*(z+k)/2,.026,up-lo,k-z);
+  for(const f of [-1,1])leaf.bezel('metal',0xdcdcd4,f*.013,(lo+up)/2,0,2*z+.030,up-lo+.030,.010,[[0,0],[.002,.004],[.013,.005],[.017,-.004]],[0,f*Math.PI/2,0],{n:2});
+  leaf.face('glass',0xb9c4c2,0,(lo+up)/2,0,2*z,up-lo,1,0);
+ }else capsuleLeaf(leaf,key,color,W,h,{pane:.284,low:.272,high:1.690});
+ leaf.box('panel',RUBBER,0,h/2,-side*(k+.001),.030,h,.014);leaf.box('metal',0x8f908b,0,h/2,side*k,.031,h,.006);
+ for(const f of [-1,1]){leaf.bezel('metal',0x8f908a,f*.0142,.820,-side*(k-.070),.030,.088,.014,[[0,0],[.002,.002],[.007,.002],[.011,-.0005]],[0,f*Math.PI/2,0],{n:3,fill:'base',fillColor:0x55564f});if(g)leaf.tag('greenmark',f*.0150,1.47,side*(k-.085),.085,.085,f,0);}
+ const door=leaf.finish(near,'door-saloon'+i);door.position.x=x;slides.push(m=>{door.position.z=side*doorTravel(w)*(m.saloon??1);});
+ hi.box('metal',0xa9aaa4,x,.004,0,2*T+.010,.008,w);
+ // Vestibule side: a rail beside the doorway that turns down before the entry door.
+ if(s.doors.some(q=>Math.abs(q.x-x)<1.0)){
+  const v=new Wall(ctx,x-sal*T,0,-sal,0);
+  for(const d of [-1,1]){const m=t=>d*t*1;v.rail([[m(w/2+.110),.930,0],[m(w/2+.125),.930,.062],[m(1.150),.930,.062],[m(1.150),.610,.062],[m(1.150),.610,0]],.0125);v.line(m(1.262),.07,m(1.262),1.80,.010,TRIM,.002,'metal');}
+  if(!through)hi.plate('base',0x3b3d3c,...v.at(-side*sal*(w/2+.055),1.66,.012),.036,.120,.024,.006,v.rot,{n:2});
+ }
+ if(bay)bayWalls(ctx,p,sal,h);else endFace(ctx,x+sal*T,sal,w,h,front);
+}
+/** Everything on the passenger side of the wall at a saloon end. */
+function endFace(ctx,x,sal,w,h,front){
+ const {s,b,hi,mat}=ctx,W=new Wall(ctx,x,0,sal,0),through=s.no===6&&!front,X=o=>x+sal*o,g=s.green;
+ // Display: a shelf-like case over the doorway, black front with rounded ends.
+ b.prism('base',0xdcddd9,[[X(0),1.838],[X(.080),1.838],[X(.100),1.850],[X(.106),1.984],[X(.098),1.994],[X(0),1.998]],0,1.206,{bevel:.005});
+ W.plate('gloss',0x15191d,0,1.917,1.158,.112,.003,.018,.1045);
+ hi.face('led',0xffffff,X(.1085),1.917,0,STRIP.w,STRIP.h,sal,0,mat.sign.rect(s.no,endOf(s,front)));
+ for(const d of [-1,1]){W.line(d*.395,1.998,d*.395,2.105,.010,0xefefe9,.003);W.line(d*1.306,.17,d*1.306,1.80,.012,TRIM,.003,'metal');}
+ W.plate('base',0xd3d2c8,-.765,1.895,.106,.077,.030,.006);
+ if(through){W.disc('base',0xe2e1d9,.80,1.895,.055,0,.010,26);W.disc('base',0x8b8d8a,.80,1.895,.041,.009,.003,26);W.disc('base',0xd4d4cd,.80,1.895,.024,.011,.003,20);}
+ if(mat.sign.emergency(s.no,endOf(s,front)))W.tag('sos',w/2+.074,1.795,.132,.074);
  for(const d of [-1,1]){
-  const L=1.32-w*.5;
-  if(throughView){
-   const z0=w*.5,z1=1.32,u=z0+.042,v=1.267,bot=.763,top=1.699;
-   const panel=(a,b0,lo,hi0)=>b.box('base',0xe1e2d5,x,(lo+hi0)/2,d*(a+b0)/2,.071,hi0-lo,b0-a);
-   panel(z0,z1,0,bot);panel(z0,z1,top,1.8);panel(z0,u,bot,top);panel(v,z1,bot,top);
-   for(const z of [u,v])b.box('metal',0xb8b8a6,x,(top+bot)*.5,d*z,.079,top-bot,.021);
-   for(const y of [bot,top])b.box('metal',0xb9bbaa,x,y,d*(u+v)*.5,.082,.019,v-u+.023);
-   b.face('cabglass',0xe8eeee,x,(top+bot)/2,d*(u+v)/2,v-u,top-bot,1,0);
-   const z=d*.777,xt=x+.047;
-   hi.round('base',0xbebdad,xt,.282,z,.091,.164,.916,.017,2);
-   ctx.wallFits.push({x:xt,z,d:1});
-  }else b.box('base',wall,x,.9,d*(1.32-L*.5),.071,1.8,L);
-  b.box('base',0xd6d5d0,x,1.884,d*(1.24-.5*(L-.08)),.07,.168,L-.08);
-  b.box('base',0xc6c5be,x,.073,d*(1.32-L*.5),.083,.146,L);
-  b.box('metal',steel,x,.918,d*w*.5,.089,1.836,.024);
-  hi.box('base',0x868887,x,.91,d*(w*.5-.012),.059,1.82,.007);
-  hi.box('base',0xaca99f,x+.0369,.943,d*(w*.5+.135),.002,1.565,.0032);
-  hi.box('base',0xaca99f,x-.0369,.943,d*(w*.5+.135),.002,1.565,.0032);
- }
- b.box('base',wall,x,(h+2.077)*.5,0,.078,2.077-h,1.982);
- b.box('base',0xd4d0ca,x,(h+1.99)*.5,0,.079,1.99-h,2.372);
- b.box('base',0x5c6061,x,h-.013,0,.062,.025,w);
- b.box('metal',steel,x,.005,0,.094,.01,w+.008);
- // Independent pocket leaf: clear vertical slit and pull on end-of-car pass doors.
- const pane=throughView?.653:end?.323:.286,low=throughView?.766:end?.74:.284,high=throughView?1.692:end?1.615:1.682,zc=end?0:-side*.021;
- const color=end?0xc6c4b9:s.green?0xa7b1a5:0xffffff;
- if(end||throughView){
-  const skin=throughView?'doorFace':'base';
-  sheet.box(skin,color,0,low*.5,0,.024,low,W);
-  sheet.box(skin,color,0,(high+h)*.5,0,.024,h-high,W);
-  for(const d of [-1,1]){
-   const z0=zc+d*pane*.5,z1=d*k,zi=(z0+z1)*.5;
-   sheet.box(skin,color,0,(low+high)*.5,zi,.024,high-low,Math.abs(z0-z1));
-   sheet.box('metal',steel,0,(low+high)*.5,z0,.035,high-low,.026);
-   sheet.box('base',0x5a5852,0,(low+high)*.5,z0-d*.014,.036,high-low,.005);
+  if(!through){
+   W.bezel('metal',0xbfc0bb,d*.712,1.395,.478,.392,.004,[[0,0],[.001,.011],[.012,.012],[.015,.004]],{n:1});W.tag(d<0?'poster0':'poster1',d*.712,1.395,.450,.364,.0045);
+   W.tag('order',d*(w/2+.090),.722,.112,.057,.002);
   }
-  for(const y of [low,high])sheet.box('metal',steel,0,y,zc,.034,.022,pane+.027);
-  sheet.face('glass',0xbbc5bb,0,(low+high)*.5,zc,pane,high-low,1,0);
+  wallTables(ctx,x,sal,d);
+  if(s.no===2&&front&&d>0)W.tag('wheelchair',.98,1.66,.090,.090,.002);
+ }
+ // Floor covering turned up at the foot of the wall.
+ for(const d of [-1,1]){W.face(g?'floor1':'floor0',g?0xd9d5cf:0x4b4f49,d*(w/2+.020+1.205)/2,.079,1.205-w/2-.020,.158,.0020,6);W.line(d*(w/2+.020),.161,d*1.30,.161,.007,TRIM,.0035,'metal');}
+}
+/** Baggage bay between the sliding door and a thin partition that carries the display and the wall tables. */
+function bayWalls(ctx,p,sal,h){
+ const {s,b,hi}=ctx,{at,in:d0,l}=s.baggage,{x,w,front}=p,X=at+d0*(l-.014),t=.0155,H=1.836,g=s.green,lining=g?PAINT.liningGreen:PAINT.lining,face=X+sal*t,door=x+sal*.0355;
+ crossWall(b,'laminate',g?PAINT.warm:PAINT.wall,face,sal,w,H);crossWall(b,'laminate',lining,X-sal*t,-sal,w,H);jamb(b,X,w,H,2*t+.008);
+ endFace(ctx,face,sal,w,H,front);
+ const lo=Math.min(door,X-sal*t),up=Math.max(door,X-sal*t),mid=(lo+up)/2,L=up-lo;
+ const V=new Wall(ctx,door,0,sal,0),K=new Wall(ctx,X-sal*t,0,-sal,0);
+ for(const d of [-1,1]){
+  for(const [q,o] of [[V,0],[K,0]]){q.face(g?'floor1':'floor0',g?0xd9d5cf:0x4b4f49,d*(w/2+.020+1.205)/2,.069,1.205-w/2-.020,.138,.0020,6);q.line(d*(w/2+.020),.141,d*1.30,.141,.006,TRIM,.0035,'metal');}
+  // Hooks: a small dark plate with a bright eye.
+  for(const y of [1.440,1.120,.420]){V.plate('metal',0x8d8e89,d*(w/2+.062),y,.026,.050,.004,.008);V.pipe('bright',PAINT.chrome,[[d*(w/2+.062)-.009,y+.006,.004],[d*(w/2+.062)-.009,y-.004,.018],[d*(w/2+.062),y-.016,.020],[d*(w/2+.062)+.009,y-.004,.018],[d*(w/2+.062)+.009,y+.006,.004]],.0028,6,{bend:.004,steps:2});}
+  for(const y of [1.300,1.020])K.plate('metal',0x8d8e89,d*(w/2+.050),y,.022,.040,.004,.006);
+  K.pipe('cover',0xd8d6cb,[[d*(w/2+.050),1.300,.006],[d*(w/2+.052),1.220,.022],[d*(w/2+.066),1.060,.030],[d*(w/2+.086),1.020,.028],[d*(w/2+.098),1.060,.022],[d*(w/2+.092),1.180,.012]],.0048,6,{bend:.05,steps:4});
+  // Upright post in the outer corner and the folding shelf; one side is shown let down, the other put away.
+  b.box('laminate',lining,door+sal*.052,.50,d*1.262,.100,1.00,.110);
+  const zi=.635,zo=1.300,xa=door+sal*.012,xe=X-sal*(t+.010),ys=.885;
+  if(d>0){
+   const x0=Math.min(xa,xe),x1=Math.max(xa,xe),r=.060,c=[x0+r,x1-r];
+   hi.prism('laminate',g?0xd6cdb8:0xb4beb4,[[x0,d*zo],[x1,d*zo],[x1,d*(zi+r)],...Array.from({length:6},(_,i)=>{const a=i/5*Math.PI/2;return [c[1]+r*Math.cos(a),d*(zi+r-r*Math.sin(a))]}),...Array.from({length:6},(_,i)=>{const a=(1+i/5)*Math.PI/2;return [c[0]+r*Math.cos(a),d*(zi+r-r*Math.sin(a))]}),[x0,d*(zi+r)]],ys,.034,{bevel:.003,flat:true});
+   hi.box('metal',0xc3c4bf,(x0+x1)/2,ys,d*(zi-.002),x1-x0-.10,.032,.006);hi.plate('metal',0x9ea09b,(x0+x1)/2,ys,d*(zi-.005),.060,.020,.004,.008,[0,Math.PI,0],{n:2});
+   V.bezel('metal',0xa6a7a1,d*(zi+.012),ys+.012,.072,.062,.004,[[0,0],[.001,.005],[.010,.005],[.014,.001]],{n:1,fill:'base',fillColor:0x33352f});
+  }else{
+   hi.plate('laminate',g?0xd6cdb8:0xb4beb4,(xa+xe)/2,ys-.340,d*1.292,Math.abs(xe-xa),.640,.030,.040,[0,Math.PI*(d>0),0],{n:4,uv:5});hi.box('metal',0xc3c4bf,(xa+xe)/2,ys-.014,d*1.290,Math.abs(xe-xa),.014,.040);
+   V.bezel('metal',0xa6a7a1,d*(zi+.012),ys+.012,.072,.062,.004,[[0,0],[.001,.005],[.010,.005],[.014,.001]],{n:1,fill:'base',fillColor:0x33352f});
+  }
+ }
+ K.tag('notice',(sal>0?1:-1)*.88,1.52,.150,.108);
+}
+/** End of the car: doorway to the gangway with its own sliding leaf. */
+function gangway(ctx,p,i){
+ const {s,b,hi,mat,near,slides}=ctx,{x,w,side,front}=p,h=1.848,T=.0355;
+ for(const f of [-1,1])crossWall(b,'laminate',PAINT.wall,x+f*T,f,w,h);jamb(b,x,w,h,2*T+.010);
+ const leaf=new Batch(mat),W=w+.011,k=W/2;capsuleLeaf(leaf,'laminate',0x9a998f,W,h,{pane:.323,low:.780,high:1.615});
+ leaf.box('panel',RUBBER,0,h/2,-side*(k+.001),.030,h,.014);leaf.box('metal',0x8f908b,0,h/2,side*k,.031,h,.006);
+ for(const f of [-1,1]){const z=-side*(k-.085);leaf.pipe('bright',PAINT.chrome,[[f*.014,1.085,z],[f*.046,1.085,z],[f*.046,.815,z],[f*.014,.815,z]],.0085,10,{bend:.024});for(const y of [1.085,.815])leaf.rod('bright',PAINT.chrome,f*.014,y,z,f*.020,y,z,.016,16);}
+ const door=leaf.finish(near,'door-through'+i);door.position.x=x;slides.push(m=>{door.position.z=side*doorTravel(w)*(m.saloon??1);});
+ // Sill: ribbed plate out to the end of the body.
+ const e=(front?s.hi:s.lo),a=Math.min(x-.045,e),z=Math.max(x+.045,e);hi.box('metal',0xc3c4bf,(a+z)/2,.004,0,z-a,.008,w-.004);for(let q=-4;q<=4;q++)hi.rod('metal',0x8b8d88,(a+z)/2,.008,q*.09,(a+z)/2,.0088,q*.09,.0045,8);
+}
+/** Cupboard that fills the corner between the entry door and the gangway, its inner edge rounded. */
+export function cupboard(ctx,xf,xe,dir,d,z0,kind){
+ const {b,hi}=ctx,r=.115,P=[[xe,d*z0],[xf+dir*(r+.02),d*z0],...arc(xf+dir*r,d*(z0+r),r,-90*d,dir>0?-90*d-90*d:0,9),[xf,d*(z0+r+.03)],[xf,d*1.2],[xf,d*1.322]],Q=d*dir>0?P:[...P].reverse();
+ sheet(b,'laminate',PAINT.wall,Q,.072,CEIL);sheet(b,'base',PAINT.foot,Q,0,.072);
+ for(const [y,c,e] of [...(kind==='rail'?[]:[[.905,0x8f908a,.0028]]),[.074,TRIM,.0040]])hi.pipe('metal',c,Q.map(([x,z])=>[x,y,z]),e,5,{caps:false});
+ const W=new Wall(ctx,xf,0,-dir,0),u=q=>q*d*dir;
+ W.line(u(1.215),.08,u(1.215),1.98,.010,TRIM,.002,'metal');
+ if(kind==='waste'){
+  W.bezel('metal',0xb9bcba,u(.790),.755,.345,.215,.010,[[0,0],[.003,.012],[.016,.014],[.020,.012],[.034,.003]],{n:2,fill:'metal',fillColor:0x9fa3a3});W.tag('note',u(.790),.805,.085,.026,.0045);W.tag('waste',u(.790),.745,.128,.058,.0045);
+  W.disc('metal',0xb4b7b4,u(1.065),.790,.060,0,.007,28);W.disc('base',0x555b5d,u(1.065),.790,.049,.006,.003,28);W.tag('bottle',u(1.065),.690,.096,.038);
+  W.line(u(.590),.085,u(.590),.895,.004);W.disc('metal',0x9b9c96,u(1.150),.480,.017,0,.005,18);W.disc('base',0x4a4b46,u(1.150),.480,.010,.004,.003,14);
+  W.plate('base',0x3d3f3e,u(1.262),.900,.030,.070,.006,.004);
+ }else if(kind==='rail'){
+  W.rail([[u(.585),.930,0],[u(.600),.930,.062],[u(1.150),.930,.062],[u(1.150),.930,0]]);W.rail([[u(1.185),.800,0],[u(1.185),.800,.056],[u(1.185),.480,.056],[u(1.185),.480,0]]);return;
  }else{
-  // Genuine capsule aperture: no opaque box under the glass. Short strips form
-  // a continuous pressed sheet with real thickness, silver extrusion and gasket.
-  const R=pane*.5,N=10,ys=[{y:0,w:0},{y:low,w:0}],sides=[[],[]];
-  for(let i=1;i<=N;i++){const t=Math.PI*.5*i/N;ys.push({y:low+R*(1-Math.cos(t)),w:R*Math.sin(t)})}
-  for(let i=0;i<=N;i++){const t=Math.PI*.5*i/N;ys.push({y:high-R+R*Math.sin(t),w:R*Math.cos(t)})}
-  ys.push({y:h,w:0});
-  for(let i=1;i<ys.length;i++){
-   const l=ys[i-1],u=ys[i];
-   for(const d of [-1,1]){
-    const a=zc+d*l.w,z=zc+d*u.w,ex=d*k;
-    for(const f of [-1,1]){
-     const x=f*.014;
-     const q=[[x,l.y,a],[x,l.y,ex],[x,u.y,ex],[x,u.y,z]];
-     // For +Z strip, z increases first => -X; reverse as needed.
-     if(d===f)q.reverse();
-     sheet.quad(s.green?'base':'doorFace',color,...q,[a*1.88,l.y*1.88,ex*1.88,u.y*1.88]);
-    }
-    if(i>1&&i<ys.length-1){
-     sheet.rod('metal',0xc5c8bd,0,l.y,a,0,u.y,z,.013,9);
-     sheet.rod('base',0x575955,0,l.y,a-d*.006,0,u.y,z-d*.006,.008,6);
-    }
-   }
-   if(u.w||l.w)sheet.quad('glass',0x9fadb0,[0,l.y,zc+l.w],[0,l.y,zc-l.w],[0,u.y,zc-u.w],[0,u.y,zc+u.w]);
-  }
+  W.bezel('metal',TRIM,u(.860),.460,.470,.750,.006,[[0,0],[.001,.004],[.010,.005],[.013,.001]],{n:1,fill:'laminate',fillColor:PAINT.wall,uv:5});
+  for(const y of [.690,.520]){W.plate('base',0xf1f0ea,u(.850),y,.150,.066,.001,.004,.002,{n:1});W.tag('extinguisher',u(.850),y,.136,.038,.0038);}
+  W.plate('metal',0x8b8c87,u(1.045),.330,.030,.074,.004,.006,.002);W.plate('base',0x2e302f,u(1.045),.330,.012,.036,.002,.004,.006);
+  W.bezel('metal',0xb5b6b1,u(.80),1.215,.078,.150,.004,[[0,0],[.001,.004],[.008,.005],[.011,.001]],{n:1,fill:'base',fillColor:0x64686a});
  }
- for(const d of [-1,1])sheet.box('metal',0x717675,0,h*.5,d*k,.031,h,.009);
- sheet.box('metal',steel,0,.08,0,.028,.158,W-.012);
- if(s.green&&!end)for(const d of [-1,1])sheet.tag('greenmark',d*.01485,.905,.247,.12,.12,d,0);
- if(end)for(const d of [-1,1]){
-  const z=-side*(w*.5-.093);
-  sheet.box('base',0x7a7b75,d*.014,.947,z,.006,.295,.075);
-  sheet.rod('metal',0xdcdcd0,.018*d,.82,z,.018*d,1.076,z,.009);
- }
- const door=sheet.finish(near,'door-'+(end?'through':'saloon')+i);door.position.x=x;
- slides.push(m=>{door.position.z=side*doorTravel(w)*(m.saloon??1)});
- if(!end){
-  // Passenger-information LED is not a rollsign. Independent example text, never mapped to historical headmarks.
-  b.box('base',0x767b77,x+face*.05,1.896,0,.036,.194,1.572);
-  b.box('base',0x202628,x+face*.071,1.896,0,.013,.173,1.542);
-  b.box('base',0x323a40,x+face*.079,1.91,0,.004,.136,1.124);
-  hi.face('led',0xffffff,x+face*.083,1.913,0,1.082,.111,face,0);
-  hi.tag('car'+s.no,x+face*.081,1.897,face*.655,.148,.146,face,0);
-  hi.tag('nosmoke',x+face*.081,1.9,-face*.657,.102,.101,face,0);
-  hi.face('glass',0xa0b4c0,x+face*.086,1.918,0,1.502,.137,face,0);
-  for(let k=-2;k<=2;k++)hi.rod('metal',0x88837a,x+face*.062,1.778,k*.174,x+face*.068,1.778,k*.174,.006);
-  if(!throughView)hi.tag('carNo'+s.no,x+face*.041,1.68,-face*.873,.283,.064,face,0);
-  if(!throughView)hi.tag('sheet',x+face*.041,1.423,face*.896,.407,.198,face,0);
-  if(s.no===2&&front)hi.tag('wheelchair',x+face*.042,1.584,.713,.1,.1,face,0);
-  for(const d of [-1,1]){
-   const z=d*(w*.5+.064);
-   hi.wire('metal',0xc0bdb4,[[x+face*.038,.841,z],[x+face*.082,.86,z],[x+face*.082,1.394,z],[x+face*.038,1.41,z]],.014,8);
-  }
- } else {
-  hi.tag('car'+s.no,x+face*.042,1.904,0,.104,.104,face,0)
+ W.louvre(u(1.115),.165,.120,.110);
+}
+/** Flat ceiling of a vestibule or passage: hatches, screws and round lamps. */
+export function lid(ctx,x0,x1,lamps,{hatch=true}={}){
+ const {hi}=ctx,y=CEIL-.0011,dark=0x77766f,q=(xa,xe,za,ze)=>hi.quad('base',dark,[xa,y,za],[xe,y,za],[xe,y,ze],[xa,y,ze]);
+ for(const [x,z] of lamps)downlight(ctx,x,CEIL,z);
+ if(hatch){const m=(x0+x1)/2;q(m-.0025,m+.0025,-.98,.98);for(const z of [-.36,.36])q(x0+.02,x1-.02,z-.002,z+.002);for(const x of [m-.15,m+.15])for(const z of [-.52,.52])hi.rod('base',0x33342f,x,CEIL,z,x,CEIL-.002,z,.013,12);
+  for(const d of [-1,1])for(let k=0;k<7;k++)hi.box('base',0x55554f,x1-.075-k*.016,CEIL-.0006,d*.70,.007,.0012,.36);}
+}
+/** Slanted cover over an entry door, from the head of the door to the ceiling. */
+function doorHead(ctx,d,x0,x1,xd){
+ const {b,hi}=ctx,L=[[1.300,1.842],[1.250,1.842],[1.238,1.852],[1.085,CEIL]],ends=d>0?[x1,x0]:[x0,x1];
+ for(let i=1;i<L.length;i++){const [p,q]=[L[i-1],L[i]],[a,e]=ends;b.quad('laminate',0x9a978d,[a,p[1],d*p[0]],[e,p[1],d*p[0]],[e,q[1],d*q[0]],[a,q[1],d*q[0]],[a*5,i,e*5,i+.8]);}
+ for(const [x,f] of [[x0,1],[x1,-1]]){const T=L.slice(1).map(([z,y])=>[x,y,d*z]),q=[T[0],T[1],T[2],[x,CEIL,d*1.25]];if((f>0)===(d>0))q.reverse();b.quad('base',0x8b887f,...q);}
+ const z=1.1615,y=1.922,n=Math.hypot(1.238-1.085,CEIL-1.852),ny=-(1.238-1.085)/n,nz=-(CEIL-1.852)/n,h=.040,w=.185,o=.002,ey=-nz,ez=ny;
+ const uv=ctx.mat.rect?.doorNote;if(uv){const P=(a,k)=>[xd+a*d*-1,y+k*ey+o*ny,d*(z+k*ez+o*nz)];hi.quad('tag',0xffffff,P(-w/2,-h/2),P(w/2,-h/2),P(w/2,h/2),P(-w/2,h/2),uv);}
+}
+// Car 2, Nagano end: the former sales counter on the left and the recess of the removed telephone on the right (383_55, 76; od 46; sev 08, 09).
+function counterAndRecess(ctx){
+ const {b,hi}=ctx,x0=8.429,x1=9.387,inner=.472,r=.255,beige=0xdfd0bb,top=0x5a4a42,wall=PAINT.wall;
+ const turn=arc(x0+r,-inner-r,r,180,90,16),front=[[x0,-1.322],[x0,-1.2],[x0,-inner-r-.03],...turn,[x0+r+.03,-inner],[x1,-inner]];
+ sheet(b,'base',PAINT.foot,front,0,.070);sheet(b,'laminate',wall,front,.070,.902);sheet(b,'laminate',wall,front,1.716,CEIL);
+ const plan=(e,y,t,key,c)=>b.prism(key,c,[[x0-e,-1.300],...arc(x0+r,-inner-r,r+e,180,90,16),[x1,-inner+e],[x1,-1.300]],y,t,{flat:true,bevel:.006});
+ plan(.010,.9175,.031,'gloss',top);plan(0,1.7205,.009,'laminate',0xe8ddcb);
+ for(const [y,q] of [[.074,.004],[1.7195,.005]])hi.pipe('metal',TRIM,front.map(([x,z])=>[x,y,z]),q,5,{caps:false});
+ // Niche: warm lit back, the folded service screen boxed into the corner.
+ const V=new Wall(ctx,x0,-1.298,0,1);V.face('laminate',0xc9b79f,(x1-x0)/2,1.325,x1-x0,.782);
+ new Wall(ctx,x1-.002,0,-1,0).face('laminate',0xd8c8b1,-(1.300+inner)/2,1.325,1.300-inner,.782);
+ const bx=x0+.330,be=x1-.105,bz=-.865;
+ b.box('laminate',0xe6d9c6,(bx+be)/2,1.325,(bz-1.300)/2,be-bx,.782,1.300+bz);new Wall(ctx,bx-.0008,0,-1,0).face('laminate',0xd4c3ab,(bz-1.300)/2,1.325,1.300+bz,.782);
+ for(const [x,z] of [[bx,bz],[be,bz]])hi.rod('base',0xc2b299,x,.935,z,x,1.715,z,.006,8);
+ const F=new Wall(ctx,0,bz,0,1);F.line(be-.150,.94,be-.150,1.71,.004,0xa99c88);F.bezel('base',0xd9cbb5,be-.235,1.385,.072,.150,.012,[[0,0],[.003,.008],[.012,.009],[.018,.002]],{n:3,fill:'metal',fillColor:0xc9cac7});F.plate('base',0x3a3b39,be-.235,1.385,.012,.095,.003,.004,.003);
+ for(const [x,z] of [[bx+.02,bz-.02],[be+.02,bz-.02]])hi.plate('metal',0x6d6e69,x,.940,z,.050,.030,.012,.004,[0,0,0],{n:1});
+ for(const [x,z] of [[x0,-1.302],[x1,-inner]])b.box('metal',TRIM,x+(x===x0?.004:-.010),1.325,z+(x===x0?.014:-.012),.022,.790,.026);
+ for(const x of [x0+.185,x1-.225])downlight(ctx,x,1.7155,-.790,.040,'warm',0xffe2b4);
+ // Rail round the edge of the counter, down beside the door.
+ hi.pipe('bright',PAINT.chrome,[[x0+.004,.610,-1.262],[x0-.050,.610,-1.262],[x0-.050,.905,-1.262],...arc(x0+r,-inner-r,r+.050,180,90,14).map(([x,z])=>[x,.905,z]),[x1-.045,.905,-inner+.050],[x1-.045,.905,-inner+.004]],.0150,12,{bend:.045,steps:4});
+ hi.rod('bright',PAINT.chrome,x0+.002,.610,-1.262,x0-.006,.610,-1.262,.026,18);
+ const W=new Wall(ctx,x0,0,-1,0);
+ W.bezel('metal',0xb4b8b8,-1.045,.735,.270,.215,.010,[[0,0],[.003,.012],[.014,.014],[.020,.012],[.034,.003]],{n:2,fill:'metal',fillColor:0x9da2a3});W.tag('waste',-1.045,.735,.120,.055,.0045);
+ const on=a=>{const q=a*Math.PI/180;return new Wall(ctx,x0+r-r*Math.cos(q),-inner-r+r*Math.sin(q),-Math.cos(q),Math.sin(q));};
+ {const q=on(33);q.disc('metal',0xaeb1ae,0,.735,.058,-.004,.012,30);q.disc('base',0x5b6162,0,.735,.047,.006,.004,30);on(66).tag('bottle',0,.742,.092,.036,.004);}
+ const E=new Wall(ctx,0,-inner,0,1);E.line(x0+r+.075,.08,x0+r+.075,.90,.006,0x6e6f6a);E.disc('metal',0xa9aaa5,x0+r+.030,.455,.028,0,.006,24);E.disc('base',0x4c4d49,x0+r+.030,.455,.018,.005,.003,20);
+ // Telephone side: tall panel with a framed recess, a rail, and cupboards below.
+ const xp=x0+.008,rr=.085,zi=inner,o0=.585,o1=1.235,y0=.825,y1=1.725,dp=.215;
+ const edge=[[x1,zi],[xp+rr+.02,zi],...arc(xp+rr,zi+rr,rr,-90,-180,8),[xp,zi+rr+.012],[xp,o0]];
+ sheet(b,'base',PAINT.foot,[...edge,[xp,1.2],[xp,1.322]],0,.070);sheet(b,'laminate',wall,edge,.070,CEIL);
+ sheet(b,'laminate',wall,[[xp,o1],[xp,1.322]],.070,CEIL);sheet(b,'laminate',wall,[[xp,o0],[xp,o1]],.070,y0);sheet(b,'laminate',wall,[[xp,o0],[xp,o1]],y1,CEIL);
+ const R=new Wall(ctx,xp,0,-1,0),B=new Wall(ctx,xp+dp,0,-1,0),zc=(o0+o1)/2;
+ B.face('laminate',0xd0d1cc,zc,(y0+y1)/2,o1-o0,y1-y0);
+ b.quad('laminate',0xcfd0cb,[xp,y0,o0],[xp,y0,o1],[xp+dp,y0,o1],[xp+dp,y0,o0]);b.quad('laminate',0xb9bab4,[xp,y1,o1],[xp,y1,o0],[xp+dp,y1,o0],[xp+dp,y1,o1]);
+ b.quad('laminate',0xc6c7c1,[xp,y0,o0],[xp+dp,y0,o0],[xp+dp,y1,o0],[xp,y1,o0]);b.quad('laminate',0xc6c7c1,[xp+dp,y0,o1],[xp,y0,o1],[xp,y1,o1],[xp+dp,y1,o1]);
+ R.bezel('metal',TRIM,zc,(y0+y1)/2,o1-o0+.044,y1-y0+.044,.014,[[0,0],[.002,.009],[.020,.010],[.024,-.004]],{n:3});
+ B.bezel('metal',0xb9bab5,zc+.03,1.505,.330,.235,.006,[[0,0],[.002,.030],[.016,.032],[.020,.024]],{n:1,fill:'gloss',fillColor:0xd9dcda});
+ R.rail([[o0-.030,.800,0],[o0-.030,.800,.058],[1.262,.800,.058],[1.262,.480,.058],[1.262,.480,0]],.0150,.045);
+ for(const [a,e] of [[.560,.880],[.888,1.215]])R.bezel('metal',0xaeafaa,(a+e)/2,.420,e-a,.640,.004,[[0,0],[.001,.003],[.006,.004],[.009,.001]],{n:1,fill:'laminate',fillColor:wall,uv:5});
+ R.plate('base',0xf1f0ea,.700,.625,.130,.056,.001,.004,.002,{n:1});R.tag('extinguisher',.700,.625,.118,.033,.0038);R.plate('metal',0x8b8c87,.835,.400,.032,.082,.004,.006,.002);R.plate('base',0x2e302f,.835,.400,.013,.040,.002,.004,.006);
+ // Passage beyond, with staff doors on either hand.
+ const end=10.3095;
+ for(const d of [-1,1]){const a=x1;sheet(b,'laminate',wall,d<0?[[a,d*inner],[end,d*inner]]:[[end,d*inner],[a,d*inner]],.070,CEIL);sheet(b,'base',PAINT.foot,d<0?[[a,d*inner],[end,d*inner]]:[[end,d*inner],[a,d*inner]],0,.070);
+  const P=new Wall(ctx,0,d*inner,0,-d),u=x=>-d*x;P.staffDoor(u(9.735),.560,1.80,{hand:d});P.line(u(10.09),.08,u(10.09),1.98,.006,0x9d9e98,.0015);}
+ lid(ctx,x0,end,[[8.92,0],[9.86,0]],{hatch:false});
+ for(const z of [-.30,.30])hi.quad('base',0x55554f,[8.60,CEIL-.0012,z-.006],[9.05,CEIL-.0012,z-.006],[9.05,CEIL-.0012,z+.006],[8.60,CEIL-.0012,z+.006]);
+}
+/** Car 4, Nagoya end: a passage without an entry door. The drinks machine of 2015 (sev 10) is gone; its place is closed by a plain panel here. */
+function passage4(ctx){
+ const {b}=ctx,x0=-10.3095,x1=-9.0355,z=.462;
+ for(const d of [-1,1]){sheet(b,'laminate',PAINT.wall,d<0?[[x0,d*z],[x1,d*z]]:[[x1,d*z],[x0,d*z]],.070,CEIL);sheet(b,'base',PAINT.foot,d<0?[[x0,d*z],[x1,d*z]]:[[x1,d*z],[x0,d*z]],0,.070);
+  const P=new Wall(ctx,0,d*z,0,-d),u=x=>-d*x;
+  if(d<0)P.staffDoor(u(-9.560),.580,1.80,{hand:-1});
+  else{
+   P.line(u(-9.345),.08,u(-9.345),1.98,.010,TRIM,.002,'metal');P.line(u(-9.04),.905,u(-9.345),.905,.005);
+   P.disc('metal',0xaeb1ae,u(-9.200),.790,.055,0,.007,28);P.disc('base',0x555b5d,u(-9.200),.790,.045,.006,.003,28);P.tag('bottle',u(-9.200),.700,.090,.036);P.disc('metal',0x9b9c96,u(-9.270),.470,.016,0,.005,16);
+   P.bezel('metal',TRIM,u(-9.800),.955,.800,1.760,.006,[[0,0],[.002,.008],[.020,.009],[.024,.001]],{n:1,fill:'laminate',fillColor:0xd3d4cf,uv:5});P.louvre(u(-9.800),.190,.360,.130);
+  }}
+ lid(ctx,x0,x1,[[-9.62,0]],{hatch:false});
+}
+export function deck(ctx){
+ const {s,hi,b}=ctx;
+ s.portals.forEach((p,i)=>p.end?gangway(ctx,p,i):saloonDoor(ctx,p,i));
+ if(s.no===2)counterAndRecess(ctx);if(s.no===4)passage4(ctx);
+ for(const {x,w} of s.doors){
+  const fore=x>0,wall=fore?s.fore+.0355:s.aft-.0355,edge=x+(fore?1:-1)*(w/2+.042);
+  // What closes the vestibule on its far side.
+  const far=s.no===2&&fore?8.437:s.no===1||s.no===5&&!fore?s.wc.start:s.no===6&&!fore?s.cab.partition+.022:edge,lo=Math.min(wall,far),up=Math.max(wall,far);
+  if(far===edge){const e=(fore?s.hi:s.lo)+(fore?-1:1)*.0905,end=s.portals.find(p=>p.end&&p.front===fore);for(const d of [-1,1])cupboard(ctx,edge,e,fore?1:-1,d,end.w/2+.022,d>0?'waste':'extinguisher');}
+  for(const d of [-1,1]){doorHead(ctx,d,lo,up,x);
+   // Worn mat in front of the door.
+   hi.quad('aisle',0x7a7365,[x-w/2-.03,.0012,d*1.185-(d>0?.36:0)],[x-w/2-.03,.0012,d*1.185+(d>0?0:.36)],[x+w/2+.03,.0012,d*1.185+(d>0?0:.36)],[x+w/2+.03,.0012,d*1.185-(d>0?.36:0)],[0,0,2,4]);}
+  lid(ctx,lo,up,[[x-(fore?1:-1)*.05,-.64],[x-(fore?1:-1)*.05,.64]]);
  }
 }
-function baggage(ctx){
- const {s,hi,b,near,mat,slides}=ctx,{at,in:d,l}=s.baggage,x=at+d*.5*l;
- for(const side of [-1,1]){
-  const z=side*.889;
-  // Floor-height bay and one removable intermediate shelf; open to the aisle,
-  // with the thin partition protecting the adjacent seat row.
-  b.box('base',0xd9d8ca,x,.037,z,l,.069,.84);
-  b.box('base',0x777871,x,.075,z,l-.026,.008,.823);
-  b.round('base',0xcac8ba,x,.884,z,l-.02,.03,.793,.012,2);
-  hi.box('metal',0xa3a199,x,.875,z-side*.395,l-.02,.018,.012);
-  const X=at+d*(l-.014);
-  b.box('base',0xd8d8cd,X,.807,z,.031,1.611,.845);
-  hi.box('metal',0xa7aaa4,X,.808,z-side*.424,.037,1.615,.008);
-  for(const q of [-1,1])hi.box('metal',0x727875,at+d*.025,.86,z+q*.31,.059,.036,.062);
-  for(const h of [.284,1.266])hi.wire('base',0x8e8c7e,[[X-d*.022,h,z-.10],[X-d*.04,h-.054,z-.124],[X-d*.044,h-.155,z-.111],[X-d*.030,h-.197,z-.1],[X-d*.021,h-.203,z-.098]],.006,5);
-  // The wall equipment now uses the same independently pivoting plates
-  // as the passenger seats, rather than a fixed brown box.
-  const zz=side*.777,xt=X+d*.027;
-  hi.round('base',0xbdbbb0,xt,.286,zz,.088,.168,.923,.017,2);
-  ctx.wallFits.push({x:xt,z:zz,d});
-
- }
-}
-function office(ctx,x0,x1,d,counter,serviceWindow=false){
- const {b,hi}=ctx,L=x1-x0,mid=(x0+x1)*.5;
- b.box('base',0xe0e1db,mid,.442,d*.48,L,.884,.054);
- b.box('base',0xc2c2ba,mid,.067,d*.48,L,.134,.071);
- b.box('base',0xe8e7df,mid,1.89,d*.48,L,.198,.054);
- for(const x of [x0,x1]){
-  b.box('base',0xdedfd9,x,.917,d*.895,.044,1.834,.834);
-  b.box('base',0xcfcec8,x,1.885,d*.835,.044,.104,.705);
- }
- const start=serviceWindow?x0+.125:x0+.12,end=serviceWindow?x1-.764:x1-.108;
- const side=counter?0xe4e3dd:0xd9d7d1;
- b.box('base',side,mid,1.331,d*.48,L,.936,.049);
- if(counter){
-  b.box('base',0xd8d5cc,(start+end)*.5,.919,d*.426,end-start,.047,.144);
-  b.box('base',0xdad9ce,(start+end)*.5,1.289,d*.451,end-start,.665,.017);
-  for(const x of [start,end])b.box('metal',0x69665d,x,1.29,d*.438,.025,.73,.025);
-  for(const h of [.937,1.642])b.box('metal',0x74716a,(start+end)*.5,h,d*.437,end-start+.02,.026,.026);
-  for(let j=0;j<15;j++)hi.box('base',0xc2c1b7,(start+end)*.5,1.004+j*.041,d*.441,end-start-.02,.003,.008);
- }
- const xdoor=serviceWindow?x1-.36:mid;
- if(!counter||serviceWindow){
-  b.box('base',0xa5a49e,xdoor,.95,d*.446,.58,1.79,.021);
-  b.box('base',0xe3e1db,xdoor,.951,d*.43,.552,1.764,.022);
-  hi.box('metal',0xaaaca8,xdoor-.196,1.052,d*.409,.047,.159,.03);
-  hi.box('metal',0xe5d7bb,xdoor-.154,1.053,d*.381,.121,.022,.031)
- }
-}
-// Vehicle 2, Nagano end. The photographer looks toward the gangway, with
-// the former mobile-sales counter on the left and the empty public-phone
-// alcove on the right. See 383_76 and 383_55. External passenger view only.
-function formerSalesAndPhone(ctx){
- const {b,hi}=ctx,x0=8.429,x1=9.387,wall=0xd5d5cc,ss=0xa6aaa2,top=0x77776d,xx=x0+.027,inner=.472;
- const r=.255,side=1.319,cx=x0+r,cz=-inner-r,arc=[];
- for(let i=0;i<=13;i++){const a=Math.PI-i*Math.PI/26;arc.push([cx+r*Math.cos(a),cz+r*Math.sin(a)]);}
- const footprint=[[x0,-side],...arc,[x1,-inner],[x1,-side]];
- function block(key,col,points,y0,y1){
-  const z=(a,y)=>[a[0],y,a[1]];
-  for(let j=0;j<points.length;j++){
-   const n=(j+1)%points.length,u=points[j],v=points[n];
-   b.quad(key,col,z(u,y0),z(v,y0),z(v,y1),z(u,y1));
-  }
-  for(let j=1;j<points.length-1;j++){
-   b.quad(key,col,z(points[0],y1),z(points[j],y1),z(points[j+1],y1),z(points[j+1],y1));
-   b.quad(key,col,z(points[0],y0),z(points[j+1],y0),z(points[j],y0),z(points[j],y0));
-  }
- }
- // A curved base and matching canopy reveal the unoccupied counter, rather
- // than a repeated shutter texture. No current shop/trolley/telephone is invented.
- block('metal',0x959990,footprint,.006,.062);block('base',wall,footprint,.062,.905);
- block('metal',0xb4b4a8,footprint,.905,.926);block('base',top,footprint,.926,.943);
- block('base',0xebe5d7,footprint,1.736,1.767);block('base',0xd1cfc4,footprint,1.767,2.006);
- const railArc=arc.map(([x,z])=>[x-.024,.933,z+.031]);
- hi.wire('bright',0xc2c2b7,[[x0-.046,.24,-1.271],[x0-.046,.917,-1.271],[x0-.038,.93,-1.258],...railArc,[x1-.018,.933,-inner+.031],[x1+.004,.935,-inner+.031],[x1+.005,1.004,-inner+.027]],.014,9);
- hi.wire('metal',0x8c8e85,[[x0-.037,.265,-1.266],[x0-.035,.266,-1.315]],.012);
- // Hatches in front/side are on distinct surfaces. Waste inlet and rounded
- // return are visible in the train photograph, not guesses at hidden equipment.
- hi.round('metal',0xa7aaa3,x0-.008,.708,-1.052,.019,.225,.291,.009,2);
- hi.box('base',0xc3c3b7,x0-.019,.71,-1.052,.009,.198,.268);
- hi.box('base',0x535853,x0-.025,.702,-1.052,.002,.131,.219);
- hi.box('base',0xaaada3,x0-.028,.694,-1.052,.003,.115,.20);
- hi.box('base',0xe3e5d9,x0-.032,.708,-1.047,.003,.027,.051);
- hi.rod('base',0x343b3a,x0+.19,.75,-inner+.006,x0+.19,.75,-inner+.048,.055,20);
- hi.rod('base',0xa1aaa4,x0+.19,.75,-inner+.046,x0+.19,.75,-inner+.049,.044,20);
- hi.box('base',0x9da299,x1-.159,.472,-inner+.001,.006,.787,.006);
- hi.rod('metal',0x8c908c,x1-.206,.442,-inner+.002,x1-.206,.442,-inner+.015,.014,11);
- // Inner light canopy, paired small recessed lamps. A folded service screen
- // stays closed behind the open public counter; depth not measured.
- for(const x of [x0+.164,x1-.167]){
-  hi.rod('metal',0x878b81,x,1.744,-.849,x,1.727,-.849,.069,15);
-  hi.rod('warm',0xffe6bf,x,1.729,-.849,x,1.724,-.849,.054,15);
- }
- b.box('base',0xd0cdc0,(x0+x1)*.5,1.337,-1.298,x1-x0,.797,.037);
- b.box('base',0xd2d0c4,x1-.057,1.334,-.899,.110,.799,.826);
- b.round('base',0xc1beb2,x0+.423,1.339,-1.093,.508,.79,.352,.027,3);
- hi.box('metal',0xa4a396,x0+.553,1.29,-.909,.046,.123,.017);
- hi.box('base',0x73796f,x0+.553,1.292,-.899,.017,.088,.007);
- // Phone was removed. Keep its framed recess, ledge, maintenance doors and
- // horizontal rail; leave the notice holder unlettered.
- const teleX=x0+.008,outer=1.305,wi=outer-inner,zc=(inner+outer)*.5;
- b.round('base',0xd4d4ca,teleX+.211,.401,zc,.445,.795,wi,.036,4);
- b.box('base',0xdadbd0,teleX+.21,1.888,zc,.445,.249,wi);
- b.box('base',0xdadbd0,teleX+.24,1.29,zc,.028,.986,wi);
- for(const sign of [-1,1]){const z=zc+sign*(wi*.5-.038);
-  b.box('base',0xe3e3d7,teleX+.121,1.29,z,.24,.972,.065);
-  hi.box('metal',0xa4aa9d,teleX+.006,1.286,z-sign*.035,.015,.964,.009);
- }
- for(const y of [.808,1.765])b.box('base',0xe3e1d5,teleX+.121,y,zc,.25,.043,wi-.08);
- b.box('base',0xb5b8ae,teleX+.223,1.516,zc,.019,.285,.402);
- b.box('base',0xe1e2d8,teleX+.208,1.518,zc,.012,.262,.38);
- for(const q of [-1,1]){
-  const z=zc+q*wi*.235;hi.box('base',0xb1b3aa,teleX-.013,.396,z,.017,.714,wi*.46);
-  hi.box('base',0xd2d3c7,teleX-.027,.396,z,.011,.695,wi*.44)
- }
- hi.box('base',0x3e4442,teleX-.034,.441,zc-.102,.008,.054,.022);
- hi.tag('fire',teleX-.036,.647,zc-.198,.12,.047,-1,0);
- hi.wire('bright',ss,[[teleX+.091,.836,outer],[teleX-.041,.836,outer],[teleX-.053,.831,outer-.015],[teleX-.053,.831,inner+.037],[teleX-.043,.826,inner+.024],[teleX+.011,.823,inner+.024]],.013,10);
- // Interior access beyond both exhibits is intentionally a closed, unmodeled area.
- for(const d of [-1,1])office(ctx,x1+.012,10.223,d,false);
- const panelX=x0+.552;
- b.box('base',wall,panelX,1.306,inner+.025,.334,.948,.05);
- hi.box('base',0xb7b8af,panelX, .487,inner+.024,.334,.579,.054);
- for(const h of [.256,.292,.328,.364,.400])hi.box('base',0x898f86,panelX,h,inner-.006,.243,.012,.003);
- hi.box('base',0xc4c8bd,(x0+10.23)*.5,1.981,0,10.23-x0,.035,.862);
- for(const x of [8.969,9.881]){hi.rod('metal',0xa2a497,x,1.96,0,x,1.947,0,.067,14);hi.rod('warm',0xffe8ba,x,1.948,0,x,1.944,0,.053,14)}
-}
-export function deck(ctx) {
- const {s,b,hi}=ctx;
- for(let i=0;i<s.portals.length;i++)portal(ctx,s.portals[i],i);
- baggage(ctx);
- if(s.no===2)formerSalesAndPhone(ctx);
- if(s.no===4)for(const d of [-1,1])office(ctx,-10.205,-9.125,d,d===1);
- for(let i=0;i<s.doors.length;i++)for(const d of [-1,1]){
-  const {x,w}=s.doors[i],p=x+(x>0?-1:1)*(w*.5+.104);
-  hi.wire('metal',0xd2cec4,[[p,.586,d*1.316],[p,.652,d*1.239],[p,1.576,d*1.239],[p,1.636,d*1.316]],.016,9);
-  // Cover of the door gear: over the doorway and on over the pocket, as far as the bulkhead.
-  const t=s.doors[i].slide,far=x+t*(w*1.5+.030),end=t>0?Math.min(far,x<s.aft?s.aft-.04:s.right):Math.max(far,x>s.fore?s.fore+.04:s.no===6?s.cab.partition+.020:s.left),near0=x-t*(w*.5+.045);
-  hi.box('base',0xa39684,(near0+end)*.5,1.931,d*1.248,Math.abs(end-near0),.123,.12);
-  hi.tag('caution',x,1.917,d*1.187,.263,.067,0,-d);
-  if(i===0&&d>0){
-   const zz=.926,x0=x>0?s.fore+.088:s.aft-.088,side=x>0?1:-1;
-   hi.box('base',0x943b30,x0,.361,zz,.089,.555,.268);
-   hi.rod('base',0xbd3630,x0+side*.052,.115,zz,x0+side*.052,.532,zz,.08,14);
-   hi.rod('metal',0x9f9e98,x0+side*.052,.535,zz,x0+side*.052,.593,zz,.033,9);
-   hi.box('base',0x39372e,x0+side*.049,.612,zz-.054,.04,.033,.154);
-   hi.wire('base',0x2a2e31,[[x0+side*.052,.568,zz+.02],[x0+side*.08,.597,zz+.13],[x0+side*.078,.391,zz+.13]],.012);
-   hi.tag('fire',x0+side*.045,.744,zz,.197,.082,side,0);
-   hi.box('base',0xe8daac,x0,.744,zz,.086,.092,.219)
-  }
- }
-}
-
