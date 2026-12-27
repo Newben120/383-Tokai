@@ -16,6 +16,11 @@ const ICON={
  squat(g){g.beginPath();g.roundRect(-.36,.60,.62,.10,.04);g.fill();g.beginPath();g.moveTo(.10,.62);g.quadraticCurveTo(.24,.36,.34,.40);g.quadraticCurveTo(.38,.55,.34,.70);g.lineTo(.10,.70);g.fill();},
  bowl(g){g.beginPath();g.roundRect(-.30,.27,.56,.085,.03);g.fill();g.beginPath();g.moveTo(-.27,.40);g.lineTo(.26,.40);g.lineTo(.26,.58);g.quadraticCurveTo(.20,.66,.17,.80);g.lineTo(-.03,.80);g.quadraticCurveTo(-.03,.66,-.13,.62);g.quadraticCurveTo(-.26,.55,-.27,.40);g.fill();},
 };
+/** Codes of the order sheet: 29 rows of 29 cells each, the leftmost cell in the highest bit. */
+const CODES=[
+ '1fc92b7f 1053b941 175f6b5d 174eff5d 1750d05d 105a3f41 1fd5557f 190d00 1a658176 4067849 27dda9e 212c426 f50306b 2150780 126a8d9f 88f9aca ec92aa2 d27b2e9 116d0d63 22a2d93 17f5e9f4 1f8f17 1fd59552 1040a51e 174e3df1 175b477c 1743431d 10538f02 1fd59b82',
+ '1fddf67f 105c0741 17561d5d 175a425d 1740325d 1053cb41 1fd5557f 96900 19c39e2f 1f8db0ff 1fd2e161 2165d4b 19646222 ab3947f 673200d 15a26d83 1ea4aa2 11a7907b 4228d5 4ae6b93 1af2bff9 14ab11 1fc6295d 105f3b13 1757aff8 17487883 1742678f 105a1d4b 1fdc9b82',
+ '1fd3427f 104c9641 1745e65d 1741135d 174a545d 10455941 1fd5557f 16c000 1b4f6941 619c4b6 3766934 18bf6bd9 186ba2c1 1118227f 12512b35 a084035 a692008 13882616 19c26ac9 1a29966c 18760dfe 1c3118 1fcaf958 104a5f11 175997fb 1750b883 1749e9b7 105570fd 1fd1b128'];
 function atlas(mat){
  const g=canvas(W,H),rects={},todo=[];mat.rect=rects;let cx=0,cy=0,row=0;
  /** A cell of w × h pixels; draw(t, w, h, g) works from its upper left corner. Placed row by row at the end, tallest first. */
@@ -109,7 +114,11 @@ function atlas(mat){
   t('●',.026,.040,y,'#2b2d2f');for(const a of jp){t(a,.056,.070,y,'#2b2d2f','normal',.90,'left');y+=.079;}for(const a of en){t(a,.052,.070,y,'#2b2d2f','normal',.90,'left');y+=.070;}y+=.018;}});
  label('pillarNote',150,64,'#efeee8',(t,w,h)=>{g.fillStyle='#e8a21c';g.beginPath();g.moveTo(w*.18,h*.16);g.lineTo(w*.32,h*.80);g.lineTo(w*.04,h*.80);g.fill();t('!',.42,.18,.56,'#2a2622');strokes(w*.38,h*.18,w*.56,4,h*.18,9,'#63676a',6);});
  label('note',150,60,'#eeeee8',(t,w,h)=>strokes(w*.07,h*.16,w*.86,3,16,11,'#53575a',5));
- label('order',180,92,'#f4f3ee',(t,w,h)=>{g.fillStyle='#e8792a';g.fillRect(0,0,w*.61,h*.20);g.strokeStyle='#e8792a';g.lineWidth=4;g.strokeRect(2,2,w-4,h-4);strokes(w*.06,h*.05,w*.48,1,8,10,'#fbe9dc',3);strokes(w*.65,h*.07,w*.28,2,4,7,'#6d6f70',9);for(let k=0;k<3;k++){const x=w*(.09+k*.30),s=h*.46;g.fillStyle='#4a4d4f';for(let i=0;i<7;i++)for(let j=0;j<7;j++)if((i*5+j*3+k*7+i*j)%3!==1||((i<2||i>4)&&j<2)||(i<2&&j>4))g.fillRect(x+i*s/7,h*.30+j*s/7,s/7,s/7);strokes(x,h*.84,s,1,8,8,'#55595b',k+1);}});
+ // The order sheet on the tables, at three times the usual fineness so that its codes can be read off the screen. The three codes are a
+ // small joke asked for by the owner of the project, drawn cell by cell; the sheets of the real train carry others.
+ label('order',528,264,'#f4f3ee',(t,W3,H3)=>{const w=W3/3,h=H3/3;g.save();g.scale(3,3);g.fillStyle='#e8792a';g.fillRect(0,0,w*.61,h*.20);g.strokeStyle='#e8792a';g.lineWidth=4;g.strokeRect(2,2,w-4,h-4);strokes(w*.06,h*.05,w*.48,1,8,10,'#fbe9dc',3);strokes(w*.65,h*.07,w*.28,2,4,7,'#6d6f70',9);
+  for(let k=0;k<3;k++)strokes(w*(.09+k*.30),h*.84,h*.46,1,8,8,'#55595b',k+1);g.restore();
+  g.fillStyle='#3c3f41';CODES.forEach((code,k)=>{const x=Math.round(W3*(.09+k*.30))+1,y=Math.round(H3*.30)+1;code.split(' ').forEach((r,j)=>{const v=parseInt(r,16);for(let i=0;i<29;i++)if(v>>(28-i)&1)g.fillRect(x+i*4,y+j*4,4,4);});});});
  for(let i=1;i<=6;i++)label('carNo'+i,230,56,'#e9e6d9',t=>t(['クロ','モハ','サハ','モハ','サハ','クモハ'][i-1]+'383-'+(i===4||i===5?104:4),.70));
  label('greenmark',128,128,'#8c968c',(t,w,h)=>{g.fillStyle='#17a05c';g.translate(w*.5,h*.5);for(let i=0;i<4;i++){g.rotate(Math.PI/2);g.beginPath();g.moveTo(-2,-4);g.quadraticCurveTo(-16,-35,-5,-54);g.lineTo(-46,-54);g.quadraticCurveTo(-64,-51,-53,-12);g.quadraticCurveTo(-21,-25,-2,-4);g.fill()}});
  label('wheelchairSeat',100,100,'#55574f',(t,w,h)=>{g.strokeStyle='#e8e8e0';g.lineWidth=5;g.beginPath();g.roundRect(4,4,w-8,h-8,8);g.stroke();icon('chair',w*.47,h*.10,h*.78,'#ecece6');});
