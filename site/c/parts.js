@@ -46,9 +46,9 @@ export {crown};
 export function downlight({hi},x,y,z,r=.062,key='tube',c=0xfff7e6){hi.rod('base',0xecebe5,x,y,z,x,y-.005,z,r+.014,28);hi.rod(key,c,x,y-.004,z,x,y-.007,z,r,28);}
 /** Folding table under a shelf and a foot bar on a box for the row that faces a wall. The moving halves are instanced by seats.js. */
 export const FIT={u:[.5975,.9985],w:.385,hinge:[.036,.622],pivot:[.030,.300]};
-export function wallTables(ctx,x,nx,d,{box=true}={}){
- const {hi,b}=ctx,g=ctx.s.green,cx=(FIT.u[0]+FIT.u[1])/2,L=FIT.u[1]-FIT.u[0]+FIT.w,X=o=>x+nx*o;
- for(const z of FIT.u){
+export function wallTables(ctx,x,nx,d,{box=true,at=FIT.u}={}){
+ const {hi,b}=ctx,g=ctx.s.green,cx=(at[0]+at.at(-1))/2,L=at.at(-1)-at[0]+FIT.w,X=o=>x+nx*o;
+ for(const z of at){
   hi.prism('base',0xd5d6d2,[[X(0),.672],[X(.046),.662],[X(.052),.656],[X(.052),.632],[X(.045),.632],[X(.043),.648],[X(0),.652]],d*z,FIT.w+.010,{bevel:.003});
   hi.box('base',0x3a3c3b,X(.012),.640,d*z,.020,.020,FIT.w-.02);
   for(const q of [-.115,.115])hi.rod('metal',0xc4c5c1,X(FIT.hinge[0]),FIT.hinge[1],d*z+q-.028,X(FIT.hinge[0]),FIT.hinge[1],d*z+q+.028,.007,8);

@@ -39,8 +39,8 @@ export function presets(s) {
   // Camera of Commons 67, solved from the gauge of the track and the pillars (qa/phase3/R/cab67.md).
   out.cabRegistered=cam(7.4938,1.6121,-.6064,8.3977,1.1842,-.5999,54.848);
   out.cabCompare=cam(8.187,1.505,-.599,9.51,.919,-.543,67);
-  out.panorama=cam(row1-.048,1.182,.532,11.08,1.226,.30,63);
-  out.panorama1D=cam(row1-.048,1.182,1.022,11.08,1.226,.78,63);
+  out.panorama=cam(row1-.048,1.182,.500,11.08,1.226,.30,63);
+  out.panorama1D=cam(row1-.048,1.182,.980,11.08,1.226,.78,63);
   out.frontpartition=cam(row1-2.36,1.493,.031,7.53,1.266,.009,62);
  }
  if(no===2){
@@ -71,7 +71,7 @@ export function walkVolume(s,readMotion) {
  const block=(...args)=>rect(closed,...args);
  for(const d of [-1,1]){
   const singleEnd=no===2&&d===1;
-  block(last-.475,row1+(singleEnd?-.615:.42),.267*d,1.46*d);
+  block(last-.475,row1+(singleEnd?-.615:.42),(green?.225:.262)*d,1.46*d);
   if(singleEnd)block(row1-.478,row1+.429,.749,1.46);
   block(baggage.at,baggage.at+baggage.in*baggage.l,.365*d,d*1.444);
   if(!green)block(hi-.372,car.length*.5+.2,.391*d,1.44*d);

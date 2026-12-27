@@ -9,11 +9,12 @@ function curve(rows,k){return y=>{let j=1;while(j<rows.length-1&&y>rows[j][0])j+
  slope=i=>i<=0||i>=rows.length-1?0:(rows[i+1][k]-rows[i-1][k])/(rows[i+1][0]-rows[i-1][0]),t2=t*t,t3=t2*t;
  return (2*t3-3*t2+1)*a[k]+(t3-2*t2+t)*h*slope(j-1)+(3*t2-2*t3)*b[k]+(t3-t2)*h*slope(j);}}
 /* Upholstered back, in the frame of the recliner (y along the back, +x to the sitter): [y, front, rear, half width, side bolster].
- * Ordinary: head pad set off by a crease, 383_41, 47 and Commons 73. Green: wings at head height that nearly meet, Commons 45 and 72. */
+ * Ordinary: head pad set off by a crease right under the hem of its cover, a cross seam at the lumbar bulge. Green: wings at head
+ * height that nearly meet over a narrower body. Heights read off Commons 73 and 72 with the back's own scale laid over them. */
 const BACK={
- ordinary:[[-.02,.040,-.055,.182,0],[.015,.072,-.070,.202,.006],[.09,.090,-.076,.2055,.012],[.17,.092,-.078,.2015,.015],[.27,.080,-.078,.2010,.014],[.38,.066,-.078,.2065,.012],[.470,.058,-.078,.2085,.010],[.51,.068,-.078,.2065,.012],[.575,.073,-.077,.1980,.012],[.64,.066,-.074,.1870,.008],[.69,.050,-.070,.1765,.004],[.715,.033,-.062,.1690,0],[.727,.008,-.044,.1560,0]],
- green:[[-.02,.038,-.052,.168,0],[.02,.078,-.072,.194,.008],[.10,.098,-.078,.2045,.014],[.20,.102,-.080,.2050,.018],[.33,.082,-.080,.2025,.022],[.43,.072,-.080,.2050,.032],[.50,.076,-.080,.2190,.052],[.57,.080,-.080,.2375,.072],[.63,.078,-.079,.2440,.074],[.68,.064,-.076,.2350,.052],[.715,.044,-.070,.2150,.022],[.735,.024,-.058,.193,.006],[.746,.002,-.036,.168,0]]};
-const SEAM={ordinary:{waist:.168,crease:.470,flute:.285,side:.80,edge:.030},green:{waist:.225,crease:null,flute:null,side:.735}};
+ ordinary:[[-.02,.040,-.055,.186,0],[.015,.072,-.070,.206,.006],[.09,.088,-.086,.2085,.012],[.17,.091,-.090,.2045,.015],[.26,.088,-.090,.2030,.014],[.338,.080,-.090,.2045,.013],[.44,.063,-.090,.2055,.010],[.500,.057,-.090,.2065,.010],[.543,.058,-.090,.2085,.011],[.575,.069,-.088,.2095,.013],[.62,.073,-.084,.2030,.012],[.665,.063,-.078,.1910,.007],[.70,.046,-.070,.1785,.003],[.715,.033,-.062,.1690,0],[.727,.008,-.044,.1560,0]],
+ green:[[-.02,.038,-.052,.168,0],[.02,.078,-.072,.192,.008],[.10,.098,-.078,.1990,.014],[.20,.102,-.080,.1985,.018],[.33,.084,-.080,.1960,.020],[.43,.074,-.080,.1970,.028],[.49,.076,-.080,.2050,.044],[.545,.080,-.080,.2230,.064],[.60,.080,-.080,.2350,.077],[.655,.074,-.078,.2365,.072],[.70,.054,-.073,.2235,.044],[.725,.034,-.064,.2050,.016],[.746,.002,-.036,.172,0]]};
+const SEAM={ordinary:{waist:.338,crease:.543,flute:.285,side:.80,edge:.030},green:{waist:.240,crease:null,flute:null,side:.70}};
 function sculpt(kind){const R=BACK[kind],f=[1,2,3,4].map(k=>curve(R,k)),S=SEAM[kind],top=R.at(-1)[0];
  const groove=(d,w)=>Math.max(0,1-Math.abs(d)/w);
  return {top,half:f[2],rear:f[1],
@@ -29,11 +30,11 @@ function sculpt(kind){const R=BACK[kind],f=[1,2,3,4].map(k=>curve(R,k)),S=SEAM[k
 const SHAPES={ordinary:sculpt('ordinary'),green:sculpt('green')};
 const GRID=(g,fine)=>{const S=SEAM[g?'green':'ordinary'],top=SHAPES[g?'green':'ordinary'].top;return {
  half:fine?(g?[0,.36,.62,S.side-.045,S.side,S.side+.045,.88,.95,.99,1]:[0,.14,S.flute-.05,S.flute,S.flute+.05,.56,S.side-.045,S.side,S.side+.045,.90,.96,1]):[0,.45,.82,1],
- ys:fine?[-.02,.008,.07,.14,S.waist-.011,S.waist,S.waist+.011,...(g?[.33,.41]:[.27,.37]),...(S.crease?[S.crease-.012,S.crease,S.crease+.012,.53]:[.47,.525]),.585,.64,.685,g?.72:.712,top]:[-.02,.10,.30,.47,.58,.68,top]};};
+ ys:fine?[-.02,.008,.07,.14,...(g?[]:[.24]),S.waist-.011,S.waist,S.waist+.011,...(g?[.33,.41,.46,.50,.545]:[.44,S.crease-.012,S.crease,S.crease+.012]),.60,.645,.685,g?.72:.712,top]:[-.02,.10,.30,.47,.555,.655,top]};};
 function upholster(b,g,z,fine){
- const P=SHAPES[g?'green':'ordinary'],uv=FABRIC[+g],{half,ys}=GRID(g,fine),cols=[...half.slice(1).reverse().map(s=>-s),...half],rear=fine?[1,.93,.5,-.5,-.93,-1]:[1,-1];
+ const P=SHAPES[g?'green':'ordinary'],uv=FABRIC[+g],{half,ys}=GRID(g,fine),cols=[...half.slice(1).reverse().map(s=>-s),...half],rear=fine?(g?[1,.93,.5,-.5,-.93,-1]:[1,.95,.885,.845,-.845,-.885,-.95,-1]):[1,-1];
  b.skin('fabric'+Number(g),g?0xe2e0dc:0xf4f8f2,ys.map(y=>{const hw=P.half(y),k=P.rear(y),low=ease(-.03,.16,y)*.34+.66;
-  return [...cols.map(s=>{const [x,d]=P.front(y,s,fine),a=Math.abs(s);return [x,y,z+s*hw,d*low*(a>.95?.86:1)]}),...rear.map(s=>{const a=Math.abs(s);return [k+(a>.99?.030:a>.9?.006:0),y,z+s*hw*(a>.99?1:.985),low*(a>.99?.80:.86)]})];}),{uv});
+  return [...cols.map(s=>{const [x,d]=P.front(y,s,fine),a=Math.abs(s);return [x,y,z+s*hw,d*low*(a>.95?.86:1)]}),...rear.map(s=>{const a=Math.abs(s);const out=g?(a>.99?.030:a>.9?.006:0):a>.99?.026:a>.9?.001:a>.86?-.009:0;return [k+out,y,z+s*hw*(a>.99?1:.985),low*(a>.99?.80:!g&&a<.86&&a>.8?.62:.86)]})];}),{uv});
 }
 /** Front of the pad as it is actually faceted, at height y and z off its centre. */
 function facet(g,fine,y,q){const P=SHAPES[g?'green':'ordinary'],{half,ys}=GRID(g,fine),a=Math.abs(q);let j=1;while(j<ys.length-1&&y>ys[j])j++;
@@ -41,7 +42,7 @@ function facet(g,fine,y,q){const P=SHAPES[g?'green':'ordinary'],{half,ys}=GRID(g
  return lerp(row(ys[j-1]),row(ys[j]),Math.max(0,Math.min(1,(y-ys[j-1])/(ys[j]-ys[j-1]))));}
 /** Loose cover: over the crest, long in front, a short return behind. Follows the sculpted pad with a little air at its hem. */
 function antimacassar(b,g,z,fine){
- const P=SHAPES[g?'green':'ordinary'],h=P.top,w=g?.2875:.268,drop=g?.240:.192,rearDrop=g?.028:.062,half=fine?[0,.18,.36,.53,.68,.79,.87,.92,.955,.98,1]:[0,1],U=[...half.slice(1).reverse().map(q=>-q),...half],hand=z<0?-1:1,{ys}=GRID(g,fine),f0=P.front(h,0,fine)[0],r0=P.rear(h);
+ const P=SHAPES[g?'green':'ordinary'],h=P.top,w=g?.2875:.268,drop=g?.255:.181,rearDrop=g?.028:.062,half=fine?[0,.18,.36,.53,.68,.79,.87,.92,.955,.98,1]:[0,1],U=[...half.slice(1).reverse().map(q=>-q),...half],hand=z<0?-1:1,{ys}=GRID(g,fine),f0=P.front(h,0,fine)[0],r0=P.rear(h);
  // Rows shared with the pad below, so that a facet never shows through; the hem hangs free.
  const path=[['f',h-drop],...(fine?[['f',h-drop+.012]]:[]),...ys.filter(y=>y>h-drop+.020&&y<h-.001).map(y=>['f',y]),['t',f0+.003],['t',r0-.003],...(fine?(g?[['b',h-rearDrop*.5]]:[['b',.712],['b',.685]]):[]),['b',h-rearDrop]],level=fine?ys.at(-2):ys.at(-2);
  const rings=path.map(([side,q],i)=>U.map(u=>{
@@ -49,7 +50,7 @@ function antimacassar(b,g,z,fine){
   if(side==='t')return [q,h+.005,z+o,.99];
   if(side==='f')return [facet(g,fine,q,o)+.0045+(fine?free*free*(.006+.006*wave)+.0035*Math.max(0,Math.sin(free*7+u*2.4+hand))*free:0),q+(fine&&i<2?(i?.75:1)*.020*(1-Math.sqrt(1-e*e))+.0025*wave:0),z+o,(fine&&i===1||a===.955?.93:1)-.06*Math.max(0,wave)*free];
   return [P.rear(q)-.005,q,z+o,.97];}));
- b.skin('cover',g?0xece4c6:0xe4e2dd,rings,{closed:false,uv:7,flip:true});
+ b.skin('cover',g?0xebe6cd:0xe4e2dd,rings,{closed:false,uv:7,flip:true});
 }
 /** Cushion: rings across the seat, run from the rear edge over the rolled front. */
 function cushion(b,g,z,fine,W){
@@ -57,22 +58,36 @@ function cushion(b,g,z,fine,W){
  const stations=fine?[-.175,-.10,0,...(g?[.06]:[]),cross-.014,cross,cross+.014,.20,.255,.285,.300,.297]:[-.175,.05,.24,.300];
  const half=fine?(g?[0,.06,.12,side-.014,side,side+.014,hw-.012,hw]:[0,flute-.012,flute,flute+.012,.125,side,side+.02,hw-.010,hw]):[0,side,hw],zs=[...half.slice(1).reverse().map(q=>-q),...half];
  b.skin('fabric'+Number(g),g?0xe2e0dc:0xf4f8f2,stations.map((x,i)=>{
-  const front=ease(.20,.302,x),crown=(g?.452:.441)+.010*ease(-.15,.16,x)-.052*front*front,base=fine&&i===stations.length-1?.300:lerp(.300,.262,ease(-.1,.2,x)),y0=crown-(i===stations.length-1?.045:0),dark=lerp(.62,1,ease(-.16,-.02,x))*(i===stations.length-1?.84:1);
+  const front=ease(.20,.302,x),crown=(g?.452:.452)+.010*ease(-.15,.16,x)-.052*front*front,low=g?0:.052,base=low+(fine&&i===stations.length-1?.300:lerp(.300,.262,ease(-.1,.2,x))),y0=crown-(i===stations.length-1?.045:0),dark=lerp(.62,1,ease(-.16,-.02,x))*(i===stations.length-1?.84:1);
   const top=zs.map(q=>{const a=Math.abs(q),r=.030,e=a-(hw-r);let y=y0+(g?.014*ease(.10,.19,a)*(1-front):.007*ease(.12,.19,a)),d=1;
    if(e>0)y-=r-Math.sqrt(Math.max(0,r*r-e*e));
    if(fine){const gr=Math.max(Math.max(0,1-Math.abs(x-cross)/.013)*(a<side?1:0),g?Math.max(0,1-Math.abs(a-side)/.013)*(x<cross+.02?1:.3):Math.max(0,1-Math.abs(a-flute)/.011),0);y+=.003-.0085*gr;d-=.34*gr;}
    return [x,y,z+q,dark*d*(e>.8*r?.82:1)];});
   return [...top,[x,base,z+hw,.55],[x,base-.006,z+hw-.03,.45],[x,base-.006,z-hw+.03,.45],[x,base,z-hw,.55]];}),{uv,cross:zs.length>>1});
 }
-/* Ordinary cars, aisle side (383_41, 43): a straight arm on a pivot at its rear, thicker towards the front, and apart from it a
- * broad shell that comes down behind the cushion and runs forward under it to a rounded nose. */
-const ARM=[[-.176,.556],[-.187,.578],[-.176,.600],[-.150,.609],[.205,.614],[.246,.609],[.252,.545],[.232,.541],[.10,.549],[-.05,.553],[-.130,.550]];
-const SHELL=[[-.208,.556],[-.186,.548],[-.146,.548],[-.124,.528],[-.106,.468],[-.082,.392],[-.050,.340],[-.005,.314],[.08,.304],[.19,.297],[.240,.285],[.252,.266],[.240,.243],[.200,.224],[.06,.206],[-.07,.202],[-.128,.218],[-.166,.268],[-.190,.36]];
-const SHIELD=[[-.205,.585],[.20,.592],[.236,.584],[.246,.560],[.244,.430],[.226,.330],[.196,.262],[.150,.236],[-.08,.236],[-.150,.262],[-.196,.330],[-.212,.45]];
+/* Side of the ordinary seat, from 383_41 and 42 (camera solved on the wall and window): a slim arm on a pivot at its rear that
+ * deepens towards the front, and a shell apart from it. The shell comes down behind the cushion as a broad post and runs forward,
+ * rising a little, along the lower third of the cushion to a rounded nose; its foot stays clear of the pedestal. */
+const ARM=[[-.170,.540],[-.184,.552],[-.187,.570],[-.180,.590],[-.160,.603],[.188,.606],[.1965,.600],[.1965,.535],[.190,.5205],[.176,.5165],[.118,.5170],[.092,.5235],[.052,.541],[.022,.546],[-.10,.541]];
+const CAPLINE=[[-.1865,.578],[-.1800,.5955],[-.1640,.6080],[-.1250,.6140],[.0180,.6165],[.1120,.6165]];
+const STEEL=[[.1135,.6172,.80],[.150,.6172,.88],[.1850,.6170,.92],[.1935,.6145,1.0],[.1978,.6080,.62],[.1985,.6000,.36],[.1985,.575,.20],[.1985,.548,.24],[.1982,.5280,.46],[.1950,.5200,.30],[.1850,.5150,.15]];
+const SHELL=[[-.214,.530],[-.211,.546],[-.150,.548],[-.074,.541],[-.064,.528],[-.057,.470],[-.047,.418],[-.031,.385],[-.004,.370],[.060,.368],[.150,.379],[.232,.396],[.252,.394],[.262,.381],[.262,.360],[.250,.344],[.180,.322],[.080,.305],[-.02,.298],[-.122,.297],[-.146,.305],[-.160,.325],[-.180,.400],[-.202,.480]];
+const EDGE=[[-.0635,.528,.8],[-.0565,.470,.85],[-.0465,.418,.95],[-.0305,.3855,1.1],[-.0035,.3705,1.25],[.060,.3685,1.2],[.150,.3795,1.1],[.232,.3965,1.1],[.2525,.3942,1],[.2625,.381,.8]];
+/* Green (383_4, 7, 24 and Commons 72): a boxed arm with a framed field of moquette, a pad lying on it, polished steel over its
+ * front corner, a ledge, and under that a plain skirt that narrows downwards. */
+const CHEEK=[[-.205,.494],[-.205,.570],[-.194,.582],[.228,.588],[.242,.580],[.246,.568],[.246,.492],[.238,.482],[-.196,.482]],
+ FIELD=[[-.184,.504],[-.184,.560],[-.176,.568],[.214,.573],[.224,.565],[.224,.504],[.216,.497],[-.176,.497]],
+ SKIRT=[[-.196,.477],[.236,.477],[.228,.420],[.200,.330],[.176,.278],[.154,.264],[-.124,.264],[-.150,.280],[-.176,.350]],
+ CORNER=[[.166,.5975,.82],[.205,.5975,.88],[.2330,.5968,.95],[.2435,.5920,1.0],[.2488,.5820,.66],[.2500,.5700,.38],[.2500,.5400,.21],[.2500,.5080,.24],[.2500,.4880,.50],[.2470,.4780,.35]];
+/** Sheet metal bent along a side profile [x, y, shade] and wrapped a little round both flanks; polished steel mirrors light and
+ * dark in bands along its length, which the shades stand for. */
+function strap(b,key,c,line,z,w,t=.0035){const N=line.length,n=line.map((p,i)=>{const a=line[Math.max(0,i-1)],e=line[Math.min(N-1,i+1)],x=e[0]-a[0],y=e[1]-a[1],l=Math.hypot(x,y)||1;return [-y/l,x/l]});
+ const h=w/2,sec=[[-t,-h],[-.0022,-h],[0,-h+.0022],[0,-h+.008],[0,h-.008],[0,h-.0022],[-.0022,h],[-t,h]];
+ b.skin(key,c,line.map((p,i)=>sec.map(([o,q],k)=>[p[0]+n[i][0]*o,p[1]+n[i][1]*o,z+q,(p[2]??1)*(k===2||k===5?1.12:k<2||k>5?.7:1)])),{closed:true});}
 const inset=(path,cx,cy,k)=>path.map(([x,y])=>[cx+(x-cx)*k,cy+(y-cy)*k]);
 /** Ordinary: a fine slack net under an elastic cord. Green: a cloth bag with a hemmed window of net low down (383_10, 37). */
 function pocket(b,seat,z,g){
- const w=g?.118:.156,top=g?.150:.262,base=g?.068:.030,K=g?9:19,run=g?.045:.050,bow=g?.004:.015,x0=g?-.0985:-.084;
+ const w=g?.118:.156,top=g?.150:.262,base=g?.068:.030,K=g?9:19,run=g?.045:.050,bow=g?.004:.015,x0=g?-.0985:-.0935;
  const sag=q=>(g?0:.016)*(1-(q/w)**2),at=(q,y,o=0)=>[x0-bow*Math.sin(Math.PI*Math.min(1,(y-base)/(top-base)))*(1-.5*(q/w)**2)-o,y-sag(q)*(y-base)/(top-base),z+q];
  if(g){
   const W=.176,bag=[.012,.045,.10,.165,.205,.232].map((y,i)=>[-1,-.96,-.6,0,.6,.96,1].map(u=>[-.0855-.0115*Math.sin(Math.PI*Math.min(1,(y+.02)/.27))*(1-Math.abs(u)**3),y-.004*(1-u*u)*(i===5?1:0),z+u*W,i===5?.9:i===0?.8:1]));
@@ -94,17 +109,20 @@ function handle(b,z,outer){
  b.pipe('gloss',HANDLE,[...row(.022),...row(-.050).reverse()],[.0085,.0095],8,{closed:true,bend:.022,steps:3});
  b.plate('gloss',HANDLE,-.014,.562,z+outer*.2115,.088,.082,.018,.026,[0,outer>0?0:Math.PI,0],{n:3,bevel:.005});
 }
-const PLASTIC=0x565b59,DARK=0x3f4245,SLATE=0x515965,SHADE=0x5b6270,HANDLE=0x5d6260;
+const PLASTIC=0x4b4e50,CHEEKS=0x47494b,CAP=0x737b79,DARK=0x3f4245,SLATE=0x46505f,SHADE=0x4b515b,HANDLE=0x676c6a,STEELS=0xb5b2a8;
+/** Across the car: middle of a pair from the centre line, half the spacing of its two seats, and its arms from its own middle.
+ * The outer faces of the aisle arms lie .27 m (ordinary) and .23 m (Green) from the centre line in Commons 73 and 72. */
+export const SEAT={ordinary:{z:.772,half:.230,arm:.474},green:{z:.740,half:.240,arm:.479},single:{z:1.022,arm:.236}};
 /** The ordinary seat stands this much lower on its pedestal than first drawn (Commons 11 and 73 against window and waist). */
-export const DROP=.045;
+export const DROP=.055;
 const STAY=[{length:.325,lean:.84},{length:.280,lean:.84}];
-function outlines(mat,green,single,fine) {
+function outlines(mat,green,single,fine,aux=false) {
  let store=memo.get(mat);
  if(!store)memo.set(mat,store=new Map());
- const key=[green,single,fine].join('.');
+ const key=[green,single,fine,aux].join('.');
  if(store.has(key))return store.get(key);
  const frame=new Batch(mat),rest=new Batch(mat),tray=new Batch(mat),stay=new Batch(mat),leg=new Batch(mat),links=new Batch(mat),pad=new Batch(mat);
- const g=green,seat='fabric'+Number(g),centers=single?[0]:g?[-.245,.245]:[-.228,.228],zw=single?.246:.491,W=single?.420:g?.431:.422;
+ const g=green,seat='fabric'+Number(g),centers=single?[0]:g?[-SEAT.green.half,SEAT.green.half]:[-SEAT.ordinary.half,SEAT.ordinary.half],zw=single?SEAT.single.arm:SEAT[g?'green':'ordinary'].arm,W=single?.424:g?.431:.428;
  // Pedestal: a dark box set back from both ends, with the turning pedal on the aisle side.
  const cut=g?0:DROP;leg.box('base',g?SHADE:0x34383a,.012,.118-cut/2,0,.292,.196-cut,single?.27:.70);
  if(g&&fine)for(const e of [-1,1])leg.face('punched',0x8d93a0,.012+e*.1468,.118,0,.665,.158,e,0,[0,0,8,2]);
@@ -113,48 +131,63 @@ function outlines(mat,green,single,fine) {
   leg.box('metal',0x7d7f7c,.012,.221-cut,0,.24,.014,single?.24:.62);
   for(const d of single?[-1]:[-1,1]){const z=d*(single?.135:.35);
    leg.plate('base',0x23282c,.075,.075,z+d*.001,.058,.05,.004,.006,[0,d>0?0:Math.PI,0],{n:1,back:false});
-   if(g||single)leg.pipe('metal',0xa9aca8,[[.075,.074,z],[.075,.070,z+d*.030]],.006,6);
-   else leg.pipe('metal',0xb4b7b3,[[.105,.135,z-d*.01],[.105,.135,z+d*.055],[.100,.128,z+d*.075]],.007,6);
-   leg.plate('metal',0xb4b7b3,g||single?.075:.100,g||single?.068:.122,z+d*(g||single?.034:.088),.046,.040,.006,.006,[-Math.PI*.44,0,0],{n:1});}
+   if(g||single)leg.pipe('base',0x4c4f4f,[[.075,.074,z],[.075,.070,z+d*.030]],.006,6);
+   else leg.pipe('base',0x4c4f4f,[[.105,.135,z-d*.01],[.105,.135,z+d*.055],[.100,.128,z+d*.075]],.007,6);
+   leg.plate('metal',0x555856,g||single?.075:.100,g||single?.068:.122,z+d*(g||single?.034:.088),.046,.040,.006,.006,[-Math.PI*.44,0,0],{n:1});}
+  if(!g)for(const e of [-1,1])leg.pipe('metal',0xa6a9a6,[[.012+e*.140,.158,-.115],[.012+e*.215,.158,-.115],[.012+e*.215,.158,.115],[.012+e*.140,.158,.115]],.0042,6,{bend:.018});
   const shadowHalf=single?.285:.505;
   leg.quad('ao',0xffffff,[-.545,.001,-shadowHalf],[-.545,.001,shadowHalf],[.545,.001,shadowHalf],[.545,.001,-shadowHalf]);
  }
  // Swivelling frame, arms.
- frame.box('base',0x33373a,.045,.262,0,.42,.050,zw*1.80);
+ frame.box('base',0x33373a,.045,g?.262:.306,0,.42,g?.050:.060,zw*1.80);if(!g)frame.box('base',0x2b2e31,.012,.258,0,.22,.050,zw*1.0);
  // Green: a broad rail across the foot of both backs, slotted for the arms of the foot rests.
- if(g){frame.plate('base',SHADE,-.2015,.253,0,.93,.104,.020,.012,[0,-Math.PI/2,0],{n:2});if(fine)for(const c of centers)for(const d of [-1,1])frame.box('base',0x24272c,-.2120,.222,c+d*.147,.0025,.042,.018);}
+ if(g){frame.plate('base',SHADE,-.2015,.253,0,.955,.104,.020,.012,[0,-Math.PI/2,0],{n:2});if(fine)for(const c of centers)for(const d of [-1,1])frame.box('base',0x24272c,-.2120,.222,c+d*.147,.0025,.042,.018);}
  for(const d of [-1,1]){
-  const z=d*(zw-.026);
-  if(!fine){frame.box('base',PLASTIC,.035,.585,z,.43,.052,.048);if(g)frame.box('base',DARK,.02,.42,z,.42,.29,.040);else {frame.box('base',PLASTIC,-.135,.41,z,.07,.32,.040);frame.box('base',PLASTIC,.06,.262,z,.38,.050,.040);}continue;}
+  const z=d*zw;
+  if(aux&&d<0){
+   // Tall box in place of one arm: painted shell, cloth inside, blue lid on top, release knob, white hinge at the front.
+   const lid=0x3f5076;if(!fine){frame.box('base',SHADE,.02,.455,z,.47,.300,.056);frame.box('base',lid,.0,.612,z,.44,.030,.060);continue;}
+   frame.prism('base',SHADE,[[-.212,.300],[-.212,.585],[-.200,.598],[.246,.598],[.258,.586],[.258,.330],[.236,.300]],z,.052,{bevel:.005});
+   frame.prism('fabric0',0xe4dcc0,[[-.190,.360],[-.190,.575],[-.180,.583],[.225,.583],[.235,.573],[.235,.360]],z-d*.0275,.004,{bevel:.0015,uv:FABRIC[0]*1.7,plain:-d});
+   frame.round('gloss',lid,-.004,.611,z,.430,.030,.062,.012,3);frame.box('base',0xdcdcd4,.234,.606,z,.040,.018,.050);
+   frame.rod('base',0x17191b,.206,.548,z-d*.029,.206,.548,z-d*.045,.0105,12);continue;
+  }
+  if(!fine){if(g){frame.box('base',SLATE,.0,.598,z,.42,.030,.054);frame.box('base',SHADE,.02,.534,z,.45,.100,.050);frame.box('base',SHADE,.015,.370,z,.37,.215,.040);}
+   else{frame.box('base',CAP,.005,.608,z,.375,.018,.052);frame.box('base',CHEEKS,.010,.566,z,.370,.066,.048);frame.box('base',PLASTIC,-.130,.420,z,.150,.245,.036);frame.box('base',PLASTIC,.100,.350,z,.320,.055,.036);}continue;}
   if(g){
-   // Boxed side: plastic shield with a moquette field, blue-grey cap, bright corner at the front.
-   frame.prism('base',SHADE,SHIELD,z,.040,{bevel:.005});
-   for(const e of [-1,1])frame.prism(seat,0xe9e9e4,inset(SHIELD.map(([x,y])=>[x,Math.max(y,.405)]),0,.49,.86),z+e*.0205,.004,{bevel:.0015,uv:FABRIC[1],plain:e});
-   frame.round('gloss',SLATE,-.005,.604,z,.43,.030,.056,.022,3);
-   frame.prism('metal',0x9c9d98,[[.186,.620],[.232,.617],[.250,.603],[.254,.575],[.252,.440],[.240,.436],[.240,.585],[.226,.600],[.186,.603]],z,.0575,{bevel:.0025});
-   frame.box('metal',0x8e8f8a,.180,.6195,z,.010,.006,.034);
+   frame.prism('base',SHADE,CHEEK,z,.050,{bevel:.005});
+   for(const e of [-1,1]){frame.prism('base',0x3f454f,FIELD.map(([x,y])=>[x+(x>0?.005:-.005),y+(y>.53?.005:-.005)]),z+e*.0250,.0022,{bevel:.0008,plain:e});frame.prism(seat,0xdcdcd8,FIELD,z+e*.0258,.0036,{bevel:.0015,uv:FABRIC[1],plain:e});}
+   frame.box('base',0x5d636c,.020,.479,z,.438,.007,.0535);
+   frame.prism('base',SHADE,SKIRT,z,.044,{bevel:.005});
+   frame.round('gloss',SLATE,-.008,.5985,z,.375,.030,.058,.016,4);
+   strap(frame,'metal',STEELS,CORNER,z,.0575);
+   frame.box('metal',0xa29f92,.186,.5990,z,.012,.005,.036);
   }else{
-   frame.prism('base',PLASTIC,SHELL,z,.036,{bevel:.005});
-   frame.prism('base',PLASTIC,ARM,z,.040,{bevel:.004});frame.round('gloss',0x5a605d,.012,.6105,z,.385,.014,.048,.006,2);
-   // Square stainless shoe over the front of the arm.
-   frame.prism('metal',0x8f908c,[[.168,.6195],[.247,.6165],[.2565,.606],[.2545,.543],[.236,.5395],[.214,.541],[.168,.592]],z,.0495,{bevel:.0022});
-   frame.rod('metal',0xa7aaa6,-.156,.579,z-.0225,-.156,.579,z+.0225,.0135,14);frame.rod('base',0x3b3f40,-.156,.579,z-.0230,-.156,.579,z+.0230,.0060,10);
+   frame.prism('base',PLASTIC,SHELL,z,.036,{bevel:.006});strap(frame,'gloss',0x5c5f5f,EDGE,z,.0335,.003);
+   frame.prism('base',CHEEKS,ARM,z,.0495,{bevel:.004});strap(frame,'gloss',CAP,CAPLINE,z,.0560,.0095);
+   strap(frame,'metal',STEELS,STEEL,z,.0560);
+   for(const e of [-1,1]){frame.rod('base',0x33373a,-.156,.5665,z+e*.0245,-.156,.5665,z+e*.0258,.0150,16);frame.rod('metal',0x8f9290,-.156,.5665,z+e*.0250,-.156,.5665,z+e*.0275,.0098,14);}
+   // Recliner button on the inner flank.
+   frame.rod('base',0x1c1e20,.158,.5520,z-d*.0245,.158,.5520,z-d*.0350,.0105,12);
   }
  }
  if(!single){
   // Slim shared arm, hinged between the backs.
-  if(g&&fine){frame.prism(seat,0xe6e6e2,[[-.16,.585],[.17,.592],[.20,.575],[.198,.535],[.172,.518],[-.10,.510],[-.16,.525]],0,.046,{bevel:.006,uv:FABRIC[1]});frame.round('gloss',SLATE,.022,.600,0,.40,.026,.052,.020,3);}
-  else frame.round('base',g?SLATE:0x474b4b,.010,g?.588:.552,0,.36,.042,.042,.012,fine?3:1);
+  if(g&&fine){frame.prism(seat,0xe6e6e2,[[-.16,.565],[.17,.572],[.20,.555],[.198,.520],[.172,.505],[-.10,.498],[-.16,.510]],0,.046,{bevel:.006,uv:FABRIC[1]});frame.round('gloss',SLATE,.018,.580,0,.39,.026,.052,.020,3);}
+  else frame.round('base',g?SLATE:0x474b4b,.006,g?.572:.552,0,.35,.042,.042,.012,fine?3:1);
   if(fine)frame.box('base',0x2f3335,-.13,g?.49:.47,0,.06,.12,.030);
  }
  if(single&&fine){
-  // Accessible place: lashing cord and its two clips on the aisle side, pictogram on the arm (383_41, 42).
-  const z=-zw+.002;frame.pipe('cover',0xcfc49a,[[-.14,.40,z-.012],[-.13,.30,z-.018],[-.10,.215,z-.020],[.03,.195,z-.016],[.09,.245,z-.014],[.06,.300,z-.012]],.0042,6,{bend:.05});frame.pipe('cover',0xcfc49a,[[-.14,.40,z-.012],[-.05,.350,z-.013],[.06,.300,z-.012]],.0042,6,{bend:.05});
-  for(const [x,y] of [[-.14,.40],[.06,.300],[-.10,.215]])frame.rod('metal',0xb9bcb8,x,y,z-.004,x,y,z-.020,.009,8);
-  frame.tag('wheelchair',-.13,.455,z-.0205,.072,.072,0,-1);
+  // Accessible place: lashing cord and its two clips, pictogram; towards the aisle when the seat faces away from the wall (383_41, 42).
+  const z=zw+.018;
+  frame.pipe('cover',0xd3c79b,[[-.150,.442,z+.012],[-.112,.428,z+.014],[-.020,.374,z+.014],[.088,.342,z+.012]],.0046,6,{bend:.05});
+  frame.pipe('cover',0xc9cbc4,[[-.150,.442,z+.012],[-.168,.415,z+.014],[-.172,.350,z+.014],[-.178,.262,z+.012]],.0052,6,{bend:.02});
+  frame.pipe('cover',0xd3c79b,[[-.178,.262,z+.012],[-.120,.222,z+.018],[-.010,.186,z+.020],[.054,.194,z+.018],[.090,.262,z+.014],[.098,.338,z+.012]],.0046,6,{bend:.05});
+  for(const [x,y] of [[-.152,.450],[.096,.350]]){frame.plate('metal',0xb9bcb8,x,y,z+.0015,.036,.017,.003,.002,[0,0,0],{n:1,back:false});frame.rod('metal',0xb9bcb8,x,y-.006,z+.002,x,y-.006,z+.017,.0048,8);}
+  frame.tag('wheelchairSeat',-.140,.492,z+.0010,.074,.074,0,1);
  }
  for(const z of centers) {
-  const outer=single?-1:Math.sign(z);
+  const outer=single?1:Math.sign(z);
   cushion(frame,g,z,fine,W);
   upholster(rest,g,z,fine);
   antimacassar(rest,g,z,fine);
@@ -195,7 +228,7 @@ function outlines(mat,green,single,fine) {
   pocket(rest,seat,z,g);
   if(g){
    rest.pipe('gloss',0x5f676b,[[-.012,h-.052,z-.189],[-.016,h-.006,z-.183],[-.020,h+.040,z-.158],[-.022,h+.056,z-.118],[-.022,h+.060,z],[-.022,h+.056,z+.118],[-.020,h+.040,z+.158],[-.016,h-.006,z+.183],[-.012,h-.052,z+.189]],[.0115,.0165],8,{bend:.03,steps:2,up:[1,0,0]});
-  }else handle(rest,z,outer);
+  }else for(const q of single?[-1,1]:[outer])handle(rest,z,q);
  }
  const out={frame:frame.geometries('seat-base'),leg:leg.geometries('seat-pedestal'),back:rest.geometries('recliner'),tray:tray.geometries('table'),stay:stay.geometries('table-stay'),links:links.geometries('footrest-linkage'),pad:pad.geometries('footrest-footboard')};
  store.set(key,out);return out;
@@ -220,9 +253,10 @@ function footrest(at,g,f){
 }
 // The slide follows the larger upholstered crown into the cabin, then releases
 // before the footboard crosses the aisle; it is a display cam, not a measured mechanism.
-const seatMotionShift=a=>(.006+.065*Math.cos(a)**10)*Math.sin(a);
-function bank(rows,parent,mat,g,single,fine) {
- const parts=outlines(mat,g,single,fine),n=rows.length,id=(single?'accessible':'pair')+(fine?'_hi':'_lo'),list=[];
+// The Green pair stands nearer to the aisle: across the car it draws back towards the wall instead.
+const seatMotionShift=(a,g)=>(.006+.065*Math.cos(a)**10)*Math.sin(a)-(g?.036*Math.sin(a)**4:0);
+function bank(rows,parent,mat,g,single,fine,aux=false) {
+ const parts=outlines(mat,g,single,fine,aux),n=rows.length,id=(single?'accessible':aux?'pairbox':'pair')+(fine?'_hi':'_lo'),list=[];
  const setLeg=inst(parent,parts.leg,n,list,id),setFrame=inst(parent,parts.frame,n,list,id),setBack=inst(parent,parts.back,n,list,id),setTray=inst(parent,parts.tray,n,list,id),setStay=inst(parent,parts.stay,n,list,id);
  const setLink=inst(parent,parts.links,n,list,id),setPad=inst(parent,parts.pad,n,list,id);
  let prevR=-1,prevT=-1,prevK=-1,prevF=-1,prevMask='',map=[];
@@ -240,7 +274,7 @@ function bank(rows,parent,mat,g,single,fine) {
    const {x,z,row,rows:count}=rows[map[u]];
    if(changed)setLeg(u,trans.makeTranslation(x,0,z));
    const d=Math.sign(z),v=step(r*2-(row%2===1?0:1)),a=Math.PI*v*v*(3-2*v);
-   const shift=single?.115*Math.sin(a):seatMotionShift(a);
+   const shift=single?.115*Math.sin(a):seatMotionShift(a,g);
    turn.makeRotationY(-d*a).setPosition(x,g?0:-DROP,z-d*shift);
    setFrame(u,turn);
    back.copy(turn).multiply(trans.makeTranslation(-.143,.433,0)).multiply(rot.makeRotationZ(phi));
@@ -259,25 +293,31 @@ function bank(rows,parent,mat,g,single,fine) {
  }
 }
 
+/** Tables that stand in the arms: both arms of every Green seat, and in car 2 one arm of the pair next to the accessible
+ * place, which for that is a tall box with a blue lid; it is the window arm when the pair faces away from the wall (383_43, 44). Drawn as it lies ready in front of the arm; put away, it hangs
+ * upright in the box. It rises, turns down and comes forward together: the way between is for show, not a measured hinge. */
+const TABLE={l:.285,w:.212,front:.262};
 function armTray(parent,mat,g,chairs) {
- const a=new Batch(mat);
- // Light grey board with a cup ring and one corner cut away (383_44).
- const edge=.012,L=[-.309,-.011],X=[-.012,.228];
- a.prism('base',g?0xd9d5c8:0xc9ccc8,[[X[0]+edge,L[1]],[X[0],L[1]-edge],[X[0],L[0]+edge],[X[0]+edge,L[0]],[X[1]-.075,L[0]],[X[1]-.006,L[0]+.066],[X[1],L[0]+.082],[X[1],L[1]-edge],[X[1]-edge,L[1]]],.004,.018,{bevel:.004,flat:true});
- for(const [r,c,y] of [[.036,0xaeb1ad,.0134],[.031,0xbcbfbb,.0139]])a.rod('base',c,.175,y-.0004,-.070,.175,y,-.070,r,18);
- a.rod('metal',0x94958d,0,0,0,.215,0,0,.009,8);
+ const a=new Batch(mat),{l,w}=TABLE,x0=-.007,x1=x0+w,e=.012;
+ // Light grey board with a raised rim, a cup ring near the arm and its far inner corner cut away.
+ const top=[[x0+e,-.004],[x0,-.004-e],[x0,-l+e],[x0+e,-l],[x1-.062,-l],[x1-.006,-l+.052],[x1,-l+.066],[x1,-.004-e],[x1-e,-.004]],c=[(x0+x1)/2,-l/2];
+ a.prism('base',g?0xd9d5c8:0xc9ccc8,top,.004,.014,{bevel:.004,flat:true});
+ a.prism('base',g?0xcfcbbe:0xbfc3bf,top.map(([x,z])=>[c[0]+(x-c[0])*.955,c[1]+(z-c[1])*.965]),.0112,.0012,{bevel:.0005,flat:true});
+ for(const [r,k,y] of [[.036,0xaeb1ad,.0121],[.031,0xc3c6c2,.0125]])a.rod('base',k,x1-.052,y-.0004,-.062,x1-.052,y,-.062,r,18);
+ a.box('base',0xe2e0d6,x0+.012,.002,-.012,.050,.016,.024);
  const list=[],set=inst(parent,a.geometries('armtable'),chairs.length,list,'inarm');
  let key;
  return (r,t,k0,mask)=>{
   if(key===r+';'+t+';'+mask)return;key=r+';'+t+';'+mask;let u=0;
   for(let k=0;k<chairs.length;k++){
-   const e=chairs[k];if(!(mask&(1<<(e.row-1))))continue;const dir=e.arm,open=(g||e.aux)?t:0;
+   const e=chairs[k];if(!(mask&(1<<(e.row-1))))continue;const dir=e.arm,open=t;
    const d=Math.sign(e.z),v=step(r*2-(e.row%2===1?0:1)),ang=-d*Math.PI*v*v*(3-2*v);
-   turn.makeRotationY(ang).setPosition(e.x,g?0:-DROP,e.z-d*seatMotionShift(Math.abs(ang)));
-   turn.multiply(trans.makeTranslation(-.007,.531+.121*step(open*2),dir*(e.single?.226:.465)));
+   turn.makeRotationY(ang).setPosition(e.x,g?0:-DROP,e.z-d*seatMotionShift(Math.abs(ang),g));
+   const rise=step(open*2),fold=step(open*2-1),q=fold*fold*(3-2*fold);
+   turn.multiply(trans.makeTranslation(-.055+(TABLE.front+.055)*q,lerp(.574+.262*rise,g?.612:.622,q),dir*((g?SEAT.green:SEAT.ordinary).arm-.020*q)));
    // Local negative Z is the fold-out axis. Rotate against the opposite edge without negative matrix scales.
-   if(dir<0)turn.multiply(rot.makeRotationY(Math.PI)).multiply(trans.makeTranslation(-.21,0,0));
-   turn.multiply(rot.makeRotationX(-Math.PI*.5*(1-step(open*2-1))));
+   if(dir<0)turn.multiply(rot.makeRotationY(Math.PI)).multiply(trans.makeTranslation(-(x0+x1),0,0));
+   turn.multiply(rot.makeRotationX(-Math.PI*.5*(1-q)));
    set(u++,turn);
   }
   for(const m of list){m.count=u;m.instanceMatrix.needsUpdate=true;}
@@ -307,17 +347,18 @@ function wallEquipment(ctx,g){
  };
 }
 export function buildSeats(ctx){
- const {s,inside,mat}=ctx,chairs=[],special=[],arms=[];
+ const {s,inside,mat}=ctx,chairs=[],special=[],boxed=[],arms=[];
  for(let row=1;row<=s.rows;row++)for(const d of [-1,1]){
   const single=s.no===2&&row===1&&d===1;
-  const c={row,x:s.row1-(row-1)*s.pitch,z:d*(single?1.022:.777),single,rows:s.rows};
-  (single?special:chairs).push(c);
+  const c={row,x:s.row1-(row-1)*s.pitch,z:d*(single?SEAT.single:SEAT[s.green?'green':'ordinary']).z,single,rows:s.rows};
+  const aux=s.no===2&&row===2&&d===1;(single?special:aux?boxed:chairs).push(c);
   if(s.green)for(const arm of single?[1]:[-1,1])arms.push({...c,arm});
-  if(s.no===2&&row===2&&d===1)arms.push({...c,aux:true,arm:-1});
+  if(aux)arms.push({...c,aux:true,arm:-1});
  }
  const levels=[true,false].map(fine=>{
   const group0=group(inside,'seats-'+(fine?'detail':'silhouette')),updates=[bank(chairs,group0,mat,s.green,false,fine)];
   if(special.length)updates.push(bank(special,group0,mat,s.green,true,fine));
+  if(boxed.length)updates.push(bank(boxed,group0,mat,s.green,false,fine,true));
   if(fine&&arms.length)updates.push(armTray(group0,mat,s.green,arms));
   return {node:group0,updates};
  });
@@ -325,7 +366,7 @@ export function buildSeats(ctx){
  const ALL=(1<<s.rows)-1, cameraLocal=new T.Vector3();
  let hiMask=ALL;
  const detail={near:s.rows,far:0,rows:s.rows,mask:ALL,hardware:'shared instanced seat banks'};
- return {rows:[...chairs,...special],count:chairs.length*2+special.length,levels,detail,update(motion,lod,next={}){
+ return {rows:[...chairs,...boxed,...special],count:(chairs.length+boxed.length)*2+special.length,levels,detail,update(motion,lod,next={}){
   if(lod===0&&(next.seatAdaptive!==false)&&ctx.camera&&!next.forceDetail&&!next.exportAll&&next.quality!=='ultra'){
    // Only the complete distant rows are substituted. Individual mechanisms of
    // the nearest seat pairs stay intact. A Schmitt band avoids toggling rows

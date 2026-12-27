@@ -72,13 +72,15 @@ function endFace(ctx,x,sal,w,h,front){
  for(const d of [-1,1]){
   if(!through){
    W.bezel('metal',0xbfc0bb,d*.712,1.395,.478,.392,.004,[[0,0],[.001,.011],[.012,.012],[.015,.004]],{n:1});W.tag(d<0?'poster0':'poster1',d*.712,1.395,.450,.364,.0045);
-   W.tag('order',d*(w/2+.090),.722,.112,.057,.002);
+   const one=s.no===2&&front&&d>0;W.tag('order',d*(one?.650:w/2+.090),one?.700:.722,.112,.057,.002);
+   if(one){W.tag('pillarNote',.775,.752,.110,.050,.002);W.tag('note',.888,.758,.105,.048,.002);}
   }
-  wallTables(ctx,x,sal,d);
+  // One place only behind the accessible seat (383_41).
+  wallTables(ctx,x,sal,d,s.no===2&&front&&d>0?{at:[1.022]}:{});
   if(s.no===2&&front&&d>0)W.tag('wheelchair',.98,1.66,.090,.090,.002);
  }
  // Floor covering turned up at the foot of the wall.
- for(const d of [-1,1]){W.face(g?'floor1':'floor0',g?0xd9d5cf:0x4b4f49,d*(w/2+.020+1.205)/2,.079,1.205-w/2-.020,.158,.0020,6);W.line(d*(w/2+.020),.161,d*1.30,.161,.007,TRIM,.0035,'metal');}
+ for(const d of [-1,1]){W.face(g?'floor1':'floor0',g?0xd9d5cf:0x70746c,d*(w/2+.020+1.205)/2,.079,1.205-w/2-.020,.158,.0020,6);W.line(d*(w/2+.020),.161,d*1.30,.161,.007,TRIM,.0035,'metal');}
 }
 /** Baggage bay between the sliding door and a thin partition that carries the display and the wall tables. */
 function bayWalls(ctx,p,sal,h){
@@ -88,7 +90,7 @@ function bayWalls(ctx,p,sal,h){
  const lo=Math.min(door,X-sal*t),up=Math.max(door,X-sal*t),mid=(lo+up)/2,L=up-lo;
  const V=new Wall(ctx,door,0,sal,0),K=new Wall(ctx,X-sal*t,0,-sal,0);
  for(const d of [-1,1]){
-  for(const [q,o] of [[V,0],[K,0]]){q.face(g?'floor1':'floor0',g?0xd9d5cf:0x4b4f49,d*(w/2+.020+1.205)/2,.069,1.205-w/2-.020,.138,.0020,6);q.line(d*(w/2+.020),.141,d*1.30,.141,.006,TRIM,.0035,'metal');}
+  for(const [q,o] of [[V,0],[K,0]]){q.face(g?'floor1':'floor0',g?0xd9d5cf:0x70746c,d*(w/2+.020+1.205)/2,.069,1.205-w/2-.020,.138,.0020,6);q.line(d*(w/2+.020),.141,d*1.30,.141,.006,TRIM,.0035,'metal');}
   // Hooks: a small dark plate with a bright eye.
   for(const y of [1.440,1.120,.420]){V.plate('metal',0x8d8e89,d*(w/2+.062),y,.026,.050,.004,.008);V.pipe('bright',PAINT.chrome,[[d*(w/2+.062)-.009,y+.006,.004],[d*(w/2+.062)-.009,y-.004,.018],[d*(w/2+.062),y-.016,.020],[d*(w/2+.062)+.009,y-.004,.018],[d*(w/2+.062)+.009,y+.006,.004]],.0028,6,{bend:.004,steps:2});}
   for(const y of [1.300,1.020])K.plate('metal',0x8d8e89,d*(w/2+.050),y,.022,.040,.004,.006);

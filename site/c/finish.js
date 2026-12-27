@@ -26,7 +26,7 @@ function cloth(green) {
   // Rows of broad cream knots set brickwise (Commons 11 and 12). Below every knot the warp shows as two strands, and each
   // column keeps its pair of colours for a hand's breadth: teal, maroon, leaf green or amber, over a dark ground.
   const K=64,N=n,col=Array.from({length:K*8},()=>[n(),n()]),lift=Array.from({length:K*K},()=>[.84+.26*n(),(n()-.5)*.9,n()]);
-  const teal=[82,114,124],maroon=[122,84,80],leaf=[84,110,88],amber=[152,120,80],slate=[88,92,92],cream=[180,180,169],gap=[56,59,57];
+  const teal=[62,104,124],maroon=[126,70,66],leaf=[66,104,76],amber=[156,114,62],slate=[74,80,84],cream=[164,163,152],gap=[44,47,47];
   const pick=v=>v<.27?teal:v<.52?maroon:v<.76?leaf:v<.86?amber:slate;void N;
   return data('ordinary-knotted-weave',512,(x,y,r)=>{
    const i=x>>3,j=y>>3,u=(x&7)+.5,w=(y&7)+.5,[a,o,q]=lift[j*K+i];let c;
@@ -46,7 +46,7 @@ function cloth(green) {
   for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const t=L.t[(((j+dj)%L.N)+L.N)%L.N*L.N+(((i+di)%L.N)+L.N)%L.N];if(!t[2])continue;
    const dx=U-i-di-t[0],dy=(V-j-dj-t[1])*.86,k=t[5],f=2*Math.PI/k,a=Math.atan2(dy,dx)+t[3],q=((a%f)+f)%f-f/2,d=t[2]-Math.hypot(dx,dy)*Math.cos(q)/Math.cos(f/2)*.82;if(d>0&&t[4]>top){top=t[4];hit=[t,d]}}
   return hit;};
- const ground=[104,112,127],tones=[[126,135,149],[139,142,150],[112,124,143],[142,135,139],[119,130,139],[131,135,146]],navy=[86,92,110];
+ const ground=[86,95,112],tones=[[106,117,135],[121,126,136],[93,106,128],[125,118,123],[101,114,126],[112,119,133]],navy=[67,74,93];
  return data('green-petals-ribbed-pile',512,(x,y,r)=>{
   const X=x/512,Y=y/512,rib=x%4<2,low=Math.sin((X*3+Y*2)*Math.PI*2)+Math.sin((X*2-Y*5)*Math.PI*2+1.3);
   let c=ground.map(v=>v*(1+.05*low));
@@ -59,7 +59,7 @@ function floor(green) {
  if(green){
   // Loop-pile tiles of half a metre with a visible joint: brown grey with rust, blue and pale flecks.
   return data('green-carpet-tile',512,(i,j,r)=>{
-   const p=r(),c=p<.10?[94,99,110]:p<.20?[130,100,80]:p<.31?[146,137,123]:p<.45?[78,69,61]:[110,99,86],loop=((i>>1)+(j>>1))&1?6:-6,seam=Math.min(i,j)<2?-26:0,g=(r()-.5)*16;
+   const p=r(),c=p<.10?[88,92,103]:p<.20?[120,97,81]:p<.31?[135,127,115]:p<.45?[70,63,57]:[100,91,81],loop=((i>>1)+(j>>1))&1?6:-6,seam=Math.min(i,j)<2?-26:0,g=(r()-.5)*16;
    return c.map(v=>v+loop+g+seam);
   });
  }

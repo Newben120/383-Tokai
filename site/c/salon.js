@@ -14,7 +14,7 @@ const PANEL=[[2.070,0],[2.070,.196],[2.0725,.214],[2.082,.228],[2.110,.234]],
  COVE=[[2.034,.654],[2.016,.80],[1.997,.93],[1.982,1.02],[1.966,1.085],[1.939,1.137],[1.897,1.172],[1.840,1.191],[1.735,1.202],[1.650,1.206]];
 /** Slate of the crew cabs, walls and ceiling alike (Commons 67; hobidas 2). */
 const CAB=0x5a5f64;
-const MINT=0xbfc7be,CREAM=0xece8d6;
+const MINT=0xb6c7ba,CREAM=0xece8d6;
 function floor(ctx) {
  const {s,b,hi}=ctx;
  function paving(x0,x1,g,e0=1.327,e1=e0){
@@ -24,9 +24,9 @@ function floor(ctx) {
   b.box('base',0x554f46,mid,-.011,0,L,.019,2*edge-.014);
   // Ordinary cars: glossy terracotta path between dark, speckled sheet that also runs up the foot of the wall.
   // The Green car is laid with carpet tiles from wall to wall.
-  const green=s.green&&g,z=green?.25:.265,fm=green?'floor1':deck?'deckFloor':'floor0',scale=green?CARPET:deck?6:LINO,tone=g?(s.green?0xffffff:0x525650):cab?0x8b918d:0xb9b29e;
+  const green=s.green&&g,z=green?.25:.265,fm=green?'floor1':deck?'deckFloor':'floor0',scale=green?CARPET:deck?6:LINO,tone=g?(s.green?0xffffff:0x565850):cab?0x8b918d:0xb9b29e;
   const rug=(z0,z1,key,tint)=>b.quad(key,tint,[x0,0,z0],[x0,0,z1],[x1,0,z1],[x1,0,z0],[z0*scale,x0*scale,z1*scale,x1*scale]);
-  rug(-z,z,g&&!s.green?'aisle':fm,g&&!s.green?0xa8715c:tone);
+  rug(-z,z,g&&!s.green?'aisle':fm,g&&!s.green?0xa57665:tone);
   for(const d of [-1,1]){
    const i=d*z,o=d*(edge-(e0===e1?0:.004));
    rug(Math.min(i,o),Math.max(i,o),fm,tone);
@@ -239,7 +239,7 @@ function windows(ctx,d) {
  line(cursor,right,0,1.825);
  // Floor covering turned up at the foot of the wall under a bead.
  const L=s.fore-s.aft-.072,xc=(s.fore+s.aft)*.5,top=s.green?.205:.168,fm=s.green?'floor1':'floor0',sc=s.green?CARPET:LINO;
- for(const [u,v] of [[.004,.05],[.05,.10],[.10,.16],...(top>.17?[[.16,top]]:[[.16,top]])])b.face(fm,s.green?0xd9d5cf:0x4b4f49,xc,(u+v)*.5,d*1.3215,L,v-u,0,-d,[lo0(xc,L)*sc,u*sc,(xc+L*.5)*sc,v*sc]);
+ for(const [u,v] of [[.004,.05],[.05,.10],[.10,.16],...(top>.17?[[.16,top]]:[[.16,top]])])b.face(fm,s.green?0xd9d5cf:0x70746c,xc,(u+v)*.5,d*1.3215,L,v-u,0,-d,[lo0(xc,L)*sc,u*sc,(xc+L*.5)*sc,v*sc]);
  b.box('base',s.green?0xb7b19f:0xd5dad1,xc,top+.003,d*1.3215,L,.008,.008);
 }
 const lo0=(c,L)=>c-L*.5;
@@ -252,7 +252,7 @@ function dress(ctx,d,panes){
   const N=Math.round(folds*step),rows=tie?[0,.08,.16,.215,.25,.285,.36,.52,.75,1]:[0,.35,1];
   const R=rows.map(q=>{const y=bottom+(top-bottom)*q,near=Math.exp(-(((q-.25)/.07)**2)),W=tie?q<.25?.108+.034*((.25-q)/.25)**.7:.108+(wide-.108)*((q-.25)/.75)**.86:wide,ap=amp*(tie?1-.35*near:1);
    return Array.from({length:N+1},(_,j)=>{const u=j/N,f=u*folds*Math.PI*2+Math.sin(u*9+seed)*.5+(1-q)*.5*Math.sin(u*5+seed*2),w=Math.cos(f);
-    return [p+t*(W*u+.006*Math.sin(f*.5+seed)*(tie?1:0)),y,d*(z0+ap*w+.006*near),.80+.20*(1-(w+1)/2)-.12*near];});});
+    return [p+t*(W*u+.006*Math.sin(f*.5+seed)*(tie?1:0)),y,d*(z0+ap*w+.006*near),.66+.34*(1-(w+1)/2)-.10*near];});});
   hi.skin(cloth,tint,R,{closed:false,uv,flip:(d>0)===(t>0)});
  }
  // J-shaped coat hook bent from a broad strip.
