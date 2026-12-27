@@ -27,4 +27,4 @@ def grade(a,ex=1.,con=1.12,sat=1.12,bloom=.09,thr=1.6,streak=.05,shadow=(.93,1.0
     return (np.clip(y,0,1)*255+.5).astype('u1')
 if __name__=='__main__':
     p=sys.argv[1];o=sys.argv[2];kw=json.loads(sys.argv[3]) if len(sys.argv)>3 else {}
-    im=Image.fromarray(grade(load(p),**kw));im.save(o,quality=94) if o.endswith('jpg') else im.save(o)
+    im=Image.fromarray(grade(load(p),**kw));im.save(o,quality=95,subsampling=0) if o.endswith('jpg') else im.save(o)
