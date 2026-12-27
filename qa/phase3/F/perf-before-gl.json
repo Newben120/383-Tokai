@@ -1,0 +1,223 @@
+{
+ "backend": "WebGL 2",
+ "first": 9062,
+ "views": {
+  "front1": {
+   "draw": 802,
+   "tri": 1256409,
+   "update": 0.5,
+   "render": 478.2,
+   "buffer": [
+    896,
+    640
+   ],
+   "lod": "012222"
+  },
+  "front6": {
+   "draw": 782,
+   "tri": 1202444,
+   "update": 0.3,
+   "render": 470.1,
+   "buffer": [
+    896,
+    640
+   ],
+   "lod": "222210"
+  },
+  "side1": {
+   "draw": 454,
+   "tri": 877022,
+   "update": 0.5,
+   "render": 458.2,
+   "buffer": [
+    896,
+    640
+   ],
+   "lod": "012222"
+  },
+  "side2": {
+   "draw": 454,
+   "tri": 877022,
+   "update": 0.4,
+   "render": 476.8,
+   "buffer": [
+    896,
+    640
+   ],
+   "lod": "012222"
+  },
+  "side3": {
+   "draw": 454,
+   "tri": 877022,
+   "update": 0.4,
+   "render": 463.9,
+   "buffer": [
+    896,
+    640
+   ],
+   "lod": "012222"
+  },
+  "side4": {
+   "draw": 454,
+   "tri": 877022,
+   "update": 0.4,
+   "render": 469.7,
+   "buffer": [
+    896,
+    640
+   ],
+   "lod": "012222"
+  },
+  "side5": {
+   "draw": 454,
+   "tri": 877022,
+   "update": 0.4,
+   "render": 462.9,
+   "buffer": [
+    896,
+    640
+   ],
+   "lod": "012222"
+  },
+  "side6": {
+   "draw": 454,
+   "tri": 877022,
+   "update": 0.4,
+   "render": 472.9,
+   "buffer": [
+    896,
+    640
+   ],
+   "lod": "012222"
+  },
+  "bogie2": {
+   "draw": 144,
+   "tri": 535500,
+   "update": 0.4,
+   "render": 316.7,
+   "buffer": [
+    896,
+    640
+   ],
+   "lod": "001222"
+  },
+  "under4": {
+   "draw": 173,
+   "tri": 765484,
+   "update": 0.3,
+   "render": 319.8,
+   "buffer": [
+    896,
+    640
+   ],
+   "lod": "210012"
+  },
+  "panto2": {
+   "draw": 135,
+   "tri": 487348,
+   "update": 0.4,
+   "render": 308,
+   "buffer": [
+    896,
+    640
+   ],
+   "lod": "001122"
+  },
+  "door3": {
+   "draw": 237,
+   "tri": 724731,
+   "update": 0.4,
+   "render": 419.4,
+   "buffer": [
+    896,
+    640
+   ],
+   "lod": "100122"
+  },
+  "salon3": {
+   "draw": 415,
+   "tri": 727763,
+   "update": 0.4,
+   "render": 534.4,
+   "buffer": [
+    896,
+    640
+   ],
+   "lod": "210122"
+  },
+  "hero1-low": {
+   "draw": 455,
+   "tri": 627007,
+   "update": 0.4,
+   "render": 164.5,
+   "buffer": [
+    698,
+    499
+   ],
+   "lod": "012222"
+  },
+  "hero1-high": {
+   "draw": 473,
+   "tri": 997852,
+   "update": 0.4,
+   "render": 504.3,
+   "buffer": [
+    896,
+    640
+   ],
+   "lod": "012222"
+  },
+  "night1": {
+   "draw": 472,
+   "tri": 895986,
+   "update": 0.5,
+   "render": 491.4,
+   "buffer": [
+    896,
+    640
+   ],
+   "lod": "012222"
+  }
+ },
+ "textures": 52,
+ "geometries": 1048,
+ "programs": 116,
+ "cars": [
+  {
+   "no": 1,
+   "mesh": 234,
+   "tri": 390479,
+   "verts": 424700
+  },
+  {
+   "no": 2,
+   "mesh": 207,
+   "tri": 309829,
+   "verts": 230415
+  },
+  {
+   "no": 3,
+   "mesh": 152,
+   "tri": 201472,
+   "verts": 161006
+  },
+  {
+   "no": 4,
+   "mesh": 146,
+   "tri": 363096,
+   "verts": 165280
+  },
+  {
+   "no": 5,
+   "mesh": 179,
+   "tri": 350706,
+   "verts": 186569
+  },
+  {
+   "no": 6,
+   "mesh": 252,
+   "tri": 542887,
+   "verts": 377547
+  }
+ ]
+}

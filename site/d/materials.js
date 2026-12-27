@@ -289,7 +289,7 @@ export function bindInterior(cars,lights,tex,seen){
         dApertures:{value:tex.cabin}},sh=>{
         sh.vertexShader=[
          'uniform mat4 dCoachInv[6];uniform vec4 dCoachEnds;uniform float dCoachLast;uniform vec3 dKey;',
-         'varying vec3 vDInside,vDCarKey,vDUp,vDRight;',
+         'varying vec3 vDInside,vDCarKey,vDUp,vDRight,vDEye,vDFore;',
          'varying float vDCar;'
         ].join('\n')+'\n'+sh.vertexShader.replace('#include <project_vertex>',[
           '#include <project_vertex>',
@@ -297,12 +297,12 @@ export function bindInterior(cars,lights,tex,seen){
           'int dC=int(step(dOx,dCoachEnds.x)+step(dOx,dCoachEnds.y)+step(dOx,dCoachEnds.z)+step(dOx,dCoachEnds.w)+step(dOx,dCoachLast));',
           'mat4 dM=dCoachInv[dC];vDCar=float(dC);',
           'vec3 dW=cameraPosition+mvPosition.xyz*mat3(viewMatrix);',
-          'vDInside=(dM*vec4(dW,1.)).xyz;vDCarKey=mat3(dM)*dKey;',
+          'vDInside=(dM*vec4(dW,1.)).xyz;vDCarKey=mat3(dM)*dKey;vDEye=(dM*vec4(cameraPosition,1.)).xyz;vDFore=vec3(dM[0].x,dM[1].x,dM[2].x);',
           'vDUp=vec3(dM[0].y,dM[1].y,dM[2].y);vDRight=vec3(dM[0].z,dM[1].z,dM[2].z);'
         ].join('\n'));
         sh.fragmentShader=[
          'uniform vec3 dRoom;uniform sampler2D dApertures;',
-         'varying vec3 vDInside,vDCarKey,vDUp,vDRight;varying float vDCar;',
+         'varying vec3 vDInside,vDCarKey,vDUp,vDRight,vDEye,vDFore;varying float vDCar;',
          'vec3 dPort(float side,vec2 xy){',
          ' vec2 uv=clamp((xy-vec2(-11.25,.65))/vec2(22.5,2.93),0.,1.);',
          ' return texture2D(dApertures,vec2((.5+255.*uv.x)/256.,(vDCar*96.+side*48.+.5+47.*uv.y)/576.)).rgb;',
@@ -318,7 +318,7 @@ export function bindInterior(cars,lights,tex,seen){
           'float dUnder=smoothstep(.73,1.16,dWall)*(1.-smoothstep(2.73,2.935,dP.y))*smoothstep(2.41,2.73,dP.y);',
           'float dTrim=1.-.31*dFoot*smoothstep(.25,1.,dWall)-.175*dRoof*smoothstep(.94,1.32,dWall)-.285*dUnder;',
           'float dPool=.57+.35*max(0.,dUp)+.14*dRoof+.09*smoothstep(1.28,2.41,dP.y);',
-          'float dStrips=(.86+.30*exp2(-2.83*abs(dWall-.584)))*(.97+.03*cos(dP.x*4.8));',
+          'float dStrips=(.86+.30*exp2(-2.83*abs(dWall-.42)))*(.97+.03*cos(dP.x*4.8));',
           'vec3 dTemp=mix(vec3(.958,.985,1.),vec3(1.,.931,.822),dGreen);',
           'vec3 dLight=dRoom.x*dPool*dStrips*dTemp;',
           // A wall-to-seat bounce estimated from the actual visible aperture
@@ -340,6 +340,16 @@ export function bindInterior(cars,lights,tex,seen){
           'reflectedLight.indirectDiffuse=reflectedLight.indirectDiffuse*(dCover+.115*dFront)+diffuseColor.rgb*(dLight+dPass)*dTrim;',
           'reflectedLight.indirectSpecular*=.23+.35*min(1.,dWindows)+.13*dFront;',
           'reflectedLight.directSpecular*=.10+.42*dDirect;',
+          // The two lines of ceiling lamps mirrored in polished surfaces: the reflected ray is met with the lamp plane
+          // and its edge is softened by the roughness and the distance.
+          'vec3 dLn=normalize(vec3(dot(dNormal,vDFore),dUp,dFaceZ)),dVw=normalize(vDEye-dP),dRf=reflect(-dVw,dLn);',
+          'float dGloss=1.-smoothstep(.30,.62,roughnessFactor);',
+          'if(dGloss>0.&&dRf.y>.03){',
+          ' float dT=(3.16-dP.y)/dRf.y;vec2 dHit=dP.xz+dT*dRf.xz;float dSoft=.016+.30*roughnessFactor*min(dT,3.2)*.62;',
+          ' float dLamp=smoothstep(.250-dSoft,.250+dSoft,abs(dHit.y))*(1.-smoothstep(.585-dSoft,.585+dSoft,abs(dHit.y)))*(1.-smoothstep(8.6,9.3,abs(dHit.x)));',
+          ' vec3 dFr=material.specularColor+(1.-material.specularColor)*pow(1.-clamp(dot(dVw,dLn),0.,1.),5.)*(1.-.75*roughnessFactor);',
+          ' reflectedLight.directSpecular+=dRoom.x*3.1*dGloss*dLamp*dFr*mix(vec3(1.,1.,.97),vec3(1.,.95,.84),dGreen);',
+          '}',
           '#include <aomap_fragment>'
         ].join('\n'));
       });

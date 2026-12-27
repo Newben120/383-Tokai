@@ -14,60 +14,51 @@ function data(name,size,fn) {
  tx.name='C.'+name;tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.colorSpace=T.SRGBColorSpace;
  tx.minFilter=T.LinearMipMapLinearFilter;tx.magFilter=T.LinearFilter;tx.generateMipmaps=true;tx.anisotropy=4;tx.needsUpdate=true;return tx;
 }
-// Pattern is drawn from an original repeat, using the observed size hierarchy (tesserae,
-// petit-point and yarn) rather than sampling or shipping source photography.
+/** Repeats per metre of the cloths and floors: a check of the ordinary moquette is 5.2 mm, an island of the Green one about 15 mm. */
+export const FABRIC=[3.0,3.4],CARPET=2,LINO=3.4;
+const lerp=(a,b,t)=>a.map((x,k)=>x+(b[k]-x)*t),ease=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+// Both weaves are drawn from rules read off the photographs (size, order and share of the colours), never sampled from them.
 function cloth(green) {
- const n=noise(383699),N=10,tiles=Array.from({length:N*N},()=>[.17+n()*.66,.15+n()*.69,n(),n(),n()]);
- const sw=[[82,112,129],[93,128,148],[118,139,160],[137,134,151],[159,164,171],[82,101,123]];
- const chart=[
-  '03140314','62456125','23502150','75367536','40134013','15621562','50235023','36753675'
- ], yarn=[[85,110,109],[100,133,124],[144,137,103],[155,109,75],
-  [121,138,120],[139,144,128],[85,112,129],[148,126,99]];
- const tint=(a,b,t)=>a.map((x,k)=>x+(b[k]-x)*t);
- return data(green?'green-ink-islands-cut-pile':'ordinary-coloured-thread-microcheck',512,(x,y,r)=>{
-  const u=x/512,w=y/512;
-  if(!green){
-   // Tiny paired multi-colour tufts with a darker thread between tiles, lined
-   // up in rows (photographic evidence 383_93), not a scattered confetti noise.
-   const U=x/5.33333333333333+0.105*Math.sin(w*2*Math.PI*8),Y=y/5.33333333333333;
-   let i=Math.floor(U),j=Math.floor(Y);const dx=U-i,dy=Y-j,m=Number(chart[j%8][(i+8)%8]);
-   const c=yarn[m],cross=(dx<.12?-.17:dx>.7?.083:0)+(dy<.1?-.17:dy>.79?.05:.023),
-    bias=.99+cross+(r()+r()-1)*.172+.050*Math.sin((x+(y%3))*Math.PI*.7),highlight=dx>.47&&dx<.76&&dy>.32&&dy<.72?8:0;
-   return c.map((v,k)=>v*bias+highlight+(k===0?4:7));
-  }
-  // Layer two irregular ink-island scales into an original periodical jacquard.
-  // Broad angular/slightly curved facets have vertical mixed-colour pile, not
-  // thousands of identical diamonds. No source texels are sampled.
-  const U=u*N+.19*Math.sin(w*Math.PI*6)+.113*Math.sin((u+w)*Math.PI*8),
-   Y=w*N+.197*Math.sin(u*Math.PI*6)-.11*Math.sin((w-u)*Math.PI*10),i=Math.floor(U),j=Math.floor(Y);
-  let best=1e9,next=1e9,pivot=null,ax=0,ay=0;
-  for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){
-   const a=i+di,b=j+dj,h=tiles[(((b%N)+N)%N)*N+((a%N)+N)%N],dx=U-a-h[0],dy=Y-b-h[1],
-   d=.86*dx*dx+dy*dy+.17*dx*dy;
-   if(d<best){next=best;best=d;pivot=h;ax=dx;ay=dy}else if(d<next)next=d;
-  }
-  const edge=Math.min(1,(next-best)*3.8),bias=pivot[2],
-   inner=.48+ax*.63-ay*.9+.24*Math.sin((ax+ay)*7.6+pivot[4]*5.6),
-   t=Math.max(0,Math.min(1,(inner-.23)*1.84)),
-   A=bias>.77?sw[3]:bias>.54?sw[0]:bias>.23?sw[1]:sw[5],
-   B=bias>.78?sw[4]:bias>.49?sw[2]:pivot[3]>.54?sw[3]:sw[2];
-  let c=tint(A,B,t*t*(3-2*t));c=tint(c,sw[bias>.62?2:1],.35*(1-edge));
-  const pileFactor=.95+(r()+r()-1)*.114+((x+(y>>4))%4===0?-.078:.032)+((y+(x>>3))%9===0?.037:0);
-  return c.map(k=>k*pileFactor+6);
+ const n=noise(383699);
+ if(!green){
+  // A checkerboard of raised cream knots; the gaps show coloured warp that runs in soft vertical bands:
+  // red, green, and half cells of blue beside orange.
+  const K=64,run=Array.from({length:K},()=>n()),odd=Array.from({length:K*K},()=>n()),lift=Array.from({length:K*K},()=>.90+.2*n());
+  const red=[112,80,74],leaf=[74,94,80],blue=[70,92,106],amber=[126,108,78],cream=[158,163,147],gap=[50,55,49];
+  return data('ordinary-checkerboard-knot-weave',512,(x,y,r)=>{
+   const i=x>>3,j=y>>3,u=(x&7)/7,w=(y&7)/7,k=j*K+i,edge=Math.min(u,1-u,w,1-w);let c;
+   if((i+j)&1){const dome=ease(-.16,.16,edge);c=lerp(gap,cream,dome);c=c.map(v=>v*lift[k]*(u>.38&&u<.6&&w>.5?.93:1));}
+   else{const h=.55*run[i]+.45*odd[k];c=h<.34?leaf:h<.50?red:h<.62?leaf:(u<.55?blue:amber);c=lerp(gap,c,.62+.38*ease(0,.2,Math.min(u,1-u)));}
+   const yarn=.95+.10*r();return c.map(v=>v*yarn);
+  });
+ }
+ // Cut pile with fine upright ribs: small ragged lozenges of pale mauve grey strewn over blue, and dark slate shards between them.
+ const layer=(N,share,lo,hi,tall)=>({N,t:Array.from({length:N*N},()=>[n(),n(),n()<share?lo+(hi-lo)*n():0,(n()<.5?-1:1)*(.10+.42*n()),n(),tall*(.8+.4*n())])});
+ const isles=layer(17,1,.48,.74,1.05),shards=layer(17,.42,.26,.44,1.3),near=(L,X,Y,rag)=>{
+  const U=X*L.N,V=Y*L.N,i=Math.floor(U),j=Math.floor(V);let hit=null,top=-1;
+  for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const t=L.t[(((j+dj)%L.N)+L.N)%L.N*L.N+(((i+di)%L.N)+L.N)%L.N];if(!t[2])continue;
+   const dx=U-i-di-t[0],dy=V-j-dj-t[1],cs=Math.cos(t[3]),sn=Math.sin(t[3]),d=t[2]-(Math.abs(dx*cs+dy*sn)**1.35+(Math.abs(dy*cs-dx*sn)*t[5])**1.35)**.7407+rag;if(d>0&&t[4]>top){top=t[4];hit=[t,d]}}
+  return hit;};
+ const pale=[126,124,126],mauve=[118,109,107],blue=[92,102,114],mid=[72,77,89],teal=[70,81,90],navy=[58,60,69];
+ return data('green-islands-ribbed-pile',512,(x,y,r)=>{
+  const X=x/512,Y=y/512,rag=.075*Math.sin(y*1.1)+.07*Math.sin(x*.9+y*.4),rib=x%4<2,low=Math.sin((X*3+Y*2)*Math.PI*2)+Math.sin((X*2-Y*5)*Math.PI*2+1.3);
+  let c=lerp(mid,teal,ease(-1,1,low));
+  const h=near(isles,X,Y,rag);if(h){const q=h[0][4]<.36?mauve:h[0][4]<.66?blue:pale;c=lerp(c,q,(h[1]<.10&&!rib?.35:h[0][4]>.8&&!rib?.55:.92)*(.72+.28*(h[0][0]*7%1)));}
+  const d=near(shards,X,Y,rag*.5);if(d&&!(h&&h[0][4]>.60))c=navy;
+  const yarn=(rib?1.05:.93)*(.95+.1*r());return c.map(v=>v*yarn);
  });
 }
 function floor(green) {
- return data(green?'green-woven-multicolour-carpet':'nonslip-linoleum',256,(i,j,r)=>{
-  if(green){
-   const grain=(r()+r()+r()-1.5)*20+.8*Math.cos(i*.4-j*.9),
-    ix=(i>>1)+(j>>2), iy=j>>1, p=(ix*97+iy*53+((ix*19)^(iy*13)))%211,
-    yarn=(p<44?[120,115,119]:p<83?[107,119,127]:p<109?[151,123,101]:p<147?[139,124,106]:[125,119,112]),
-    rib=i%2===j%2?4:-6;
-   return yarn.map(c=>c+grain+rib);
-  }
-  const g=(r()+r()+r()-1.5)*23+Math.cos((i+j)*.1718058)*2.3;
-  return [214+g,213+g,211+g];
- });
+ if(green){
+  // Loop-pile tiles of half a metre with a visible joint: brown grey with rust, blue and pale flecks.
+  return data('green-carpet-tile',512,(i,j,r)=>{
+   const p=r(),c=p<.10?[92,98,112]:p<.20?[134,96,72]:p<.31?[146,136,120]:p<.45?[74,64,55]:[112,99,84],loop=((i>>1)+(j>>1))&1?6:-6,seam=Math.min(i,j)<2?-26:0,g=(r()-.5)*16;
+   return c.map(v=>v+loop+g+seam);
+  });
+ }
+ // Marbled sheet, neutral: the same print is nearly black green under the seats and terracotta along the aisle.
+ const n=noise(38355),F=Array.from({length:4096},()=>n()),at=(x,y,m)=>{const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,Q=(p,q)=>F[((q%m+m)%m)*64+(p%m+m)%m];return (Q(a,b)*(1-u)+Q(a+1,b)*u)*(1-v)+(Q(a,b+1)*(1-u)+Q(a+1,b+1)*u)*v};
+ return data('marbled-floor-sheet',256,(i,j,r)=>{const g=212+46*(at(i/8,j/8,32)-.5)+22*(at((i+j)/16+3,(j-i)/16,16)-.5)+(r()-.5)*30;return [g,g,g]});
 }
 function wcTile(){
  return data('lavatory-mosaic',256,(i,j,r)=>{
@@ -210,42 +201,44 @@ export function palette(shared) {
  add('glass',.122,.146,{transparent:true,opacity:.176,depthWrite:false,side:T.DoubleSide});
  add('cabglass',.134,.18,{transparent:true,opacity:.065,depthWrite:false,side:T.DoubleSide});
  add('shelfwindow',.64,.04,{transparent:true,opacity:.53,depthWrite:false,side:T.DoubleSide});
- add('mirror',.093,.727);add('panel',.602,.11);add('tube',.48,0,{emissive:0xfff6de,emissiveIntensity:1.18});add('warm',.46,0,{emissive:0xffc880,emissiveIntensity:1.41});
+ add('shelfpane',.16,.08);add('mirror',.093,.727);add('panel',.602,.11);add('tube',.48,0,{emissive:0xfff6de,emissiveIntensity:1.18});add('warm',.46,0,{emissive:0xffc880,emissiveIntensity:1.41});
  const tag=labels(mat);add('tag',.56,.024,{map:tag});
  mat.sign=passengerLED();add('led',.42,.08,{map:mat.sign.tx,emissive:0xffffff,emissiveIntensity:.73,emissiveMap:mat.sign.tx});
  for(let i=0;i<=1;i++) {
   const a=cloth(i),b=floor(i);
   add('fabric'+i,.932,0,{map:a,bumpMap:a,bumpScale:.00027});
-  add('floor'+i,i?.949:.627,0,{map:b,bumpMap:b,bumpScale:.00031})
+  add('floor'+i,i?.95:.46,0,{map:b,bumpMap:b,bumpScale:i?.0006:.00005})
  }
  const cotton=data('cotton',128,(i,j,r)=>{const k=222+Math.round(r()*16)+(i%2===0?7:0)+(j%3===0?8:0);return [k,k,k]});
- // Two independent woven patterns matching the observed construction rather
- // than a shared generic diamond tattoo. Keep all photo use reference-only.
+ // Ordinary: rows of salmon chevrons that close into scales with a small lozenge inside. Green: triangles between level lines.
  for(const green of [false,true]){
-  const textile=data('curtain-'+(green?'cool-argyle':'pink-zigzag'),256,(i,j,r)=>{
+  const textile=data('curtain-'+(green?'cool-triangles':'salmon-scales'),256,(i,j,r)=>{
    const x=i/256,y=j/256;let c;
-   if(green){
-    const u=(x+y*1.5)*4,v=(x-y*1.5)*4,ed=(a)=>Math.min(a-Math.floor(a),Math.ceil(a)-a);
-    const line=Math.min(ed(u),ed(v));const horizontal=ed(y*6);
-    c=line<.033?[173,180,185]:horizontal<.036?[166,173,178]:[212,213,211];
-   }else{
-    const tri=1-Math.abs(2*((x*4)%1)-1),v=(y*6+.71*tri)%1,lo=(i>>3)+(j>>3),t=((lo%2)===0?3:-1);
-    c=v<.16?[169+t,129+t,125+t]:v<.23?[190,150,147]:v<.4?[185,155,151]:[201,183,178];
-   }
-   const yarn=1+(r()+r()-1)*.09+(i%3===0?-.037:.008)+(j%3===0?.029:0);return c.map(k=>k*yarn);
+   if(green){const row=y*8,v=row-Math.floor(row),u=x*8+(Math.floor(row)%2)*.5,t=Math.abs(2*(u-Math.floor(u))-1);c=v<.13?[158,161,170]:Math.abs(v-.13-.87*(1-t))<.13?[166,169,178]:v<.13+.87*(1-t)?[204,205,209]:[190,192,198];}
+   else{const a=(x+y)*8+16,b=(y-x)*8+16,f=a-Math.floor(a),g=b-Math.floor(b),e=Math.min(f,g),q=Math.min(f,g,1-f,1-g);c=e<.16?[172,142,132]:Math.min(1-f,1-g)<.10?[204,195,186]:Math.abs(q-.33)<.05?[194,186,177]:[182,175,167];}
+   const yarn=1+(r()+r()-1)*.07+(i%3===0?-.03:.01)+(j%3===0?.02:0);return c.map(k=>k*yarn);
   });
-  add(green?'curtain1':'curtain',.98,0,{map:textile,bumpMap:textile,bumpScale:.00016});
+  add(green?'curtain1':'curtain',.98,0,{map:textile,bumpMap:textile,bumpScale:.00016,side:T.DoubleSide});
  }
  const key=noise(383007),field=Array.from({length:4096},()=>key());
  const fieldAt=(x,y,n)=>{
   const xx=Math.floor(x),yy=Math.floor(y),u=x-xx,v=y-yy,Q=(i,j)=>field[(((j%n+n)%n)<<6)+((i%n+n)%n)];
   return (Q(xx,yy)*(1-u)+Q(xx+1,yy)*u)*(1-v)+(Q(xx,yy+1)*(1-u)+Q(xx+1,yy+1)*u)*v;
  };
- const vinyl=data('partition-mottled-veneer',256,(i,j,r)=>{
-  const A=fieldAt(i/32,j/32,8)-.5,B=fieldAt((i+j)/8,(j-i)/8,32)-.5,C=fieldAt(i/4,j/4,64)-.5;
-  const t=146+24*A+20*B+12*C+(r()+r()-1)*6;return [t,t+1,t-6];
+ // Door laminate: patches of short parallel strokes, each patch at its own slant.
+ const patch=Array.from({length:256},()=>[key(),key(),key()*Math.PI,key()]);
+ const vinyl=data('door-stroked-laminate',256,(i,j,r)=>{
+  let best=9,q=null;const U=i/16,V=j/16,a=Math.floor(U),b=Math.floor(V);
+  for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const t=patch[(((b+dj)%16+16)%16)*16+((a+di)%16+16)%16],dx=U-a-di-t[0],dy=V-b-dj-t[1],d=dx*dx+dy*dy;if(d<best){best=d;q=t}}
+  const w=(i*Math.cos(q[2])+j*Math.sin(q[2]))*1.25,l=.80+.055*Math.sin(w)+.15*(q[3]-.5)+.05*(r()-.5);
+  return [214*l,222*l,208*l];
  });
- add('doorFace',.69,.07,{map:vinyl,bumpMap:vinyl,bumpScale:.00008});
+ add('doorFace',.60,.04,{map:vinyl,bumpMap:vinyl,bumpScale:.00006});
+ // Wall laminate: a very faint speckle, enough to keep large plain panels from reading as paint.
+ const speck=data('wall-laminate',128,(i,j,r)=>{const l=243+7*(fieldAt(i/4,j/4,32)-.5)+9*(r()-.5);return [l,l,l]});
+ add('laminate',.52,.02,{map:speck});
+ add('gloss',.27,.03);
+ const lino=mat.floor0.map;add('aisle',.24,.0,{map:lino});
  const paint=data('fine-hammered-cab-enamel',128,(x,y,r)=>{
   let l=240+12*(r()+r()-1)+6*(fieldAt(x/4,y/4,32)-.5);return [l,l,l];
  });
