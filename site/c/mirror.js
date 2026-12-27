@@ -1,8 +1,8 @@
 // Plane reflection for the washroom mirrors. The room is drawn a second time from behind the glass, only while the eye is near,
 // in front of it, and the picture is not set to the light mode. Elsewhere (light mode, processor drawing, from afar) the glass keeps
-// the plain warm grey of the wall opposite.
+// the plain warm grey of the wall opposite. While eye and room stand still the picture is kept and only checked now and then.
 import * as T from 'three';
-const RANGE=2.6,FAR=7,plane=new T.Plane(),n=new T.Vector3(),p=new T.Vector3(),eye=new T.Vector3(),view=new T.Vector3(),aim=new T.Vector3(),look=new T.Vector3(),turn=new T.Matrix4(),clip=new T.Vector4(),q=new T.Vector4();
+const RANGE=2.6,FAR=3.2,SIZE=640,HOLD=45,rel=new T.Matrix4(),plane=new T.Plane(),n=new T.Vector3(),p=new T.Vector3(),eye=new T.Vector3(),view=new T.Vector3(),aim=new T.Vector3(),look=new T.Vector3(),turn=new T.Matrix4(),clip=new T.Vector4(),q=new T.Vector4();
 const bias=new T.Matrix4().set(.5,0,0,.5, 0,.5,0,.5, 0,0,.5,.5, 0,0,0,1);
 /** Lets a standard material show the reflected picture; `live` runs from 0 (plain colour) to 1. */
 export function reflective(m){
@@ -12,15 +12,18 @@ export function reflective(m){
   sh.fragmentShader='uniform sampler2D mView;uniform float mLive;varying vec4 vMPlace;\n'+sh.fragmentShader.replace('#include <opaque_fragment>','if(mLive>0.)outgoingLight=mix(outgoingLight,texture2DProj(mView,vMPlace).rgb*vec3(.90,.915,.90),mLive);\n#include <opaque_fragment>');};
  m.customProgramCacheKey=()=>'plane-mirror';
 }
-let busy=false,target=null;
-/** `mesh` lies in its own XY plane and faces its +Z. `light()` tells whether the light mode is on. */
-export function reflect(mesh,light){
- const cam=new T.PerspectiveCamera();
+let busy=false,target=null,owner=null;
+/** `mesh` lies in its own XY plane and faces its +Z. `light()` tells whether the light mode is on, `room()` names the state of doors and lamps. */
+export function reflect(mesh,light,room){
+ const cam=new T.PerspectiveCamera();let last='',age=0;
  mesh.onBeforeRender=(renderer,scene,camera)=>{
   const u=mesh.material.userData.reflection;if(!u||busy)return;
   p.setFromMatrixPosition(mesh.matrixWorld);eye.setFromMatrixPosition(camera.matrixWorld);n.set(0,0,1).transformDirection(mesh.matrixWorld);view.copy(p).sub(eye);
   const near=view.length();if(light()||near>RANGE||view.dot(n)>-.02){if(u.mLive.value){u.mLive.value=0;mesh.material.uniformsNeedUpdate=true;}return;}
-  target??=new T.WebGLRenderTarget(768,768,{type:T.HalfFloatType,samples:4});
+  target??=new T.WebGLRenderTarget(SIZE,SIZE,{type:T.HalfFloatType,samples:4});
+  rel.copy(mesh.matrixWorld).invert().multiply(camera.matrixWorld);const key=mesh.id+room()+rel.elements.concat(camera.projectionMatrix.elements).map(v=>v.toFixed(4)).join();
+  // The glass of the other cars shares this material and may just have switched it off.
+  if(key===last&&owner===mesh&&age++<HOLD){u.mLive.value=1;mesh.material.uniformsNeedUpdate=true;return;}last=key;age=0;owner=mesh;
   // Eye and aim behind the glass, as in any plane mirror.
   view.reflect(n).negate().add(p);turn.extractRotation(camera.matrixWorld);look.set(0,0,-1).applyMatrix4(turn).add(eye);aim.copy(p).sub(look).reflect(n).negate().add(p);
   cam.position.copy(view);cam.up.set(0,1,0).applyMatrix4(turn).reflect(n);cam.lookAt(aim);cam.near=camera.near;cam.far=Math.min(FAR,camera.far);cam.updateMatrixWorld();

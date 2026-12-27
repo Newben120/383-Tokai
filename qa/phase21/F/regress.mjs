@@ -19,10 +19,12 @@ const r=await page.evaluate(async part=>{
   const T=await import('three'),L=await import(new URL('a/layout.js',document.baseURI).href),P=await import(new URL('c/layout.js',document.baseURI).href),{station}=await import(new URL('a/stations.js',document.baseURI).href);
   Object.assign(s,{direction:0,solo:false,exportAll:true,forceDetail:true});a.setQuality('standard');a.update(1/60);a.update(0);
   const ray=new T.Raycaster(),cast=(car,from,dir,far)=>{const o=new T.Vector3(...from).applyMatrix4(car.body.matrixWorld),d=new T.Vector3(...dir).transformDirection(car.body.matrixWorld);ray.set(o,d);ray.near=0;ray.far=far;
-   for(const h of ray.intersectObject(car.body,true)){let q=h.object,vis=true;while(q){if(!q.visible)vis=false;q=q.parent}if(vis&&h.object.isMesh&&[h.object.material].flat()[0].name!=='ao')return car.body.worldToLocal(h.point.clone());}return null;};
+   for(const h of ray.intersectObject(car.body,true)){let q=h.object,vis=true;while(q){if(!q.visible)vis=false;q=q.parent}if(vis&&h.object.isMesh&&[h.object.material].flat()[0].name!=='ao'){hitName=h.object.name;return car.body.worldToLocal(h.point.clone());}}hitName='';return null;};let hitName='';
   const arms=[],gaps=[],bumps=[];
   for(const car of a.cars){car.root.updateMatrixWorld(true);const no=car.car.no,F=car.car.floor,q=P.positions(car.car);
-   for(let k=0;k<q.rows;k++)for(const d of [-1,1]){if(no===2&&d===1&&k===0)continue;const x=station(no,q.row1-k*q.pitch+.035),h=cast(car,[x,F+.655,d*1.242],[0,-1,0],.3);if(!h||h.y-F<.585||h.y-F>.62)arms.push([no,k+1,d,h&&+(h.y-F).toFixed(3)]);}
+   for(let k=0;k<q.rows;k++)for(const d of [-1,1]){if(no===2&&d===1&&k===0)continue;const x=station(no,q.row1-k*q.pitch+.035),h=cast(car,[x,F+.655,d*1.242],[0,-1,0],.3);
+    // The first thing met from above must be the arm of the seat, at the height read from 383_41-43 and Commons 45, 73 (ordinary .57 m, Green .62 m).
+    if(!h||!/seat/.test(hitName)||h.y-F<(no===1?.585:.555)||h.y-F>.625)arms.push([no,k+1,d,h&&+(h.y-F).toFixed(3),hitName]);}
    if(no===6)for(let x=-7.95;x>-9.75;x-=.1)for(const d of [-1,1]){const X=station(no,x),w=cast(car,[X,F+.05,d*.9],[0,0,d],.6);if(!w)continue;
     // Several points between 2 and 50 mm off the wall; a wall face met on the way down is not a floor.
     for(const t of [.002,.005,.010,.018,.028,.040,.050]){const h=cast(car,[X,F+.05,w.z-d*t],[0,-1,0],.4);if(!h||h.y<F-.012)gaps.push([+x.toFixed(2),d,t,h&&+(h.y-F).toFixed(3)]);}}

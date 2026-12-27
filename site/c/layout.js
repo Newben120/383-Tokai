@@ -36,8 +36,8 @@ export function presets(s) {
   aisles:cam(fore-.241,1.432,-.017,aft+.31,1.154,.018,68),
  };
  if(green){
-  out.cabRegistered=cam(8.06519,1.19363,-0.58747,9.30542,0.80743,-0.53577,70.47596);
-  out.cabRegistered.rollDeg=2.2394;
+  // Camera of Commons 67, solved from the gauge of the track and the pillars (qa/phase3/R/cab67.md).
+  out.cabRegistered=cam(7.4938,1.6121,-.6064,8.3977,1.1842,-.5999,54.848);
   out.cabCompare=cam(8.187,1.505,-.599,9.51,.919,-.543,67);
   out.panorama=cam(row1-.048,1.182,.532,11.08,1.226,.30,63);
   out.panorama1D=cam(row1-.048,1.182,1.022,11.08,1.226,.78,63);
@@ -48,15 +48,15 @@ export function presets(s) {
   out.crewHall=cam(7.454,1.381,.014,10.202,1.174,0,69);
  }
  if(no===6){
-  out.nagoyaObservation=cam(s.last+.025,1.184,-.532,s.cab.front-.502,1.134,-.588,62);
+  out.nagoyaObservation=cam(s.last-.36,1.250,-.80,s.cab.front-.502,1.150,-.42,64);
   out.nagoyaPartition=cam(s.last+1.657,1.392,.018,s.aft-.2,1.11,0,62);
  }
  if(cab)out.cab=green?cam(8.918,1.363,-.617,10.174,1.015,-.57,72):cam(-9.29,1.357,.808,-10.265,1.015,.792,77);
  if(wc){
-  out.toilet=cam(wc.door+.20,1.56,.42,wc.back+.30,.66,.98,80);
+  out.toilet=cam(wc.front-.30,1.56,wc.side+.115,wc.back+.26,.62,1.00,80);
   out.wash=cam(wc.back+.62,1.50,.62,wc.front-.24,.84,1.06,74);
   out.washroom=cam(wc.wash+.07,1.45,.244,wc.wash,1.078,-1.274,74);
-  const dg=green?1:-1;out.urinal=cam(wc.men+.056,1.424,dg*.272,wc.men+.021,.708,dg*1.189,72);
+  const dg=green?1:-1;out.urinal=cam(wc.men+dg*.26,1.52,dg*(wc.side+.115),wc.men-dg*.10,.80,dg*1.24,84);
   out.sanitary=cam(wc.start+.016,1.55,-.054,wc.end,1.197,.03,76);
  }
  return out;
@@ -90,6 +90,7 @@ export function walkVolume(s,readMotion) {
   if(green)block(mlo-.026,mlo+.026,side-.017,1.443);
   block(start-.036,start+.034,side-.018,1.443);
   if(!green)block(mlo,door-.542,side,1.45);
+  if(!green)block(wc.front-.300,start,side,1.45); // shelf with the folding table
   block(door-.805,door-.269,.716,1.33);
   // Left-side shared washstand remains a niche, not a through-corridor.
   const wa=green?end:bulk,wb=green?bulk:start;
