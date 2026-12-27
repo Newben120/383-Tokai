@@ -1,6 +1,8 @@
 import {layout} from '../a/layout.js';
 import {station} from '../a/stations.js';
-const limits=[null,[-6.51,7.17,-8.74],[ -8.875,7.03 ],[-8.05,8.9,-8.87],[-9,8.91],[-6.938,8.915,-8.91],[-6.895,8.92]];
+// Saloon ends (car: sliding-door walls, closet door), solved from 383_7, 17, 41, 52 and 53: a pane ends .29-.46 m before the
+// wall, .20-.23 m of it moulded surround; the baggage bays are .56 m deep, .39 m in car 1 (docs/phase3/SPEC.md).
+export const limits=[null,[-6.83,7.335,-8.74],[-8.93,7.19],[-8.09,9.04,-8.87],[-9.06,9.05],[-7.07,9.05,-8.91],[-7.05,9.05]];
 /** Way of the sliding leaf of a lavatory: 75 mm of it stay in the doorway, so that the pull can be reached. */
 export const wcTravel=w=>w-.075;
 export function positions(car) {
@@ -14,7 +16,7 @@ export function positions(car) {
  if(!green)portals.push({x:fore,w:no===2?.900:.73,side:-1,front:true});
  if(no!==6)portals.push({x:lo+.055,w:no===1?.92:.87,side:1,front:false,end:true});
  if(!green)portals.push({x:hi-.055,w:no===2?.92:.87,side:-1,front:true,end:true});
- const baggage=green||no===2?{at:aft+.045,in:1,l:green?.436:.557}:{at:fore-.045,in:-1,l:no===3?.536:.482};
+ const baggage=green||no===2?{at:aft+.045,in:1,l:green?.304:.5435}:{at:fore-.045,in:-1,l:no===3?.5535:.5435};
  // Planes of the walls that close the seating area: the partition before a baggage bay, otherwise the wall of the sliding door.
  const screen=baggage.at+baggage.in*(baggage.l-.014),seating=baggage.in>0?[screen,fore]:[aft,screen];
  return {...spec,seating,car,green,aft,fore,lo,hi,wc,baggage,portals,last:spec.row1-(spec.rows-1)*spec.pitch,
@@ -78,7 +80,7 @@ export function walkVolume(s,readMotion) {
   if(!green)block(hi-.372,car.length*.5+.2,.391*d,1.44*d);
   if(no!==6)block(-car.length*.5-.2,lo+(no===2?.392:.319),.391*d,1.44*d);
   if(no===2)block(8.421,hi,.458*d,d*1.44);
-  if(no===4)block(lo,-9.084,.415*d,d*1.44);
+  if(no===4)block(lo,aft-.084,.415*d,d*1.44);
   for(const {x,w} of s.portals)block(x-.052,x+.052,w*.5*d,d*1.44);
  }
  if(wc){

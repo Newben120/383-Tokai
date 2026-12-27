@@ -5,7 +5,8 @@
 // .86 m apart on cars 3, 4 and 6 and 1.065 m on car 2, and from the lower edge of the head (A5 2026, A7 2010, Kumoha383-10
 // 2008 through solved cameras, about 2 cm). Phase 2.1 had .82 and 1.06 clear, 1.90 high.
 export const WINDOW_BOTTOM=1.772,WINDOW_HEIGHT=.895,INNER_Z=1.325;
-export const CAB1={partition:7.17,desk:9.38,front:10.29,driver:8.95,door:8.33};
+// The glazed screen stands 0.35 m ahead of the last pane (383_7, solved from pane, shelf and wall corner; docs/phase3/SPEC.md).
+export const CAB1={partition:7.335,desk:9.38,front:10.29,driver:8.95,door:8.33};
 export const CAB6={partition:-8.52,desk:-9.73,front:-10.31,driver:-9.43,door:-9.20};
 const all=[
  null,

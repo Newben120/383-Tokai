@@ -4,11 +4,11 @@
  * Agent E. Soft inverse-distance and power-weighted panning of each family.
  */
 import {layout} from '../a/layout.js';
+import {limits} from '../c/layout.js';
 import {enclosureAt} from './acoustics.js';
 import {DEST_X,PORT_SIDE,PORT_FRONT} from '../a/register.js';
 import {emitter} from './traction.js';
-const ends=[null,[-6.51,null,-8.74],[-8.875,7.03],[-8.05,8.9,-8.87],
-  [-9,8.91],[-6.938,8.915,-8.91],[-6.895,8.92]];
+const ends=limits.map((e,i)=>i===1?[e[0],null,e[2]]:e);
 // Fallbacks for the isolated rig. The integrated exhibit uses the actual
 // receiving window centres returned by A's module, never a duplicate lookup.
 // Isolated test rigs have no A.views. Their approximate casings still use

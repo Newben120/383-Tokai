@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {FIT} from './parts.js';
+import {FIT,DEEP} from './parts.js';
 import {Batch,group} from './mesh.js';
 import {FABRIC} from './finish.js';
 const memo=new WeakMap();
@@ -13,11 +13,13 @@ function curve(rows,k){return y=>{let j=1;while(j<rows.length-1&&y>rows[j][0])j+
  * height that nearly meet over a narrower body. Heights read off Commons 73 and 72 with the back's own scale laid over them. */
 const BACK={
  ordinary:[[-.02,.040,-.055,.186,0],[.015,.072,-.070,.206,.006],[.09,.088,-.086,.2085,.012],[.17,.091,-.090,.2045,.015],[.26,.088,-.090,.2030,.014],[.338,.080,-.090,.2045,.013],[.44,.063,-.090,.2055,.010],[.500,.057,-.090,.2065,.010],[.543,.058,-.090,.2085,.011],[.575,.069,-.088,.2095,.013],[.62,.073,-.084,.2030,.012],[.665,.063,-.078,.1910,.007],[.70,.046,-.070,.1785,.003],[.715,.033,-.062,.1690,0],[.727,.008,-.044,.1560,0]],
- green:[[-.02,.038,-.052,.168,0],[.02,.078,-.072,.192,.008],[.10,.098,-.078,.1990,.014],[.20,.102,-.080,.1985,.018],[.33,.084,-.080,.1960,.020],[.43,.074,-.080,.1970,.028],[.49,.076,-.080,.2050,.044],[.545,.080,-.080,.2230,.064],[.60,.080,-.080,.2350,.077],[.655,.074,-.078,.2365,.072],[.70,.054,-.073,.2235,.044],[.725,.034,-.064,.2050,.016],[.746,.002,-.036,.172,0]]};
+ green:[[-.02,.038,-.052,.168,0],[.02,.078,-.072,.192,.008],[.10,.098,-.072,.1990,.014],[.20,.102,-.072,.1985,.018],[.33,.084,-.071,.1960,.020],[.43,.074,-.071,.1970,.028],[.49,.076,-.071,.2050,.044],[.545,.080,-.071,.2230,.064],[.60,.080,-.074,.2350,.077],[.655,.074,-.081,.2365,.072],[.70,.054,-.080,.2235,.044],[.725,.034,-.074,.2050,.016],[.746,.002,-.056,.172,0]]};
 const SEAM={ordinary:{waist:.338,crease:.543,flute:.285,side:.80,edge:.030},green:{waist:.240,crease:null,flute:null,side:.70}};
-function sculpt(kind){const R=BACK[kind],f=[1,2,3,4].map(k=>curve(R,k)),S=SEAM[kind],top=R.at(-1)[0];
+// The head of the back stands proud of the recess in which the table lies: it begins just above the board (383_4, 16, 42).
+const HOOD={ordinary:[.606,.618,.014],green:[.600,.612,.016]};
+function sculpt(kind){const [h0,h1,h2]=HOOD[kind];const R=BACK[kind],f=[1,2,3,4].map(k=>curve(R,k)),S=SEAM[kind],top=R.at(-1)[0];
  const groove=(d,w)=>Math.max(0,1-Math.abs(d)/w);
- return {top,half:f[2],rear:f[1],
+ return {top,half:f[2],rear:y=>f[1](y)-h2*ease(h0,h1,y),
   front(y,s,fine=true){const a=Math.abs(s),hw=f[2](y),r=Math.min(S.edge??.045,hw*.3),e=a*hw-(hw-r);let x=f[0](y)+f[3](y)*ease(.50,.90,a),dark=1;
    if(e>0)x-=(r-Math.sqrt(Math.max(0,r*r-e*e)));
    if(fine){
@@ -30,11 +32,14 @@ function sculpt(kind){const R=BACK[kind],f=[1,2,3,4].map(k=>curve(R,k)),S=SEAM[k
 const SHAPES={ordinary:sculpt('ordinary'),green:sculpt('green')};
 const GRID=(g,fine)=>{const S=SEAM[g?'green':'ordinary'],top=SHAPES[g?'green':'ordinary'].top;return {
  half:fine?(g?[0,.36,.62,S.side-.045,S.side,S.side+.045,.88,.95,.99,1]:[0,.14,S.flute-.05,S.flute,S.flute+.05,.56,S.side-.045,S.side,S.side+.045,.90,.96,1]):[0,.45,.82,1],
- ys:fine?[-.02,.008,.07,.14,...(g?[]:[.24]),S.waist-.011,S.waist,S.waist+.011,...(g?[.33,.41,.46,.50,.545]:[.44,S.crease-.012,S.crease,S.crease+.012]),.60,.645,.685,g?.72:.712,top]:[-.02,.10,.30,.47,.555,.655,top]};};
+ ys:fine?[-.02,.008,.07,.14,...(g?[]:[.24]),S.waist-.011,S.waist,S.waist+.011,...(g?[.33,.41,.46,.50,.545]:[.44,S.crease-.012,S.crease,S.crease+.012]),...HOOD[g?'green':'ordinary'].slice(0,2),.645,.685,g?.72:.712,top]:[-.02,.10,.30,.47,.555,.655,top]};};
 function upholster(b,g,z,fine){
- const P=SHAPES[g?'green':'ordinary'],uv=FABRIC[+g],{half,ys}=GRID(g,fine),cols=[...half.slice(1).reverse().map(s=>-s),...half],rear=fine?(g?[1,.93,.5,-.5,-.93,-1]:[1,.95,.885,.845,-.845,-.885,-.95,-1]):[1,-1];
+ const P=SHAPES[g?'green':'ordinary'],uv=FABRIC[+g],{half,ys}=GRID(g,fine),cols=[...half.slice(1).reverse().map(s=>-s),...half],rear=fine?(g?[1,.955,.87,-.87,-.955,-1]:[1,.95,.885,.80,-.80,-.885,-.95,-1]):[1,-1],[h0,h1]=HOOD[g?'green':'ordinary'];
  b.skin('fabric'+Number(g),g?0xe2e0dc:0xf4f8f2,ys.map(y=>{const hw=P.half(y),k=P.rear(y),low=ease(-.03,.16,y)*.34+.66;
-  return [...cols.map(s=>{const [x,d]=P.front(y,s,fine),a=Math.abs(s);return [x,y,z+s*hw,d*low*(a>.95?.86:1)]}),...rear.map(s=>{const a=Math.abs(s);const out=g?(a>.99?.030:a>.9?.006:0):a>.99?.026:a>.9?.001:a>.86?-.009:0;return [k+out,y,z+s*hw*(a>.99?1:.985),low*(a>.99?.80:!g&&a<.86&&a>.8?.62:.86)]})];}),{uv});
+  return [...cols.map(s=>{const [x,d]=P.front(y,s,fine),a=Math.abs(s);return [x,y,z+s*hw,d*low*(a>.95?.86:1)]}),...rear.map(s=>{const a=Math.abs(s),open=1-ease(h0,h1,y),hr=g?Math.max(hw,lerp(hw,.2255,ease(.14,.24,y)*(1-ease(.66,.70,y)))):hw;
+    // Rolls either side of the recess; the recess itself lies in shade.
+    const out=a>.99?(g?.030:.026):a>.9?lerp(g?.006:.002,g?-.021:-.012,open):a>.88?lerp(0,-.016,open):0;
+    return [k+out,y,z+s*hr*(a>.99?1:.985),low*(a>.99?.80:lerp(.86,a<.88&&a>.79?(g?.66:.60):.86,open)*(a<.88&&Math.abs(y-h0)<.002?.55:1))]})];}),{uv});
 }
 /** Front of the pad as it is actually faceted, at height y and z off its centre. */
 function facet(g,fine,y,q){const P=SHAPES[g?'green':'ordinary'],{half,ys}=GRID(g,fine),a=Math.abs(q);let j=1;while(j<ys.length-1&&y>ys[j])j++;
@@ -42,13 +47,13 @@ function facet(g,fine,y,q){const P=SHAPES[g?'green':'ordinary'],{half,ys}=GRID(g
  return lerp(row(ys[j-1]),row(ys[j]),Math.max(0,Math.min(1,(y-ys[j-1])/(ys[j]-ys[j-1]))));}
 /** Loose cover: over the crest, long in front, a short return behind. Follows the sculpted pad with a little air at its hem. */
 function antimacassar(b,g,z,fine){
- const P=SHAPES[g?'green':'ordinary'],h=P.top,w=g?.2875:.268,drop=g?.255:.181,rearDrop=g?.028:.062,half=fine?[0,.18,.36,.53,.68,.79,.87,.92,.955,.98,1]:[0,1],U=[...half.slice(1).reverse().map(q=>-q),...half],hand=z<0?-1:1,{ys}=GRID(g,fine),f0=P.front(h,0,fine)[0],r0=P.rear(h);
+ const P=SHAPES[g?'green':'ordinary'],h=P.top,w=g?.2875:.268,drop=g?.255:.181,rearDrop=g?.013:.062,half=fine?[0,.18,.36,.53,.68,.79,.87,.92,.955,.98,1]:[0,1],U=[...half.slice(1).reverse().map(q=>-q),...half],hand=z<0?-1:1,{ys}=GRID(g,fine),f0=P.front(h,0,fine)[0],r0=P.rear(h);
  // Rows shared with the pad below, so that a facet never shows through; the hem hangs free.
  const path=[['f',h-drop],...(fine?[['f',h-drop+.012]]:[]),...ys.filter(y=>y>h-drop+.020&&y<h-.001).map(y=>['f',y]),['t',f0+.003],['t',r0-.003],...(fine?(g?[['b',h-rearDrop*.5]]:[['b',.712],['b',.685]]):[]),['b',h-rearDrop]],level=fine?ys.at(-2):ys.at(-2);
  const rings=path.map(([side,q],i)=>U.map(u=>{
-  const a=Math.abs(u),e=Math.min(1,Math.max(0,(a-.85)/.15)),wave=Math.sin(u*4.1+hand*.8)*.5+Math.sin(u*8.3-hand)*.3+.25*Math.max(0,Math.sin(u*13+hand*2)),free=side==='f'?Math.max(0,(h-q)/drop):0,o=u*w/2*(1-.02*free);
+  const a=Math.abs(u),e=Math.min(1,Math.max(0,(a-.85)/.15)),wave=Math.sin(u*4.1+hand*.8)*.5+Math.sin(u*8.3-hand)*.3+.25*Math.max(0,Math.sin(u*13+hand*2)),free=side==='f'?Math.max(0,(h-q)/drop):0,o=u*w/2*(1-.02*free),dent=side==='f'&&fine?Math.exp(-(((a-.42)/.20)**2)-(((free-.20)/.13)**2))+.7*Math.exp(-(((u*hand-.12+free*.5)/.10)**2)-(((free-.42)/.25)**2)):0;
   if(side==='t')return [q,h+.005,z+o,.99];
-  if(side==='f')return [facet(g,fine,q,o)+.0045+(fine?free*free*(.006+.006*wave)+.0035*Math.max(0,Math.sin(free*7+u*2.4+hand))*free:0),q+(fine&&i<2?(i?.75:1)*.020*(1-Math.sqrt(1-e*e))+.0025*wave:0),z+o,(fine&&i===1||a===.955?.93:1)-.06*Math.max(0,wave)*free];
+  if(side==='f')return [facet(g,fine,q,o)+.0045+(fine?free*free*(.006+.006*wave)+.0035*Math.max(0,Math.sin(free*7+u*2.4+hand))*free-.0022*dent:0),q+(fine&&i<2?(i?.75:1)*.020*(1-Math.sqrt(1-e*e))+.0025*wave:0),z+o,(fine&&i===1||a===.955?.93:1)-.06*Math.max(0,wave)*free-.085*dent];
   return [P.rear(q)-.005,q,z+o,.97];}));
  b.skin('cover',g?0xf1f0ea:0xe4e2dd,rings,{closed:false,uv:7,flip:true});
 }
@@ -87,21 +92,25 @@ function strap(b,key,c,line,z,w,t=.0035){const N=line.length,n=line.map((p,i)=>{
 const inset=(path,cx,cy,k)=>path.map(([x,y])=>[cx+(x-cx)*k,cy+(y-cy)*k]);
 /** Ordinary: a fine slack net under an elastic cord. Green: a cloth bag with a hemmed window of net low down (383_10, 37). */
 function pocket(b,seat,z,g){
- const w=g?.118:.142,top=g?.150:.295,base=g?.068:.108,K=g?9:13,run=g?.045:.088,bow=g?.004:.014,x0=g?-.0985:-.0935;
+ const w=g?.113:.142,top=g?.062:.295,base=g?-.012:.108,K=g?9:13,run=g?.045:.088,bow=g?.004:.014,x0=g?-.0985:-.0935;
  const sag=q=>(g?0:.006)*(1-(q/w)**2),at=(q,y,o=0)=>[x0-bow*Math.sin(Math.PI*Math.min(1,(y-base)/(top-base)))*(1-.5*(q/w)**2)-o,y-sag(q)*(y-base)/(top-base),z+q];
  if(g){
-  const W=.176,bag=[.012,.045,.10,.165,.205,.232].map((y,i)=>[-1,-.96,-.6,0,.6,.96,1].map(u=>[-.0855-.0115*Math.sin(Math.PI*Math.min(1,(y+.02)/.27))*(1-Math.abs(u)**3),y-.004*(1-u*u)*(i===5?1:0),z+u*W,i===5?.9:i===0?.8:1]));
-  b.skin(seat,0xd2d1d0,bag,{closed:false,uv:FABRIC[1],flip:false});
-  b.plate('base',0x3c4250,-.0962,(top+base)/2,z,w*2+.004,top-base+.004,.0016,.006,[0,-Math.PI/2,0],{n:1,back:false});
-  b.bezel(seat,0xc6c6c6,-.0964,(top+base)/2,z,w*2+.022,top-base+.022,.010,[[0,0],[.001,.0035],[.009,.0035],[.011,.001]],[0,-Math.PI/2,0],{n:1,uv:FABRIC[1]});
+  // Moquette bag tied to the stays by its upper corners, so that its mouth hangs open between them; a net let into its foot (383_4, 16).
+  const W=.143,bag=[-.042,-.012,.025,.062,.105,.145,.185,.216].map((y,i)=>[-1,-.94,-.7,-.35,0,.35,.7,.94,1].map(u=>{const v=(y+.042)/.258,m=(1-Math.abs(u)**2.2),droop=.046*m*v**2.5,wave=.0022*Math.sin(u*11+y*30)*v;return [-.0865-.0110*Math.sin(Math.PI*Math.min(1,v*1.05))*(1-Math.abs(u)**4)-.007*m*v**3-wave,y-droop,z+u*W*(1+.03*(1-v)),(i===7?1.06:1)-.10*Math.abs(Math.sin(u*7+y*22))*v-(Math.abs(u)>.93?.10:0)];}));
+  b.skin(seat,0xf2f0ec,bag,{closed:false,uv:FABRIC[1],flip:false});
+  b.pipe(seat,0xffffff,bag.at(-1).map(p=>[p[0]-.001,p[1],p[2]]),.0040,5,{uv:FABRIC[1]});
+  // Dark mouth above the hem.
+  b.skin('base',0x18202b,[0,1].map(j=>bag.at(-1).map(p=>[-.0815,p[1]+j*.030*(1-Math.abs((p[2]-z)/W)**3),p[2],j?1.9:1])),{closed:false,flip:false});
+  b.plate('base',0x1d2530,-.0995,(top+base)/2,z,w*2+.004,top-base+.004,.0016,.006,[0,-Math.PI/2,0],{n:1,back:false});
+  b.bezel(seat,0xc6c6c6,-.0998,(top+base)/2,z,w*2+.018,top-base+.018,.009,[[0,0],[.001,.0030],[.007,.0030],[.009,.001]],[0,-Math.PI/2,0],{n:1,uv:FABRIC[1]});
  }
  // Ordinary: the moquette seen through a fine black mesh, the coarse cords over it (383_33, 42).
  else b.skin(seat,0x8b8a88,[base,.140,.170,.2015,.235,.265,top].map(y=>[-1,-.66,-.33,0,.33,.66,1].map(u=>{const p=at(u*w,y,0);return [p[0]+.0020,p[1],p[2]];})),{closed:false,uv:FABRIC[0],flip:false});
  for(let j=0;j<=K;j++)for(const dir of [-1,1]){
   let q0=-w+j*2*w/K,q1=q0+dir*run*(top-base)/.15,y0=base,y1=top;if(Math.abs(q1)>w){const lim=q1<0?-w:w;y1=base+(top-base)*(lim-q0)/(q1-q0);q1=lim}
-  if(y1<=y0+.008)continue;const t=g?.0011:.0010;
-  const m=(u,o)=>at(lerp(q0,q1,u)+o,lerp(y0,y1,u),g?0:.0012);
-  const thin=!g&&dir*Math.sign(z)>0?.55:1;for(const [a,e] of g?[[0,.5],[.5,1]]:[[0,.25],[.25,.5],[.5,.75],[.75,1]])b.quad('base',g?0xb9bda6:thin<1?0x54564f:0x7d7f77,m(a,-t*thin),m(a,t*thin),m(e,t*thin),m(e,-t*thin));
+  if(y1<=y0+.008)continue;const t=g?.0007:.0010;
+  const m=(u,o)=>at(lerp(q0,q1,u)+o,lerp(y0,y1,u),g?.0030:.0012);
+  const thin=!g&&dir*Math.sign(z)>0?.55:1;for(const [a,e] of g?[[0,.5],[.5,1]]:[[0,.25],[.25,.5],[.5,.75],[.75,1]])b.quad('base',g?0x8f958c:thin<1?0x54564f:0x7d7f77,m(a,-t*thin),m(a,t*thin),m(e,t*thin),m(e,-t*thin));
  }
  if(!g){const n=6,q=i=>-w+2*w*i/n;b.pipe('base',0x2c2f2e,Array.from({length:n+1},(_,i)=>at(q(i),top,.001)),.0032,5);b.pipe('base',0x2c2f2e,[at(-w,base,.001),at(w,base,.001)],.0022,4);}
 }
@@ -111,7 +120,7 @@ function handle(b,z,outer){
  b.pipe('gloss',HANDLE,[...row(.022),...row(-.050).reverse()],[.0085,.0095],8,{closed:true,bend:.026,steps:4});
  b.plate('gloss',HANDLE,-.014,.562,z+outer*.2115,.088,.082,.018,.026,[0,outer>0?0:Math.PI,0],{n:3,bevel:.005});
 }
-const PLASTIC=0x4b4e50,CHEEKS=0x47494b,CAP=0x737b79,DARK=0x3f4245,SLATE=0x46505f,SHADE=0x4b515b,HANDLE=0x676c6a,STEELS=0xb5b2a8;
+const PLASTIC=0x4b4e50,CHEEKS=0x47494b,CAP=0x737b79,DARK=0x3f4245,SLATE=0x46505f,SHADE=0x4b515b,HANDLE=0x737771,STEELS=0xb5b2a8;
 /** Across the car: middle of a pair from the centre line, half the spacing of its two seats, and its arms from its own middle.
  * The outer faces of the aisle arms lie .27 m (ordinary) and .23 m (Green) from the centre line in Commons 73 and 72. */
 export const SEAT={ordinary:{z:.772,half:.230,arm:.474},green:{z:.740,half:.240,arm:.479},single:{z:1.022,arm:.236}};
@@ -119,7 +128,22 @@ export const SEAT={ordinary:{z:.772,half:.230,arm:.474},green:{z:.740,half:.240,
 export const DROP=.055;
 // Ordinary back, read off 383_33 with the width of the cover as the scale: the board ends .06 m under the hem and is
 // .234 m high, its lowest .06 m narrower and hung .05 m below the ends of its stays; the pocket opens at .295 m.
-const STAY=[{length:.380,lean:.715},{length:.280,lean:.84}];
+// Green, read off 383_16 with the solved camera: the board all but spans the seat, .25 m high, its top just under the hood;
+// the stays run up from the base rail inside the recess and end in slots in its lower edge.
+const STAY=[{length:.380,lean:.715,base:.045},{length:.414,lean:.86,base:-.020}];
+/** Reversible foot rest of the Green car, from its axle: painted cranks, a tube between them, a ribbed step on the left one, and a board with carpet on one face and moquette on the other (383_10, 11). */
+function reversible(links,pad,z){
+ const armX=-.202,armY=-.137,paint=0x757c84;
+ for(const d of [-1,1]){const zz=z+d*.147;
+  links.prism('gloss',paint,[[.010,.018],[-.014,.022],[-.050,-.010],[armX-.013,armY+.014],[armX-.020,armY-.004],[armX-.009,armY-.018],[armX+.012,armY-.017],[-.040,-.036],[.012,-.013]],zz,.012,{bevel:.002});
+  links.rod('metal',0xa9aba3,armX,armY,zz-.014,armX,armY,zz+.014,.017,14);
+  pad.box('gloss',paint,0,0,z+d*.147,.222,.031,.012);}
+ links.rod('gloss',paint,-.052,-.018,z-.145,-.052,-.018,z+.145,.0095,10);links.rod('metal',0x6d7477,0,0,z-.16,0,0,z+.16,.013,8);
+ links.prism('gloss',paint,[[-.004,.016],[-.060,.026],[-.110,.040],[-.118,.032],[-.112,.022],[-.060,.004],[-.012,-.010]],z-.147,.013,{bevel:.0015});
+ for(let i=0;i<5;i++)links.box('base',0x8f959a,-.084-i*.0085,.0365+i*.0022,z-.147,.0050,.010,.046,0,0,-.25);
+ pad.plate('metal',0xb4b6b2,0,0,z,.218,.290,.026,.012,[-Math.PI/2,0,0],{n:2});
+ pad.box('floor1',0xffffff,0,.0145,z,.194,.005,.276);pad.box('fabric1',0xffffff,0,-.0145,z,.194,.005,.276);
+}
 function outlines(mat,green,single,fine,aux=false) {
  let store=memo.get(mat);
  if(!store)memo.set(mat,store=new Map());
@@ -150,10 +174,10 @@ function outlines(mat,green,single,fine,aux=false) {
   const z=d*zw;
   if(aux&&d<0){
    // Tall box in place of one arm: painted shell, cloth inside, blue lid on top, release knob, white hinge at the front.
-   const lid=0x3f5076;if(!fine){frame.box('base',SHADE,.02,.455,z,.47,.300,.056);frame.box('base',lid,.0,.612,z,.44,.030,.060);continue;}
+   const lid=0x2b3342;if(!fine){frame.box('base',SHADE,.02,.455,z,.47,.300,.056);frame.box('base',lid,.0,.612,z,.44,.030,.060);continue;}
    frame.prism('base',SHADE,[[-.212,.300],[-.212,.585],[-.200,.598],[.246,.598],[.258,.586],[.258,.330],[.236,.300]],z,.052,{bevel:.005});
    frame.prism('fabric0',0xe4dcc0,[[-.190,.360],[-.190,.575],[-.180,.583],[.225,.583],[.235,.573],[.235,.360]],z-d*.0275,.004,{bevel:.0015,uv:FABRIC[0]*1.7,plain:-d});
-   frame.round('gloss',lid,-.004,.611,z,.430,.030,.062,.012,3);frame.box('base',0xdcdcd4,.234,.606,z,.040,.018,.050);
+   frame.round('gloss',lid,-.004,.611,z,.430,.030,.062,.012,3);frame.round('gloss',0xcfd0c8,.2335,.606,z,.036,.016,.050,.007,3);frame.rod('metal',0x9fa19b,.2335,.6145,z-.018,.2335,.6145,z+.018,.0042,10);
    frame.rod('base',0x17191b,.206,.548,z-d*.029,.206,.548,z-d*.045,.0105,12);continue;
   }
   if(!fine){if(g){frame.box('base',SLATE,.0,.598,z,.42,.030,.054);frame.box('base',SHADE,.02,.534,z,.45,.100,.050);frame.box('base',SHADE,.015,.370,z,.37,.215,.040);}
@@ -198,15 +222,8 @@ function outlines(mat,green,single,fine,aux=false) {
   const h=SHAPES[g?'green':'ordinary'].top;
   // Foot rests hang on the rear of the seat frame: a sprung bar in the ordinary cars, a two-faced board in the Green car.
   if(g){
-   const armX=-.202,armY=-.137;
-   if(fine){
-    for(const d of [-1,1]){const zz=z+d*.147;
-     links.prism('metal',0x8b9093,[[.010,.018],[-.014,.022],[armX-.013,armY+.012],[armX-.018,armY-.006],[armX-.009,armY-.018],[armX+.012,armY-.017],[.012,-.013]],zz,.014,{bevel:.002});
-     links.rod('metal',0xa9aba3,armX,armY,zz-.012,armX,armY,zz+.012,.017,8);}
-    links.rod('metal',0x6d7477,0,0,z-.16,0,0,z+.16,.013,8);
-    pad.plate('metal',0xa9aba6,0,0,z,.218,.306,.026,.014,[-Math.PI/2,0,0],{n:2});
-    pad.box('floor1',0xffffff,0,.0145,z,.194,.005,.278);pad.box('fabric1',0xffffff,0,-.0145,z,.194,.005,.278);
-   }else pad.box('fabric1',0xb8b9b6,0,0,z,.211,.024,.291);
+   if(fine)reversible(links,pad,z);
+   else pad.box('fabric1',0xb8b9b6,0,0,z,.211,.024,.291);
   }else{
    if(fine){
     for(const d of [-1,1]){const zz=z+d*.128;
@@ -216,33 +233,37 @@ function outlines(mat,green,single,fine,aux=false) {
    }else pad.box('base',0x565242,0,0,z,.062,.022,.272);
   }
   // Table: board under a round latch, carried by two swinging stays.
-  const tw=g?.400:.314,th=g?.262:.234,dn=g?.020:.051,L=STAY[+g].length,mid=th/2-dn;
+  const tw=g?.442:.314,th=g?.250:.234,dn=g?.047:.051,L=STAY[+g].length,foot=STAY[+g].base,mid=th/2-dn;
   if(!fine){tray.box('base',0x747876,0,mid,z,.018,th,tw);
    if(g)rest.wire('base',PLASTIC,[[-.02,h-.01,z-.17],[-.02,h+.05,z-.14],[-.02,h+.05,z+.14],[-.02,h-.01,z+.17]],.012,4);
    else rest.wire('base',0x66706f,[[-.014,h+.018,z+outer*.16],[-.014,h-.01,z+outer*.215],[-.014,h-.24,z+outer*.224]],.016,4);
    continue;}
   if(g){
-   tray.plate('base',0x75766f,-.0045,mid,z,tw,th,.013,.028,[0,-Math.PI/2,0],{n:3});
-   tray.plate('base',0xdad7cb,.0045,mid,z,tw-.004,th-.004,.009,.027,[0,Math.PI/2,0],{n:3});
+   tray.plate('base',0x6d716b,-.0045,mid,z,tw,th,.013,.016,[0,-Math.PI/2,0],{n:4});
+   for(const d of [-1,1])tray.plate('base',0x23272b,-.0106,.006,z+d*.175,.019,.084,.0012,.004,[0,-Math.PI/2,0],{n:1,back:false});
+   tray.plate('base',0xd6dacd,.0045,mid,z,tw-.004,th-.004,.009,.015,[0,Math.PI/2,0],{n:3});
   }else{
-   tray.plate('base',0x75766f,-.0045,th-dn-.0865,z,tw,.173,.013,.015,[0,-Math.PI/2,0],{n:4});
-   tray.plate('base',0x6f7069,-.0036,.020-dn+.030,z,.256,.100,.012,.006,[0,-Math.PI/2,0],{n:2});
+   tray.plate('base',0x696c66,-.0045,th-dn-.0865,z,tw,.173,.013,.015,[0,-Math.PI/2,0],{n:4});
+   tray.plate('base',0x646761,-.0036,.020-dn+.030,z,.256,.100,.012,.006,[0,-Math.PI/2,0],{n:2});
    tray.plate('base',0x9d9e8c,.0045,th-dn-.0865,z,tw-.004,.169,.009,.014,[0,Math.PI/2,0],{n:4});
    tray.plate('base',0x9d9e8c,.0042,.020-dn+.030,z,.252,.096,.0086,.006,[0,Math.PI/2,0],{n:2});
   }
-  tray.rod('base',g?0xc5c3b8:0x8b8c7b,.0088,th*.62,z+.105,.0094,th*.62,z+.105,.037,18);tray.rod('base',g?0xd2cfc3:0x969785,.0092,th*.62,z+.105,.0099,th*.62,z+.105,.032,18);
-  tray.tag('order',-.0116,th-dn-(g?.036:.066),z-tw*.5+(g?.082:.076),.112,.057,-1,0);
+  tray.rod('base',g?0xc3c8ba:0x8b8c7b,.0088,th*.62,z+.105,.0094,th*.62,z+.105,.037,18);tray.rod('base',g?0xcdd2c4:0x969785,.0092,th*.62,z+.105,.0099,th*.62,z+.105,.032,18);
+  tray.tag('order',-.0116,th-dn-(g?.054:.066),z-tw*.5+(g?.074:.076),.112,.057,-1,0);
   // Ordinary: the stays stand under the wide part of the board, close beside its narrow foot.
-  for(const d of [-1,1]){const q=g?tw/2+.004:.1425,e=g?0:-.008;stay.prism('base',g?0x3c4042:0x444545,[[-.010,-.012],[.010,-.010],[.011,L-.010+e],[.004,L+.012+e],[-.008,L+.010+e],[-.012,L-.012+e]],z+d*q,.013,{bevel:.003});stay.rod('metal',0x9b9e9b,0,L+e/2,z+d*(q-(g?.010:.013)),0,L+e/2,z+d*(q+.007),g?.008:.006,8);}
-  // Latch (Commons 12): a smooth half ring on a plain plate, an upright lever in it, and a shallow cup in the upper edge of the board below.
-  {const y=.045+L-dn+th+.003,X=-.1125,R=g?.0365:.0300,ring=Array.from({length:13},(_,i)=>{const a=Math.PI*i/12;return [X,y+R*Math.sin(a),z-R*Math.cos(a)];});
-   rest.plate('base',0x63645d,-.0925,y,z,R*2-.001,R*2-.001,.030,R-.001,[0,-Math.PI/2,0],{n:6});
-   rest.pipe('gloss',0x74756d,[[X,y-.006,z-R],...ring,[X,y-.006,z+R]],[.0062,.0060],8,{up:[1,0,0]});rest.plate('gloss',0x7f8078,X-.0020,y+.003,z,.0110,R*1.6,.007,.0035,[0,-Math.PI/2,0],{n:2});
-   const cup=[[0,.60],[.55,.70],[.80,.92],[.93,1.30],[1,1.02]].map(([q,k])=>Array.from({length:13},(_,i)=>{const a=Math.PI*i/12;return [-.0113,th-dn-.0006-R*.80*q*Math.sin(a),z-R*.95*q*Math.cos(a),k*(1-.10*Math.cos(a))];}));
-   tray.skin('base',0x75766f,cup,{closed:false,flip:true});}
+  for(const d of [-1,1]){const q=g?.175:.1425;
+   if(g)stay.prism('base',0x3e4a57,[[-.010,-.012],[.009,-.010],[.007,L-.020],[.005,L+.002],[-.005,L+.005],[-.0125,L-.004],[-.0125,L-.020]],z+d*q,.012,{bevel:.002});
+   else{const e=-.008;stay.prism('base',0x444545,[[-.010,-.012],[.010,-.010],[.011,L-.010+e],[.004,L+.012+e],[-.008,L+.010+e],[-.012,L-.012+e]],z+d*q,.013,{bevel:.003});stay.rod('metal',0x9b9e9b,0,L+e/2,z+d*(q-.013),0,L+e/2,z+d*(q+.007),.006,8);}}
+  // Latch (Commons 12, 383_16, 33): a ring 67 mm across, its centre 13 mm above the edge of the board, which has a cup to match; an upright lever in it.
+  {const top=foot+L-dn+th,R=.0290,c=.013,y=top+c,X=-.1082,q=Math.asin(c/R),ring=Array.from({length:15},(_,i)=>{const a=-q+(Math.PI+2*q)*i/14;return [X,y+R*Math.sin(a),z-R*Math.cos(a)];});
+   rest.plate('base',0x4c4f49,-.0990,y,z,R*2,R*2,.0060,R-.001,[0,-Math.PI/2,0],{n:6,back:false});
+   rest.pipe('gloss',0x70736c,ring,[.0045,.0046],8,{up:[1,0,0]});rest.plate('gloss',0x777a72,-.1128,y-.003,z,.0095,.047,.0065,.003,[0,-Math.PI/2,0],{n:2});
+   const cup=[[0,.55],[.55,.62],[.82,.82],[.95,1.28],[1,1.02]].map(([k,v])=>Array.from({length:13},(_,i)=>{const a=q+(Math.PI-2*q)*i/12;return [-.0113,th-dn-.0004+k*Math.min(0,c-.0333*Math.sin(a)),z-k*.0333*Math.cos(a),v*(1-.10*Math.cos(a))];}));
+   tray.skin('base',0x6d716b,cup,{closed:false,flip:true});}
   pocket(rest,seat,z,g);
   if(g){
-   rest.pipe('gloss',0x5f676b,[[-.012,h-.052,z-.189],[-.016,h-.006,z-.183],[-.020,h+.040,z-.158],[-.022,h+.056,z-.118],[-.022,h+.060,z],[-.022,h+.056,z+.118],[-.020,h+.040,z+.158],[-.016,h-.006,z+.183],[-.012,h-.052,z+.189]],[.0115,.0165],8,{bend:.03,steps:2,up:[1,0,0]});
+   rest.pipe('gloss',0x68737a,[[.186,-.044],[.181,-.006],[.166,.032],[.147,.049],[.120,.0535],[0,.0545]].flatMap(([q,y],i,l)=>[[-(i<1?.022:i<2?.027:.032),h+y,z-q]]).concat([[.120,.0535],[.147,.049],[.166,.032],[.181,-.006],[.186,-.044]].map(([q,y],i)=>[-(i>3?.022:i>2?.027:.032),h+y,z+q])),[.0125,.0125],8,{bend:.02,steps:2,up:[1,0,0]});
+   for(const q of [-1,1])rest.pipe('gloss',0x5f6a72,[[-.020,h-.050,z+q*.188],[-.024,h-.012,z+q*.1845],[-.029,h+.016,z+q*.174]],[.0165,.0165],8,{bend:.02,steps:2,up:[1,0,0]});
   }else for(const q of single?[-1,1]:[outer])handle(rest,z,q);
  }
  const out={frame:frame.geometries('seat-base'),leg:leg.geometries('seat-pedestal'),back:rest.geometries('recliner'),tray:tray.geometries('table'),stay:stay.geometries('table-stay'),links:links.geometries('footrest-linkage'),pad:pad.geometries('footrest-footboard')};
@@ -269,7 +290,7 @@ function footrest(at,g,f){
 // The slide follows the larger upholstered crown into the cabin, then releases
 // before the footboard crosses the aisle; it is a display cam, not a measured mechanism.
 // The Green pair stands nearer to the aisle: across the car it draws back towards the wall instead.
-const seatMotionShift=(a,g)=>(.006+.065*Math.cos(a)**10)*Math.sin(a)-(g?.036*Math.sin(a)**4+.024*Math.sin(2*a)**2:0);
+const seatMotionShift=(a,g)=>(.006+.065*Math.cos(a)**10)*Math.sin(a)-(g?.044*Math.sin(a)**4+.031*Math.sin(2*a)**2:0);
 function bank(rows,parent,mat,g,single,fine,aux=false) {
  const parts=outlines(mat,g,single,fine,aux),n=rows.length,id=(single?'accessible':aux?'pairbox':'pair')+(fine?'_hi':'_lo'),list=[];
  const setLeg=inst(parent,parts.leg,n,list,id),setFrame=inst(parent,parts.frame,n,list,id),setBack=inst(parent,parts.back,n,list,id),setTray=inst(parent,parts.tray,n,list,id),setStay=inst(parent,parts.stay,n,list,id);
@@ -298,7 +319,7 @@ function bank(rows,parent,mat,g,single,fine,aux=false) {
    // Behind the arm table of car 2 it stays folded: the two would share the same lap.
    const deploy=((r===0&&row===count)||(r===1&&row===1)||(hold&&r>.5))?0:t;
    // The stays swing out to 48 degrees while the board turns level at their ends (383_42, 43).
-   stay.copy(back).multiply(trans.makeTranslation(-.101,.045,0)).multiply(rot.makeRotationZ((STAY[+g].lean-phi)*deploy));setStay(u,stay);
+   stay.copy(back).multiply(trans.makeTranslation(-.101,STAY[+g].base,0)).multiply(rot.makeRotationZ((STAY[+g].lean-phi)*deploy));setStay(u,stay);
    tray.copy(stay).multiply(trans.makeTranslation(0,STAY[+g].length,0)).multiply(rot.makeRotationZ((Math.PI/2-STAY[+g].lean)*deploy));
    setTray(u,tray);
    // Keep all hinges above the floor. Green is a reversible board, not a height servo.
@@ -339,25 +360,30 @@ function armTray(parent,mat,g,chairs) {
   for(const m of list){m.count=u;m.instanceMatrix.needsUpdate=true;}
  }
 }
-/** Moving halves of the wall tables: board on two hinges under its shelf, ribbed foot bar on a pair of cranks (table and nimotsu photographs, 383_41, od 28). */
+/** Moving halves of the wall tables: board on two hinges under its shelf, and the foot rests below it: ribbed bars on
+ * cranks (table and nimotsu photographs, 383_41, od 28), in the Green car the same reversible pair as behind the seats. */
 function wallEquipment(ctx,g){
- const {wallFits=[],mat,near}=ctx;if(!wallFits.length)return ()=>{};
- const list=[],n=wallFits.length,board=new Batch(mat),bar=new Batch(mat),w=FIT.w,h=.172;
- // Both drawn with the wall behind them at +X, hanging or standing at rest.
- board.plate('base',0xc9cac5,-.001,-h/2-.004,0,w,h,.014,.030,[0,-Math.PI/2,0],{n:4});
- board.bezel('metal',0xc3c4bf,-.002,-h/2-.004,0,w+.006,h+.006,.032,[[0,-.007],[0,.007],[.003,.0085],[.007,.0075]],[0,-Math.PI/2,0],{n:4});
- const arm=g?0x34383b:0xa56a57;
- for(const q of [-1,1]){const z=q*.138;bar.prism('base',arm,[[.012,-.012],[-.010,-.014],[-.022,.012],[-.030,.070],[-.022,.098],[-.004,.096],[-.006,.050],[.008,.014]],z,.010,{bevel:.002});}
- bar.plate('base',0x77735f,-.022,.070,0,.300,.066,.020,.010,[0,-Math.PI/2-.0,.0],{n:2,bevel:.005});
- for(let i=0;i<9;i++)bar.box('base',0x8d8974,-.0325,.044+i*.0065,0,.0022,.0032,.288);
- const setTables=inst(near,board.geometries('wall-table'),n,list,'bulkhead'),setBars=inst(near,bar.geometries('wall-footbar'),n,list,'bulkhead');
+ const {wallFits=[],wallFeet=[],mat,near}=ctx;if(!wallFits.length)return ()=>{};
+ const list=[],n=wallFits.length,board=new Batch(mat),link=new Batch(mat),pad=new Batch(mat),{w,h,hinge}=g?DEEP:FIT;
+ // Drawn with the wall behind them at +X, hanging or standing at rest.
+ board.plate('base',g?0xdfe1da:0xc3c7b9,-.001,-h/2-.004,0,w-(g?.012:0),h,.014,.030,[0,-Math.PI/2,0],{n:4});
+ board.bezel('metal',0xc3c4bf,-.002,-h/2-.004,0,w+(g?-.006:.006),h+.006,.032,[[0,-.007],[0,.007],[.003,.0085],[.007,.0075]],[0,-Math.PI/2,0],{n:4});
+ if(g)for(const z of [-SEAT.green.half,SEAT.green.half])reversible(link,pad,z);
+ else{
+  for(const q of [-1,1]){const z=q*.138;link.prism('base',0xa56a57,[[.012,-.012],[-.010,-.014],[-.022,.012],[-.030,.070],[-.022,.098],[-.004,.096],[-.006,.050],[.008,.014]],z,.010,{bevel:.002});}
+  link.plate('base',0x77735f,-.022,.070,0,.300,.066,.020,.010,[0,-Math.PI/2-.0,.0],{n:2,bevel:.005});
+  for(let i=0;i<9;i++)link.box('base',0x8d8974,-.0325,.044+i*.0065,0,.0022,.0032,.288);
+ }
+ const feet=g?wallFeet:wallFits,setTables=inst(near,board.geometries('wall-table'),n,list,'bulkhead'),setBars=inst(near,link.geometries('wall-footbar'),feet.length,list,'bulkhead'),setPads=g&&inst(near,pad.geometries('wall-footboard'),feet.length,list,'bulkhead');
  let last='';
  return (f,t)=>{
   if(last===f+';'+t)return;last=f+';'+t;
-  wallFits.forEach(({x,z,d},i)=>{
-   const a=d>0?Math.PI:0;
-   turn.makeRotationY(a).setPosition(x+d*FIT.hinge[0],FIT.hinge[1],z).multiply(rot.makeRotationZ(-t*Math.PI*.5));setTables(i,turn);
-   turn.makeRotationY(a).setPosition(x+d*FIT.pivot[0],FIT.pivot[1],z).multiply(rot.makeRotationZ(.10+f*1.22));setBars(i,turn);
+  wallFits.forEach(({x,z,d},i)=>{turn.makeRotationY(d>0?Math.PI:0).setPosition(x+d*hinge[0],hinge[1],z).multiply(rot.makeRotationZ(-t*Math.PI*.5));setTables(i,turn);});
+  feet.forEach(({x,z,d},i)=>{
+   turn.makeRotationY(d>0?Math.PI:0);
+   // `footrest` starts from the middle of a seat; its axle lies .117 m behind that.
+   if(g){turn.setPosition(x+d*(DEEP.foot[0]-.117),0,z);footrest(footArm.copy(turn),true,f);setBars(i,footArm);setPads(i,footPlate);}
+   else{turn.setPosition(x+d*FIT.pivot[0],FIT.pivot[1],z).multiply(rot.makeRotationZ(.10+f*1.22));setBars(i,turn);}
   });
   for(const o of list)o.instanceMatrix.needsUpdate=true;
  };

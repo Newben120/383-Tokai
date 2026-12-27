@@ -1,6 +1,7 @@
 // Hand-drawn texels and seeded moquette; no photographic decals or network calls.
 import * as T from 'three';
 import {reflective} from './mirror.js';
+import {lamplit} from './lamplight.js';
 import {atlas,display} from './signs.js';
 function noise(seed) {
  return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
@@ -86,7 +87,7 @@ export function palette(shared) {
  add('glass',.122,.146,{transparent:true,opacity:.176,depthWrite:false,side:T.DoubleSide});
  add('cabglass',.134,.18,{transparent:true,opacity:.065,depthWrite:false,side:T.DoubleSide});
  add('shelfwindow',.64,.04,{transparent:true,opacity:.53,depthWrite:false,side:T.DoubleSide});
- add('shelfpane',.16,.08);add('mirror',.093,.30);reflective(mat.mirror);add('panel',.602,.11);add('tube',.48,0,{emissive:0xfff6de,emissiveIntensity:1.18});add('warm',.46,0,{emissive:0xffc880,emissiveIntensity:1.41});
+ add('shelfpane',.16,.08);add('mirror',.093,.30);reflective(mat.mirror);add('panel',.602,.11);add('tube',.48,0,{emissive:0xfff6de,emissiveIntensity:1.18});add('warm',.46,0,{emissive:0xffc880,emissiveIntensity:1.41});add('footlamp',.5,0,{emissive:0xf2ec5a,emissiveIntensity:1.0});add('amber',.50,0,{emissive:0xffae30,emissiveIntensity:1.10});
  const tag=atlas(mat);add('tag',.56,.024,{map:tag});
  mat.sign=display();add('led',.42,.08,{map:mat.sign.tx,emissive:0xffffff,emissiveIntensity:.73,emissiveMap:mat.sign.tx});
  for(let i=0;i<=1;i++) {
@@ -118,9 +119,9 @@ export function palette(shared) {
  // Door laminate: patches of short parallel strokes, each patch at its own slant.
  const patch=Array.from({length:256},()=>[key(),key(),key()*Math.PI,key()]);
  const vinyl=data('door-stroked-laminate',512,(i,j,r)=>{
-  let best=9,q=null;const U=i/32,V=j/32,a=Math.floor(U),b=Math.floor(V);
-  for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const t=patch[(((b+dj)%16+16)%16)*16+((a+di)%16+16)%16],dx=U-a-di-t[0],dy=V-b-dj-t[1],d=dx*dx+dy*dy;if(d<best){best=d;q=t}}
-  const w=(i*Math.cos(q[2])+j*Math.sin(q[2]))*1.02+1.4*fieldAt(i/3,j/3,43),l=.80+.075*Math.sin(w)+.11*(q[3]-.5)+.09*(fieldAt(i/9,j/9,29)-.5)+.06*(r()-.5);
+  let best=9,q=null;const U=i*12/512,V=j*12/512,a=Math.floor(U),b=Math.floor(V);
+  for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const t=patch[(((b+dj)%12+12)%12)*16+((a+di)%12+12)%12],dx=U-a-di-t[0],dy=V-b-dj-t[1],d=dx*dx+dy*dy;if(d<best){best=d;q=t}}
+  const w=(i*Math.cos(q[2])+j*Math.sin(q[2]))*1.02+1.4*fieldAt(i/3,j/3,43),l=.80+.045*Math.sin(w+1.8*fieldAt(i/6,j/6,43))+.10*(q[3]-.5)+.07*(fieldAt(i/9,j/9,29)-.5)+.11*(r()-.5);
   return [163*l,166*l,153*l];
  });
  add('doorFace',.60,.04,{map:vinyl,bumpMap:vinyl,bumpScale:.00006});
@@ -133,15 +134,16 @@ export function palette(shared) {
  add('gloss',.27,.03);
  // Satin metal sheet of the Green car's vestibule: fine pearly grain, soft vertical lights on the curves.
  const pearl=data('satin-metal-sheet',128,(i,j,r)=>{const l=238+9*(r()+r()-1)+8*(fieldAt(i/3,j/3,43)-.5);return [l,l,l]});
- add('satin',.40,.42,{map:pearl});
+ add('satin',.40,.42,{map:pearl});lamplit(mat.satin,{pool:.80,spot:1.9,blur:.13,metal:1});
+ add('passage',.40,.05,{map:speck});lamplit(mat.passage,{pool:.52,spot:2.4,blur:.12});
  // Vestibule sheet: pale grey beige under a hard polish, pebbled a few millimetres deep in tone only.
  const pebble=data('vestibule-sheet',128,(i,j,r)=>{const l=232+26*(fieldAt(i/3,j/3,43)-.5)+14*(r()-.5);return [l,l,l]});
- add('deckFloor',.30,.0,{map:pebble});
+ add('deckFloor',.30,.0,{map:pebble});lamplit(mat.deckFloor,{pool:.46,spot:9,blur:.036});
  const lino=mat.floor0.map;add('aisle',.24,.0,{map:lino});
  const paint=data('fine-hammered-cab-enamel',128,(x,y,r)=>{
   let l=243+7*(r()+r()-1);return [l,l,l];
  });
- add('cabTop',.40,.10,{map:paint,bumpMap:paint,bumpScale:.00016});
+ add('cabTop',.27,.08,{map:paint,bumpMap:paint,bumpScale:.00016});
  // Driver's seat: blue grey pile with small curled patches a shade darker (Commons 67).
  const curls=Array.from({length:400},()=>[key(),key(),key()*Math.PI,.22+.22*key()]);
  const drv=data('driverseat-mottled-pile',256,(i,j,r)=>{

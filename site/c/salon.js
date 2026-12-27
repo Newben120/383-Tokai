@@ -15,7 +15,7 @@ const PANEL=[[2.070,0],[2.070,.196],[2.0725,.214],[2.082,.228],[2.110,.234]],
  COVE=[[2.034,.654],[2.016,.80],[1.997,.93],[1.982,1.02],[1.966,1.085],[1.939,1.137],[1.897,1.172],[1.840,1.191],[1.735,1.202],[1.650,1.206]];
 /** Slate of the crew cabs, walls and ceiling alike (Commons 67; hobidas 2). */
 const CAB=0x5a5f64;
-const MINT=0xb6c7ba,CREAM=0xece8d6;
+const MINT=0xb6c7ba,CREAM=0xecebdf;
 function floor(ctx) {
  const {s,b,hi}=ctx;
  function paving(x0,x1,g,e0=1.327,e1=e0){
@@ -25,7 +25,7 @@ function floor(ctx) {
   b.box('base',0x554f46,mid,-.011,0,L,.019,2*edge-.014);
   // Ordinary cars: glossy terracotta path between dark, speckled sheet that also runs up the foot of the wall.
   // The Green car is laid with carpet tiles from wall to wall.
-  const green=s.green&&g,z=green?.25:.265,fm=green?'floor1':deck?'deckFloor':'floor0',scale=green?CARPET:deck?6:LINO,tone=g?(s.green?0xffffff:0x565850):cab?0x8b918d:s.green?0xb9b29e:0x8b8474;
+  const green=s.green&&g,z=green?.25:.265,fm=green?'floor1':deck?'deckFloor':'floor0',scale=green?CARPET:deck?6:LINO,tone=g?(s.green?0xffffff:0x565850):cab?0x8b918d:s.green?0xb5a47c:0x8b7d64;
   const rug=(z0,z1,key,tint)=>b.quad(key,tint,[x0,0,z0],[x0,0,z1],[x1,0,z1],[x1,0,z0],[z0*scale,x0*scale,z1*scale,x1*scale]);
   rug(-z,z,g&&!s.green?'aisle':fm,g&&!s.green?0xa57665:tone);
   for(const d of [-1,1]){
@@ -52,6 +52,7 @@ const shoulder=(fl,x,y)=>liningAt(x,y+fl);
 /** Stations shared by the curved ceiling and wall of the panoramic cab: no T joints, no pinholes. */
 const LONG=JOIN_RIGHT+.025,inCab=o=>o.kind==='cab'||o.kind==='crew';
 const browX=s=>partition(s.fore,9.44,[...lin(s.fore,8.2,4),...lin(8.2,9.44,18),8.957,8.963,LONG,...[-1,1].flatMap(d=>layout(s.no,d).windows.filter(inCab).map(w=>w.kind==='crew'?crewRoom(w):w).flatMap(o=>[o.x-o.w*.5,o.x+o.w*.5]))]);
+const ease=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 const under=(fl,x,y,z)=>{const top=w=>x>CAP0?roofAt(x,w)-fl-gap(x)*1.15:9,h=Math.min(y,top(0)),w=Math.max(0,Math.min(z,shoulder(fl,x,h)));return [Math.min(h,top(w)),w];};
 /** Half width of the lining of the gangway car, which is drawn in toward the nose. */
 const lining6=(fl,x,y)=>{const h=Math.min(y+fl,3.045);return Math.min(1.325,SHAPE(h)-(x<-CAB6_TAPER[0]?cabNarrow(x,h):0)-.047);};
@@ -59,8 +60,8 @@ function brow(ctx,d,profile){
  // Stations on both sides of the edges of the lamp housing keep it a crisp box.
  const section=profile.flatMap((p,i)=>i?[...[.600,.604,1.001,1.005].filter(z=>z>profile[i-1][1]&&z<p[1]).map(z=>[profile[i-1][0]+(p[0]-profile[i-1][0])*(z-profile[i-1][1])/(p[1]-profile[i-1][1]),z]),p]:[p]);
  const {s,b}=ctx,fl=s.car.floor,xs=browX(s);
- // Housings of the roof lamps show as a pod in the lining at either corner.
- const pod=(x,z)=>x>8.96&&z>.602&&z<1.003?2.915-fl:9,at=(x,i)=>{const [y,z]=under(fl,x,...section[i]);return [x,Math.min(y,pod(x,z)),z*d];};
+ // Ahead of the seats the ceiling comes down to a level panel at the height of the panes, below the housings of the roof lamps (hobidas 3, Commons 67).
+ const at=(x,i)=>{const [y,z]=under(fl,x,...section[i]),t=ease(8.50,8.955,x);return [x,Math.min(y,t>0?2.13+(2.915-fl-2.13)*t:9),z*d];};
  for(let j=1;j<xs.length;j++)for(let i=1;i<section.length;i++){
   const q=[at(xs[j-1],i-1),at(xs[j-1],i),at(xs[j],i),at(xs[j],i-1)];if(d>0)q.reverse();
   // Clipped points may coincide: start the quad at its widest corner, so that it has a normal.
@@ -75,7 +76,7 @@ function ceiling(ctx) {
  const tip=s.green?s.right-.17:s.right;
  const section=[[2.086,0],[2.084,.316],[2.074,.394],[2.057,.449],[2.055,.72],[2.035,.917],[2.004,1.042],[1.978,1.133],[1.916,1.238],[1.873,1.288],[1.825,1.325]];
  const run=(key,c,a,e,line,d,shade=()=>1)=>{const A=line.map(([y,z],i)=>[a,y,d*z,shade(i)]),E=line.map(([y,z],i)=>[e,y,d*z,shade(i)]);b.skin(key,c,[A,E],{closed:false,flip:d>0});};
- const shell=s.green?0xe4dfcd:0xe3e5df,middle=s.green?0xebe7d8:0xeef0ea;
+ const shell=s.green?0xe3e1d7:0xe3e5df,middle=s.green?0xe9e8df:0xeef0ea;
  for(const d of [-1,1]) {
   if(s.green)brow(ctx,d,section);
   // Over both vestibules and the cab the lining is a plain vault.
@@ -98,7 +99,7 @@ function ceiling(ctx) {
    if(s.green&&(k+offset)%2){
     // Every 2.4 m the line of lenses is broken by a cream panel half a metre long with a square amber lamp in it (Commons 72, 383_16).
     band(.245,0xe6dfca,.003);for(const e of [-1,1])for(let i=1;i<GLOW.length;i++)hi.rail('laminate',0xa8a18d,x+e*.245-.003,x+e*.245+.003,[GLOW[i-1][0]-.0036,GLOW[i-1][1]*d],[GLOW[i][0]-.0036,GLOW[i][1]*d],d<0);
-    hi.bezel('base',0xd8d0b8,x,2.0365,d*.425,.290,.292,.022,[[0,0],[.002,.004],[.009,.0045],[.013,.001]],[Math.PI/2+d*.09,0,0],{n:3,fill:'warm',fillColor:0xffd58c});
+    hi.bezel('base',0xd8d0b8,x,2.0365,d*.425,.330,.322,.034,[[0,0],[.002,.004],[.009,.0045],[.013,.001]],[Math.PI/2+d*.09,0,0],{n:4,fill:'amber',fillColor:0xf2c468});
    }else band(.0026,0xd3d2c8,.001);
    if(k%2===0){
     // Panel joints: straight across the soffit, round the cove and down behind the rack.
@@ -161,10 +162,10 @@ function railings(ctx,d) {
 function windows(ctx,d) {
  const {s,b,hi}=ctx,{left,right}=s;
  const openings=[...layout(s.no,d).windows.map(w=>w.kind==='crew'?crewRoom(w):w),...s.doors.map(o=>({...o,y:o.y+o.h*.5,kind:'door'}))].sort((a,b)=>a.x-b.x);
- const wcolor=0xdfe0da,panes=openings.filter(o=>o.kind==='saloon'),edge0=Math.min(...panes.map(o=>o.x-o.w*.5))-.062,edge1=Math.max(...panes.map(o=>o.x+o.w*.5))+.062,ledge=panes[0].y-panes[0].h*.5-s.car.floor-(s.green?.052:.092);
+ const wcolor=0xdfe0da,panes=openings.filter(o=>o.kind==='saloon'),EDGE=s.green?.200:.225,edge0=Math.min(...panes.map(o=>o.x-o.w*.5))-EDGE,edge1=Math.max(...panes.map(o=>o.x+o.w*.5))+EDGE,ledge=panes[0].y-panes[0].h*.5-s.car.floor-(s.green?.052:.092);
  // Saloon panels: pale green laminate below the panes and at both ends, cream round the windows; all cream in the Green car.
  const cells=(x0,x1,y0,y1,put)=>{for(const [a,e,q] of [[-99,s.aft,0],[s.aft,edge0,1],[edge0,edge1,2],[edge1,s.fore,1],[s.fore,99,0]]){const A=Math.max(a,x0),E=Math.min(e,x1);if(E-A<1e-4)continue;
-  if(q===0)put(A,E,y0,y1,s.green?a<0?SATIN:CREAM:wcolor);else if(q===1)put(A,E,y0,y1,s.green?CREAM:MINT);else {put(A,E,y0,Math.min(y1,ledge),s.green?0xe2ddca:MINT);put(A,E,Math.max(y0,ledge),y1,CREAM);}}};
+  if(q===0)put(A,E,y0,y1,s.green?a<0?SATIN:CREAM:wcolor);else if(q===1)put(A,E,y0,y1,s.green?CREAM:MINT);else {put(A,E,y0,Math.min(y1,ledge),s.green?0xdedbd0:MINT);put(A,E,Math.max(y0,ledge),y1,CREAM);}}};
  // Panoramic cab: the lining follows the skin inwards, and beside the long pane of the
  // left-hand seat (d>0) it is only a low board.
  const long=LONG,sill=1.765-s.car.floor;
@@ -262,10 +263,12 @@ function dress(ctx,d,panes){
  for(let i=0;i<panes.length;i++){
   const o=panes[i],[a,e]=P[i],bottom=o.y-o.h*.5-s.car.floor-.030,seed=i*1.7+(d>0?.8:0)+s.no;
   // Middle of the pillar at either end; the last panes have the end wall there.
-  const next=P.map(q=>q[0]).filter(v=>v>e+.01).sort((x,y)=>x-y)[0],prev=P.map(q=>q[1]).filter(v=>v<a-.01).sort((x,y)=>y-x)[0],mid=[prev!==undefined?(a+prev)/2:a-.20,next!==undefined?(e+next)/2:e+.20];
+  const next=P.map(q=>q[0]).filter(v=>v>e+.01).sort((x,y)=>x-y)[0],prev=P.map(q=>q[1]).filter(v=>v<a-.01).sort((x,y)=>y-x)[0],mid=[prev!==undefined?(a+prev)/2:a-.165,next!==undefined?(e+next)/2:e+.165];
   // A display arrangement, not a record of one day: most stand open, a few half or fully drawn.
   const key=(s.no*11+i*5+(d>0?3:0))%13,mode=o.w<1.2?0:key===4?1:key===9?2:0;
   for(const t of [1,-1]){
+   // No curtain on the wall side here: car 1 beside the baggage bay, car 4 at its Nagano end (383_16, 17, 52).
+   if(s.no===1&&i===0&&t>0||s.no===4&&i===panes.length-1&&t<0)continue;
    const post=mid[t>0?0:1],free=Math.abs((t>0?a:e)-post),p=post+t*(free>.13?cover+.010:.012),drawn=mode===2?(t>0?.5:.5):mode===1&&t>0?.52:0;
    if(drawn){const W=(o.w+2*Math.max(0,free-cover-.01))*drawn;sheet(p,t,W,bottom,{folds:Math.round(W/.040),amp:.0095,seed,step:4});continue;}
    if(o.w<.9&&free<.13)continue;

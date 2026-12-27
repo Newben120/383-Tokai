@@ -1,9 +1,9 @@
 // Fittings shared by the saloon ends, the vestibules and the lavatories.
 import {HEM} from './mesh.js';
 import {STRIP} from './signs.js';
-export const PAINT={wall:0xdadbd7,warm:0xdcd5c4,trim:0xb7b8b3,foot:0x5f5c54,chrome:0xb4b6b3,grey:0x8b887f,lining:0xb4bbb2,liningGreen:0xcfc6b2};
+export const PAINT={wall:0xdadbd7,warm:0xdad9cf,trim:0xb7b8b3,foot:0x5f5c54,chrome:0xb4b6b3,grey:0x8b887f,lining:0x969d94,liningGreen:0x9b9d94};
 /** Walls of the vestibules and passages: satin blue-grey metal sheet in the Green car (383_18, 27, 60, 83), pale laminate in the others (383_74-76). */
-export const SATIN=0xa6a7ac,skinOf=s=>s.green?['satin',SATIN]:['laminate',PAINT.wall];
+export const SATIN=0x989aa2,skinOf=s=>s.green?['satin',SATIN]:['passage',0xcfcfc9];
 /** Drawing board on an upright wall: u to the right as seen by somebody facing it, y from the floor, o out of the wall. */
 export class Wall{
  constructor({b,hi},x,z,nx,nz){Object.assign(this,{b,hi,x,z,nx,nz,rot:[0,Math.atan2(nx,nz),0]});}
@@ -54,17 +54,34 @@ export function infoDisplay(ctx,x,nx,end,up=0){
  W.plate('gloss',0x15191d,0,1.917+up,1.158,.112,.003,.018,.1045);
  hi.face('led',0xffffff,X(.1085),1.917+up,0,STRIP.w,STRIP.h,nx,0,mat.sign.rect(s.no,end));
 }
-/** Request to passengers who leave baggage, on the side wall beside either end of a saloon (おでかけライフ 12, 383_17, 6). */
-export const baggageNote=({hi},x,nx)=>{for(const d of [-1,1])hi.tag('baggage',x+nx*.108,1.365,d*1.3232,.138,.082,0,-d);};
+/** Request to passengers who leave baggage, on the side wall beside either end of a saloon, .10 m clear of the corner where there is room (383_7, 17, 41, 52, 53). */
+export const baggageNote=({hi,s},x,nx)=>{const end=nx>0?Math.min(...s.windows.filter(w=>w.kind==='saloon').map(w=>w.x-w.w/2)):Math.max(...s.windows.filter(w=>w.kind==='saloon').map(w=>w.x+w.w/2)),o=Math.min(.170,Math.abs(x-end)-.135);for(const d of [-1,1])hi.tag('baggage',x+nx*o,1.310,d*1.3222,.190,.155,0,-d);};
 /** Folding table under a shelf and a foot bar on a box for the row that faces a wall. The moving halves are instanced by seats.js. */
-export const FIT={u:[.5975,.9985],w:.385,hinge:[.036,.622],pivot:[.030,.300]};
-export function wallTables(ctx,x,nx,d,{box=true,at=FIT.u}={}){
- const {hi,b}=ctx,g=ctx.s.green,cx=(at[0]+at.at(-1))/2,L=at.at(-1)-at[0]+FIT.w,X=o=>x+nx*o;
+// Ordinary cars, solved from 383_53 and 41: two separate shelves, a hand's breadth apart, each with a board hanging from its edge.
+export const FIT={u:[.632,1.085],w:.355,h:.152,hinge:[.036,.650],pivot:[.030,.292]};
+/** Green car: a deep pale shelf on a strut, its front board hanging from two hinges, and under it a cream box from which a pair of reversible foot rests swing out (383_7, 11, 17). */
+export const DEEP={w:.430,d:.200,y:.700,h:.172,hinge:[.207,.690],foot:[.022,.263]};
+function greenTables(ctx,x,nx,d,near){
+ const {hi}=ctx,X=o=>x+nx*o,{w,d:D,y}=DEEP,far=near+2*w,cz=(near+far)/2,pale=0xd4d9cd,alu=0xc9cac5;
+ for(const k of [0,1]){const z=d*(near+w*(k+.5)),a=Math.min(X(.001),X(D-.004)),e=Math.max(X(.001),X(D-.004));
+  hi.box('laminate',pale,(a+e)/2,y-.0095,z,e-a,.019,w-.006,0,0,0);hi.box('metal',alu,X(D-.001),y-.0095,z,.007,.021,w-.004);
+  for(const q of [-.150,.150])hi.rod('metal',0x4b4e50,X(DEEP.hinge[0]-.004),DEEP.hinge[1]-.002,z+q-.024,X(DEEP.hinge[0]-.004),DEEP.hinge[1]-.002,z+q+.024,.0065,8);
+  ctx.wallFits.push({x,z,d:nx});}
+ for(const e of [near+.002,far-.002])hi.box('metal',alu,X(D/2),y-.0095,d*e,D,.021,.005);
+ hi.box('metal',0xaeb0ab,X(D/2),y-.022,d*(near+.030),D-.02,.006,.024);hi.pipe('metal',0x34373a,[[X(.115),y-.026,d*(near+.115)],[X(.096),y-.105,d*(near+.115)],[X(.012),y-.170,d*(near+.115)]],.0085,8,{bend:.03});hi.box('metal',0x5a5d5e,X(.006),y-.170,d*(near+.115),.012,.060,.026);
+ // Box of the foot rests: flat sloping top, upright front with four slots, the underside drawn in to the wall.
+ const c=cz-.035,B=[[0,.345],[.082,.327],[.098,.316],[.104,.300],[.104,.222],[.098,.208],[0,.180]];hi.prism('base',0xd3cec0,B.map(([o,v])=>[X(o),v]),d*c,.840,{bevel:.006});
+ for(const f of [-1,1])for(const q of [-.147,.147])hi.box('panel',0x1c1e20,X(.1042),.268,d*c+f*.240+q,.0016,.078,.011);
+ ctx.wallFeet.push({x,z:d*c,d:nx});
+}
+export function wallTables(ctx,x,nx,d,{box=true,at=FIT.u,near=.345}={}){
+ if(ctx.s.green)return greenTables(ctx,x,nx,d,near);
+ const {hi}=ctx,cx=(at[0]+at.at(-1))/2,L=at.at(-1)-at[0]+FIT.w,X=o=>x+nx*o;
  for(const z of at){
-  hi.prism('base',0xd5d6d2,[[X(0),.672],[X(.046),.662],[X(.052),.656],[X(.052),.632],[X(.045),.632],[X(.043),.648],[X(0),.652]],d*z,FIT.w+.010,{bevel:.003});
-  hi.box('base',0x3a3c3b,X(.012),.640,d*z,.020,.020,FIT.w-.02);
+  hi.prism('base',0xc9ccc1,[[X(0),.703],[X(.046),.693],[X(.056),.687],[X(.056),.664],[X(.049),.664],[X(.047),.678],[X(0),.682]],d*z,FIT.w+.010,{bevel:.003});
+  hi.box('base',0x3a3c3b,X(.012),.669,d*z,.020,.020,FIT.w-.02);
   for(const q of [-.115,.115])hi.rod('metal',0xc4c5c1,X(FIT.hinge[0]),FIT.hinge[1],d*z+q-.028,X(FIT.hinge[0]),FIT.hinge[1],d*z+q+.028,.007,8);
   ctx.wallFits.push({x,z:d*z,d:nx});
  }
- if(box)hi.prism('base',g?0xcbc6b8:0xd8d9d5,[[X(0),.352],[X(.034),.350],[X(.052),.338],[X(.058),.244],[X(.050),.234],[X(0),.232]],d*cx,L+.050,{bevel:.004});
+ if(box)hi.prism('base',0xd8d9d5,[[X(0),.392],[X(.034),.390],[X(.052),.378],[X(.058),.244],[X(.050),.234],[X(0),.232]],d*cx,L+.050,{bevel:.004});
 }

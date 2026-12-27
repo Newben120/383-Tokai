@@ -14,7 +14,7 @@ import {station} from '../a/stations.js';
  * 鉄道ホビダス 2024-08-20 (deck side of the cab, gangway door, assistant's counter), 車内観察日記 15 and 16 and 抜け蔵 37: a passage
  * runs through the middle, and the long console on the driver's right is cut down to a short cheek. Equipment that no photograph
  * of this end shows is listed as estimated in docs/phase3/SPEC.md. */
-const SLATE=0x62686e,DARK=0x4b5157,DEEP=0x34393e,TOP=0x6f767c,TRIM=0x17181a,SATIN=0xb4b7b4,FACE=0x5a6066,INK=0x1d1f21,BRIGHT=0xc9ccc9;
+const SLATE=0x62686e,DARK=0x474d52,DEEP=0x34393e,TOP=0x6f767c,TRIM=0x17181a,SATIN=0xb4b7b4,FACE=0x5a6066,INK=0x1d1f21,BRIGHT=0xc9ccc9;
 const NOSE1=.1145,DESK={x:9.415,z:-.785};
 const V=(x,h,z)=>new T.Vector3(x,h,z);
 /** Matrix of a panel: origin, its own X and Y directions; +Z looks out of the panel. */
@@ -206,31 +206,40 @@ function cabOne(ctx){
   nosing(p,run,h0-.014,.013);p.box('panel',INK,9.876,.38,.50,.004,.60,.004);p.box('panel',INK,9.798,.38,.870,.004,.60,.004,0,-.54,0);p.rod('metal',SATIN,9.872,.42,.60,9.862,.42,.60,.014,16);
   }
  // ---- Behind the glass of the partition: a cupboard on either side of the way in, at the same level.
- const X0=7.13+NOSE1+.055;for(const [z0,z1,x1] of [[-1.300,-.330,X0+.395],[.330,1.300,X0+.330]]){worktop(b,p,[[X0,z0],[X0,z1],[x1-.03,z1],[x1,z1-.03],[x1,z0]],h0);const zi=z0<0?z1:z0;nosing(p,z0<0?[[x1+.004,z0],[x1+.004,zi+.004],[X0,zi+.004]]:[[x1+.004,z1],[x1+.004,zi-.004],[X0,zi-.004]],h0-.014);}
+ const X0=s.cab.partition+NOSE1+.015;for(const [z0,z1,x1] of [[-1.300,-.330,8.055],[.330,1.300,8.035]]){worktop(b,p,[[X0,z0],[X0,z1],[x1-.03,z1],[x1,z1-.03],[x1,z0]],h0);const zi=z0<0?z1:z0;nosing(p,z0<0?[[x1+.004,z0],[x1+.004,zi+.004],[X0,zi+.004]]:[[x1+.004,z1],[x1+.004,zi-.004],[X0,zi-.004]],h0-.014);}
  for(const [z,w] of [[-.93,.55],[-.47,.20]]){p.bezel('cabTop',TOP,X0+.20,h0,z,.250,w,.010,[[0,-.001,.4],[.003,.0006,.35],[.005,.0016,1]],[-Math.PI/2,0,0],{n:1,fill:'cabTop',fillColor:TOP,uv:3});p.box('metal',SATIN,X0+.27,h0+.003,z,.012,.003,.044);}
- driverSeat(p,8.735,-.712);visor(p,9.30,1.6485,-.660,{w:.595});ceilingGrille(b,p,8.97,1.905,-.10,.86,.22);
+ driverSeat(p,8.735,-.712);visor(p,9.30,1.6485,-.660,{w:.595});ceilingGrille(b,p,9.09,1.7935,-.10,.86,.22);
  // Left wall ahead of the crew door: a small plate with a white button and a key switch, and the tray of tags below the window.
  {const C=new Batch(mat),k=kit(C),MC=plane(V(9.235,.905,-1.332),V(1,0,.035),V(0,1,-.03));C.plate('cabTop',FACE,0,0,.003,.060,.250,.006,.004,[0,0,0],{n:1,back:false});k.button(.004,.062,.014,0xe7e5da,.026,false);k.tag('capDark',.004,.030,.030,.010,.0065);C.rod('metal',BRIGHT,.004,-.038,.005,.004,-.038,.014,.016,20);C.rod('panel',INK,.004,-.038,.013,.004,-.038,.0145,.008,14);k.tag('capDark',.004,-.074,.030,.010,.0065);p.stamp(C,MC);
   const B=new Batch(mat),q=kit(B),MB=plane(V(9.02,.42,-1.334),V(1,0,.012),V(0,1,-.04));B.plate('cabTop',DARK,0,.10,.004,.200,.190,.008,.004,[0,0,0],{n:1,back:false});for(const [i,id] of ['tagStop','tagATS','tagRadio','tagEB'].entries()){B.plate('base',i?0xeceee9:0xb01f2b,-.072+i*.048,.115,.012,.042,.165,.006,.002,[0,0,0],{n:1});q.tag(id,-.072+i*.048,.115,.038,.155,.0154);}p.stamp(B,MB);}
- for(const d of [-1,1])conductorPanel(p,mat,7.905,1.3225,d,1,d>0);
+ for(const d of [-1,1])conductorPanel(p,mat,7.985,1.3225,d,1,true);
  ctx.b.stamp(b,ctx.deskMatrix);ctx.hi.stamp(p,ctx.deskMatrix);
 }
-/** Conductor's door switches on the wall just behind the crew door, one set on either side (383_6 and うみねこFlying 9, Kuro 383): yellow strip,
- * dark window over a small label, white plate with the key switch on the edge towards the door, the control in a recess below.
- * `front` is the direction of the cab end along x; `window` adds the black window in the wall above. */
-function conductorPanel(p,mat,x,z,d,front,window){
- const C=new Batch(mat),k=kit(C),MC=plane(V(x,0,d*z),V(-d,0,0),V(0,1,0)),f=-d*front,y0=.930,y1=1.205,w=.186;
- C.plate('cabTop',FACE,0,(y0+y1)/2,.004,w,y1-y0,.008,.006,[0,0,0],{n:2,back:false});
- C.plate('panel',0xe2c421,f*.030,y1+.018,.0015,.098,.020,.003,.002,[0,0,0],{n:1,back:false});
- const recess=(u,v,a,h)=>C.bezel('panel',TRIM,u,v,.0080,a,h,.005,[[0,0],[.0012,.002],[.0040,.003],[.0055,-.004]],[0,0,0],{n:2,fill:'panel',fillColor:0x14181b});
- recess(-f*.030,1.166,.066,.046);C.box('panel',0x2c3437,-f*.030,1.166,.0098,.050,.030,.001);
- k.tag('capWhite',-f*.030,1.124,.030,.016,.0092);
- C.plate('panel',0xdfe1dc,f*.058,1.076,.010,.056,.076,.005,.004,[0,0,0],{n:2,back:false});C.rod('metal',BRIGHT,f*.058,1.080,.012,f*.058,1.080,.019,.0145,22);C.rod('panel',INK,f*.058,1.080,.019,f*.058,1.080,.0195,.009,16);C.box('panel',0x5a6063,f*.058,1.080,.0198,.0025,.012,.001);
- k.tag('capDark',-f*.026,1.030,.034,.011,.0092);
- recess(-f*.022,.980,.078,.050);C.rod('metal',BRIGHT,-f*.022,.980,.010,-f*.022,.980,.026,.0115,18);
- for(const u of [-1,1])for(const v of [y0+.012,y1-.012])C.rod('metal',BRIGHT,u*(w/2-.010),v,.006,u*(w/2-.010),v,.0098,.0042,8);
- if(window){C.bezel('panel',TRIM,-f*.010,1.485,.012,.082,.112,.004,[[0,-.012],[.001,.002],[.005,.003],[.007,-.003]],[0,0,0],{n:1,fill:'panel',fillColor:0x101417});
-  C.rod('metal',SATIN,f*.020,1.392,.004,f*.020,1.392,.024,.0085,14);C.rod('panel',INK,f*.020,1.352,.002,f*.020,1.352,.016,.0085,14);}
+/** Conductor's door switches on the wall just behind the crew door, one set on either side (383_7, 6 and うみねこFlying 9, Kuro 383). From the top:
+ * dark window with a red mark, key switch over its label, yellow strip, and the panel: dark window over a small label towards the saloon, white plate
+ * with the key switch towards the door, second label over a window with a red mark. `front` is the direction of the cab end along x;
+ * `wall` adds what the same photograph shows between the panel and the partition: speaker, notice, inspection door. */
+function conductorPanel(p,mat,x,z,d,front,wall){
+ const C=new Batch(mat),k=kit(C),MC=plane(V(x,0,d*z),V(-d,0,0),V(0,1,0)),f=-d*front,y0=.957,y1=1.205,w=.186,screw=(u,v,r=.0040)=>C.rod('metal',BRIGHT,f*u,v,.0036,f*u,v,.0098,r,8);
+ C.plate('cabTop',FACE,0,(y0+y1)/2,.004,w,y1-y0,.008,.006,[0,0,0],{n:2,back:false});C.bezel('panel',TRIM,0,(y0+y1)/2,0,w+.004,y1-y0+.004,.004,[[0,.001],[.0014,.001]],[0,0,0],{n:1});
+ C.plate('panel',0xe2c421,0,y1+.018,.0015,.158,.013,.003,.002,[0,0,0],{n:1,back:false});
+ const pane=(u,v,a,h,red,o=.0080)=>{C.bezel('panel',TRIM,f*u,v,o,a,h,.004,[[0,0],[.0012,.002],[.0040,.003],[.0055,-.004]],[0,0,0],{n:2,fill:'gloss',fillColor:0x22272a});if(red)C.plate('panel',0xb8232a,f*(u-.012),v+h*.27,o+.0012,a*.30,h*.30,.001,.002,[0,0,0],{n:1,back:false});};
+ pane(-.036,1.171,.078,.044,false);k.tag('capWhite',f*-.036,1.128,.030,.026,.0092);
+ C.plate('panel',0xeceeea,f*.040,1.067,.0095,.094,.070,.003,.003,[0,0,0],{n:2,back:false});C.rod('metal',BRIGHT,f*.044,1.078,.011,f*.044,1.078,.0155,.0135,22);C.rod('panel',INK,f*.044,1.078,.0155,f*.044,1.078,.0160,.0085,16);C.box('panel',0x8a8f91,f*.044,1.078,.0163,.0025,.012,.001);C.box('panel',0x4b5054,f*.020,1.060,.0112,.022,.0035,.0004);C.box('panel',0xa8322e,f*.044,1.052,.0112,.004,.004,.0004);
+ k.tag('capWhite',f*-.032,1.024,.028,.024,.0092);pane(-.036,.984,.078,.042,true);
+ for(const [u,v] of [[.080,1.192],[.074,.970],[-.080,1.075]])screw(u,v);
+ pane(-.004,1.553,.146,.126,true,.003);
+ C.rod('metal',SATIN,f*.012,1.381,.002,f*.012,1.381,.012,.0200,24);C.rod('metal',0x8b8f90,f*.012,1.381,.012,f*.012,1.381,.0145,.0130,18);C.box('panel',INK,f*.012,1.381,.0147,.0030,.013,.0008);k.tag('capWhite',f*.010,1.345,.040,.014,.0025);
+ if(wall){
+  // Joint of the column, upright inspection door with its little pane and lock, printed notice, speaker holes; screws round both boards.
+  const e=-.118,m=-.262;C.box('panel',0x43494e,f*e,1.32,.0008,.0022,.98,.0016);for(const v of [1.262,1.540])C.box('panel',0x43494e,f*(e-.145),v,.0008,.290,.0022,.0016);
+  C.plate('cabTop',FACE,f*(m+.012),1.055,.0020,.300,.398,.004,.004,[0,0,0],{n:1,back:false});C.bezel('panel',0x363b3f,f*m,1.060,.0038,.226,.334,.004,[[0,.001],[.0004,.0016],[.0008,-.0012]],[0,0,0],{n:1});C.plate('cabTop',0x656c72,f*m,1.060,.0052,.223,.331,.003,.004,[0,0,0],{n:1,back:false});
+  for(const u of [-.055,.045])C.box('panel',INK,f*(m+u),1.2235,.0060,.050,.006,.002);
+  C.bezel('panel',TRIM,f*(m-.040),.985,.0066,.066,.082,.006,[[0,0],[.0010,.002],[.0035,.002],[.0045,-.003]],[0,0,0],{n:2,fill:'gloss',fillColor:0x3b4145});C.rod('panel',0x3a3530,f*(m-.032),.918,.006,f*(m-.032),.918,.0125,.0135,18);
+  for(const [u,v] of [[-.146,1.243],[-.020,1.243],[.124,1.243],[.126,1.06],[.126,.872],[-.146,.872]])screw(m+.012+u,v,.0034);
+  k.tag('notice',f*(m-.010),1.405,.190,.150,.0016);
+  for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)if(Math.abs(i)+Math.abs(j)<5)C.rod('panel',INK,f*(m+.075+i*.011),1.640+j*.011,.0004,f*(m+.075+i*.011),1.640+j*.011,.0010,.0030,6);
+ }
  p.stamp(C,MC);
 }
 /** Glazed screen between the Green saloon and the cab, with the door in its middle. */
@@ -262,7 +271,7 @@ function screen(ctx){
  baggageNote(ctx,face,-1);
  for(const d of [-1,1]){b.box('laminate',board,x,1.262,d*1.316,.060,1.090,.018);
   // Curtains of the end window, tied back: pale pleated cloth towards the saloon, thinner sage cloth on the cab side of the glass.
-  const drape=(X,f,paint,W0,W1,zo,n,amp)=>{const N=n*6,R=[0,.12,.24,.31,.38,.52,.75,1].map(t=>{const y=.735+t*1.055,pull=Math.exp(-(((t-.31)/.10)**2)),w=(t<.31?W0+.030*(.31-t)/.31:W0+(W1-W0)*((t-.31)/.69)**1.35)*(1-.30*pull);return Array.from({length:N+1},(_,j)=>{const u=j/N,c=Math.cos(u*Math.PI*2*n+Math.sin(u*7)*.5);return [X+f*(.014+amp*c*(1-.35*pull)),y,d*(zo-w*u),.76+.24*(c+1)/2-.10*pull];});});hi.skin('cover',paint,R,{closed:false,uv:6,flip:(d<0)!==(f>0)});};
+  const drape=(X,f,paint,W0,W1,zo,n,amp)=>{const N=n*6,R=[0,.12,.24,.31,.38,.52,.75,1].map(t=>{const y=.735+t*1.055,pull=Math.exp(-(((t-.31)/.10)**2)),w=(t<.31?W0+.030*(.31-t)/.31:W0+(W1-W0)*((t-.31)/.69)**1.35)*(1-.30*pull);return Array.from({length:N+1},(_,j)=>{const u=j/N,c=Math.cos(u*Math.PI*2*n+Math.sin(u*7)*.5);return [X+f*(.014+amp*c*(1-.35*pull)),y,d*(zo-w*u),.76+.24*(c+1)/2-.10*pull];});});hi.skin('cover',paint,R,{closed:false,uv:6,flip:(d<0)===(f>0)});};
   drape(F-.030,-1,0xe2ded4,.110,.300,1.306,9,.013);drape(x+.018,1,0xb3beae,.075,.180,1.215,5,.009);
   hi.box('cover',0xdad6cb,F-.046,1.062,d*1.256,.050,.024,.096);hi.box('metal',0xa9aca7,F-.046,1.788,d*1.16,.018,.010,.300);}
 }
@@ -278,14 +287,13 @@ function cabSix(ctx){
  // ---- Frame of the passage: posts either side of the inner door, lintel, and the folded canvas hood along the tunnel ahead of it.
  for(const d of [-1,1]){
   B.box('cabTop',paint,front,1.02,d*.505,.100,2.04,.160);hi.box('panel',TRIM,front+.045,.925,d*.424,.020,1.830,.012);
-  const N=26,R=[.030,.55,1.10,1.60,1.885].map(y=>Array.from({length:N+1},(_,j)=>{const u=j/N,z=.402+.020*Math.cos(u*Math.PI*2*6.5);return [-10.262+u*.330,y,d*z,.76+.24*(1-(z-.382)/.040)];}));hi.skin('base',0xb3a78f,R,{closed:false,uv:2,flip:d<0});B.box('base',0xc4bca9,-10.095,.96,d*.436,.330,1.86,.024);
+  const N=26,R=[.030,.55,1.10,1.60,1.885].map(y=>Array.from({length:N+1},(_,j)=>{const u=j/N,z=.402+.020*Math.cos(u*Math.PI*2*6.5);return [-10.262+u*.330,y,d*z,.76+.24*(1-(z-.382)/.040)];}));hi.skin('base',0x6b5b46,R,{closed:false,uv:2,flip:d<0});B.box('base',0x574a39,-10.095,.96,d*.436,.330,1.86,.024);
   B.box('cabTop',paint,-10.258,1.264,d*.436,.090,.978,.050);
  }
- B.box('cabTop',paint,front,1.955,0,.100,.190,.90);B.box('base',0x989c90,-10.245,1.975,0,.078,.170,.776);hi.box('base',0xa1967f,-10.09,1.880,0,.300,.030,.79);
- // Behind the outer doors: the locking bar and grey boards seen through the glass from outside (A101, A6, A1); slate and a
- // black bar with its handles from the passage (hobidas 1).
- B.box('base',0xb4b5ad,-10.272,1.042,0,.012,.050,.806);B.box('base',0x7c807f,-10.268,.892,0,.010,.300,.800);B.box('base',0x565d5d,-10.262,1.44,0,.040,.76,.040);
- B.box('cabTop',DEEP,-10.250,.890,0,.016,.330,.800);B.rod('panel',INK,-10.225,1.060,-.40,-10.225,1.060,.40,.013,10);for(const z of [-.13,.13]){hi.box('panel',INK,-10.222,1.062,z,.034,.050,.060);hi.pipe('metal',BRIGHT,[[-10.240,1.30,z*.55],[-10.215,1.30,z*.55],[-10.215,1.40,z*.55],[-10.240,1.40,z*.55]],.006,8,{bend:.01});}
+ B.box('cabTop',paint,front,1.955,0,.100,.190,.90);B.box('base',0x5b5447,-10.245,1.975,0,.078,.170,.776);hi.box('base',0x5f5240,-10.09,1.880,0,.300,.030,.79);
+ // Behind the outer doors: glass above and below the locking bar (383_37, hobidas 1), the slate foot of the leaves under it.
+ B.box('base',0x8f918b,-10.272,1.050,0,.012,.034,.806);B.box('cabTop',DEEP,-10.262,1.195,0,.036,.965,.112);
+ B.box('cabTop',DEEP,-10.250,.352,0,.016,.704,.800);B.rod('panel',INK,-10.225,1.060,-.40,-10.225,1.060,.40,.013,10);for(const z of [-.13,.13]){hi.box('panel',INK,-10.222,1.062,z,.034,.050,.060);hi.pipe('metal',BRIGHT,[[-10.240,1.30,z*.55],[-10.215,1.30,z*.55],[-10.215,1.40,z*.55],[-10.240,1.40,z*.55]],.006,8,{bend:.01});}
  // Treadplates of the passage.
  hi.box('metal',0x8d8b83,-10.10,.012,0,.33,.022,.80);hi.box('metal',0xa6a398,-9.955,.018,0,.050,.032,.80);
  for(let i=0;i<9;i++)for(let j=0;j<22;j++){const a=(i+j)&1?.70:-.70;hi.box('metal',0xaaa79d,-10.235+i*.032,.0238,-.378+j*.036,.022,.0016,.0055,0,a,0);}
@@ -327,7 +335,7 @@ function bulkhead(ctx){
   const a=DW+.11,e=1.17;hi.pipe('bright',0xcfd1cc,[[x+t/2,.42,d*a],[x+.062,.42,d*a],[x+.062,.735,d*a],[x+.062,.735,d*e],[x+.062,.42,d*e],[x+t/2,.42,d*e]],.0125,10,{bend:.045});
  }
  // Door: stroked laminate like the saloon doors, rectangular window in the upper half, pull at the driver's side.
- const D=new Batch(mat),w=DW*2-.012,wy=[.790,1.690],ww=.590,h=1.832;const leaf=(z0,z1,y0,y1)=>{D.face('doorFace',0xffffff,.015,(y0+y1)/2,(z0+z1)/2,z1-z0,y1-y0,1,0,[-z1*1.88,y0*1.88,-z0*1.88,y1*1.88]);D.box('cabTop',DARK,-.009,(y0+y1)/2,(z0+z1)/2,.012,y1-y0,z1-z0);};
+ const D=new Batch(mat),w=DW*2-.012,wy=[.790,1.690],ww=.590,h=1.832;const leaf=(z0,z1,y0,y1)=>{D.face('doorFace',0xffffff,.015,(y0+y1)/2,(z0+z1)/2,z1-z0,y1-y0,1,0,[-z1*2.55,y0*2.55,-z0*2.55,y1*2.55]);D.box('cabTop',DARK,-.009,(y0+y1)/2,(z0+z1)/2,.012,y1-y0,z1-z0);};
  leaf(-w/2,w/2,.010,wy[0]);leaf(-w/2,w/2,wy[1],h);leaf(-w/2,-ww/2,...wy);leaf(ww/2,w/2,...wy);
  for(const q of [1,-1])D.bezel('metal',0xb9bcb7,q>0?.015:-.015,(wy[0]+wy[1])/2,0,ww+.028,wy[1]-wy[0]+.028,.006,[[0,0],[0,.005],[.011,.006],[.015,-.004]],[0,q*Math.PI/2,0],{n:1});D.face('cabglass',0xe4ecea,0,(wy[0]+wy[1])/2,0,ww,wy[1]-wy[0],1,0);
  D.pipe('bright',0xd2d4cf,[[.015,.86,.345],[.046,.86,.345],[.046,1.06,.345],[.015,1.06,.345]],.0075,8,{bend:.012});D.rod('metal',SATIN,.015,.74,.345,.020,.74,.345,.012,16);

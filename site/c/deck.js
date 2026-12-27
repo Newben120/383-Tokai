@@ -38,7 +38,7 @@ function saloonDoor(ctx,p,i){
   hi.skin('cover',0xe4ddcb,rows,{closed:false,uv:6,flip:d<0});hi.plate('metal',0xc4c4bd,x+T+.040,1.071,d*(z1-.026),.120,.020,.008,.008,[0,Math.PI/2,0],{n:2});
  }
  // The leaf slides into the wall.
- const leaf=new Batch(mat),W=w+.011,k=W/2,key=g?'gloss':'doorFace',color=g?0x6d7a7e:0xffffff;
+ const leaf=new Batch(mat),W=w+.011,k=W/2,key=g?'gloss':'doorFace',color=g?0x707974:0xffffff;
  if(through){
   const z=.285,lo=.870,up=1.700;
   leaf.box(key,color,0,lo/2,0,.026,lo,W);leaf.box(key,color,0,(up+h)/2,0,.026,h-up,W);for(const d of [-1,1])leaf.box(key,color,0,(lo+up)/2,d*(z+k)/2,.026,up-lo,k-z);
@@ -70,11 +70,12 @@ function endFace(ctx,x,sal,w,h,front){
  for(const d of [-1,1]){
   if(!through){
    W.bezel('metal',0xbfc0bb,d*.712,1.395,.478,.392,.004,[[0,0],[.001,.011],[.012,.012],[.015,.004]],{n:1});W.plate('laminate',0xe2e2dd,d*.712,1.395,.452,.366,.002,.002,.0015,{n:1});
-   const one=s.no===2&&front&&d>0;W.tag('order',d*(one?.650:w/2+.090),one?.700:.722,.112,.057,.002);
-   if(one){W.tag('pillarNote',.775,.752,.110,.050,.002);W.tag('note',.888,.758,.105,.048,.002);}
+   const one=s.no===2&&front&&d>0;W.tag('order',d*(one?.650:w/2+.084),one?.728:.748,.112,.057,.002);
+   if(!one){W.tag('pillarNote',d*.905,.800,.125,.056,.002);W.tag('note',d*.770,.800,.120,.052,.002);}
+   if(one){W.tag('pillarNote',.775,.780,.110,.050,.002);W.tag('note',.888,.786,.105,.048,.002);}
   }
   // One place only behind the accessible seat (383_41).
-  wallTables(ctx,x,sal,d,s.no===2&&front&&d>0?{at:[1.022]}:{});
+  wallTables(ctx,x,sal,d,s.no===2&&front&&d>0?{at:[1.022]}:{near:.390});
   if(s.no===2&&front&&d>0)W.tag('wheelchair',.98,1.66,.090,.090,.002);
  }
  // Floor covering turned up at the foot of the wall.
@@ -91,8 +92,13 @@ function bayWalls(ctx,p,sal,h){
   for(const [q,o] of [[V,0],[K,0]]){q.face(g?'floor1':'floor0',g?0xd9d5cf:0x70746c,d*(w/2+.020+1.205)/2,.069,1.205-w/2-.020,.138,.0020,6);q.line(d*(w/2+.020),.141,d*1.30,.141,.006,TRIM,.0035,'metal');}
   // Hooks: a small dark plate with a bright eye.
   for(const y of [1.440,1.120,.420]){V.plate('metal',0x8d8e89,d*(w/2+.062),y,.026,.050,.004,.008);V.pipe('bright',PAINT.chrome,[[d*(w/2+.062)-.009,y+.006,.004],[d*(w/2+.062)-.009,y-.004,.018],[d*(w/2+.062),y-.016,.020],[d*(w/2+.062)+.009,y-.004,.018],[d*(w/2+.062)+.009,y+.006,.004]],.0028,6,{bend:.004,steps:2});}
-  for(const y of [1.300,1.020])K.plate('metal',0x8d8e89,d*(w/2+.050),y,.022,.040,.004,.006);
-  K.pipe('cover',0xd8d6cb,[[d*(w/2+.050),1.300,.006],[d*(w/2+.052),1.220,.022],[d*(w/2+.066),1.060,.030],[d*(w/2+.086),1.020,.028],[d*(w/2+.098),1.060,.022],[d*(w/2+.092),1.180,.012]],.0048,6,{bend:.05,steps:4});
+
+  // Four hooks on the bay side of the screen, each with a loop of twisted cord (383_27, 53).
+  for(const [y,q,l] of [[1.420,.050,.190],[1.050,.066,.165],[.610,.110,.120],[.430,.058,.115]]){const u=d*(w/2+q);K.plate('metal',0x74776f,u,y,.024,.046,.004,.006);K.pipe('metal',0x9b9d97,[[u,y+.012,.004],[u,y+.004,.017],[u,y-.012,.016]],.0030,6,{bend:.005,steps:2});
+   K.pipe('cover',0xb9b8ad,[[u-.003,y-.006,.012],[u-.011,y-.040,.015],[u-.013,y-l*.75,.014],[u-.004,y-l,.013],[u+.006,y-l*.97,.013],[u+.013,y-l*.72,.012],[u+.010,y-.040,.012],[u+.003,y-.006,.012]],.0044,6,{bend:.012,steps:2});}
+  // Outer wall of the bay: a tall inspection door above the shelf and a foot lamp near the floor (383_27).
+  {const O=new Wall(ctx,mid,d*1.3205,0,-d),dw=L-.110;O.bezel('metal',0x8b8d86,0,1.375,dw,.800,.006,[[0,0],[.001,.004],[.009,.005],[.012,.001]],{n:1,fill:'laminate',fillColor:lining,uv:5});O.disc('metal',0x5b5d59,-dw*.36,1.330,.009,.004,.004,14);
+   O.bezel('base',0x6a6d62,0,.335,.150,.092,.006,[[0,0],[.001,.004],[.012,.005],[.016,.001]],{n:1,fill:'base',fillColor:0x8a8f7c});O.plate('footlamp',0xffffff,0,.335,.092,.030,.004,.008,.004);}
   // Upright post in the outer corner and the folding shelf; one side is shown let down, the other put away.
   b.box('laminate',lining,door+sal*.052,.50,d*1.262,.100,1.00,.110);
   const zi=.635,zo=1.300,xa=door+sal*.012,xe=X-sal*(t+.010),ys=.885;
@@ -158,7 +164,7 @@ export function cupboard(ctx,xf,xe,dir,d,z0,kind){
 /** Flat ceiling of a vestibule or passage: hatches, screws and round lamps. */
 export function lid(ctx,x0,x1,lamps,{hatch=true}={}){
  const {hi}=ctx,y=CEIL-.0011,dark=0x77766f,q=(xa,xe,za,ze)=>hi.quad('base',dark,[xa,y,za],[xe,y,za],[xe,y,ze],[xa,y,ze]);
- for(const [x,z] of lamps)downlight(ctx,x,CEIL,z);
+ for(const [x,z] of lamps){downlight(ctx,x,CEIL,z);ctx.lamps.push([x,CEIL-.01,z]);}
  if(hatch){const m=(x0+x1)/2;q(m-.0025,m+.0025,-.98,.98);for(const z of [-.36,.36])q(x0+.02,x1-.02,z-.002,z+.002);for(const x of [m-.15,m+.15])for(const z of [-.52,.52])hi.rod('base',0x33342f,x,CEIL,z,x,CEIL-.002,z,.013,12);
   for(const d of [-1,1])for(let k=0;k<7;k++)hi.box('base',0x55554f,x1-.075-k*.016,CEIL-.0006,d*.70,.007,.0012,.36);}
 }
@@ -194,7 +200,7 @@ function counterAndRecess(ctx){
  for(const [x,z] of [[x0,-1.302],[x1,-inner]])b.box('metal',TRIM,x+(x===x0?.004:-.010),1.325,z+(x===x0?.014:-.012),.022,.790,.026);
  for(const x of [x0+.185,x1-.225])downlight(ctx,x,1.7155,-.790,.040,'warm',0xffe2b4);
  // Rail round the edge of the counter, down beside the door.
- hi.pipe('bright',PAINT.chrome,[[x0+.004,.500,-1.262],[x0-.050,.500,-1.262],[x0-.050,.905,-1.262],...arc(x0+r,-inner-r,r+.050,180,90,14).map(([x,z])=>[x,.905,z]),[x1-.045,.905,-inner+.050],[x1-.045,.905,-inner+.004]],.0150,12,{bend:.045,steps:4});
+ hi.pipe('bright',PAINT.chrome,[[x0+.004,.500,-1.262],[x0-.066,.500,-1.262],[x0-.066,.888,-1.262],...arc(x0+r,-inner-r,r+.066,180,90,14).map(([x,z])=>[x,.888,z]),[x1-.045,.888,-inner+.066],[x1-.045,.888,-inner+.004]],.0150,12,{bend:.045,steps:4});
  hi.rod('bright',PAINT.chrome,x0+.002,.500,-1.262,x0-.006,.500,-1.262,.026,18);
  const W=new Wall(ctx,x0,0,-1,0);
  W.bezel('metal',0xb4b8b8,-1.045,.735,.270,.215,.010,[[0,0],[.003,.012],[.014,.014],[.020,.012],[.034,.003]],{n:2,fill:'metal',fillColor:0x9da2a3});W.tag('waste',-1.045,.735,.120,.055,.0045);
@@ -225,12 +231,12 @@ function counterAndRecess(ctx){
 }
 /** Car 4, Nagoya end: a passage without an entry door. The drinks machine of 2015 (sev 10) is gone; its place is closed by a plain panel here. */
 function passage4(ctx){
- const {b}=ctx,x0=-10.3095,x1=-9.0355,z=.462;
+ const {b}=ctx,x0=-10.3095,x1=ctx.s.aft-.0355,z=.462;
  for(const d of [-1,1]){sheet(b,'laminate',PAINT.wall,d<0?[[x0,d*z],[x1,d*z]]:[[x1,d*z],[x0,d*z]],.070,CEIL);sheet(b,'base',PAINT.foot,d<0?[[x0,d*z],[x1,d*z]]:[[x1,d*z],[x0,d*z]],0,.070);
   const P=new Wall(ctx,0,d*z,0,-d),u=x=>-d*x;
   if(d<0)P.staffDoor(u(-9.560),.580,1.80,{hand:-1});
   else{
-   P.line(u(-9.345),.08,u(-9.345),1.98,.010,TRIM,.002,'metal');P.line(u(-9.04),.905,u(-9.345),.905,.005);
+   P.line(u(-9.345),.08,u(-9.345),1.98,.010,TRIM,.002,'metal');P.line(u(x1-.005),.905,u(-9.345),.905,.005);
    P.disc('metal',0xaeb1ae,u(-9.200),.790,.055,0,.007,28);P.disc('base',0x555b5d,u(-9.200),.790,.045,.006,.003,28);P.tag('bottle',u(-9.200),.700,.090,.036);P.disc('metal',0x9b9c96,u(-9.270),.470,.016,0,.005,16);
    P.bezel('metal',TRIM,u(-9.800),.955,.800,1.760,.006,[[0,0],[.002,.008],[.020,.009],[.024,.001]],{n:1,fill:'laminate',fillColor:0xd3d4cf,uv:5});P.louvre(u(-9.800),.190,.360,.130);
   }}
