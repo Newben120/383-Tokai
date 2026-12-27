@@ -60,7 +60,7 @@ function floor(green) {
  if(green){
   // Loop-pile tiles of half a metre with a visible joint: brown grey with rust, blue and pale flecks.
   return data('green-carpet-tile',512,(i,j,r)=>{
-   const p=r(),c=p<.10?[88,92,103]:p<.20?[120,97,81]:p<.31?[135,127,115]:p<.45?[70,63,57]:[100,91,81],loop=((i>>1)+(j>>1))&1?6:-6,seam=Math.min(i,j)<2?-26:0,g=(r()-.5)*16;
+   const p=r(),c=p<.10?[88,92,103]:p<.20?[114,98,87]:p<.31?[132,127,122]:p<.45?[69,64,62]:[98,91,86],loop=((i>>1)+(j>>1))&1?6:-6,seam=Math.min(i,j)<2?-26:0,g=(r()-.5)*16;
    return c.map(v=>v+loop+g+seam);
   });
  }
@@ -119,9 +119,9 @@ export function palette(shared) {
  // Door laminate: patches of short parallel strokes, each patch at its own slant.
  const patch=Array.from({length:256},()=>[key(),key(),key()*Math.PI,key()]);
  const vinyl=data('door-stroked-laminate',512,(i,j,r)=>{
-  let best=9,q=null;const U=i*12/512,V=j*12/512,a=Math.floor(U),b=Math.floor(V);
-  for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const t=patch[(((b+dj)%12+12)%12)*16+((a+di)%12+12)%12],dx=U-a-di-t[0],dy=V-b-dj-t[1],d=dx*dx+dy*dy;if(d<best){best=d;q=t}}
-  const w=(i*Math.cos(q[2])+j*Math.sin(q[2]))*1.02+1.4*fieldAt(i/3,j/3,43),l=.80+.045*Math.sin(w+1.8*fieldAt(i/6,j/6,43))+.10*(q[3]-.5)+.07*(fieldAt(i/9,j/9,29)-.5)+.11*(r()-.5);
+  let best=9,q=null;const U=i*16/512,V=j*16/512,a=Math.floor(U),b=Math.floor(V);
+  for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const t=patch[(((b+dj)%16+16)%16)*16+((a+di)%16+16)%16],dx=U-a-di-t[0],dy=V-b-dj-t[1],d=dx*dx+dy*dy;if(d<best){best=d;q=t}}
+  const w=(i*Math.cos(q[2])+j*Math.sin(q[2]))*1.02+1.4*fieldAt(i/3,j/3,43),l=.80+.085*Math.sin(w+1.8*fieldAt(i/6,j/6,43))+.045*(q[3]-.5)+.07*(fieldAt(i/9,j/9,29)-.5)+.11*(r()-.5);
   return [163*l,166*l,153*l];
  });
  add('doorFace',.60,.04,{map:vinyl,bumpMap:vinyl,bumpScale:.00006});
@@ -134,7 +134,7 @@ export function palette(shared) {
  add('gloss',.27,.03);
  // Satin metal sheet of the Green car's vestibule: fine pearly grain, soft vertical lights on the curves.
  const pearl=data('satin-metal-sheet',128,(i,j,r)=>{const l=238+9*(r()+r()-1)+8*(fieldAt(i/3,j/3,43)-.5);return [l,l,l]});
- add('satin',.40,.42,{map:pearl});lamplit(mat.satin,{pool:.80,spot:1.9,blur:.13,metal:1});
+ add('satin',.40,.42,{map:pearl});lamplit(mat.satin,{pool:2.5,spot:3.6,blur:.13,metal:1});
  add('passage',.40,.05,{map:speck});lamplit(mat.passage,{pool:.52,spot:2.4,blur:.12});
  // Vestibule sheet: pale grey beige under a hard polish, pebbled a few millimetres deep in tone only.
  const pebble=data('vestibule-sheet',128,(i,j,r)=>{const l=232+26*(fieldAt(i/3,j/3,43)-.5)+14*(r()-.5);return [l,l,l]});
@@ -143,7 +143,7 @@ export function palette(shared) {
  const paint=data('fine-hammered-cab-enamel',128,(x,y,r)=>{
   let l=243+7*(r()+r()-1);return [l,l,l];
  });
- add('cabTop',.27,.08,{map:paint,bumpMap:paint,bumpScale:.00016});
+ add('cabTop',.205,.12,{map:paint,bumpMap:paint,bumpScale:.00016});
  // Driver's seat: blue grey pile with small curled patches a shade darker (Commons 67).
  const curls=Array.from({length:400},()=>[key(),key(),key()*Math.PI,.22+.22*key()]);
  const drv=data('driverseat-mottled-pile',256,(i,j,r)=>{

@@ -14,7 +14,7 @@ import {station} from '../a/stations.js';
  * 鉄道ホビダス 2024-08-20 (deck side of the cab, gangway door, assistant's counter), 車内観察日記 15 and 16 and 抜け蔵 37: a passage
  * runs through the middle, and the long console on the driver's right is cut down to a short cheek. Equipment that no photograph
  * of this end shows is listed as estimated in docs/phase3/SPEC.md. */
-const SLATE=0x62686e,DARK=0x474d52,DEEP=0x34393e,TOP=0x6f767c,TRIM=0x17181a,SATIN=0xb4b7b4,FACE=0x5a6066,INK=0x1d1f21,BRIGHT=0xc9ccc9;
+const SLATE=0x5a6066,DARK=0x434a4f,DEEP=0x32373c,TOP=0x666d73,TRIM=0x17181a,SATIN=0xb4b7b4,FACE=0x525860,INK=0x1d1f21,BRIGHT=0xc9ccc9;
 const NOSE1=.1145,DESK={x:9.415,z:-.785};
 const V=(x,h,z)=>new T.Vector3(x,h,z);
 /** Matrix of a panel: origin, its own X and Y directions; +Z looks out of the panel. */
@@ -288,10 +288,10 @@ function cabSix(ctx){
  // ---- Frame of the passage: posts either side of the inner door, lintel, and the folded canvas hood along the tunnel ahead of it.
  for(const d of [-1,1]){
   B.box('cabTop',paint,front,1.02,d*.505,.100,2.04,.160);hi.box('panel',TRIM,front+.045,.925,d*.424,.020,1.830,.012);
-  const N=26,R=[.030,.55,1.10,1.60,1.885].map(y=>Array.from({length:N+1},(_,j)=>{const u=j/N,z=.402+.020*Math.cos(u*Math.PI*2*6.5);return [-10.262+u*.330,y,d*z,.76+.24*(1-(z-.382)/.040)];}));hi.skin('base',0x6b5b46,R,{closed:false,uv:2,flip:d<0});B.box('base',0x574a39,-10.095,.96,d*.436,.330,1.86,.024);
+  const N=26,R=[.030,.55,1.10,1.60,1.885].map(y=>Array.from({length:N+1},(_,j)=>{const u=j/N,z=.402+.020*Math.cos(u*Math.PI*2*6.5);return [-10.262+u*.330,y,d*z,.76+.24*(1-(z-.382)/.040)];}));hi.skin('base',0x625e57,R,{closed:false,uv:2,flip:d<0});B.box('base',0x4f4c46,-10.095,.96,d*.436,.330,1.86,.024);
   B.box('cabTop',paint,-10.258,1.264,d*.436,.090,.978,.050);
  }
- B.box('cabTop',paint,front,1.955,0,.100,.190,.90);B.box('base',0x5b5447,-10.245,1.975,0,.078,.170,.776);hi.box('base',0x5f5240,-10.09,1.880,0,.300,.030,.79);
+ B.box('cabTop',paint,front,1.955,0,.100,.190,.90);B.box('base',0x55524c,-10.245,1.975,0,.078,.170,.776);hi.box('base',0x575349,-10.09,1.880,0,.300,.030,.79);
  // Behind the outer doors: glass above and below the locking bar (383_37, hobidas 1), the slate foot of the leaves under it.
  B.box('base',0x8f918b,-10.272,1.050,0,.012,.034,.806);B.box('cabTop',DEEP,-10.262,1.195,0,.036,.965,.112);
  B.box('cabTop',DEEP,-10.250,.352,0,.016,.704,.800);B.rod('panel',INK,-10.225,1.060,-.40,-10.225,1.060,.40,.013,10);for(const z of [-.13,.13]){hi.box('panel',INK,-10.222,1.062,z,.034,.050,.060);hi.pipe('metal',BRIGHT,[[-10.240,1.30,z*.55],[-10.215,1.30,z*.55],[-10.215,1.40,z*.55],[-10.240,1.40,z*.55]],.006,8,{bend:.01});}

@@ -46,7 +46,7 @@ function saloonDoor(ctx,p,i){
   leaf.face('glass',0xb9c4c2,0,(lo+up)/2,0,2*z,up-lo,1,0);
  }else capsuleLeaf(leaf,key,color,W,h,{pane:.284,low:.272,high:1.690});
  leaf.box('panel',RUBBER,0,h/2,-side*(k+.001),.030,h,.014);leaf.box('metal',0x8f908b,0,h/2,side*k,.031,h,.006);
- for(const f of [-1,1]){leaf.bezel('metal',0x8f908a,f*.0142,.820,-side*(k-.070),.030,.088,.014,[[0,0],[.002,.002],[.007,.002],[.011,-.0005]],[0,f*Math.PI/2,0],{n:3,fill:'base',fillColor:0x55564f});if(g)leaf.tag('greenmark',f*.0150,1.47,side*(k-.085),.085,.085,f,0);}
+ for(const f of [-1,1]){leaf.bezel('metal',0x8f908a,f*.0142,.820,-side*(k-.070),.030,.088,.014,[[0,0],[.002,.002],[.007,.002],[.011,-.0005]],[0,f*Math.PI/2,0],{n:3,fill:'base',fillColor:0x55564f});if(g&&f===-sal)leaf.tag('greenmark',f*.0150,1.47,side*(k-.085),.085,.085,f,0);}
  const door=leaf.finish(near,'door-saloon'+i);door.position.x=x;slides.push(m=>{door.position.z=side*doorTravel(w)*(m.saloon??1);});
  hi.box('metal',0xa9aaa4,x,.004,0,2*T+.010,.008,w);
  // Vestibule side: a rail beside the doorway that turns down before the entry door.
@@ -139,13 +139,13 @@ export function cupboard(ctx,xf,xe,dir,d,z0,kind){
   sheet(b,'panel',0x20262a,turned([[xf,d*ZA],[deep-dir*.035,d*ZA],[deep,d*(ZA+.030)],[deep,d*(ZB-.004)],[xf,d*ZB]]),.905,CEIL);
   const f=[[xf,.905,d*ZA],[xf,.905,d*ZB],[deep,.985,d*ZB],[deep,.985,d*ZA]];if(d*dir<0)f.reverse();b.quad('panel',0x333b3f,...f);
   for(const z of [ZA,ZB])hi.pipe('metal',0x23292c,[[xf-dir*.001,.075,d*z],[xf-dir*.001,CEIL-.004,d*z]],.0035,5,{caps:false});
-  hi.pipe('metal',TRIM,[[xf+dir*(r+.02),.074,d*(z0-.001)],[xf+dir*(r+.02),CEIL-.004,d*(z0-.001)]],.0045,6,{caps:false});
+  for(const [c,o,q] of [[0xd9d5c8,0,.0050],[0x2a2c2e,.0056,.0018]])hi.pipe('metal',c,[[xf+dir*(r+.02+o),.074,d*(z0-.001)],[xf+dir*(r+.02+o),CEIL-.004,d*(z0-.001)]],q,6,{caps:false});
   const q=Math.PI/4,V=new Wall(ctx,xf+dir*r-dir*r*Math.cos(q),d*(z0+r)-d*r*Math.sin(q),-dir*Math.cos(q),-d*Math.sin(q));V.disc('metal',0xb4b5b0,0,.345,.026,-.003,.008,26);V.disc('base',0x6b6d69,0,.345,.0185,.005,.002,20);
  }else sheet(b,skin,paint,Q,.072,CEIL);
  sheet(b,'base',PAINT.foot,Q,0,.072);
  for(const [y,c,e] of [...(kind==='rail'?[]:slot?[[.9115,TRIM,.0042],[.8985,TRIM,.0042],[.905,0x3a3f41,.0040]]:[[.905,0x8f908a,.0028]]),[.074,TRIM,.0040]])hi.pipe('metal',c,Q.map(([x,z])=>[x,y,z]),e,5,{caps:false});
  const W=new Wall(ctx,xf,0,-dir,0),u=q=>q*d*dir;
- W.line(u(1.215),.08,u(1.215),1.98,.010,TRIM,.002,'metal');
+ W.line(u(1.215),.08,u(1.215),1.98,.010,g?0xc9c5b8:TRIM,.002,'metal');
  if(kind==='waste'){
   const flap=slot?.985:.790,hole=slot?(ZA+ZB)/2:1.065,k=slot?.80:1;
   W.bezel('metal',0xb9bcba,u(flap),.755,slot?.300:.345,.215,.010,[[0,0],[.003,.012],[.016,.014],[.020,.012],[.034,.003]],{n:2,fill:'metal',fillColor:0x9fa3a3});W.tag('note',u(flap),.805,.085,.026,.0045);W.tag('waste',u(flap),.745,.128,.058,.0045);
@@ -189,8 +189,8 @@ function counterAndRecess(ctx){
  // Niche: warm lit back, the folded service screen boxed into the corner.
  // The two small lamps wash the panels: bright under each lamp, dim towards the counter.
  const lamps=[x0+.185,x1-.225],glowOn=(W,c,u,w)=>{const nx=12,ny=16,rows=[];
-  for(let j=0;j<=ny;j++){const y=.934+.782*j/ny,h=1.7165-y,row=[];for(let i=0;i<=nx;i++){const p=W.at(u-w/2+w*i/nx,y);let k=.42;
-   for(const l of lamps){const d=Math.hypot(p[0]-l,p[2]+.790);k+=1.05*Math.exp(-((d-.06-h*.38)**2)/(.006+.10*h*h+.012*h))*(1-.72*h/.782);}row.push([...p,Math.min(1.35,k)]);}rows.push(row);}
+  for(let j=0;j<=ny;j++){const y=.934+.782*j/ny,h=1.7165-y,row=[];for(let i=0;i<=nx;i++){const p=W.at(u-w/2+w*i/nx,y);let k=.70;
+   for(const l of lamps){const d=Math.hypot(p[0]-l,p[2]+.790);k+=.92*Math.exp(-((d-.03-h*.22)**2)/(.010+.16*h*h+.020*h))*(1-.80*h/.782);}row.push([...p,Math.min(1.35,k)]);}rows.push(row);}
   b.skin('laminate',c,rows,{closed:false,uv:5});};
  const V=new Wall(ctx,x0,-1.298,0,1);glowOn(V,0xe6cfae,(x1-x0)/2,x1-x0);
  glowOn(new Wall(ctx,x1-.002,0,-1,0),0xe6cfae,-(1.300+inner)/2,1.300-inner);
@@ -255,7 +255,7 @@ export function deck(ctx){
   if(far===edge){const e=(fore?s.hi:s.lo)+(fore?-1:1)*.0905,end=s.portals.find(p=>p.end&&p.front===fore);for(const d of [-1,1])cupboard(ctx,edge,e,fore?1:-1,d,end.w/2+.022,d>0?'waste':'extinguisher');}
   for(const d of [-1,1]){doorHead(ctx,d,lo,up,x);
    // Worn mat in front of the door.
-   hi.quad('aisle',0x7a7365,[x-w/2-.03,.0012,d*1.185-(d>0?.36:0)],[x-w/2-.03,.0012,d*1.185+(d>0?0:.36)],[x+w/2+.03,.0012,d*1.185+(d>0?0:.36)],[x+w/2+.03,.0012,d*1.185-(d>0?.36:0)],[0,0,2,4]);}
+   hi.quad('floor1',0xfff8ee,[x-w/2-.03,.0012,d*1.185-(d>0?.36:0)],[x-w/2-.03,.0012,d*1.185+(d>0?0:.36)],[x+w/2+.03,.0012,d*1.185+(d>0?0:.36)],[x+w/2+.03,.0012,d*1.185-(d>0?.36:0)],[0,0,2,4]);}
   lid(ctx,lo,up,[[x-(fore?1:-1)*.05,-.64],[x-(fore?1:-1)*.05,.64]]);
   // Black air slot along the ceiling in front of either entry door of the Green car (383_18).
   if(s.green)for(const d of [-1,1]){const z=d*.990,a=lo+.09,e=up-.09;hi.box('panel',0x1b1d1d,(a+e)/2,CEIL-.0012,z,e-a,.0024,.074);for(const q of [-.018,0,.018])hi.box('panel',0x3a3d3c,(a+e)/2,CEIL-.0034,z+q,e-a,.003,.004);}

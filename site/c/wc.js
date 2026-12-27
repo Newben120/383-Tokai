@@ -106,14 +106,14 @@ function squat({hi},xb,z,d,zi){
  const z0=Math.min(d*zi,d*OUT),z1=Math.max(d*zi,d*OUT);
  for(const s of [-1,1])hi.quad('lavFloor',0x7d766e,...((a,e)=>[[X+.035,h+.0112,a],[X+.035,h+.0112,e],[X+w-.035,h+.0112,e],[X+w-.035,h+.0112,a]])(...[z+s*.160,z+s*.350].sort((p,q)=>p-q)),[0,0,2,4.6]);
  // Key-hole outline: round at both ends, drawn in between.
- const N=52,L=.330,cx=X+.355,half=t=>.112+.020*t-.026*Math.exp(-(((t+.08)/.34)**2)),out=(q,y,e)=>Array.from({length:N},(_,i)=>{const a=i/N*2*Math.PI,C=Math.cos(a),S=Math.sin(a),t=Math.sign(C)*Math.abs(C)**.86;return [cx+(L-q)*t+e,y,z+(half(t)-q)*Math.sign(S)*Math.abs(S)**.72];});
+ const N=52,L=.330,cx=X+.355,half=t=>.127+.019*t-.024*Math.exp(-(((t+.08)/.34)**2)),out=(q,y,e)=>Array.from({length:N},(_,i)=>{const a=i/N*2*Math.PI,C=Math.cos(a),S=Math.sin(a),t=Math.sign(C)*Math.abs(C)**.86;return [cx+(L-q)*t+e,y,z+(half(t)-q)*Math.sign(S)*Math.abs(S)**.72];});
  // Top of the step up to the edge of the pan, its front face either side of the overhanging end.
  const Y=h+.010,xf=X+w,rim=Array.from({length:23},(_,i)=>{const a=Math.PI*(1-i/22*.93),C=Math.cos(a),S=Math.sin(a),t=Math.sign(C)*Math.abs(C)**.86;return [cx+(L+.010)*t,(half(t)+.010)*Math.abs(S)**.72];}).filter(q=>q[0]<xf-.01),last=rim.at(-1)[1];rim.push([xf,last]);
  for(const s of [-1,1]){const lim=s>0?z1-z:z-z0,P=[[X,0],...rim];hi.skin('laminate',0x9aa197,[P.map(([x,k])=>[x,Y,z+s*k]),P.map(([x])=>[x,Y,z+s*lim])],{closed:false,flip:s>0});
-  hi.box('laminate',0x929990,xf-.010,(h+.004)/2,z+s*(last+lim)/2,.020,h+.004,lim-last);hi.pipe('laminate',0xa3aa9f,[[xf-.004,Y-.007,z+s*last],[xf-.004,Y-.007,z+s*lim]],.009,8);}
+  hi.box('laminate',0x747b74,xf-.010,(h+.004)/2,z+s*(last+lim)/2,.020,h+.004,lim-last);hi.pipe('laminate',0xa3aa9f,[[xf-.004,Y-.007,z+s*last],[xf-.004,Y-.007,z+s*lim]],.009,8);}
  hi.skin('gloss',g,[out(-.004,h+.006,0),out(-.018,h+.018,0),out(-.018,h+.032,0),out(-.008,h+.040,0),out(.010,h+.038,0),out(.018,h+.028,0),out(.020,h+.006,0)],{caps:false});
  const dark=[[.020,h+.008,1],[.028,h-.030,.86],[.044,h-.085,.70],[.066,h-.120,.55]].map(([q,y,k])=>{const R=out(q,y,0).map(p=>[...p,k]);return [...R,R[0]];});
- hi.skin('gloss',0x83868a,dark.reverse(),{closed:false});hi.quad('gloss',0x4a4d50,[cx-.27,h-.119,z-.050],[cx-.27,h-.119,z+.050],[cx+.27,h-.119,z+.068],[cx+.27,h-.119,z-.068]);hi.rod('base',0x15181a,cx+.205,h-.118,z,cx+.205,h-.112,z,.030,18);
+ hi.skin('gloss',0x83868a,dark.reverse(),{closed:false});hi.quad('gloss',0x4a4d50,[cx-.27,h-.1197,z-.060],[cx-.27,h-.1197,z+.060],[cx+.27,h-.1197,z+.080],[cx+.27,h-.1197,z-.080]);hi.rod('base',0x15181a,cx+.205,h-.118,z,cx+.205,h-.112,z,.030,18);
  // Foot under the overhanging end.
  const foot=[[.003,.150,.108],[.030,.140,.100],[.100,.128,.098],[.160,.140,.116],[h+.012,.150,.130]].map(([y,l,k])=>Array.from({length:30},(_,i)=>{const a=i/30*2*Math.PI;return [X+w-.030+l*Math.cos(a),y,z+k*Math.sin(a)];}));hi.skin('gloss',g,foot,{caps:false});
 }
@@ -259,7 +259,7 @@ export function bathroom(ctx){
  // Push plate beside the leaf, signs, low grilles, joints.
  const A=new Wall(ctx,0,side-HALF,0,-1),B=new Wall(ctx,0,-(side-HALF),0,1),q=x+w/2+.085;
  A.plate('metal',0x8d8c84,-q,1.060,.058,.150,.004,.004);A.plate('gloss',0x17191a,-q,1.060,.026,.090,.004,.004,.003);
- if(g){A.line(-(x-w/2-.030),.08,-(x-w/2-.030),1.98,.006,TRIM,.002,'metal');A.louvre(-(bulk+.10),.230,.150,.190);A.tag('note',-(x),1.895,.110,.042);
+ if(g){A.line(-(x-w/2-.030),.08,-(x-w/2-.030),1.98,.010,0xc9c5b8,.003,'metal');A.louvre(-(bulk+.10),.230,.150,.190);A.tag('note',-(x),1.895,.110,.042);
   B.staffDoor(-8.860,.600,1.800,{hand:-1,leaf:0x85847a});B.bezel('metal',0x2a2c2c,-8.845,1.300,.330,.640,.030,[[0,0],[.002,.012],[.016,.013],[.022,.006]],{n:5,fill:'gloss',fillColor:0x33383a},.010);}
  else{A.line(-(back-.06),.08,-(back-.06),1.98,.006,0x9d9e98,.0015);A.louvre(-(back-.26),.230,.150,.190);A.staffDoor(-(back-.262),.330,1.800,{hand:1,leaf:PAINT.wall,louvre:false,tag:null});}
  lid(ctx,end,fore,g?[[-8.55,0],[-10.05,0]]:[[-9.00,0],[-9.95,0]],{hatch:false});

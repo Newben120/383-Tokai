@@ -26,11 +26,16 @@ export function build({car,body,materials,state,camera,cars}) {
  salon(ctx);deck(ctx);bathroom(ctx);cockpit(ctx);
  b.finish(inside,'shell');hi.finish(near,'outfit');lampsOf(inside,ctx.lamps.map(([x,y,z])=>[station(car.no,x),y,z]));
  const link=passage(ctx),seats=buildSeats(ctx),views=presets(s);
- let motion=state?.motion||{},prev='',within=false;const eye=new Vector3();
+ let motion=state?.motion||{},prev='',within=false;const eye=new Vector3(),seals=new Set();
  // From inside a car its own walls and seats are drawn before the scenery, most of which they hide: the picture stays the same
  // and takes a quarter to a third less time.
  const inner=()=>{if(!camera)return;body.worldToLocal(eye.copy(camera.position));const now=Math.abs(eye.x)<11.2&&Math.abs(eye.z)<1.5&&eye.y>1&&eye.y<3.6;
-  if(now!==within){within=now;inside.traverse(o=>{if(o.isMesh&&![].concat(o.material)[0].transparent)o.renderOrder+=now?-5:5;});}};
+  if(now===within)return;within=now;
+  inside.traverse(o=>{if(o.isMesh&&![].concat(o.material)[0].transparent)o.renderOrder+=now?-5:5;});
+  // The rubber of the panes, exactly edge on from in here, leaked through the window frames as a dotted line. Pushed back while an
+  // eye is inside; the material is shared by the cars, hence the count, and from outside nothing changes.
+  if(now)body.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))if(m.name==='D/gasket')seals.add(m);});
+  for(const m of seals){const n=m.userData.eyes=(m.userData.eyes||0)+(now?1:-1);Object.assign(m,{polygonOffset:n>0,polygonOffsetFactor:1,polygonOffsetUnits:0});}};
  const walk=walkVolume(s,()=>motion);
  function update(next){
   motion=next.motion||{};quality=next.quality;scene=[next.time,motion.cabin,motion.wc,motion.saloon].join();

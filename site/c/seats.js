@@ -53,8 +53,8 @@ function antimacassar(b,g,z,fine){
  const rings=path.map(([side,q],i)=>U.map(u=>{
   const a=Math.abs(u),e=Math.min(1,Math.max(0,(a-.85)/.15)),wave=Math.sin(u*4.1+hand*.8)*.5+Math.sin(u*8.3-hand)*.3+.25*Math.max(0,Math.sin(u*13+hand*2)),free=side==='f'?Math.max(0,(h-q)/drop):0,o=u*w/2*(1-.02*free),dent=side==='f'&&fine?Math.exp(-(((a-.42)/.20)**2)-(((free-.20)/.13)**2))+.7*Math.exp(-(((u*hand-.12+free*.5)/.10)**2)-(((free-.42)/.25)**2)):0;
   if(side==='t')return [q,h+.005,z+o,.99];
-  if(side==='f')return [facet(g,fine,q,o)+.0045+(fine?free*free*(.006+.006*wave)+.0035*Math.max(0,Math.sin(free*7+u*2.4+hand))*free-.0022*dent:0),q+(fine&&i<2?(i?.75:1)*.020*(1-Math.sqrt(1-e*e))+.0025*wave:0),z+o,(fine&&i===1||a===.955?.93:1)-.06*Math.max(0,wave)*free-.085*dent];
-  return [P.rear(q)-.005,q,z+o,.97];}));
+  if(side==='f')return [facet(g,fine,q,o)+.0045+(fine?free*free*(.006+.010*wave)+.0035*Math.max(0,Math.sin(free*7+u*2.4+hand))*free-.0022*dent:0),q+(fine&&i<2?(i?.75:1)*.020*(1-Math.sqrt(1-e*e))+.0040*wave:0),z+o,(fine&&i===1||a===.955?.93:1)-.11*Math.max(0,wave)*free-.085*dent];
+  const c=e*e,up=i===path.length-1;return [P.rear(q)-.005+.004*c,q+(up?.8*rearDrop*c:0),z+o*(1-(up?.03:.012)*c),.97-.05*Math.max(0,wave)];}));
  b.skin('cover',g?0xf1f0ea:0xe4e2dd,rings,{closed:false,uv:7,flip:true});
 }
 /** Cushion: rings across the seat, run from the rear edge over the rolled front. */
@@ -133,7 +133,7 @@ export const DROP=.055;
 const STAY=[{length:.380,lean:.715,base:.045},{length:.414,lean:.86,base:-.020}];
 /** Reversible foot rest of the Green car, from its axle: painted cranks, a tube between them, a ribbed step on the left one, and a board with carpet on one face and moquette on the other (383_10, 11). */
 function reversible(links,pad,z){
- const armX=-.202,armY=-.137,paint=0x757c84;
+ const armX=-.202,armY=-.137,paint=0x66717d;
  for(const d of [-1,1]){const zz=z+d*.147;
   links.prism('gloss',paint,[[.010,.018],[-.014,.022],[-.050,-.010],[armX-.013,armY+.014],[armX-.020,armY-.004],[armX-.009,armY-.018],[armX+.012,armY-.017],[-.040,-.036],[.012,-.013]],zz,.012,{bevel:.002});
   links.rod('metal',0xa9aba3,armX,armY,zz-.014,armX,armY,zz+.014,.017,14);
@@ -141,7 +141,7 @@ function reversible(links,pad,z){
  links.rod('gloss',paint,-.052,-.018,z-.145,-.052,-.018,z+.145,.0095,10);links.rod('metal',0x6d7477,0,0,z-.16,0,0,z+.16,.013,8);
  links.prism('gloss',paint,[[-.004,.016],[-.060,.026],[-.110,.040],[-.118,.032],[-.112,.022],[-.060,.004],[-.012,-.010]],z-.147,.013,{bevel:.0015});
  for(let i=0;i<5;i++)links.box('base',0x8f959a,-.084-i*.0085,.0365+i*.0022,z-.147,.0050,.010,.046,0,0,-.25);
- pad.plate('metal',0xb4b6b2,0,0,z,.218,.290,.026,.012,[-Math.PI/2,0,0],{n:2});
+ pad.plate('gloss',0x7b858f,0,0,z,.212,.290,.026,.012,[-Math.PI/2,0,0],{n:2});for(const e of [-1,1])pad.box('metal',0xc2c5c2,e*.1035,0,z,.011,.029,.286);
  pad.box('floor1',0xffffff,0,.0145,z,.194,.005,.276);pad.box('fabric1',0xffffff,0,-.0145,z,.194,.005,.276);
 }
 function outlines(mat,green,single,fine,aux=false) {

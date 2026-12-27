@@ -3,7 +3,7 @@ import {HEM} from './mesh.js';
 import {STRIP} from './signs.js';
 export const PAINT={wall:0xdadbd7,warm:0xdad9cf,trim:0xb7b8b3,foot:0x5f5c54,chrome:0xb4b6b3,grey:0x8b887f,lining:0x969d94,liningGreen:0x9b9d94};
 /** Walls of the vestibules and passages: satin blue-grey metal sheet in the Green car (383_18, 27, 60, 83), pale laminate in the others (383_74-76). */
-export const SATIN=0x989aa2,skinOf=s=>s.green?['satin',SATIN]:['passage',0xcfcfc9];
+export const SATIN=0x6b6f7a,skinOf=s=>s.green?['satin',SATIN]:['passage',0xcfcfc9];
 /** Drawing board on an upright wall: u to the right as seen by somebody facing it, y from the floor, o out of the wall. */
 export class Wall{
  constructor({b,hi},x,z,nx,nz){Object.assign(this,{b,hi,x,z,nx,nz,rot:[0,Math.atan2(nx,nz),0]});}
@@ -68,7 +68,7 @@ function greenTables(ctx,x,nx,d,near){
   for(const q of [-.150,.150])hi.rod('metal',0x4b4e50,X(DEEP.hinge[0]-.004),DEEP.hinge[1]-.002,z+q-.024,X(DEEP.hinge[0]-.004),DEEP.hinge[1]-.002,z+q+.024,.0065,8);
   ctx.wallFits.push({x,z,d:nx});}
  for(const e of [near+.002,far-.002])hi.box('metal',alu,X(D/2),y-.0095,d*e,D,.021,.005);
- hi.box('metal',0xaeb0ab,X(D/2),y-.022,d*(near+.030),D-.02,.006,.024);hi.pipe('metal',0x34373a,[[X(.115),y-.026,d*(near+.115)],[X(.096),y-.105,d*(near+.115)],[X(.012),y-.170,d*(near+.115)]],.0085,8,{bend:.03});hi.box('metal',0x5a5d5e,X(.006),y-.170,d*(near+.115),.012,.060,.026);
+ hi.box('metal',0xaeb0ab,X(D/2),y-.022,d*(near+.030),D-.02,.006,.024);hi.pipe('metal',0x34373a,[[X(.115),y-.017,d*(near+.115)],[X(.096),y-.105,d*(near+.115)],[X(.012),y-.170,d*(near+.115)]],.0055,8,{bend:.03});hi.box('metal',0x5a5d5e,X(.006),y-.170,d*(near+.115),.012,.052,.018);
  // Box of the foot rests: flat sloping top, upright front with four slots, the underside drawn in to the wall.
  const c=cz-.035,B=[[0,.345],[.082,.327],[.098,.316],[.104,.300],[.104,.222],[.098,.208],[0,.180]];hi.prism('base',0xd3cec0,B.map(([o,v])=>[X(o),v]),d*c,.840,{bevel:.006});
  for(const f of [-1,1])for(const q of [-.147,.147])hi.box('panel',0x1c1e20,X(.1042),.268,d*c+f*.240+q,.0016,.078,.011);
