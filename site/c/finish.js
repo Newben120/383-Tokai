@@ -43,7 +43,7 @@ function cloth(green) {
  // lilac ones on top, blue and teal ones between, and dark slate ones that mostly show as a hook under a paler neighbour. Along
  // some edges the ribs run on into the patch like the teeth of a comb (383_90, 10 and 4, Commons 72).
  const W=512,C=16,R=32,cell=W/C,kind=new Uint8Array(W*W),tone=[[92,106,132],
-  [133,135,149],[139,136,148],[122,130,148],[129,134,151],[104,118,142],[101,121,140],[112,121,143],[79,84,107],[87,87,107]];
+  [133,135,149],[139,136,148],[122,130,148],[129,134,151],[104,118,142],[101,121,140],[112,121,143],[92,98,121],[99,100,120]];
  const patches=[];for(let j=0;j<R;j++)for(let i=0;i<C;i++){const v=n();patches.push({x:(i+(j&1)*.5+.5+(n()-.5)*.42)*cell,y:(j+.5+(n()-.5)*.75)*W/R,a:cell*(.40+.17*n()),b:cell*(.38+.16*n()),lean:(n()-.5)*.5,comb:n(),rank:v<.13?0:v<.44?1:2,pick:n()});}
  patches.sort((p,q)=>p.rank-q.rank||p.pick-q.pick);
  for(const p of patches){const c=p.rank===2?1+Math.floor(p.pick*3.99):p.rank===1?5+Math.floor(p.pick*2.99):8+Math.floor(p.pick*1.99);
