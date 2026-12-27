@@ -32,7 +32,7 @@ function atlas(mat){
  const strokes=(x,y,w,n,pitch,size,c,seed=1)=>{g.fillStyle=c;for(let i=0;i<n;i++){let u=0,k=seed*7+i*13;const end=w*(i===n-1?.62:.88+.12*((k*37)%10)/10);while(u<end){k=(k*31+17)%101;const a=size*(.55+.5*(k%7)/7);g.fillRect(x+u,y+i*pitch,Math.min(a,end-u),size*.30);g.fillRect(x+u,y+i*pitch+size*.45,Math.min(a*.8,end-u),size*.28);u+=a+size*.22;}}};
  for(let i=1;i<=17;i++)for(let b=0;b<2;b++)label('row'+i+b,256,72,'#25282c',t=>{
   (b?[['C','通路側','Aisle'],['D','窓 側','Window']]:[['A','窓 側','Window'],['B','通路側','Aisle']]).forEach(([letter,jp,en],j)=>{const u=.245+j*.51;
-   t(i+letter,.69,u-.034,.509,'#f8f7ed','bold',.256);t(jp,.255,u+.143,.374,'#f8f7ed','bold',.177);t(en,.178,u+.142,.665,'#f8f7ed','bold',.163);});});
+   t(i+letter,.62,u-.070,.515,'#f8f7ed','bold',.215);t(jp,.235,u+.150,.374,'#f8f7ed','bold',.158);t(en,.175,u+.148,.665,'#f8f7ed','bold',.150);});});
  // ---- Instruments, Kuro 383 cab (Commons 67). Scales run through 240 degrees, the middle value on top.
  const dial=(id,paint)=>label(id,300,300,'#14181b',(t,w,h)=>{
   const c=w/2,R=w*.485,mark=(a,r0,r1,b,ink)=>{g.save();g.translate(c,c);g.rotate(a);g.fillStyle=ink;g.fillRect(-b/2,-R*r1,b,R*(r1-r0));g.restore();},
@@ -98,6 +98,8 @@ function atlas(mat){
  label('extinguisher',160,44,'#c02a22',t=>t('消　火　器',.60,.5,.53,'#fff'));
  label('doorNote',180,44,'#f0eee8',(t,w,h)=>{g.fillStyle='#c4342c';g.fillRect(0,0,w,h*.42);strokes(w*.12,h*.10,w*.7,1,8,16,'#f6e6e4',3);strokes(w*.08,h*.55,w*.8,1,8,14,'#4b4f51',7);});
  label('notice',250,180,'#f1f1ec',(t,w,h)=>{for(let k=0;k<3;k++){g.fillStyle='#3d4143';g.beginPath();g.arc(w*.05,h*(.13+k*.29),3,0,TAU);g.fill();strokes(w*.09,h*(.10+k*.29),w*.84,2,15,13,'#3d4143',k+3);strokes(w*.09,h*(.265+k*.29),w*.80,2,11,8,'#6a6e70',k+8);}});
+ // Small warning on the pillars: a triangle and a few lines too fine to read in the photographs (Commons 11, 383_41).
+ label('pillarNote',150,64,'#efeee8',(t,w,h)=>{g.fillStyle='#e8a21c';g.beginPath();g.moveTo(w*.18,h*.16);g.lineTo(w*.32,h*.80);g.lineTo(w*.04,h*.80);g.fill();t('!',.42,.18,.56,'#2a2622');strokes(w*.38,h*.18,w*.56,4,h*.18,9,'#63676a',6);});
  label('note',150,60,'#eeeee8',(t,w,h)=>strokes(w*.07,h*.16,w*.86,3,16,11,'#53575a',5));
  label('order',180,92,'#f4f3ee',(t,w,h)=>{g.fillStyle='#e8792a';g.fillRect(0,0,w,h*.20);g.strokeStyle='#e8792a';g.lineWidth=4;g.strokeRect(2,2,w-4,h-4);strokes(w*.10,h*.05,w*.6,1,8,10,'#fbe9dc',3);for(let k=0;k<3;k++){const x=w*(.09+k*.30),s=h*.46;g.fillStyle='#33373a';for(let i=0;i<7;i++)for(let j=0;j<7;j++)if((i*5+j*3+k*7+i*j)%3!==1||((i<2||i>4)&&j<2)||(i<2&&j>4))g.fillRect(x+i*s/7,h*.30+j*s/7,s/7,s/7);strokes(x,h*.84,s,1,8,8,'#55595b',k+1);}});
  for(let i=1;i<=6;i++)label('carNo'+i,230,56,'#e9e6d9',t=>t(['クロ','モハ','サハ','モハ','サハ','クモハ'][i-1]+'383-'+(i===4||i===5?104:4),.70));

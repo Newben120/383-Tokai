@@ -15,45 +15,50 @@ function data(name,size,fn) {
  tx.name='C.'+name;tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.colorSpace=T.SRGBColorSpace;
  tx.minFilter=T.LinearMipMapLinearFilter;tx.magFilter=T.LinearFilter;tx.generateMipmaps=true;tx.anisotropy=4;tx.needsUpdate=true;return tx;
 }
-/** Repeats per metre of the cloths and floors: a check of the ordinary moquette is 5.2 mm, an island of the Green one about 15 mm. */
-export const FABRIC=[3.0,3.4],CARPET=2,LINO=3.4;
+/** Repeats per metre of the cloths and floors: a knot cell of the ordinary moquette is 4.3 mm, a patch of the Green one about 15 mm. */
+export const FABRIC=[3.634,3.4],CARPET=2,LINO=3.4;
 const lerp=(a,b,t)=>a.map((x,k)=>x+(b[k]-x)*t),ease=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 // Both weaves are drawn from rules read off the photographs (size, order and share of the colours), never sampled from them.
 function cloth(green) {
  const n=noise(383699);
  if(!green){
-  // A checkerboard of raised cream knots; the gaps show coloured warp that runs in soft vertical bands:
-  // red, green, and half cells of blue beside orange.
-  const K=64,run=Array.from({length:K},()=>n()),odd=Array.from({length:K*K},()=>n()),lift=Array.from({length:K*K},()=>.90+.2*n());
-  const red=[112,80,74],leaf=[74,94,80],blue=[70,92,106],amber=[126,108,78],cream=[158,163,147],gap=[50,55,49];
-  return data('ordinary-checkerboard-knot-weave',512,(x,y,r)=>{
-   const i=x>>3,j=y>>3,u=(x&7)/7,w=(y&7)/7,k=j*K+i,edge=Math.min(u,1-u,w,1-w);let c;
-   if((i+j)&1){const dome=ease(-.16,.16,edge);c=lerp(gap,cream,dome);c=c.map(v=>v*lift[k]*(u>.38&&u<.6&&w>.5?.93:1));}
-   else{const h=.55*run[i]+.45*odd[k];c=h<.34?leaf:h<.50?red:h<.62?leaf:(u<.55?blue:amber);c=lerp(gap,c,.62+.38*ease(0,.2,Math.min(u,1-u)));}
-   const yarn=.95+.10*r();return c.map(v=>v*yarn);
+  // Rows of broad cream knots set brickwise (Commons 11 and 12). Below every knot the warp shows as two strands, and each
+  // column keeps its pair of colours for a hand's breadth: teal, maroon, leaf green or amber, over a dark ground.
+  const K=64,N=n,col=Array.from({length:K*8},()=>[n(),n()]),lift=Array.from({length:K*K},()=>[.84+.26*n(),(n()-.5)*.9,n()]);
+  const teal=[82,114,124],maroon=[122,84,80],leaf=[84,110,88],amber=[152,120,80],slate=[88,92,92],cream=[180,180,169],gap=[56,59,57];
+  const pick=v=>v<.27?teal:v<.52?maroon:v<.76?leaf:v<.86?amber:slate;void N;
+  return data('ordinary-knotted-weave',512,(x,y,r)=>{
+   const i=x>>3,j=y>>3,u=(x&7)+.5,w=(y&7)+.5,[a,o,q]=lift[j*K+i];let c;
+   if((i+j)&1){
+    // Knot: broad at the head, drawn in to three threads at the foot.
+    const half=w<4.6?3.9:3.2,e=Math.abs(u-4-o*.3),body=ease(half+.35,half-.75,e)*ease(-.2,1.2,w)*(w>5?.55+.45*Math.cos((u-4)*2.1)**2:1)*ease(8.6,6.4,w);
+    c=lerp(gap,cream.map(v=>v*a),body);
+   }else{const band=((y>>6)+(i*5>>2))&7,[p,t]=col[(i%K)*8+band],s=u<4?pick((p+q*.16)%1):pick((t+q*.16)%1),d=Math.abs(u<4?u-2.1:u-5.9);c=lerp(gap,s,(.25+.75*ease(1.9,.7,d))*(.80+.20*Math.cos(w*.8)));}
+   const yarn=.94+.12*r();return c.map(v=>v*yarn);
   });
  }
- // Cut pile with fine upright ribs: small ragged lozenges of pale mauve grey strewn over blue, and dark slate shards between them.
- const layer=(N,share,lo,hi,tall)=>({N,t:Array.from({length:N*N},()=>[n(),n(),n()<share?lo+(hi-lo)*n():0,(n()<.5?-1:1)*(.10+.42*n()),n(),tall*(.8+.4*n())])});
- const isles=layer(17,1,.48,.74,1.05),shards=layer(17,.42,.26,.44,1.3),near=(L,X,Y,rag)=>{
+ // Cut pile with fine upright ribs. Small many-sided petals of grey blue, slate and dusty mauve lie close together over a
+ // middling blue, little darker than themselves; here and there one is navy (Commons 72, 383_4 and 10).
+ const layer=(N,share,lo,hi)=>({N,t:Array.from({length:N*N},()=>[n(),n(),n()<share?lo+(hi-lo)*n():0,n()*Math.PI,n(),4+Math.floor(n()*3),n()])});
+ const petals=layer(26,1,.40,.60),dabs=layer(26,.75,.24,.42),near=(L,X,Y)=>{
   const U=X*L.N,V=Y*L.N,i=Math.floor(U),j=Math.floor(V);let hit=null,top=-1;
   for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const t=L.t[(((j+dj)%L.N)+L.N)%L.N*L.N+(((i+di)%L.N)+L.N)%L.N];if(!t[2])continue;
-   const dx=U-i-di-t[0],dy=V-j-dj-t[1],cs=Math.cos(t[3]),sn=Math.sin(t[3]),d=t[2]-(Math.abs(dx*cs+dy*sn)**1.35+(Math.abs(dy*cs-dx*sn)*t[5])**1.35)**.7407+rag;if(d>0&&t[4]>top){top=t[4];hit=[t,d]}}
+   const dx=U-i-di-t[0],dy=(V-j-dj-t[1])*.86,k=t[5],f=2*Math.PI/k,a=Math.atan2(dy,dx)+t[3],q=((a%f)+f)%f-f/2,d=t[2]-Math.hypot(dx,dy)*Math.cos(q)/Math.cos(f/2)*.82;if(d>0&&t[4]>top){top=t[4];hit=[t,d]}}
   return hit;};
- const pale=[126,124,126],mauve=[118,109,107],blue=[92,102,114],mid=[72,77,89],teal=[70,81,90],navy=[58,60,69];
- return data('green-islands-ribbed-pile',512,(x,y,r)=>{
-  const X=x/512,Y=y/512,rag=.075*Math.sin(y*1.1)+.07*Math.sin(x*.9+y*.4),rib=x%4<2,low=Math.sin((X*3+Y*2)*Math.PI*2)+Math.sin((X*2-Y*5)*Math.PI*2+1.3);
-  let c=lerp(mid,teal,ease(-1,1,low));
-  const h=near(isles,X,Y,rag);if(h){const q=h[0][4]<.36?mauve:h[0][4]<.66?blue:pale;c=lerp(c,q,(h[1]<.10&&!rib?.35:h[0][4]>.8&&!rib?.55:.92)*(.72+.28*(h[0][0]*7%1)));}
-  const d=near(shards,X,Y,rag*.5);if(d&&!(h&&h[0][4]>.60))c=navy;
-  const yarn=(rib?1.05:.93)*(.95+.1*r());return c.map(v=>v*yarn);
+ const ground=[104,112,127],tones=[[126,135,149],[139,142,150],[112,124,143],[142,135,139],[119,130,139],[131,135,146]],navy=[86,92,110];
+ return data('green-petals-ribbed-pile',512,(x,y,r)=>{
+  const X=x/512,Y=y/512,rib=x%4<2,low=Math.sin((X*3+Y*2)*Math.PI*2)+Math.sin((X*2-Y*5)*Math.PI*2+1.3);
+  let c=ground.map(v=>v*(1+.05*low));
+  const h=near(petals,X,Y);if(h){const q=tones[Math.floor(h[0][6]*tones.length)];c=lerp(c,q,(h[1]<.05?.45:.86)*(.8+.2*h[0][4]));}
+  const d=near(dabs,X,Y);if(d&&(!h||h[0][4]<.62))c=lerp(c,d[0][6]<.45?navy:tones[Math.floor(d[0][6]*5.9)],.80);
+  const yarn=(rib?1.045:.945)*(.955+.09*r());return c.map(v=>v*yarn);
  });
 }
 function floor(green) {
  if(green){
   // Loop-pile tiles of half a metre with a visible joint: brown grey with rust, blue and pale flecks.
   return data('green-carpet-tile',512,(i,j,r)=>{
-   const p=r(),c=p<.10?[92,98,112]:p<.20?[134,96,72]:p<.31?[146,136,120]:p<.45?[74,64,55]:[112,99,84],loop=((i>>1)+(j>>1))&1?6:-6,seam=Math.min(i,j)<2?-26:0,g=(r()-.5)*16;
+   const p=r(),c=p<.10?[94,99,110]:p<.20?[130,100,80]:p<.31?[146,137,123]:p<.45?[78,69,61]:[110,99,86],loop=((i>>1)+(j>>1))&1?6:-6,seam=Math.min(i,j)<2?-26:0,g=(r()-.5)*16;
    return c.map(v=>v+loop+g+seam);
   });
  }
@@ -88,13 +93,18 @@ export function palette(shared) {
   add('fabric'+i,.932,0,{map:a,bumpMap:a,bumpScale:.00027});
   add('floor'+i,i?.95:.46,0,{map:b,bumpMap:b,bumpScale:i?.0006:.00005})
  }
- const cotton=data('cotton',128,(i,j,r)=>{const k=222+Math.round(r()*16)+(i%2===0?7:0)+(j%3===0?8:0);return [k,k,k]});
+ const cotton=data('cotton',128,(i,j,r)=>{const k=234+Math.round(r()*7)+((i+j)&1?4:0);return [k,k,k-1]});
+ // Pedestal of the Green seats: staggered slots punched in sheet metal (383_10). One tile is 8 slots by 8 rows.
+ const punched=data('punched-slots',128,(i,j)=>{const row=j>>4,u=((i+(row&1)*8)%16+.5)/16,v=((j&15)+.5)/16,q=Math.max(0,Math.abs(u-.5)-.24),d=Math.hypot(q,(v-.5)*.9);return d<.17?[34,37,42]:d<.24?[120,125,132]:[206,210,214]});
+ add('punched',.55,.12,{map:punched});
  // Ordinary: rows of salmon chevrons that close into scales with a small lozenge inside. Green: triangles between level lines.
  for(const green of [false,true]){
-  const textile=data('curtain-'+(green?'cool-triangles':'salmon-scales'),256,(i,j,r)=>{
+  const textile=data('curtain-'+(green?'grey-triangles':'rose-scales'),256,(i,j,r)=>{
    const x=i/256,y=j/256;let c;
-   if(green){const row=y*8,v=row-Math.floor(row),u=x*8+(Math.floor(row)%2)*.5,t=Math.abs(2*(u-Math.floor(u))-1);c=v<.13?[158,161,170]:Math.abs(v-.13-.87*(1-t))<.13?[166,169,178]:v<.13+.87*(1-t)?[204,205,209]:[190,192,198];}
-   else{const a=(x+y)*8+16,b=(y-x)*8+16,f=a-Math.floor(a),g=b-Math.floor(b),e=Math.min(f,g),q=Math.min(f,g,1-f,1-g);c=e<.16?[172,142,132]:Math.min(1-f,1-g)<.10?[204,195,186]:Math.abs(q-.33)<.05?[194,186,177]:[182,175,167];}
+   if(green){const row=y*8,v=row-Math.floor(row),u=x*8+(Math.floor(row)%2)*.5,t=Math.abs(2*(u-Math.floor(u))-1);c=v<.14?[164,164,164]:Math.abs(v-.14-.86*(1-t))<.13?[172,172,172]:v<.14+.86*(1-t)?[206,205,203]:[190,189,187];}
+   else{
+    // Overlapping scales: rows of arches in dusty rose, the ground pale, each arch with a paler core.
+    const row=y*8,k=Math.floor(row),v=row-k,u=x*8+(k&1)*.5,q=2*(u-Math.floor(u))-1,arch=.92-.62*q*q,e=v-arch;c=Math.abs(e)<.13?[174,152,149]:Math.abs(e+.34)<.09?[180,160,156]:v<.10?[176,155,151]:[197,186,179];}
    const yarn=1+(r()+r()-1)*.07+(i%3===0?-.03:.01)+(j%3===0?.02:0);return c.map(k=>k*yarn);
   });
   add(green?'curtain1':'curtain',.98,0,{map:textile,bumpMap:textile,bumpScale:.00016,side:T.DoubleSide});
@@ -137,7 +147,7 @@ export function palette(shared) {
  });
  add('tread',.91,.025,{map:grit,bumpMap:grit,bumpScale:.00055});
  const tiles=wcTile();add('lavFloor',.71,0,{map:tiles,bumpMap:tiles,bumpScale:.0004});
- add('cover',.88,0,{map:cotton,bumpMap:cotton,bumpScale:.00019});
+ add('cover',.90,0,{map:cotton,bumpMap:cotton,bumpScale:.00006});
  const shadow=data('penumbra',64,(i,j)=>{const k=255*Math.pow(Math.max(0,1-((i-31.5)**2+(j-31.5)**2)/1024),1.54);return [k,k,k]});
  shadow.colorSpace=T.NoColorSpace;
  mat.ao=new T.MeshBasicMaterial({color:0x17191e,vertexColors:true,alphaMap:shadow,transparent:true,opacity:.37,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});

@@ -89,7 +89,8 @@ for(const car of FORMATION){
  chk(Math.abs(first.elements[8]-second.elements[8])+Math.abs(first.elements[0]-second.elements[0])>1.9,id+'pair reverses');
  if(car.no===2){
   const z=f.seats.levels[0].node.children.find(o=>o.name.includes('accessible')&&o.name.includes('seat-base'));
-  const fixed=positions(z);change({rotate:0});chk(positions(z).equals(fixed),id+'stationary single seat / proven model exception');
+  // Phase 3: the accessible seat turns too (383_41, 42 and 43 show it with its back to the bulkhead and a pedal on its pedestal).
+  const turned=positions(z).clone();change({rotate:0});const q=positions(z);chk(Math.abs(turned.elements[0]-q.elements[0])>1.9,id+'accessible seat reverses');
  }
  state.forceDetail=false;
  for(const x of [s.aft+.55,s.row1-s.pitch*5.2,s.fore-.32]){
