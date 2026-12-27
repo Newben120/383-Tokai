@@ -1,0 +1,5 @@
+const {chromium,devices}=require('playwright');const out=process.argv[2],which=process.argv[3];
+(async()=>{const b=await chromium.launch(),phone=which==='phone';const c=await b.newContext(phone?{...devices['iPhone 13'],defaultBrowserType:undefined}:{viewport:{width:1200,height:760}}),p=await c.newPage(),bad=[];
+p.on('pageerror',e=>bad.push('ERR '+e));p.on('response',r=>{if(r.status()>=400)bad.push(r.status()+' '+r.url())});p.on('console',m=>{if(m.type()==='error')bad.push('CON '+m.text())});
+for(const [n,q] of phone?[['p1','?car=1&view=salon']]:[['d1','?car=1&view=panorama'],['d3','?car=3&view=seat']]){const t=Date.now();await p.goto('https://newben120.github.io/383-Tokai/index.html'+q,{waitUntil:'load',timeout:60000});await p.waitForTimeout(phone?26000:17000);await p.screenshot({path:`${out}/${n}.png`,timeout:60000});console.log(n,Date.now()-t,'ms','over',await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth));}
+console.log('problems',bad.length,bad.slice(0,5).join(' | '));await b.close();})().catch(e=>{console.log('FAIL',String(e).slice(0,300));process.exit(1)});
