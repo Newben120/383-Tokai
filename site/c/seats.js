@@ -87,26 +87,28 @@ function strap(b,key,c,line,z,w,t=.0035){const N=line.length,n=line.map((p,i)=>{
 const inset=(path,cx,cy,k)=>path.map(([x,y])=>[cx+(x-cx)*k,cy+(y-cy)*k]);
 /** Ordinary: a fine slack net under an elastic cord. Green: a cloth bag with a hemmed window of net low down (383_10, 37). */
 function pocket(b,seat,z,g){
- const w=g?.118:.156,top=g?.150:.262,base=g?.068:.030,K=g?9:19,run=g?.045:.050,bow=g?.004:.015,x0=g?-.0985:-.0935;
- const sag=q=>(g?0:.016)*(1-(q/w)**2),at=(q,y,o=0)=>[x0-bow*Math.sin(Math.PI*Math.min(1,(y-base)/(top-base)))*(1-.5*(q/w)**2)-o,y-sag(q)*(y-base)/(top-base),z+q];
+ const w=g?.118:.142,top=g?.150:.295,base=g?.068:.108,K=g?9:13,run=g?.045:.088,bow=g?.004:.014,x0=g?-.0985:-.0935;
+ const sag=q=>(g?0:.006)*(1-(q/w)**2),at=(q,y,o=0)=>[x0-bow*Math.sin(Math.PI*Math.min(1,(y-base)/(top-base)))*(1-.5*(q/w)**2)-o,y-sag(q)*(y-base)/(top-base),z+q];
  if(g){
   const W=.176,bag=[.012,.045,.10,.165,.205,.232].map((y,i)=>[-1,-.96,-.6,0,.6,.96,1].map(u=>[-.0855-.0115*Math.sin(Math.PI*Math.min(1,(y+.02)/.27))*(1-Math.abs(u)**3),y-.004*(1-u*u)*(i===5?1:0),z+u*W,i===5?.9:i===0?.8:1]));
   b.skin(seat,0xd2d1d0,bag,{closed:false,uv:FABRIC[1],flip:false});
   b.plate('base',0x3c4250,-.0962,(top+base)/2,z,w*2+.004,top-base+.004,.0016,.006,[0,-Math.PI/2,0],{n:1,back:false});
   b.bezel(seat,0xc6c6c6,-.0964,(top+base)/2,z,w*2+.022,top-base+.022,.010,[[0,0],[.001,.0035],[.009,.0035],[.011,.001]],[0,-Math.PI/2,0],{n:1,uv:FABRIC[1]});
  }
+ // Ordinary: the moquette seen through a fine black mesh, the coarse cords over it (383_33, 42).
+ else b.skin(seat,0x8b8a88,[base,.140,.170,.2015,.235,.265,top].map(y=>[-1,-.66,-.33,0,.33,.66,1].map(u=>{const p=at(u*w,y,0);return [p[0]+.0020,p[1],p[2]];})),{closed:false,uv:FABRIC[0],flip:false});
  for(let j=0;j<=K;j++)for(const dir of [-1,1]){
   let q0=-w+j*2*w/K,q1=q0+dir*run*(top-base)/.15,y0=base,y1=top;if(Math.abs(q1)>w){const lim=q1<0?-w:w;y1=base+(top-base)*(lim-q0)/(q1-q0);q1=lim}
   if(y1<=y0+.008)continue;const t=g?.0011:.0010;
-  const m=(u,o)=>at(lerp(q0,q1,u)+o,lerp(y0,y1,u));
-  for(const [a,e] of [[0,.5],[.5,1]])b.quad('base',g?0xb9bda6:0x7b807a,m(a,-t),m(a,t),m(e,t),m(e,-t));
+  const m=(u,o)=>at(lerp(q0,q1,u)+o,lerp(y0,y1,u),g?0:.0012);
+  const thin=!g&&dir*Math.sign(z)>0?.55:1;for(const [a,e] of g?[[0,.5],[.5,1]]:[[0,.25],[.25,.5],[.5,.75],[.75,1]])b.quad('base',g?0xb9bda6:thin<1?0x54564f:0x7d7f77,m(a,-t*thin),m(a,t*thin),m(e,t*thin),m(e,-t*thin));
  }
  if(!g){const n=6,q=i=>-w+2*w*i/n;b.pipe('base',0x2c2f2e,Array.from({length:n+1},(_,i)=>at(q(i),top,.001)),.0032,5);b.pipe('base',0x2c2f2e,[at(-w,base,.001),at(w,base,.001)],.0022,4);}
 }
 function handle(b,z,outer){
  // One moulded loop set over the outer shoulder: two bars side by side, their foot a solid plate.
- const path=[[.2150,.585],[.2130,.650],[.2030,.702],[.180,.735],[.140,.747]],row=x=>path.map(([q,y])=>[x,y,z+outer*q]);
- b.pipe('gloss',HANDLE,[...row(.022),...row(-.050).reverse()],[.0085,.0095],8,{closed:true,bend:.022,steps:3});
+ const path=[[.2155,.575],[.2150,.688],[.2075,.727],[.1860,.7465],[.1340,.7510]],row=x=>path.map(([q,y])=>[x,y,z+outer*q]);
+ b.pipe('gloss',HANDLE,[...row(.022),...row(-.050).reverse()],[.0085,.0095],8,{closed:true,bend:.026,steps:4});
  b.plate('gloss',HANDLE,-.014,.562,z+outer*.2115,.088,.082,.018,.026,[0,outer>0?0:Math.PI,0],{n:3,bevel:.005});
 }
 const PLASTIC=0x4b4e50,CHEEKS=0x47494b,CAP=0x737b79,DARK=0x3f4245,SLATE=0x46505f,SHADE=0x4b515b,HANDLE=0x676c6a,STEELS=0xb5b2a8;
@@ -115,7 +117,9 @@ const PLASTIC=0x4b4e50,CHEEKS=0x47494b,CAP=0x737b79,DARK=0x3f4245,SLATE=0x46505f
 export const SEAT={ordinary:{z:.772,half:.230,arm:.474},green:{z:.740,half:.240,arm:.479},single:{z:1.022,arm:.236}};
 /** The ordinary seat stands this much lower on its pedestal than first drawn (Commons 11 and 73 against window and waist). */
 export const DROP=.055;
-const STAY=[{length:.325,lean:.84},{length:.280,lean:.84}];
+// Ordinary back, read off 383_33 with the width of the cover as the scale: the board ends .06 m under the hem and is
+// .234 m high, its lowest .06 m narrower and hung .05 m below the ends of its stays; the pocket opens at .295 m.
+const STAY=[{length:.380,lean:.715},{length:.280,lean:.84}];
 function outlines(mat,green,single,fine,aux=false) {
  let store=memo.get(mat);
  if(!store)memo.set(mat,store=new Map());
@@ -212,19 +216,30 @@ function outlines(mat,green,single,fine,aux=false) {
    }else pad.box('base',0x565242,0,0,z,.062,.022,.272);
   }
   // Table: board under a round latch, carried by two swinging stays.
-  const tw=g?.400:.330,th=g?.262:.208,L=STAY[+g].length;
-  if(!fine){tray.box('base',0x747876,0,th/2-.020,z,.018,th,tw);
+  const tw=g?.400:.314,th=g?.262:.234,dn=g?.020:.051,L=STAY[+g].length,mid=th/2-dn;
+  if(!fine){tray.box('base',0x747876,0,mid,z,.018,th,tw);
    if(g)rest.wire('base',PLASTIC,[[-.02,h-.01,z-.17],[-.02,h+.05,z-.14],[-.02,h+.05,z+.14],[-.02,h-.01,z+.17]],.012,4);
    else rest.wire('base',0x66706f,[[-.014,h+.018,z+outer*.16],[-.014,h-.01,z+outer*.215],[-.014,h-.24,z+outer*.224]],.016,4);
    continue;}
-  tray.plate('base',0x767a78,-.0045,th/2-.020,z,tw,th,.013,.028,[0,-Math.PI/2,0],{n:3});
-  tray.plate('base',0xdad7cb,.0045,th/2-.020,z,tw-.004,th-.004,.009,.027,[0,Math.PI/2,0],{n:3});
-  tray.rod('base',0xc5c3b8,.0088,th*.62,z+.105,.0094,th*.62,z+.105,.037,18);tray.rod('base',0xd2cfc3,.0092,th*.62,z+.105,.0099,th*.62,z+.105,.032,18);
-  tray.tag('order',-.0116,th-.056,z-tw*.5+.082,.112,.057,-1,0);
-  for(const d of [-1,1]){stay.prism('base',0x3c4042,[[-.010,-.012],[.010,-.010],[.011,L-.010],[.004,L+.012],[-.008,L+.010],[-.012,L-.012]],z+d*(tw/2+.004),.013,{bevel:.003});stay.rod('metal',0x9b9e9b,0,L,z+d*(tw/2-.006),0,L,z+d*(tw/2+.011),.008,8);}
-  // Latch: a flat arch over a notch in the upper edge of the board, with a short lever in it; pocket below.
-  {const y=.045+L-.020+th,X=-.1140;tray.plate('base',0x4f5354,-.0113,th-.036,z,.070,.032,.0010,.015,[0,-Math.PI/2,0],{n:3,back:false});rest.plate('base',0x5d615f,-.0925,y+.004,z,.060,.056,.030,.028,[0,-Math.PI/2,0],{n:4});
-   rest.pipe('gloss',0x686d6b,[[X,y-.012,z-.034],[X,y+.010,z-.0335],[X,y+.028,z-.022],[X,y+.035,z],[X,y+.028,z+.022],[X,y+.010,z+.0335],[X,y-.012,z+.034],[X,y-.012,z-.034]],[.0052,.0026],6,{up:[1,0,0]});rest.plate('gloss',0x777c7a,X-.0005,y+.002,z,.0100,.056,.005,.004,[0,-Math.PI/2,0],{n:2});}
+  if(g){
+   tray.plate('base',0x75766f,-.0045,mid,z,tw,th,.013,.028,[0,-Math.PI/2,0],{n:3});
+   tray.plate('base',0xdad7cb,.0045,mid,z,tw-.004,th-.004,.009,.027,[0,Math.PI/2,0],{n:3});
+  }else{
+   tray.plate('base',0x75766f,-.0045,th-dn-.0865,z,tw,.173,.013,.020,[0,-Math.PI/2,0],{n:4});
+   tray.plate('base',0x6f7069,-.0036,.020-dn+.030,z,.256,.100,.012,.006,[0,-Math.PI/2,0],{n:2});
+   tray.plate('base',0x9d9e8c,.0045,th-dn-.0865,z,tw-.004,.169,.009,.019,[0,Math.PI/2,0],{n:4});
+   tray.plate('base',0x9d9e8c,.0042,.020-dn+.030,z,.252,.096,.0086,.006,[0,Math.PI/2,0],{n:2});
+  }
+  tray.rod('base',g?0xc5c3b8:0x8b8c7b,.0088,th*.62,z+.105,.0094,th*.62,z+.105,.037,18);tray.rod('base',g?0xd2cfc3:0x969785,.0092,th*.62,z+.105,.0099,th*.62,z+.105,.032,18);
+  tray.tag('order',-.0116,th-dn-(g?.036:.066),z-tw*.5+(g?.082:.076),.112,.057,-1,0);
+  // Ordinary: the stays stand under the wide part of the board, close beside its narrow foot.
+  for(const d of [-1,1]){const q=g?tw/2+.004:.1425,e=g?0:-.008;stay.prism('base',g?0x3c4042:0x444545,[[-.010,-.012],[.010,-.010],[.011,L-.010+e],[.004,L+.012+e],[-.008,L+.010+e],[-.012,L-.012+e]],z+d*q,.013,{bevel:.003});stay.rod('metal',0x9b9e9b,0,L+e/2,z+d*(q-(g?.010:.013)),0,L+e/2,z+d*(q+.007),g?.008:.006,8);}
+  // Latch (Commons 12): a smooth half ring on a plain plate, an upright lever in it, and a shallow cup in the upper edge of the board below.
+  {const y=.045+L-dn+th+.003,X=-.1125,R=g?.0365:.0300,ring=Array.from({length:13},(_,i)=>{const a=Math.PI*i/12;return [X,y+R*Math.sin(a),z-R*Math.cos(a)];});
+   rest.plate('base',0x63645d,-.0925,y,z,R*2-.001,R*2-.001,.030,R-.001,[0,-Math.PI/2,0],{n:6});
+   rest.pipe('gloss',0x74756d,[[X,y-.006,z-R],...ring,[X,y-.006,z+R]],[.0062,.0060],8,{up:[1,0,0]});rest.plate('gloss',0x7f8078,X-.0020,y+.003,z,.0110,R*1.6,.007,.0035,[0,-Math.PI/2,0],{n:2});
+   const cup=[[0,.60],[.55,.70],[.80,.92],[.93,1.30],[1,1.02]].map(([q,k])=>Array.from({length:13},(_,i)=>{const a=Math.PI*i/12;return [-.0113,th-dn-.0006-R*.80*q*Math.sin(a),z-R*.95*q*Math.cos(a),k*(1-.10*Math.cos(a))];}));
+   tray.skin('base',0x75766f,cup,{closed:false,flip:true});}
   pocket(rest,seat,z,g);
   if(g){
    rest.pipe('gloss',0x5f676b,[[-.012,h-.052,z-.189],[-.016,h-.006,z-.183],[-.020,h+.040,z-.158],[-.022,h+.056,z-.118],[-.022,h+.060,z],[-.022,h+.056,z+.118],[-.020,h+.040,z+.158],[-.016,h-.006,z+.183],[-.012,h-.052,z+.189]],[.0115,.0165],8,{bend:.03,steps:2,up:[1,0,0]});

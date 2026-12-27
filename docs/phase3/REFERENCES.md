@@ -52,9 +52,9 @@
 | 67 | [Series 383 Cab](https://commons.wikimedia.org/wiki/File:Series_383_Cab.jpg) | 快速踊り子、2023-07-11、CC BY-SA 4.0。前面ガラスの札が裏から「A6」と読める | **1号車の運転台の全体**。撮影位置と画角を逆算し、面と器具の寸法を求めた（`qa/phase3/R/cab67.md`） |
 | 72 | [Series383 Inside Green-car](https://commons.wikimedia.org/wiki/File:Series383_Inside_Green-car.jpg) | MaedaAkihiko、2021-10-30、CC BY-SA 4.0 | グリーン車の座席の正面、荷棚の読書灯と窓の繰り返し、天井灯 |
 | 73 | [Series383 Inside](https://commons.wikimedia.org/wiki/File:Series383_Inside.jpg) | MaedaAkihiko、2021-10-30、CC BY-SA 4.0 | 普通車の座席の正面、肩の取手、通路の床の赤茶色と映り込み |
-| 71 | [Series383 Information-board](https://commons.wikimedia.org/wiki/File:Series383_Information-board.jpg) | MaedaAkihiko、2021-10-30、CC BY-SA 4.0 | 客室表示器の本体と点灯の色 |
+| 71 | [Series383 Information-board](https://commons.wikimedia.org/wiki/File:Series383_Information-board.jpg) | MaedaAkihiko、2021-10-30、CC BY-SA 4.0 | 車内の写真ではなく、**側面の行先表示**（外装）。以前この欄に「客室表示器」と書いていたのは誤り |
 | 45 | [JRCkuro383 inside](https://commons.wikimedia.org/wiki/File:JRCkuro383_inside.jpg) | Rsa、2014-02-02、CC BY-SA 3.0 | 展望仕切の見え方、天井灯の継ぎ目と琥珀色の灯 |
-| 11, 12 | In a JR Central 383 … | Tbatb、2020-01-25、CC BY-SA 4.0 | 座席の背面、テーブル、柱カバーとカーテン |
+| 11, 12 | In a JR Central 383 … | Tbatb、2020-01-25、CC BY-SA 4.0 | 座席の背面、テーブル、柱カバーとカーテン、肩の取手が通路側と窓側の両方にあること（12は遠くに客室表示器も写る） |
 | 84, 85 | Sticker … | Tbatb、2020-01-25、CC BY-SA 4.0 | 背面テーブルの貼り紙 |
 | 75, 76 | Series383 saha383-12 … toilet | 快速踊り子、2024-11-30、CC BY-SA 4.0 | **増結編成の車両で、6両基本編成とは内装が違う**と分かった。便器の形の参考だけに使った |
 
@@ -81,7 +81,7 @@
 | グリーン車の座席・足掛け | 確認済み | N 1–16, 26, 90、Commons 72 | 座席の真横 |
 | 2号車1列目の車いす対応席 | 確認済み | N 39–43 | 反対側から見た姿 |
 | 荷棚、天井、灯具、床、カーテン、柱 | 確認済み | N 14, 25, 48–51、Commons 72, 73 | 天井点検蓋の全車の位置 |
-| 客室表示器 | 確認済み（形と色） | Commons 71、O 16 | 流れる文の全部。6か所のうち写真があるのは一部で、残りは同じ形と推定 |
+| 客室表示器 | 確認済み（形と色） | N 6・26・37・39・52、Commons 12、O 16 | 流れる文の全部。6か所のうち写真があるのは一部で、残りは同じ形と推定 |
 | 妻壁と荷物置場（1・2・3号車） | 確認済み | N 17, 27, 52, 53、O 28 | ― |
 | 妻壁と荷物置場（4・5号車） | 一部推定 | N 52 | 4号車の名古屋側にある閉じた板と業務用扉 |
 | 6号車の大窓の仕切 | 確認済み | N 37, 38、T 11、H 1 | ― |
