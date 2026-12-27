@@ -284,7 +284,7 @@ export function bindInterior(cars,lights,tex,seen){
     for(const mat of Array.isArray(o.material)?o.material:[o.material]){
       if(!mat?.isMeshStandardMaterial||!mat.userData.cabin||seen.has(mat))continue;
       seen.add(mat);
-      addProgram(mat,'d2portal2',{dRoom:lights.dRoom,dKey:lights.dKey,
+      addProgram(mat,'d2portal3',{dRoom:lights.dRoom,dKey:lights.dKey,
         dCoachInv:lights.dCoachInv,dCoachEnds:lights.dCoachEnds,dCoachLast:lights.dCoachLast,
         dApertures:{value:tex.cabin}},sh=>{
         sh.vertexShader=[
@@ -302,6 +302,8 @@ export function bindInterior(cars,lights,tex,seen){
         ].join('\n'));
         sh.fragmentShader=[
          'uniform vec3 dRoom;uniform sampler2D dApertures;',
+         // Both ends of each saloon, where the lamp lines stop: cars 1 to 6.
+         'vec2 dSaloon(float c){return c<.5?vec2(-6.51,7.17):c<1.5?vec2(-8.88,7.03):c<2.5?vec2(-8.05,8.9):c<3.5?vec2(-9.,8.91):c<4.5?vec2(-6.94,8.92):vec2(-6.9,8.92);}',
          'varying vec3 vDInside,vDCarKey,vDUp,vDRight,vDEye,vDFore;varying float vDCar;',
          'vec3 dPort(float side,vec2 xy){',
          ' vec2 uv=clamp((xy-vec2(-11.25,.65))/vec2(22.5,2.93),0.,1.);',
@@ -325,7 +327,7 @@ export function bindInterior(cars,lights,tex,seen){
           // solid angle, the receiving surface, and ambient daylight level.
           'float dFaceZ=dot(dNormal,vDRight);',
           'float dIr=dL*(.78-.36*dFaceZ)+dR*(.78+.36*dFaceZ);',
-          'vec3 dSkyTint=mix(vec3(.96,.79,.68),vec3(.79,.88,1.),smoothstep(.12,.59,vDCarKey.y));',
+          'vec3 dSkyTint=mix(vec3(.96,.79,.68),vec3(.845,.875,.905),smoothstep(.12,.59,vDCarKey.y));',
           'vec3 dPass=dRoom.y*(.07+.89*dIr)*(.82+.18*max(0.,dUp))*dSkyTint;',
           // Direct light can only reach the point if the projected ray meets a
           // modeled side pane. Broad masks remain antialiased at oblique angles.
@@ -337,8 +339,9 @@ export function bindInterior(cars,lights,tex,seen){
           'float dCover=clamp(.089+.64*dWindows,.073,.77)*dTrim;',
           'float dFront=step(vDCar,.5)*smoothstep(4.9,10.7,dP.x)+step(4.5,vDCar)*(1.-smoothstep(-10.4,-8.,dP.x));',
           'reflectedLight.directDiffuse*=clamp(.028+.38*dDirect+.14*dFront,.0,.57)*dTrim;',
-          'reflectedLight.indirectDiffuse=reflectedLight.indirectDiffuse*(dCover+.115*dFront)+diffuseColor.rgb*(dLight+dPass)*dTrim;',
-          'reflectedLight.indirectSpecular*=.23+.35*min(1.,dWindows)+.13*dFront;',
+          'reflectedLight.indirectDiffuse=mix(dot(reflectedLight.indirectDiffuse,vec3(.2126,.7152,.0722))*(diffuseColor.rgb+.02)/max(.02,dot(diffuseColor.rgb+.02,vec3(.2126,.7152,.0722))),reflectedLight.indirectDiffuse,.4)*(dCover+.115*dFront)+diffuseColor.rgb*(dLight+dPass)*dTrim;',
+          // Most rays that leave a surface in here meet the lit lining, not the sky: only a fifth keeps the colour of the probe.
+          'reflectedLight.indirectSpecular=mix(dot(reflectedLight.indirectSpecular,vec3(.2126,.7152,.0722))*vec3(1.02,1.,.95),reflectedLight.indirectSpecular,.2+.3*dFront)*(.23+.35*min(1.,dWindows)+.42*dFront);',
           'reflectedLight.directSpecular*=.10+.42*dDirect;',
           // The two lines of ceiling lamps mirrored in polished surfaces: the reflected ray is met with the lamp plane
           // and its edge is softened by the roughness and the distance.
@@ -346,7 +349,11 @@ export function bindInterior(cars,lights,tex,seen){
           'float dGloss=1.-smoothstep(.30,.62,roughnessFactor);',
           'if(dGloss>0.&&dRf.y>.03){',
           ' float dT=(3.16-dP.y)/dRf.y;vec2 dHit=dP.xz+dT*dRf.xz;float dSoft=.016+.30*roughnessFactor*min(dT,3.2)*.62;',
-          ' float dLamp=smoothstep(.250-dSoft,.250+dSoft,abs(dHit.y))*(1.-smoothstep(.585-dSoft,.585+dSoft,abs(dHit.y)))*(1.-smoothstep(8.6,9.3,abs(dHit.x)));',
+          ' float dLamp=smoothstep(.250-dSoft,.250+dSoft,abs(dHit.y))*(1.-smoothstep(.585-dSoft,.585+dSoft,abs(dHit.y)));',
+          // Past the end of the lamps a flat ray still smears their streak along the floor and picks up the bright end wall:
+          // the band thins out instead of being cut off. None of it reaches the vestibules.
+          ' vec2 dEnd=dSaloon(vDCar);float dOver=max(dHit.x-dEnd.y,dEnd.x-dHit.x);',
+          ' dLamp*=(.34+.66*(1.-smoothstep(-1.2,3.4,dOver)))*smoothstep(-.05,.25,min(dEnd.y-dP.x,dP.x-dEnd.x));',
           ' vec3 dFr=material.specularColor+(1.-material.specularColor)*pow(1.-clamp(dot(dVw,dLn),0.,1.),5.)*(1.-.75*roughnessFactor);',
           ' reflectedLight.directSpecular+=dRoom.x*3.1*dGloss*dLamp*dFr*mix(vec3(1.,1.,.97),vec3(1.,.95,.84),dGreen);',
           '}',

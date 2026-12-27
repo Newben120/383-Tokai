@@ -12,6 +12,8 @@ export const LAMP=[.250,.585],RACK={edge:.840,y:1.662,wall:1.205};
 const PANEL=[[2.070,0],[2.070,.196],[2.0725,.214],[2.082,.228],[2.110,.234]],
  GLOW=[[2.112,.250],[2.086,.259],[2.068,.292],[2.052,.35],[2.041,.42],[2.034,.49],[2.034,.545],[2.042,.572],[2.058,.585]],
  COVE=[[2.034,.654],[2.020,.80],[1.999,.93],[1.980,1.01],[1.954,1.075],[1.916,1.128],[1.868,1.165],[1.805,1.188],[1.735,1.200],[1.650,1.206]];
+/** Slate of the crew cabs, walls and ceiling alike (Commons 67; hobidas 2). */
+const CAB=0x5a5f64;
 const MINT=0xb6cdbf,CREAM=0xece8d6;
 function floor(ctx) {
  const {s,b,hi}=ctx;
@@ -22,7 +24,7 @@ function floor(ctx) {
   b.box('base',0x554f46,mid,-.011,0,L,.019,2*edge-.014);
   // Ordinary cars: glossy terracotta path between dark, speckled sheet that also runs up the foot of the wall.
   // The Green car is laid with carpet tiles from wall to wall.
-  const green=s.green&&g,z=green?.25:.268,fm=green?'floor1':'floor0',scale=green?CARPET:LINO,tone=g?(s.green?0xffffff:0x767a6d):0xb3b1a8;
+  const green=s.green&&g,z=green?.25:.268,fm=green?'floor1':'floor0',scale=green?CARPET:LINO,tone=g?(s.green?0xffffff:0x767a6d):0x8b918d;
   const rug=(z0,z1,key,tint)=>b.quad(key,tint,[x0,0,z0],[x0,0,z1],[x1,0,z1],[x1,0,z0],[z0*scale,x0*scale,z1*scale,x1*scale]);
   rug(-z,z,g&&!s.green?'aisle':fm,g&&!s.green?0xa8715c:tone);
   for(const d of [-1,1]){
@@ -65,7 +67,7 @@ function brow(ctx,d,profile){
   // Clipped points may coincide: start the quad at its widest corner, so that it has a normal.
   const size=k=>{const [a,b,c]=[q[(k+3)%4],q[k],q[(k+1)%4]],u=a.map((v,i)=>v-b[i]),w=c.map((v,i)=>v-b[i]);return Math.hypot(u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]);};
   let k=0;for(let n=1;n<4;n++)if(size(n)>size(k)*1.05)k=n;
-  if(size(k)>1e-6)b.quad('base',0x979b97,...q.slice(k),...q.slice(0,k));
+  if(size(k)>1e-6)b.quad('base',CAB,...q.slice(k),...q.slice(0,k));
  }
 }
 function ceiling(ctx) {
@@ -80,7 +82,7 @@ function ceiling(ctx) {
   // Over both vestibules and the cab the lining is a plain vault.
   for(let i=1;i<section.length;i++){
    const [p,q]=section[i-1],[r,t]=section[i];
-   for(const [a,e,cab] of [...(s.no===6?[[s.left,s.cab.partition,1],[s.cab.partition,s.aft,0]]:[[s.left,s.aft,0]]),...(s.green?[]:[[s.fore,s.right,0]])])b.rail('base',cab?0x979b97:0xe3e2db,a,e,[p,q*d],[r,t*d],d<0);
+   for(const [a,e,cab] of [...(s.no===6?[[s.left,s.cab.partition,1],[s.cab.partition,s.aft,0]]:[[s.left,s.aft,0]]),...(s.green?[]:[[s.fore,s.right,0]])])b.rail('base',cab?CAB:0xe3e2db,a,e,[p,q*d],[r,t*d],d<0);
   }
   run('base',middle,s.aft,s.fore,PANEL,d,i=>i>3?.6:1);
   run('base',shell,s.aft,s.fore,COVE,d,i=>1-.10*Math.max(0,i-4)/5);
@@ -120,7 +122,7 @@ function ceiling(ctx) {
   if(s.green&&u===s.fore)v=8.45; // the flat panel stops where the brow begins
   const x=.5*(u+v),l=v-u;
   if(l<.14)continue;
-  b.box('base',s.green&&u===s.fore||s.no===6&&u===s.left?0x828888:0xd1cec3,x,2.01,0,l,.037,2.233);
+  b.box('base',s.green&&u===s.fore||s.no===6&&u===s.left?CAB:0xd1cec3,x,2.01,0,l,.037,2.233);
   if((!s.green||u===s.left)&&(s.no!==6||v===s.right)){
    b.box('metal',0xa19d92,x,1.97,0,Math.min(1.192,l-.12),.049,.286);
    b.box('tube',0xd6d5d0,x,1.947,0,Math.min(1.165,l-.15),.021,.252);
@@ -178,12 +180,12 @@ function windows(ctx,d) {
   if(y1<=y0)return;
   // One set of stations for every piece, so that neighbours share all their corners.
   const xs=partition(x0,x1,gridX),ys=partition(y0,y1,gridY),at=(x,y)=>[x,y,d*Math.min(1.325,shoulder(s.car.floor,x,y))];
-  for(let i=1;i<xs.length;i++)for(let j=1;j<ys.length;j++){const q=[at(xs[i-1],ys[j-1]),at(xs[i-1],ys[j]),at(xs[i],ys[j]),at(xs[i],ys[j-1])];if(d<0)q.reverse();b.quad('base',0x5e666a,...q);}
+  for(let i=1;i<xs.length;i++)for(let j=1;j<ys.length;j++){const q=[at(xs[i-1],ys[j-1]),at(xs[i-1],ys[j]),at(xs[i],ys[j]),at(xs[i],ys[j-1])];if(d<0)q.reverse();b.quad('base',CAB,...q);}
  }
  // The gangway cab is drawn in toward the nose; its lining stays inside that skin.
  function drawn(x0,x1,y0,y1){
   if(x1<=x0)return;const turn=-CAB6_TAPER[0],Y=lin(y0,y1,Math.max(1,Math.ceil((y1-y0)/.12))),X=x1>turn&&x0<turn?[...lin(x0,turn,4),x1]:lin(x0,x1,4),at=(x,y)=>[x,y,d*lining6(s.car.floor,x,y)];
-  for(let i=1;i<X.length;i++)for(let j=1;j<Y.length;j++){const q=[at(X[i-1],Y[j-1]),at(X[i-1],Y[j]),at(X[i],Y[j]),at(X[i],Y[j-1])];if(d<0)q.reverse();b.quad('base',0x808780,...q);}
+  for(let i=1;i<X.length;i++)for(let j=1;j<Y.length;j++){const q=[at(X[i-1],Y[j-1]),at(X[i-1],Y[j]),at(X[i],Y[j]),at(X[i],Y[j-1])];if(d<0)q.reverse();b.quad('base',CAB,...q);}
  }
  function line(x0,x1,y0,y1){
   if(x1-x0<=.0001||y1-y0<=.0001)return;

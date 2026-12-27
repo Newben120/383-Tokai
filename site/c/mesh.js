@@ -208,6 +208,13 @@ export class Batch {
   const rr=Math.min(r,l*.45,h*.45,w*.45);
   this.loft(key,c,z,[[y-h/2,x,l-rr*1.25,w-rr*1.25,rr*.5],[y-h/2+rr,x,l,w,r],[y+h/2-rr,x,l,w,r],[y+h/2,x,l-rr*1.25,w-rr*1.25,rr*.5]],n)
  }
+ /** Add everything gathered in another batch, moved by a matrix (rotation and shift only). Lets a panel be drawn in its own plane. */
+ stamp(from,matrix){
+  nm.getNormalMatrix(matrix);
+  for(const [key,a] of from.groups){const b=this.use(key),base=b.p.length/3;
+   for(let j=0;j<a.p.length;j+=3){tmp.set(a.p[j],a.p[j+1],a.p[j+2]).applyMatrix4(matrix);b.p.push(tmp.x,tmp.y,tmp.z);tmp.set(a.n[j],a.n[j+1],a.n[j+2]).applyMatrix3(nm);b.n.push(tmp.x,tmp.y,tmp.z);}
+   for(const c of a.c)b.c.push(c);for(const u of a.uv)b.uv.push(u);for(const i of a.i)b.i.push(base+i);}
+ }
  geometries(id){
   const out=[];
   for(const [key,b] of this.groups){
