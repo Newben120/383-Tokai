@@ -4,11 +4,11 @@ from scipy.ndimage import gaussian_filter
 def load(p):
     import bpy
     im=bpy.data.images.load(p);im.colorspace_settings.name='Linear Rec.709';w,h=im.size;a=np.empty(w*h*4,'f4');im.pixels.foreach_get(a);return a.reshape(h,w,4)[::-1,:,:3].astype('f4')
-def rain(a,z,meta,n=60000,near=2.2,far=45.,power=.9,shutter=1/90.,fall=(4.2,6.8),wind=(.8,0.),gain=1.,lum=(.62,.70,.78),seed=1,size=(.0011,.0024),fog=.0,maxw=9.,tilt=0.):
+def rain(a,z,meta,n=60000,near=2.2,far=45.,power=.9,shutter=1/90.,fall=(4.2,6.8),wind=(.8,0.),gain=1.,lum=(.62,.70,.78),seed=1,size=(.0011,.0024),fog=.0,maxw=9.):
     h,w=a.shape[:2];r=np.random.default_rng(seed);k=meta['lens']/36*w;d=near+(far-near)*r.random(n)**(1/(1+power));u=r.uniform(-.06,1.06,n)*w;v=r.uniform(-.15,1.1,n)*h;D=r.uniform(*size,n);V=r.uniform(*fall,n)
     pan=(meta['pan'] or 0)/meta['d']*k # the camera turns: still drops sweep across at every distance
     L=np.stack([wind[0]*shutter*k/d+pan*r.uniform(.96,1.04,n),V*shutter*k/d],1);foc=meta['focus'];N=meta['fstop'];f=meta['lens']/1000;coc=np.abs(d-foc)/d*f*f/(N*(foc-f))/.036*w
-    px=D*k/d;wd=np.minimum(np.sqrt(px**2+coc**2+.8**2),maxw*w/2880);ln=np.hypot(L[:,0],L[:,1]);al=np.clip(px/wd,0,1)*np.clip(D*22/(np.maximum(ln,1)*d/k),.02,.6)*gain*r.uniform(.4,1.3,n)
+    px=D*k/d;wd=np.minimum(np.sqrt(px**2+coc**2+max(.8,w/1900)**2),maxw*w/2880);ln=np.hypot(L[:,0],L[:,1]);al=np.clip(px/wd,0,1)*np.clip(D*22/(np.maximum(ln,1)*d/k),.02,.6)*gain*r.uniform(.4,1.3,n)
     acc=np.zeros(h*w,'f4');m=np.maximum(2,(ln/np.maximum(.8,wd*.5)).astype(int));order=np.argsort(wd);zf=z.ravel()
     lv=np.clip(np.round(np.log2(np.maximum(wd,1.))*2).astype(int),0,9)
     for q in range(10): # same-width streaks share one blur

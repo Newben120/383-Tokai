@@ -20,7 +20,7 @@ for m in bpy.data.materials: # tail lamps burn red; rain film on everything outs
     t,N,L=nodes(m)
     if 'gate-tail-exit' in n or 'tail-spill' in n:
         e=next(q for q in t.nodes if q.type=='EMISSION');lk=e.inputs['Color'].links
-        v=N('ShaderNodeVectorMath');v.operation='MULTIPLY';v.inputs[1].default_value=(1,.060,.035)
+        v=N('ShaderNodeVectorMath');v.operation='MULTIPLY';v.inputs[1].default_value=(1,.026,.020)
         if lk:L(lk[0].from_socket,v.inputs[0]);L(v.outputs[0],e.inputs['Color'])
         else:e.inputs['Color'].default_value=(1,.022,.012,1)
         e.inputs['Strength'].default_value=C('tail')*(1. if 'exit' in n else .22)
