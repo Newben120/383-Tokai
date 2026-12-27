@@ -13,10 +13,10 @@ await MeshoptSimplifier.ready;
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS),doc=await io.read(process.argv[2]),root=doc.getRoot();
 const count=()=>{let n=0;for(const node of root.listNodes()){const m=node.getMesh();if(m)for(const p of m.listPrimitives())n+=(p.getIndices()?.getCount()??p.getAttribute('POSITION').getCount())/3}return Math.round(n)};
 const before=count();await doc.transform(dedup(),weld());
-// The shell, lamps and coupler keep their shape to 0.3 mm; bogies and underfloor to 3 mm, seats to 5 mm.
+// The shell, lamps and coupler keep their shape to 0.3 mm, the interior to 1.5 mm; bogies and underfloor to 3 mm.
 for(const mesh of root.listMeshes()){const users=root.listNodes().filter(n=>n.getMesh()===mesh),name=users[0]?.getName()||'',face=/^A\/|coupler|P21/.test(name);
  for(const prim of mesh.listPrimitives()){const p=prim.getAttribute('POSITION'),lo=p.getMin([]),hi=p.getMax([]),size=Math.max(...hi.map((v,i)=>v-lo[i]))||1;
-  simplifyPrimitive(prim,{simplifier:MeshoptSimplifier,ratio:face?.45:.15,error:(face?.0003:/^C\./.test(name)?.005:.003)/size,lockBorder:false});}}
+  simplifyPrimitive(prim,{simplifier:MeshoptSimplifier,ratio:face?.45:/^C\./.test(name)?.30:.15,error:(face?.0003:/^C\./.test(name)?.0015:.003)/size,lockBorder:false});}}
 // Repeated parts (seats, louvres) stay shared; only single parts are merged by material.
 const scene=root.listScenes()[0],car=scene.listChildren()[0],uses=new Map();
 for(const n of root.listNodes()){const m=n.getMesh();if(m)uses.set(m,(uses.get(m)||0)+1)}
