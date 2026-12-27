@@ -83,7 +83,7 @@ export function palette(shared) {
   const m=new T.MeshStandardMaterial({vertexColors:true,roughness,metalness,...params});
   m.name='C.'+key; m.userData.cabin=true;mat[key]=m;return m
  }
- add('base');add('metal',.356,.61);add('bright',.206,.83);add('velour',.926,.005);
+ add('base');add('frame');add('metal',.356,.61);add('bright',.206,.83);add('velour',.926,.005);
  add('glass',.122,.146,{transparent:true,opacity:.176,depthWrite:false,side:T.DoubleSide});
  add('cabglass',.134,.18,{transparent:true,opacity:.065,depthWrite:false,side:T.DoubleSide});
  add('shelfwindow',.64,.04,{transparent:true,opacity:.53,depthWrite:false,side:T.DoubleSide});
