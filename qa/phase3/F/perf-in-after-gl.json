@@ -2,81 +2,81 @@
  "backend": "WebGL 2",
  "views": {
   "salon1": {
-   "draw": 194,
-   "tri": 601455,
-   "render": 491.6,
+   "draw": 205,
+   "tri": 643307,
+   "render": 404.7,
    "lod": "012222"
   },
   "salon3": {
-   "draw": 441,
-   "tri": 816415,
-   "render": 539,
+   "draw": 459,
+   "tri": 868721,
+   "render": 456.3,
    "lod": "210122"
   },
   "salon6": {
-   "draw": 694,
-   "tri": 1196664,
-   "render": 577.4,
+   "draw": 716,
+   "tri": 1256418,
+   "render": 489.3,
    "lod": "222220"
   },
   "panorama1": {
-   "draw": 166,
-   "tri": 599653,
-   "render": 458.1,
+   "draw": 177,
+   "tri": 646501,
+   "render": 366.6,
    "lod": "012222"
   },
   "cab1": {
-   "draw": 116,
-   "tri": 505532,
-   "render": 350.6,
+   "draw": 123,
+   "tri": 532838,
+   "render": 271.3,
    "lod": "022222"
   },
   "cab6": {
-   "draw": 125,
-   "tri": 505307,
-   "render": 376.5,
+   "draw": 127,
+   "tri": 524823,
+   "render": 300.3,
    "lod": "222220"
   },
   "deck3": {
-   "draw": 243,
-   "tri": 592203,
-   "render": 373.6,
+   "draw": 260,
+   "tri": 635651,
+   "render": 285.7,
    "lod": "200222"
   },
   "deck2": {
-   "draw": 179,
-   "tri": 564609,
-   "render": 339.3,
+   "draw": 201,
+   "tri": 602919,
+   "render": 249.3,
    "lod": "102222"
   },
   "toilet5": {
-   "draw": 393,
-   "tri": 807143,
-   "render": 491.3,
+   "draw": 399,
+   "tri": 840295,
+   "render": 326.3,
    "lod": "222200"
   },
   "washroom3": {
-   "draw": 217,
-   "tri": 602073,
-   "render": 393.5,
+   "draw": 220,
+   "tri": 617549,
+   "render": 280.5,
    "lod": "220022"
   },
   "washroom3-low": {
-   "draw": 202,
-   "tri": 424561,
-   "render": 134.3,
+   "draw": 205,
+   "tri": 428197,
+   "render": 132.9,
    "lod": "220022"
   },
   "salon3-low": {
-   "draw": 421,
-   "tri": 618206,
-   "render": 223.2,
+   "draw": 439,
+   "tri": 658672,
+   "render": 224.6,
    "lod": "220122"
   },
   "salon3-night": {
-   "draw": 420,
-   "tri": 810651,
-   "render": 536.7,
+   "draw": 438,
+   "tri": 862957,
+   "render": 436.4,
    "lod": "220122"
   }
  }
