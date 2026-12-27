@@ -134,7 +134,7 @@ export function palette(shared) {
  add('gloss',.27,.03);
  // Satin metal sheet of the Green car's vestibule: fine pearly grain, soft vertical lights on the curves.
  const pearl=data('satin-metal-sheet',128,(i,j,r)=>{const l=238+9*(r()+r()-1)+8*(fieldAt(i/3,j/3,43)-.5);return [l,l,l]});
- add('satin',.40,.42,{map:pearl});lamplit(mat.satin,{pool:2.5,spot:3.6,blur:.13,metal:1});
+ add('satin',.40,.42,{map:pearl});lamplit(mat.satin,{pool:1.9,spot:3.3,blur:.13,metal:1});
  add('passage',.40,.05,{map:speck});lamplit(mat.passage,{pool:.52,spot:2.4,blur:.12});
  // Vestibule sheet: pale grey beige under a hard polish, pebbled a few millimetres deep in tone only.
  const pebble=data('vestibule-sheet',128,(i,j,r)=>{const l=232+26*(fieldAt(i/3,j/3,43)-.5)+14*(r()-.5);return [l,l,l]});

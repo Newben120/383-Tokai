@@ -3,7 +3,7 @@ import {HEM} from './mesh.js';
 import {STRIP} from './signs.js';
 export const PAINT={wall:0xdadbd7,warm:0xdad9cf,trim:0xb7b8b3,foot:0x5f5c54,chrome:0xb4b6b3,grey:0x8b887f,lining:0x969d94,liningGreen:0x9b9d94};
 /** Walls of the vestibules and passages: satin blue-grey metal sheet in the Green car (383_18, 27, 60, 83), pale laminate in the others (383_74-76). */
-export const SATIN=0x6b6f7a,skinOf=s=>s.green?['satin',SATIN]:['passage',0xcfcfc9];
+export const SATIN=0x73767f,skinOf=s=>s.green?['satin',SATIN]:['passage',0xcfcfc9];
 /** Drawing board on an upright wall: u to the right as seen by somebody facing it, y from the floor, o out of the wall. */
 export class Wall{
  constructor({b,hi},x,z,nx,nz){Object.assign(this,{b,hi,x,z,nx,nz,rot:[0,Math.atan2(nx,nz),0]});}
