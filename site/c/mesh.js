@@ -140,7 +140,7 @@ export class Batch {
    v.set((p[0]-l[0])/la+(r[0]-p[0])/ra,(p[1]-l[1])/la+(r[1]-p[1])/ra,(p[2]-l[2])/la+(r[2]-p[2])/ra);
    tmp.set((p[0]-d[0])/da+(u[0]-p[0])/ua,(p[1]-d[1])/da+(u[1]-p[1])/ua,(p[2]-d[2])/da+(u[2]-p[2])/ua);
    v.cross(tmp).multiplyScalar(-sg);if(v.lengthSq()<1e-12)v.set(0,1,0);v.normalize();
-   b.p.push(p[0],p[1],p[2]);b.n.push(v.x,v.y,v.z);b.c.push(tint[0]*sh,tint[1]*sh,tint[2]*sh);
+   b.p.push(p[0],p[1],p[2]);b.n.push(v.x,v.y,v.z);if(sh.length)b.c.push(tint[0]*sh[0],tint[1]*sh[1],tint[2]*sh[2]);else b.c.push(tint[0]*sh,tint[1]*sh,tint[2]*sh);
    if(cross)b.uv.push((own[j][k]-own[j][cross])*uv,run[j]*uv);else b.uv.push(len[k]*uv,run[j]*uv);
    if(j&&k){const i=base+j*W+k,q=i-W;if(sg>0)b.i.push(q-1,i-1,i,q-1,i,q);else b.i.push(q-1,i,i-1,q-1,q,i);}
   }

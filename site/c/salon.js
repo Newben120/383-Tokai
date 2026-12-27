@@ -99,7 +99,7 @@ function ceiling(ctx) {
    if(s.green&&(k+offset)%2){
     // Every 2.4 m the line of lenses is broken by a cream panel half a metre long with a square amber lamp in it (Commons 72, 383_16).
     band(.245,0xe6dfca,.003);for(const e of [-1,1])for(let i=1;i<GLOW.length;i++)hi.rail('laminate',0xa8a18d,x+e*.245-.003,x+e*.245+.003,[GLOW[i-1][0]-.0036,GLOW[i-1][1]*d],[GLOW[i][0]-.0036,GLOW[i][1]*d],d<0);
-    hi.bezel('base',0xd8d0b8,x,2.0365,d*.425,.330,.322,.034,[[0,0],[.002,.004],[.009,.0045],[.013,.001]],[Math.PI/2+d*.09,0,0],{n:4,fill:'amber',fillColor:0xf2c468});
+    hi.bezel('base',0xd8d0b8,x,2.0365,d*.425,.330,.322,.034,[[0,0],[.002,.004],[.009,.0045],[.013,.001]],[Math.PI/2+d*.09,0,0],{n:4,fill:'amber',fillColor:0x4c3c1c});
    }else band(.0026,0xd3d2c8,.001);
    if(k%2===0){
     // Panel joints: straight across the soffit, round the cove and down behind the rack.

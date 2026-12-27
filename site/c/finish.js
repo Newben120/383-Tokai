@@ -17,8 +17,8 @@ function data(name,size,fn) {
  tx.name='C.'+name;tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.colorSpace=T.SRGBColorSpace;
  tx.minFilter=T.LinearMipMapLinearFilter;tx.magFilter=T.LinearFilter;tx.generateMipmaps=true;tx.anisotropy=4;tx.needsUpdate=true;return tx;
 }
-/** Repeats per metre of the cloths and floors: a knot cell of the ordinary moquette is 4.3 mm, a patch of the Green one about 15 mm. */
-export const FABRIC=[3.634,3.4],CARPET=2,LINO=3.4;
+/** Repeats per metre of the cloths and floors: a knot cell of the ordinary moquette is 4.3 mm, a diamond of the Green one about 16 mm. */
+export const FABRIC=[3.634,3.75],CARPET=2,LINO=3.4;
 const lerp=(a,b,t)=>a.map((x,k)=>x+(b[k]-x)*t),ease=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 // Both weaves are drawn from rules read off the photographs (size, order and share of the colours), never sampled from them.
 function cloth(green) {
@@ -39,21 +39,21 @@ function cloth(green) {
    const yarn=.94+.12*r();return c.map(v=>v*yarn);
   });
  }
- // Cut pile with fine upright ribs. Small many-sided petals of grey blue, teal, slate and grey lilac lie close together over a
- // middling blue, little darker than themselves; here and there one is navy (Commons 72, 383_4 and 10).
- const layer=(N,share,lo,hi)=>({N,t:Array.from({length:N*N},()=>[n(),n(),n()<share?lo+(hi-lo)*n():0,n()*Math.PI,n(),4+Math.floor(n()*3),n()])});
- const petals=layer(26,1,.40,.60),dabs=layer(26,.75,.24,.42),near=(L,X,Y)=>{
-  const U=X*L.N,V=Y*L.N,i=Math.floor(U),j=Math.floor(V);let hit=null,top=-1;
-  for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const t=L.t[(((j+dj)%L.N)+L.N)%L.N*L.N+(((i+di)%L.N)+L.N)%L.N];if(!t[2])continue;
-   const dx=U-i-di-t[0],dy=(V-j-dj-t[1])*.86,k=t[5],f=2*Math.PI/k,a=Math.atan2(dy,dx)+t[3],q=((a%f)+f)%f-f/2,d=t[2]-Math.hypot(dx,dy)*Math.cos(q)/Math.cos(f/2)*.82;if(d>0&&t[4]>top){top=t[4];hit=[t,d]}}
-  return hit;};
- const ground=[92,102,125],tones=[[119,130,148],[138,139,151],[103,119,141],[128,125,138],[109,129,140],[127,133,148]],navy=[80,81,101];
- return data('green-petals-ribbed-pile',512,(x,y,r)=>{
-  const X=x/512,Y=y/512,rib=x%4<2,low=Math.sin((X*3+Y*2)*Math.PI*2)+Math.sin((X*2-Y*5)*Math.PI*2+1.3);
-  let c=ground.map(v=>v*(1+.05*low));
-  const h=near(petals,X,Y);if(h){const q=tones[Math.floor(h[0][6]*tones.length)];c=lerp(c,q,(h[1]<.05?.45:.86)*(.8+.2*h[0][4]));}
-  const d=near(dabs,X,Y);if(d&&(!h||h[0][4]<.62))c=lerp(c,d[0][6]<.34?navy:tones[Math.floor(d[0][6]*5.9)],.80);
-  const yarn=(rib?1.045:.945)*(.955+.09*r());return c.map(v=>v*yarn);
+ // Cut pile with fine upright ribs. Round-cornered diamonds about 16 mm wide lie close together in staggered rows: pale grey
+ // lilac ones on top, blue and teal ones between, and dark slate ones that mostly show as a hook under a paler neighbour. Along
+ // some edges the ribs run on into the patch like the teeth of a comb (383_90, 10 and 4, Commons 72).
+ const W=512,C=16,R=32,cell=W/C,kind=new Uint8Array(W*W),tone=[[92,106,132],
+  [133,135,149],[139,136,148],[122,130,148],[129,134,151],[104,118,142],[101,121,140],[112,121,143],[79,84,107],[87,87,107]];
+ const patches=[];for(let j=0;j<R;j++)for(let i=0;i<C;i++){const v=n();patches.push({x:(i+(j&1)*.5+.5+(n()-.5)*.42)*cell,y:(j+.5+(n()-.5)*.75)*W/R,a:cell*(.40+.17*n()),b:cell*(.38+.16*n()),lean:(n()-.5)*.5,comb:n(),rank:v<.13?0:v<.44?1:2,pick:n()});}
+ patches.sort((p,q)=>p.rank-q.rank||p.pick-q.pick);
+ for(const p of patches){const c=p.rank===2?1+Math.floor(p.pick*3.99):p.rank===1?5+Math.floor(p.pick*2.99):8+Math.floor(p.pick*1.99);
+  const grow=p.rank?1:1.25,A=p.a*grow,B=p.b*grow;
+  for(let x=Math.floor(p.x-A);x<=p.x+A;x++){const rib=x>>1,tooth=(Math.sin(rib*12.9898+p.pick*78.2)*43758.5453)%1,dx=Math.abs(x+.5-p.x)/A;if(dx>=1)continue;
+   const h=(1-dx**1.35)**(1/1.35)*B,my=p.y+p.lean*(x-p.x),up=h*(1+.16*tooth),dn=h*(1-.16*tooth),open=p.comb<.42&&(rib&1);
+   for(let y=Math.floor(my-up);y<=my+dn;y++){if(open&&(p.comb<.21?y<my+.15*h:y>my-.15*h)&&dx<.86)continue;kind[((y%W+W)%W)*W+((x%W)+W)%W]=c;}}}
+ return data('green-diamonds-ribbed-pile',512,(x,y,r)=>{
+  const X=x/512,Y=y/512,rib=x%4<2,k=kind[((y+Math.floor(r()*5)-2+W)%W)*W+(x+Math.floor(r()*3)-1+W)%W],low=1+.04*Math.sin((X*3+Y*2)*Math.PI*2)+.03*Math.sin((X*2-Y*5)*Math.PI*2+1.3);
+  const c=k?tone[k]:rib?[112,121,142]:[80,96,126],yarn=(k?(rib?1.045:.945):1)*low*(.90+.20*r());return c.map(v=>v*yarn);
  });
 }
 function floor(green) {
@@ -87,7 +87,7 @@ export function palette(shared) {
  add('glass',.122,.146,{transparent:true,opacity:.176,depthWrite:false,side:T.DoubleSide});
  add('cabglass',.134,.18,{transparent:true,opacity:.065,depthWrite:false,side:T.DoubleSide});
  add('shelfwindow',.64,.04,{transparent:true,opacity:.53,depthWrite:false,side:T.DoubleSide});
- add('shelfpane',.16,.08);add('mirror',.093,.30);reflective(mat.mirror);add('panel',.602,.11);add('tube',.48,0,{emissive:0xfff6de,emissiveIntensity:1.18});add('warm',.46,0,{emissive:0xffc880,emissiveIntensity:1.41});add('footlamp',.5,0,{emissive:0xf2ec5a,emissiveIntensity:1.0});add('amber',.50,0,{emissive:0xffae30,emissiveIntensity:1.10});
+ add('shelfpane',.16,.08);add('mirror',.093,.30);reflective(mat.mirror);add('panel',.602,.11);add('tube',.48,0,{emissive:0xfff6de,emissiveIntensity:1.18});add('warm',.46,0,{emissive:0xffc880,emissiveIntensity:1.41});add('footlamp',.5,0,{emissive:0xf2ec5a,emissiveIntensity:1.0});add('amber',.50,0,{emissive:0xffd47a,emissiveIntensity:1.20});
  const tag=atlas(mat);add('tag',.56,.024,{map:tag});
  mat.sign=display();add('led',.42,.08,{map:mat.sign.tx,emissive:0xffffff,emissiveIntensity:.73,emissiveMap:mat.sign.tx});
  for(let i=0;i<=1;i++) {

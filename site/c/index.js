@@ -36,7 +36,7 @@ export function build({car,body,materials,state,camera,cars}) {
    const intensity=motion.cabin??1;
    mat.tube.emissiveIntensity=1.11*intensity;
    mat.warm.emissiveIntensity=1.29*intensity;
-   mat.amber.emissiveIntensity=1.10*intensity;mat.footlamp.emissiveIntensity=intensity;lampPower(next.quality==='low'?0:intensity);
+   mat.amber.emissiveIntensity=1.20*intensity;mat.footlamp.emissiveIntensity=intensity;lampPower(next.quality==='low'?0:intensity);
    mat.sign.set(next.dest??0);
   }
   if(near.visible){

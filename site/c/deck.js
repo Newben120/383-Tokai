@@ -91,25 +91,27 @@ function bayWalls(ctx,p,sal,h){
  for(const d of [-1,1]){
   for(const [q,o] of [[V,0],[K,0]]){q.face(g?'floor1':'floor0',g?0xd9d5cf:0x70746c,d*(w/2+.020+1.205)/2,.069,1.205-w/2-.020,.138,.0020,6);q.line(d*(w/2+.020),.141,d*1.30,.141,.006,TRIM,.0035,'metal');}
   // Hooks: a small dark plate with a bright eye.
-  for(const y of [1.440,1.120,.420]){V.plate('metal',0x8d8e89,d*(w/2+.062),y,.026,.050,.004,.008);V.pipe('bright',PAINT.chrome,[[d*(w/2+.062)-.009,y+.006,.004],[d*(w/2+.062)-.009,y-.004,.018],[d*(w/2+.062),y-.016,.020],[d*(w/2+.062)+.009,y-.004,.018],[d*(w/2+.062)+.009,y+.006,.004]],.0028,6,{bend:.004,steps:2});}
-
+  for(const [y,q] of [[1.440,.062],[1.120,.062],[.500,.235],[.420,.062]]){const u=d*(w/2+q);V.plate('metal',0x5e605b,u,y,.026,.050,.004,.008);V.pipe('bright',PAINT.chrome,[[u-.009,y+.006,.004],[u-.009,y-.004,.018],[u,y-.016,.020],[u+.009,y-.004,.018],[u+.009,y+.006,.004]],.0028,6,{bend:.004,steps:2});}
   // Four hooks on the bay side of the screen, each with a loop of twisted cord (383_27, 53).
   for(const [y,q,l] of [[1.420,.050,.190],[1.050,.066,.165],[.610,.110,.120],[.430,.058,.115]]){const u=d*(w/2+q);K.plate('metal',0x74776f,u,y,.024,.046,.004,.006);K.pipe('metal',0x9b9d97,[[u,y+.012,.004],[u,y+.004,.017],[u,y-.012,.016]],.0030,6,{bend:.005,steps:2});
    K.pipe('cover',0xb9b8ad,[[u-.003,y-.006,.012],[u-.011,y-.040,.015],[u-.013,y-l*.75,.014],[u-.004,y-l,.013],[u+.006,y-l*.97,.013],[u+.013,y-l*.72,.012],[u+.010,y-.040,.012],[u+.003,y-.006,.012]],.0044,6,{bend:.012,steps:2});}
   // Outer wall of the bay: a tall inspection door above the shelf and a foot lamp near the floor (383_27).
   {const O=new Wall(ctx,mid,d*1.3205,0,-d),dw=L-.110;O.bezel('metal',0x8b8d86,0,1.375,dw,.800,.006,[[0,0],[.001,.004],[.009,.005],[.012,.001]],{n:1,fill:'laminate',fillColor:lining,uv:5});O.disc('metal',0x5b5d59,-dw*.36,1.330,.009,.004,.004,14);
-   O.bezel('base',0x6a6d62,0,.335,.150,.092,.006,[[0,0],[.001,.004],[.012,.005],[.016,.001]],{n:1,fill:'base',fillColor:0x8a8f7c});O.plate('footlamp',0xffffff,0,.335,.092,.030,.004,.008,.004);}
+   const lw=Math.min(.300,dw*.72);O.bezel('base',0x7c8071,0,.182,lw,.160,.006,[[0,0],[.001,.003],[.006,.0035],[.008,.001]],{n:1,fill:'base',fillColor:0x8a8f7c});O.plate('footlamp',0xffffff,0,.186,lw*.72,.062,.004,.010,.004);O.plate('metal',0x55564f,0,.283,.050,.020,.003,.006);}
+  // What the foot lamp throws on both side walls: a flat yellow green patch at knee height that dies away downwards (383_17, 27, 53).
+  for(const q of [V,K]){const nx=16,ny=16,rows=[];for(let j=0;j<=ny;j++){const y=.142+.66*j/ny,row=[];for(let i=0;i<=nx;i++){const u=.45+.855*i/nx,e=((u-.82)/.150)**2+((y-.415)/(y>.415?.050:.075))**2,f=((u-.90)/.30)**2+((y-.33)/.19)**2,edge=Math.min(1,i/3,j/2,(ny-j)/3),k=edge*(.86*Math.exp(-e)+.30*Math.exp(-f));
+     row.push([...q.at(d*u,y,.0009),[1+k*1.15,1+k*1.10,1-k*.18]]);}rows.push(row);}b.skin('laminate',lining,rows,{closed:false,uv:5,flip:d<0});}
   // Upright post in the outer corner and the folding shelf; one side is shown let down, the other put away.
   b.box('laminate',lining,door+sal*.052,.50,d*1.262,.100,1.00,.110);
+  // Catch for the shelf, sunk into both walls: a black box with a wire lever.
+  for(const q of [V,K]){q.plate('base',0x4a4c47,d*.647,.897,.082,.088,.0025,.005);q.plate('base',0x1f211f,d*.647,.897,.066,.072,.0032,.003);q.line(d*.647-.022,.880,d*.647+.022,.880,.004,0x7d7f78,.0040);q.line(d*(.647+.022),.880,d*(.647+.022),.908,.004,0x7d7f78,.0040);}
   const zi=.635,zo=1.300,xa=door+sal*.012,xe=X-sal*(t+.010),ys=.885;
   if(d>0){
    const x0=Math.min(xa,xe),x1=Math.max(xa,xe),r=.060,c=[x0+r,x1-r];
    hi.prism('laminate',g?0xd6cdb8:0xb4beb4,[[x0,d*zo],[x1,d*zo],[x1,d*(zi+r)],...Array.from({length:6},(_,i)=>{const a=i/5*Math.PI/2;return [c[1]+r*Math.cos(a),d*(zi+r-r*Math.sin(a))]}),...Array.from({length:6},(_,i)=>{const a=(1+i/5)*Math.PI/2;return [c[0]+r*Math.cos(a),d*(zi+r-r*Math.sin(a))]}),[x0,d*(zi+r)]],ys,.034,{bevel:.003,flat:true});
    hi.box('metal',0xc3c4bf,(x0+x1)/2,ys,d*(zi-.002),x1-x0-.10,.032,.006);hi.plate('metal',0x9ea09b,(x0+x1)/2,ys,d*(zi-.005),.060,.020,.004,.008,[0,Math.PI,0],{n:2});
-   V.bezel('metal',0xa6a7a1,d*(zi+.012),ys+.012,.072,.062,.004,[[0,0],[.001,.005],[.010,.005],[.014,.001]],{n:1,fill:'base',fillColor:0x33352f});
   }else{
-   hi.plate('laminate',g?0xd6cdb8:0xb4beb4,(xa+xe)/2,ys-.340,d*1.292,Math.abs(xe-xa),.640,.030,.040,[0,Math.PI*(d>0),0],{n:4,uv:5});hi.box('metal',0xc3c4bf,(xa+xe)/2,ys-.014,d*1.290,Math.abs(xe-xa),.014,.040);
-   V.bezel('metal',0xa6a7a1,d*(zi+.012),ys+.012,.072,.062,.004,[[0,0],[.001,.005],[.010,.005],[.014,.001]],{n:1,fill:'base',fillColor:0x33352f});
+   hi.plate('laminate',g?0xd6cdb8:0xb4beb4,(xa+xe)/2,ys-.316,d*1.292,Math.abs(xe-xa),.592,.030,.040,[0,Math.PI*(d>0),0],{n:4,uv:5});hi.box('metal',0xc3c4bf,(xa+xe)/2,ys-.014,d*1.290,Math.abs(xe-xa),.014,.040);
   }
  }
  K.tag('notice',(sal>0?1:-1)*.88,1.52,.150,.108);

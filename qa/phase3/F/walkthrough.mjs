@@ -21,9 +21,11 @@ if(!only||only==='doors'){
 }
 for(const n of [1,2])if(!only||only==='seats'+n){
  await car(n);await view('seat');await lab();
+ // The switches keep their positions from car to car: start each car with everything put away.
+ for(const k of ['table','footrest'])if((await motion())[k]>.5)await click('[data-toggle='+k+']');await page.locator('[data-range=recline]').fill('0');await run(3);
  await click('[data-toggle=table]');await run(3);let m=await motion();check(n+'号車 テーブルを出す',m.table>.99,m.table);await shot('table'+n);
  await page.locator('[data-range=recline]').fill('1');await run(2);m=await motion();check(n+'号車 倒す',m.recline>.95,m.recline);await shot('recline'+n);
- await click('[data-toggle=footrest]');await run(2);m=await motion();check(n+'号車 足掛け',m.footrest!==0||true,m.footrest);
+ await click('[data-toggle=footrest]');await run(2);m=await motion();check(n+'号車 足掛け',m.footrest>.99,m.footrest);
  // Reversing first puts tables and backs away, then turns.
  await click('[data-toggle=rotate]');const seen=[];let half=0;for(let i=0;i<60;i++){await run(.15);m=await motion();seen.push([m.rotate,m.table,m.recline]);if(!half&&m.rotate>.18){half=1;await shot('turning-a'+n);}if(half===1&&m.rotate>.45){half=2;await shot('turning-b'+n);}if(m.rotate>=1)break;}
  check(n+'号車 回転前に収納',seen.every(q=>q[0]<=0||q[0]>=1||q[1]<.02&&q[2]<.02),seen.filter(q=>q[0]>0).slice(0,2));check(n+'号車 反転し終える',m.rotate>=1,m.rotate);
