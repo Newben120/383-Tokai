@@ -19,7 +19,7 @@ if(only!=='compare')for(const {file} of JSON.parse(readFileSync(join(site,'album
  },{no:+no,view});
  save('album-'+file.replace('.webp',''),b);log.album.push({file,at,saved:jst()});console.log(file);
 }
-if(only!=='album')for(const e of JSON.parse(readFileSync(join(site,"compare/manifest.json"))).filter(e=>!process.env.IDS||process.env.IDS.split(",").includes(e.id))){
+if(only!=='album')for(const e of JSON.parse(readFileSync(process.env.MANIFEST||join(site,"compare/manifest.json"))).filter(e=>!process.env.IDS||process.env.IDS.split(",").includes(e.id))){
  const {shot}=e.model,set=shot?[shot.view,shot.car]:{end:['front',1],nose:['front',1],tail:['front',6],blind:['sideRoll',2]}[e.id];if(!set)continue;
  const q=shot??e.model.camera,at=jst(),[view,no]=set;
  const b=await page.evaluate(async({q,view,no})=>{

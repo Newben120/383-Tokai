@@ -56,7 +56,8 @@ export function presets(s) {
   out.toilet=cam(wc.front-.30,1.56,wc.side+.115,wc.back+.26,.62,1.00,80);
   out.wash=cam(wc.back+.62,1.50,.62,wc.front-.24,.84,1.06,74);
   out.washroom=cam(wc.wash+.07,1.45,.244,wc.wash,1.078,-1.274,74);
-  const dg=green?1:-1;out.urinal=cam(wc.men+dg*.26,1.52,dg*(wc.side+.115),wc.men-dg*.10,.80,dg*1.24,84);
+  // The leaf hangs on the Nagoya side in all three cars: look in past its free edge.
+  const dg=green?1:-1;out.urinal=cam(wc.men+.26,1.52,dg*(wc.side+.115),wc.men-(green?.10:.02),.80,dg*1.24,84);
   out.sanitary=cam(wc.start+.016,1.55,-.054,wc.end,1.197,.03,76);
  }
  return out;
