@@ -1,3 +1,4 @@
+import {Vector3} from 'three';
 import {Batch,group} from './mesh.js';
 import {positions,presets,walkVolume} from './layout.js';
 import {palette} from './finish.js';
@@ -19,12 +20,12 @@ export const hemline=s=>{const fl=s.car.floor,cut=s.cab?.partition??null,shift=y
  return (x,y,z)=>y>.30||Math.abs(z)<1.2?z:s.no===1&&x>cut+.06||s.no===6&&x<cut-.06?Math.sign(z)*Math.min(Math.abs(z),skin(x,Math.max(y,-.03)+fl)-.012):z-Math.sign(z)*shift(y)*smooth(1.20,1.29,Math.abs(z));};
 export function build({car,body,materials,state,camera,cars}) {
  const s=positions(car),mat=palette(materials||body),inside=group(body,car.id+'-interior',0,car.floor,0),near=group(inside,'near');
- let quality=state?.quality,scene='';const slides=[],b=new Batch(mat),hi=new Batch(mat),ctx={cars,body,car,inside,near,mat,s,slides,b,hi,camera,wallFits:[],light:()=>quality==='low',room:()=>scene};
+ let quality=state?.quality,scene='';const slides=[],b=new Batch(mat),hi=new Batch(mat),ctx={cars,body,car,inside,near,mat,s,slides,b,hi,camera,wallFits:[],rooms:[],light:()=>quality==='low',room:()=>scene};
  b.station=hi.station=x=>station(car.no,x);b.hem=hi.hem=hemline(s);
  salon(ctx);deck(ctx);bathroom(ctx);cockpit(ctx);
  b.finish(inside,'shell');hi.finish(near,'outfit');
  const link=passage(ctx),seats=buildSeats(ctx),views=presets(s);
- let motion=state?.motion||{},prev='';
+ let motion=state?.motion||{},prev='';const eye=new Vector3();
  const walk=walkVolume(s,()=>motion);
  function update(next){
   motion=next.motion||{};quality=next.quality;scene=[next.time,motion.cabin,motion.wc,motion.saloon].join();
@@ -39,6 +40,9 @@ export function build({car,body,materials,state,camera,cars}) {
   if(near.visible){
    const key=(motion.saloon??1)+';'+(motion.wc??0)+';'+(motion.speed??0)+';'+(motion.table??0)+';'+(motion.footrest??0);
    if(key!==prev){for(const fn of slides)fn(motion);prev=key}
+   // Rooms behind the passage: seen from up to seven metres, the lavatory only through its open door or from within.
+   if(ctx.rooms.length){const all=!camera||next.forceDetail||next.exportAll;if(!all)body.worldToLocal(eye.copy(camera.position));
+    for(const r of ctx.rooms)r.g.visible=!!all||Math.hypot(eye.x-r.x,eye.z-r.z)<7&&(!r.box||(motion.wc??0)>.004||eye.x>r.box[0]&&eye.x<r.box[1]&&eye.z>r.box[2]);}
   }
   seats.update(motion,lod,next);link(next);
  }

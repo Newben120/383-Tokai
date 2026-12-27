@@ -3,7 +3,7 @@
 // tl 04 show the other trim of the short sets); car 3 from od 34, 36 and 383_81, 82; the gentlemen's room from od 38, 40, 383_58, 59 and
 // sev 28; the washrooms from od 42, 44, 383_56, 57, 65, 66 and sev 12, 29 (docs/phase3/REFERENCES.md). Lengths are read against doors and tiles.
 import * as T from 'three';
-import {Batch} from './mesh.js';
+import {Batch,group} from './mesh.js';
 import {wcTravel} from './layout.js';
 import {PAINT,Wall,sheet,downlight} from './parts.js';
 import {cupboard,lid,capsuleLeaf} from './deck.js';
@@ -253,7 +253,9 @@ export function bathroom(ctx){
  if(round)cupboard(ctx,start,start-r-.02,-1,1,side-HALF,'rail');
  if(g)cupboard(ctx,start,start-r-.02,-1,-1,side-HALF,'waste');
  if(s.no===5){const z0=-(side-HALF),P=[[start-.032,z0],[start-.012,z0-.004],[start-.001,z0-.020],[start,z0-.050],[start,-1.2],[start,-1.322]].reverse();sheet(b,'laminate',PAINT.wall,P.reverse(),.070,CEIL);sheet(b,'base',PAINT.foot,P,0,.070);const W=new Wall(ctx,start,0,1,0);W.rail([[.560,.930,0],[.575,.930,.062],[1.150,.930,.062],[1.150,.610,.062],[1.150,.610,0]]);}
- closet(ctx);men(ctx);washroom(ctx);
+ // The fittings of each room are a group of their own, so that index.js can leave them out while nobody can see them.
+ const cell=(name,cx,cz,fn,own={})=>{const g=group(ctx.near,'room-'+name),batch=new Batch(ctx.mat);batch.station=hi.station;batch.hem=hi.hem;fn({...ctx,hi:batch,...(own.all?{near:g}:{})});batch.finish(g,name);ctx.rooms.push({g,x:b.station(cx),z:cz,name,...own});};
+ cell('closet',(back+s.wc.front)/2,.90,closet,{box:[b.station(back)-.05,b.station(s.wc.front)+.05,side-.03]});cell('men',m,(g?1:-1)*.90,men);cell('wash',wash,-1.0,washroom,{all:true});
  // Push plate beside the leaf, signs, low grilles, joints.
  const A=new Wall(ctx,0,side-HALF,0,-1),B=new Wall(ctx,0,-(side-HALF),0,1),q=x+w/2+.085;
  A.plate('metal',0x8d8c84,-q,1.060,.058,.150,.004,.004);A.plate('gloss',0x17191a,-q,1.060,.026,.090,.004,.004,.003);

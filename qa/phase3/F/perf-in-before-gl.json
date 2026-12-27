@@ -1,0 +1,83 @@
+{
+ "backend": "WebGL 2",
+ "views": {
+  "salon1": {
+   "draw": 187,
+   "tri": 555077,
+   "render": 476.6,
+   "lod": "012222"
+  },
+  "salon3": {
+   "draw": 415,
+   "tri": 727763,
+   "render": 503.4,
+   "lod": "210122"
+  },
+  "salon6": {
+   "draw": 650,
+   "tri": 1067252,
+   "render": 539,
+   "lod": "222220"
+  },
+  "panorama1": {
+   "draw": 164,
+   "tri": 553071,
+   "render": 423.5,
+   "lod": "012222"
+  },
+  "cab1": {
+   "draw": 114,
+   "tri": 477382,
+   "render": 355.6,
+   "lod": "022222"
+  },
+  "cab6": {
+   "draw": 112,
+   "tri": 458405,
+   "render": 320.9,
+   "lod": "222220"
+  },
+  "deck3": {
+   "draw": 210,
+   "tri": 454605,
+   "render": 326.2,
+   "lod": "200222"
+  },
+  "deck2": {
+   "draw": 162,
+   "tri": 479763,
+   "render": 309,
+   "lod": "102222"
+  },
+  "toilet5": {
+   "draw": 189,
+   "tri": 535639,
+   "render": 351.8,
+   "lod": "222200"
+  },
+  "washroom3": {
+   "draw": 172,
+   "tri": 445049,
+   "render": 323.1,
+   "lod": "220022"
+  },
+  "washroom3-low": {
+   "draw": 161,
+   "tri": 276001,
+   "render": 89.4,
+   "lod": "220022"
+  },
+  "salon3-low": {
+   "draw": 396,
+   "tri": 538030,
+   "render": 192.4,
+   "lod": "220122"
+  },
+  "salon3-night": {
+   "draw": 395,
+   "tri": 722011,
+   "render": 492.5,
+   "lod": "220122"
+  }
+ }
+}
