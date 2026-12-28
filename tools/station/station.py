@@ -181,12 +181,15 @@ for yy in(ny-1.4,ny+.3,ny+1.6):box(b,(-6,yy,4.62+(ny+2.6-yy)*.207-.05),(132,.06,
 for x in np.arange(-68,60,2.5):b.add(*tube([(x,ny+1.0,4.62),(x+1.2,ny+1.0,4.62)],[.016,.016],8),3);box(b,(x+.6,ny+1.0,4.67),(1.26,.12,.05),1);box(b,(x,ny+.5,5.02),(.05,3.6,.07),1)
 add('next platform',b,[conc,cream,ceil,em('far tubes',(.90,1.,.9),70.)])
 # the town beyond
-b=Bag();r=rng(5);mats=[pbr('tower',(.16,.16,.16),.8),em('window',(.95,.90,.70),.30),em('red wall',(.42,.12,.08),.05),em('neon',(.20,.30,1.),5.),em('neon w',(.80,.88,1.),4.),em('lamp',(1,.93,.80),160.),dark,em('grey wall',(.42,.46,.44),.075)]
+b=Bag();r=rng(5);mats=[pbr('tower',(.16,.16,.16),.8),em('window',(.95,.90,.70),.30),em('red wall',(.46,.11,.07),.030),em('neon',(.20,.30,1.),5.),em('neon w',(.80,.88,1.),4.),em('lamp',(1,.93,.80),160.),dark,em('grey wall',(.42,.46,.44),.034)]
 def far(d,px0,px1,py0,py1,m,th=1.):f=C('f');y0,y1=[CY-(p-VX)/f*d for p in(px0,px1)];z0,z1=[CZ-(p-VY)/f*d for p in(py0,py1)];box(b,(CAMX+d+th/2,(y0+y1)/2,(z0+z1)/2),(th,abs(y1-y0),abs(z1-z0)),m)
 far(130,82,190,-60,150,7);far(131,82,192,150,262,2);far(129.5,82,88,40,140,6)
-for i in range(9):
-    for j in range(11):
-        if r.random()<.45:x=92+i*10.8;y_=6+j*12.5;far(129,x,x+7.6,y_,y_+3.6,1 if r.random()<.35 else 7,.2)
+for lv,wn_ in enumerate((.035,.08,.16,.30)):mats.append(em(f'office {lv}',((.80,.95,.88),(.95,.90,.74),(.88,1.,.92),(1.,.90,.70))[lv],wn_))
+mats.append(pbr('mullion',(.05,.05,.05),.7))
+for i in range(15): # an office block late in the evening: most floors dark, a few still working
+    for j in range(17):
+        x=86+i*6.9;y_=-6+j*9.2;k=r.random();late=.55 if j in(3,8,9,13) else .16;far(129.4,x,x+4.9,y_,y_+4.3,8+int(r.integers(1,4)) if k<late else 8 if k<.55 else 12,.2)
+for i in range(16):far(129,83.6+i*6.9,85.2+i*6.9,-60,150,7,.3)
 far(128,38,80,44,52,1);far(170,-200,80,60,330,0)
 for q in range(13):
     x=692+q*6.2
