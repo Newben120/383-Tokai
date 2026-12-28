@@ -1,12 +1,12 @@
 // Whole-formation export: one GLB per car, own origin, gangways and jumpers included. DIR=nagano|nagoya
 import {writeFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
-const out=resolve(process.argv[process.argv.indexOf('--out')+1]);const dirn=process.env.DIRN;
-await page.evaluate(async dirn=>{const a=unit,s=a.state;a.setQuality('high');Object.assign(s,{solo:false,selected:dirn==='nagano'?1:6,exportAll:true,forceDetail:true,time:'day',head:true,tail:true,panto:true,reverse:dirn!=='nagano',radius:500,cant:80,tilt:true,speed:115,direction:-1});
+const out=resolve(process.argv[process.argv.indexOf('--out')+1]);const dirn=process.env.DIRN,E=process.env,RUN={radius:+(E.RADIUS||500),cant:+(E.CANT||80),speed:+(E.SPEED||115),time:E.TIME||'day'};
+await page.evaluate(async([dirn,RUN])=>{const a=unit,s=a.state;a.setQuality('high');Object.assign(s,{solo:false,selected:dirn==='nagano'?1:6,exportAll:true,forceDetail:true,head:true,tail:true,panto:true,reverse:dirn!=='nagano',...RUN,tilt:true,direction:-1});
  for(let i=0;i<6;i++)Object.defineProperty(s.lodByCar,i,{get:()=>0,set(){},configurable:true,enumerable:true});
  a.lab.setBlind('side',dirn==='nagano'?8:7,0);
  a.ui.rig.switchTo('front',dirn==='nagano'?1:6);for(let i=0;i<900;i++)a.update(1/30);a.update(0);
- console.log('motion',JSON.stringify({k:s.motion.k,bank:s.motion.bank,speed:s.motion.speed,roll:s.motion.cars.map(p=>p.roll)}));console.log('blind',JSON.stringify(s.motion.blinds.side[0]));},dirn);
+ console.log('motion',JSON.stringify({k:s.motion.k,bank:s.motion.bank,speed:s.motion.speed,roll:s.motion.cars.map(p=>p.roll)}));console.log('blind',JSON.stringify(s.motion.blinds.side[0]));},[dirn,RUN]);
 for(let NO=1;NO<=6;NO++){
  const r=await page.evaluate(async NO=>{
   const T=await import('three'),{GLTFExporter}=await import('/vendor/addons/exporters/GLTFExporter.js');
