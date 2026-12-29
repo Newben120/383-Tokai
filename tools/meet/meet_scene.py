@@ -107,7 +107,13 @@ def add(name,b,mats,smooth=False):o=bpy.data.objects.new(name,b.mesh(name,mats,s
 for y in(OB-3.42,3.42):
     for x in np.arange(-260,34,.5):box(b,(x,y,float(gr.prof(np.array([x]),np.array([y]))[0])+.05),(.488,.34,.20),0)
 TRK[0].bend(add('trough',b,[conc,gal,por,cop,dark,band,wht]));zc=top+.006
-for (x,sd),t_ in zip(C('masts'),TRK):o,xs=overhead(type('q',(),{'z':lambda q,s,y,f,t_=t_:gr.prof(s,np.asarray(y)+t_.o)})(),sd,zc,x0=x-C('span')*12,x1=x+C('span')*2+1,step=C('span'),out=C('mast_out'),mats=[conc,gal,por,gal,cop]);t_.bend(o,-top*math.sin(way.bank))
+def pole(): # weathered concrete: long rain streaks, a darker head
+    m=pbr('mast concrete',(.27,.25,.215),.88);t,N,L=nodes(m);b_=bsdf(t);p=pos(N,L);v=N('ShaderNodeVectorMath');v.operation='MULTIPLY';v.inputs[1].default_value=(9,9,.55);L(p,v.inputs[0]);n1=noise(N,L,v.outputs[0],1.,5);n2=noise(N,L,p,38.,3);r=N('ShaderNodeValToRGB');r.color_ramp.elements[0].position=.36;r.color_ramp.elements[1].position=.66;r.color_ramp.elements[0].color=(.135,.120,.098,1);r.color_ramp.elements[1].color=(.335,.315,.275,1);L(math_(N,L,'ADD',n1,math_(N,L,'MULTIPLY_ADD',n2,.22,-.11)),r.inputs[0]);L(r.outputs[0],b_.inputs['Base Color']);return m
+ocs=[pole(),pbr('bracket steel',(.40,.415,.43),.42,.70),por,cop,pbr('sheath',(.045,.045,.047),.55),pbr('orange tape',(.70,.125,.008),.5),wht,pbr('arm alloy',(.62,.64,.66),.33,.85),pbr('guy guard',(.80,.55,.04),.5)]
+for m in ocs[:2]+ocs[4:]:air(m)
+import catenary as OC
+for (x,sd),t_,no in zip(C('masts'),TRK,(41,40)):
+    S_,W_=OC.line(lambda s,y,t_=t_:gr.prof(np.array([s]),np.array([y+t_.o]))[0],t_,x,sd,zc,ocs,eye,lean=C('lean'),first=no);dx,dy=W_[:,0]-eye[0],W_[:,1]-eye[1];g_=np.arctan2(dy,dx)-az;g_=(g_+math.pi)%(2*math.pi)-math.pi;vis=[(int(s),round(.5-foc*math.tan(q),3)) for s,q in zip(S_,g_) if abs(q)<hf*1.2];log('masts at',vis)
 log('line')
 # ---- leaves that let the sun through
 def leaf(name,col,var=.35,tr=.45,hue=.522):
