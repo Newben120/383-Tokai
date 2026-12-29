@@ -1,0 +1,10 @@
+{"seed":31,"inbound":"train_nagoya.blend","curved":"meet/curve/train_nagoya.blend","other":"meet/train_211.blend","pair":"meet/pair.blend",
+ "gauge":-3.8,"R":300,"curve":[5,35,235,265],"cant":95,"tail_at":-120,
+ "eye":[40.0,4.0,0.6],"focal":4.3,"vp":[1.07,0.755],"focus":52,"fstop":14,
+ "sun_dir":12,"sun_el":43,"sky":0.10,"air":9000,"air_col":[0.34,0.47,0.66],"air_k":2.2,
+ "lamp":14.0,"room":1.6,"sign":0.9,"tail":16.0,
+ "way":[-620,34],"stones":[-150,26,420],"clips":[-90,26],
+ "masts":[[-18,1],[-12,-1]],"span":55,"mast_out":2.9,
+ "field":-1.35,"rice":[-9.6,-95,90000],"rice_out":[12,150],"grass":[60000,18,230],"forest":[9000,620,1700],"near_wood":60,"ring":500,
+ "farm":[[310,0.10,100],[350,0.25,112]],"ridge":900,
+ "people":0.4}

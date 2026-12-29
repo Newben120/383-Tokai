@@ -150,10 +150,10 @@ def box(b,c,s,m,R=None):
     c=np.asarray(c,float);s=np.asarray(s,float)/2;V=np.array([[x,y,z] for x in(-1,1) for y in(-1,1) for z in(-1,1)])*s
     if R is not None:V=V@np.asarray(R).T
     b.add(V+c,np.array([(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)]),m)
-def overhead(land,side=1,zc=5.0,x0=-560,x1=330,step=45.,shift=0.,mats=None):
+def overhead(land,side=1,zc=5.0,x0=-560,x1=330,step=45.,shift=0.,mats=None,out=3.15):
     b=Bag();xs=np.arange(x0,x1,step)+shift;stag=.18
     for i,x in enumerate(xs):
-        y=side*3.15;zg=float(land.z(np.array([x]),np.array([y]),False)[0]);H=8.4
+        y=side*out;zg=float(land.z(np.array([x]),np.array([y]),False)[0]);H=8.4
         b.add(*tube([(x,y,zg-1.4),(x,y,H)],[.155,.125],14),0);b.add(*tube([(x,y,H-.01),(x,y,H+.03),(x,y,H+.08),(x,y,H+.11)],[.125,.13,.10,.02],12),3)  # snow cap
         for z in(zc+.35,zc+1.55):b.add(*tube([(x-.0,y,z),(x,y-side*.22,z)],[.05,.05],8),1)
         ti=(-1)**i*stag;a=np.array([x,y-side*.2,zc+1.55]);e=np.array([x,ti-side*.0,zc+1.12]);lo=np.array([x,y-side*.2,zc+.35])
@@ -164,7 +164,7 @@ def overhead(land,side=1,zc=5.0,x0=-560,x1=330,step=45.,shift=0.,mats=None):
         box(b,(x,y,H-.75),(.09,1.7,.09),1);box(b,(x,y,H-.69),(.10,1.6,.05),3)
         for q in(-.7,.7):b.add(*tube([(x,y+q,H-.7),(x,y+q,H-.62),(x,y+q,H-.5),(x,y+q,H-.42)],[.03,.06,.05,.03],9),2)
     for q in(-.7,.7):
-        for i in range(len(xs)-1):t=np.linspace(0,1,13);b.add(*tube(np.stack([xs[i]+step*t,np.full(13,side*3.15+q),8.4-.42-.55*4*t*(1-t)],1),np.full(13,.011),5),1)
+        for i in range(len(xs)-1):t=np.linspace(0,1,13);b.add(*tube(np.stack([xs[i]+step*t,np.full(13,side*out+q),8.4-.42-.55*4*t*(1-t)],1),np.full(13,.011),5),1)
     for i in range(len(xs)-1):
         t=np.linspace(0,1,19);y=(-1)**i*stag*(1-2*t);mz=zc+1.12-.33*4*t*(1-t);b.add(*tube(np.stack([xs[i]+step*t,y,mz],1),np.full(19,.0085),5),1);b.add(*tube(np.stack([xs[i]+step*t,y,np.full(19,zc)],1),np.full(19,.0075),5),4)
         for u in np.arange(.5,9)/9:yy=(-1)**i*stag*(1-2*u);b.add(*tube([(xs[i]+step*u,yy,zc),(xs[i]+step*u,yy,zc+1.12-.33*4*u*(1-u))],[.004,.004],4),1)
