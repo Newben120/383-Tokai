@@ -1,12 +1,12 @@
 // Whole-formation export: one GLB per car, own origin, gangways and jumpers included. DIR=nagano|nagoya
 import {writeFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
-const out=resolve(process.argv[process.argv.indexOf('--out')+1]);const dirn=process.env.DIRN;
-await page.evaluate(async dirn=>{const a=unit,s=a.state;a.setQuality('high');Object.assign(s,{solo:false,selected:dirn==='nagano'?1:6,exportAll:true,forceDetail:true,time:'day',head:true,tail:true,panto:true,reverse:dirn!=='nagano'});
+const out=resolve(process.argv[process.argv.indexOf('--out')+1]);const dirn=process.env.DIRN,ROLL={side:+process.env.SIDE||(dirn==='nagano'?8:7),front:+process.env.FRONT||0};
+await page.evaluate(async([dirn,ROLL])=>{const a=unit,s=a.state;a.setQuality('high');Object.assign(s,{solo:false,selected:dirn==='nagano'?1:6,exportAll:true,forceDetail:true,time:'day',head:true,tail:true,panto:true,reverse:dirn!=='nagano'});
  for(let i=0;i<6;i++)Object.defineProperty(s.lodByCar,i,{get:()=>0,set(){},configurable:true,enumerable:true});
- a.lab.setBlind('side',dirn==='nagano'?8:7,0);
+ a.lab.setBlind('side',ROLL.side,0);if(ROLL.front)a.lab.setBlind('front',ROLL.front,0);
  a.ui.rig.switchTo('front',dirn==='nagano'?1:6);for(let i=0;i<120;i++)a.update(1/15);a.update(0);
- console.log('blind',JSON.stringify(s.motion.blinds.side[0]));},dirn);
+ console.log('blind',JSON.stringify(s.motion.blinds.side[0]));},[dirn,ROLL]);
 for(let NO=1;NO<=6;NO++){
  const r=await page.evaluate(async NO=>{
   const T=await import('three'),{GLTFExporter}=await import('/vendor/addons/exporters/GLTFExporter.js');
